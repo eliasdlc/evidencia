@@ -1,0 +1,30 @@
+Mutation test for conocerd/conocerd#353 at c136e22f
+Mutation: consentFromReceipt ignores receipt.confirmed, so a cached receipt grants analytics
+
+diff --git i/lib/core/analytics/product_analytics_provider.dart w/lib/core/analytics/product_analytics_provider.dart
+index 79457353..fb99b905 100644
+--- i/lib/core/analytics/product_analytics_provider.dart
++++ w/lib/core/analytics/product_analytics_provider.dart
+@@ -45,7 +45,7 @@ AnalyticsConsent? consentFromReceipt({
+       !receipt.matches(uid, policy) ||
+       // A cached receipt may predate a withdrawal made on another device, so
+       // it grants nothing until the server confirms it.
+-      !receipt.confirmed) {
++      false) {
+     return null;
+   }
+   final choice = switch (receipt.analyticsChoice) {
+
+Command: flutter test test/features/auth/legal_consent_test.dart test/core/analytics (Flutter 3.47.9)
+
+Failing tests:
+  a cold start the server cannot answer yet lets an accepted account in from the cache, grants no analytics until the server confirms, and the post-accept check still demands the server
+
+First failure:
+00:00 +35 -1: test/features/auth/legal_consent_test.dart: a cold start the server cannot answer yet lets an accepted account in from the cache, grants no analytics until the server confirms, and the post-accept check still demands the server [E]
+  Expected: null
+    Actual: <Instance of 'AnalyticsConsent'>
+  
+
+  test/features/auth/legal_consent_test.dart: a cold start the server cannot answer yet lets an accepted account in from the cache, grants no analytics until the server confirms, and the post-accept check still demands the server
+Result: 00:03 +62 -1: Some tests failed.
