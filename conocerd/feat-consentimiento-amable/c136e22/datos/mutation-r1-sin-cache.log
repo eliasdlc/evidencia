@@ -15,13 +15,79 @@ index e2fcab1e..a37c9b05 100644
        try {
          cached = await fetch(uid, Source.cache);
 
-Command: flutter test test/features/auth/legal_consent_test.dart (Flutter 3.47.9)
+Command: flutter test test/features/auth/legal_consent_test.dart -r expanded (Flutter 3.47.9)
+
+Output:
+00:00 +0: loading test/features/auth/legal_consent_test.dart
+00:00 +0: account transitions invalidate pending choices even after returning
+00:00 +1: policy transitions invalidate pending choices even after returning
+00:00 +2: a concurrently revoked server receipt cannot grant analytics
+00:00 +3: local revoke invalidates an acceptance whose write is pending
+00:00 +4: consent gates every account route before onboarding and after version changes
+00:00 +5: default has no approved policy and never invents one
+00:00 +6: receipt requires timestamp, version and matching account
+00:00 +7: re-reading an accepted receipt after a usage change keeps the gate resolved: the router does not park "Tus acuerdos" on the first-use screen
+00:00 +8: a refresh with no accepted receipt still waits for the server
+00:00 +9: a re-read that fails keeps the accepted receipt: the gate stays resolved, and a first read that fails still parks on it
+00:00 +10: a cold start the server cannot answer yet lets an accepted account in from the cache, grants no analytics until the server confirms, and the post-accept check still demands the server
+00:00 +10 -1: a cold start the server cannot answer yet lets an accepted account in from the cache, grants no analytics until the server confirms, and the post-accept check still demands the server [E]
+  Bad state: read failed
+  test/features/auth/legal_consent_test.dart 92:7                          _FlakyReadRepository.fetch
+  package:conocerd/features/auth/data/legal_consent_repository.dart 68:16  LegalConsentRepository.read
+  package:conocerd/features/auth/data/legal_consent_repository.dart 78:20  LegalConsentRepository.readLastKnown
+  test/features/auth/legal_consent_test.dart 417:38                        main.<fn>
+  
+00:00 +10 -1: a cached receipt refreshes by itself once the server answers
+00:00 +10 -2: a cached receipt refreshes by itself once the server answers [E]
+  Bad state: server not connected
+  test/features/auth/legal_consent_test.dart 109:7                                         _OneServerFailure.fetch
+  package:conocerd/features/auth/data/legal_consent_repository.dart 68:16                  LegalConsentRepository.read
+  package:conocerd/features/auth/data/legal_consent_repository.dart 78:20                  LegalConsentRepository.readLastKnown
+  package:conocerd/features/auth/presentation/providers/legal_consent_provider.dart 43:35  legalConsentReceiptProvider.<fn>
+  package:riverpod/src/providers/future_provider.dart 142:46                               FutureProvider.create
+  package:riverpod/src/providers/future_provider.dart 167:45                               $FutureProviderElement.create.<fn>
+  package:riverpod/src/core/element.dart 218:30                                            ElementWithFuture.handleFuture.<fn>
+  package:riverpod/src/core/element.dart 282:35                                            ElementWithFuture._handleAsync
+  package:riverpod/src/core/element.dart 212:12                                            ElementWithFuture.handleFuture
+  package:riverpod/src/providers/future_provider.dart 167:12                               $FutureProviderElement.create
+  package:riverpod/src/core/element.dart 751:28                                            ProviderElement.buildState
+  package:riverpod/src/core/element.dart 587:7                                             ProviderElement.mount
+  package:riverpod/src/core/element.dart 704:9                                             ProviderElement.flush
+  package:riverpod/src/core/provider/provider.dart 119:24                                  $ProviderBaseImpl._addListener
+  package:riverpod/src/core/provider_container.dart 1141:26                                ProviderContainer.listen
+  test/features/auth/legal_consent_test.dart 472:21                                        main.<fn>
+  ===== asynchronous gap ===========================
+  dart:async                                                                               _Completer.completeError
+  package:riverpod/src/core/element.dart 127:11                                            ElementWithFuture.onError
+  package:riverpod/src/core/element.dart 98:9                                              ElementWithFuture.onValue
+  package:riverpod/src/core/element.dart 275:7                                             ElementWithFuture._handleAsync.callOnError
+  package:riverpod/src/core/element.dart 246:18                                            ElementWithFuture.handleFuture.<fn>.<fn>
+  ===== asynchronous gap ===========================
+  dart:async                                                                               Future.catchError
+  package:riverpod/src/core/element.dart 243:12                                            ElementWithFuture.handleFuture.<fn>
+  package:riverpod/src/core/element.dart 282:35                                            ElementWithFuture._handleAsync
+  package:riverpod/src/core/element.dart 212:12                                            ElementWithFuture.handleFuture
+  package:riverpod/src/providers/future_provider.dart 167:12                               $FutureProviderElement.create
+  package:riverpod/src/core/element.dart 751:28                                            ProviderElement.buildState
+  package:riverpod/src/core/element.dart 587:7                                             ProviderElement.mount
+  package:riverpod/src/core/element.dart 704:9                                             ProviderElement.flush
+  package:riverpod/src/core/provider/provider.dart 119:24                                  $ProviderBaseImpl._addListener
+  package:riverpod/src/core/provider_container.dart 1141:26                                ProviderContainer.listen
+  test/features/auth/legal_consent_test.dart 472:21                                        main.<fn>
+  ===== asynchronous gap ===========================
+  dart:async                                                                               _CustomZone.registerUnaryCallback
+  test/features/auth/legal_consent_test.dart 463:7                                         main.<fn>
+  
+00:00 +10 -2: failed write leaves analytics off and gate required
+00:00 +11 -2: an acknowledged write without a server receipt cannot complete
+00:00 +12 -2: legal only persistence completes without analytics acceptance
+00:00 +13 -2: late write cannot grant next account consent
+00:00 +14 -2: real V2 Size(393.0, 852.0) darkfalse at 150%
+00:01 +15 -2: real V2 Size(393.0, 852.0) darktrue at 150%
+00:01 +16 -2: real V2 Size(430.0, 748.0) darkfalse at 150%
+00:01 +17 -2: real V2 Size(430.0, 748.0) darktrue at 150%
+00:01 +18 -2: Some tests failed.
 
 Failing tests:
-00:00 +10 -1: a cold start the server cannot answer yet lets an accepted account in from the cache, grants no analytics until the server confirms, and the post-accept check still demands the server
-00:01 +10 -2: a cached receipt refreshes by itself once the server answers
-
-First failure:
-
+  test/features/auth/legal_consent_test.dart: a cached receipt refreshes by itself once the server answers
   test/features/auth/legal_consent_test.dart: a cold start the server cannot answer yet lets an accepted account in from the cache, grants no analytics until the server confirms, and the post-accept check still demands the server
-Result: 00:04 +18 -2: Some tests failed.
