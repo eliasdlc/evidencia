@@ -1,0 +1,27 @@
+Mutation test for conocerd/conocerd#353 at c136e22f
+Mutation: readLastKnown rethrows the server error instead of reading the device cache
+
+diff --git i/lib/features/auth/data/legal_consent_repository.dart w/lib/features/auth/data/legal_consent_repository.dart
+index e2fcab1e..a37c9b05 100644
+--- i/lib/features/auth/data/legal_consent_repository.dart
++++ w/lib/features/auth/data/legal_consent_repository.dart
+@@ -77,6 +77,8 @@ class LegalConsentRepository {
+     try {
+       return await read(uid);
+     } catch (serverError, stack) {
++      Error.throwWithStackTrace(serverError, stack);
++      // ignore: dead_code
+       final DocumentSnapshot<Map<String, dynamic>> cached;
+       try {
+         cached = await fetch(uid, Source.cache);
+
+Command: flutter test test/features/auth/legal_consent_test.dart (Flutter 3.47.9)
+
+Failing tests:
+00:00 +10 -1: a cold start the server cannot answer yet lets an accepted account in from the cache, grants no analytics until the server confirms, and the post-accept check still demands the server
+00:01 +10 -2: a cached receipt refreshes by itself once the server answers
+
+First failure:
+
+  test/features/auth/legal_consent_test.dart: a cold start the server cannot answer yet lets an accepted account in from the cache, grants no analytics until the server confirms, and the post-accept check still demands the server
+Result: 00:04 +18 -2: Some tests failed.
