@@ -1,0 +1,41 @@
+# R1 at 24b02b2, with r1-ignores-lineage.patch applied
+# $ cd apps/web && ../../node_modules/.bin/vp test run --project unit src/e4/islandLogic.test.ts
+note: You are running `vp test` as a Vite+ built-in command. If you meant to run the test npm script, use `vpr test` instead.
+
+ RUN  v5.1.1 /home/decruce/dev/personal-projects/e4code/apps/web
+
+ ❯ |unit| src/e4/islandLogic.test.ts (15 tests | 1 failed) 13ms
+   ❯ recentIslandThreads (4)
+     × leaves out a session's subagents, side chats and workflow steps, as the sidebar does 10ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| src/e4/islandLogic.test.ts > recentIslandThreads > leaves out a session's subagents, side chats and workflow steps, as the sidebar does
+AssertionError: expected [ 'side-chat', 'step', …(2) ] to deeply equal [ 'session' ]
+
+- Expected
++ Received
+
+  [
++   "side-chat",
++   "step",
++   "subagent",
+    "session",
+  ]
+
+ ❯ src/e4/islandLogic.test.ts:58:52
+     56|       }),
+     57|     ];
+     58|     expect(ids(recentIslandThreads(threads, NOW))).toEqual(["session"]…
+       |                                                    ^
+     59|   });
+     60|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 14 passed (15)
+   Start at  09:43:43
+   Duration  402ms (import 46%, setup 39%, transform 11%, tests 4%, worker 1%)
+
