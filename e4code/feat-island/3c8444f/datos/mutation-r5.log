@@ -1,0 +1,39 @@
+# R5 at 3c8444f, with r5-no-move-back.patch applied
+# $ cd apps/desktop && ../../node_modules/.bin/vp test run src/e4/E4IslandShared.test.ts
+note: You are running `vp test` as a Vite+ built-in command. If you meant to run the test npm script, use `vpr test` instead.
+
+ RUN  v5.1.1 /home/decruce/dev/personal-projects/e4code/apps/desktop
+
+ ❯ |unit| src/e4/E4IslandShared.test.ts (9 tests | 1 failed) 12ms
+   ❯ hyprlandIslandResize (4)
+     × grows the island at the desktop scale, then puts it back where it hung 5ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| src/e4/E4IslandShared.test.ts > hyprlandIslandResize > grows the island at the desktop scale, then puts it back where it hung
+AssertionError: expected [ Array(1) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+    "hl.dsp.window.resize({ x = 760, y = 523, window = \"address:0xabc\" })",
+-   "hl.dsp.window.move({ x = 580, y = 30, window = \"address:0xabc\" })",
+  ]
+
+ ❯ src/e4/E4IslandShared.test.ts:57:12
+     55|   it("grows the island at the desktop scale, then puts it back where i…
+     56|     // 760 wide for 640 DIPs is a 1.1875 scale, so 440 DIPs is 523 pix…
+     57|     assert.deepStrictEqual(hyprlandIslandResize(clients("E4 Island", […
+       |            ^
+     58|       'hl.dsp.window.resize({ x = 760, y = 523, window = "address:0xab…
+     59|       'hl.dsp.window.move({ x = 580, y = 30, window = "address:0xabc" …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 8 passed (9)
+   Start at  04:30:41
+   Duration  353ms (setup 64%, transform 15%, import 13%, tests 5%, worker 3%)
+
