@@ -1,0 +1,52 @@
+# R3 at 2130897, with R3.patch applied
+# $ flutter test test/core/analytics/posthog_transport_test.dart
+00:00 +0: loading /home/decruce/dev/wt/app/feat-metricas-eventos/test/core/analytics/posthog_transport_test.dart
+00:00 +0: no SDK construction or network method before consent
+00:00 +1: empty configuration and unsupported platforms fail closed
+00:00 +2: late SDK setup cannot capture an event after revoke or reaccept
+00:00 +3: context reset reaches native immediately and next consent uses new generation
+00:00 +4: SDK setup and capture failures never escape to product callers
+00:00 +5: failed native purge keeps subsequent acceptance fail closed
+00:00 +6: withdrawal tells native to forget the anonymous ID, a context change does not
+00:00 +6 -1: withdrawal tells native to forget the anonymous ID, a context change does not [E]
+  Expected: ['reset', 'setup', 'capture', 'forget', 'setup', 'capture']
+    Actual: MappedListIterable<MethodCall, String>:[
+              'reset',
+              'setup',
+              'capture',
+              'reset',
+              'setup',
+              'capture'
+            ]
+     Which: at location [3] is 'reset' instead of 'forget'
+  
+  package:matcher                                        expect
+  package:flutter_test/src/widget_tester.dart 473:18     expect
+  test/core/analytics/posthog_transport_test.dart 179:7  main.<fn>
+  
+00:00 +6 -1: an explicit refusal forgets too, a plain revoke() does not
+00:00 +6 -2: an explicit refusal forgets too, a plain revoke() does not [E]
+  Expected: ['forget']
+    Actual: MappedListIterable<MethodCall, String>:['reset']
+     Which: at location [0] is 'reset' instead of 'forget'
+  
+  package:matcher                                        expect
+  package:flutter_test/src/widget_tester.dart 473:18     expect
+  test/core/analytics/posthog_transport_test.dart 209:5  main.<fn>
+  
+00:00 +6 -2: no new event name leaves while consent is withdrawn
+00:00 +6 -3: no new event name leaves while consent is withdrawn [E]
+  Expected: ['forget']
+    Actual: MappedListIterable<MethodCall, String>:['reset']
+     Which: at location [0] is 'reset' instead of 'forget'
+  
+  package:matcher                                        expect
+  package:flutter_test/src/widget_tester.dart 473:18     expect
+  test/core/analytics/posthog_transport_test.dart 226:5  main.<fn>
+  
+00:00 +6 -3: Some tests failed.
+
+Failing tests:
+  /home/decruce/dev/wt/app/feat-metricas-eventos/test/core/analytics/posthog_transport_test.dart: an explicit refusal forgets too, a plain revoke() does not
+  /home/decruce/dev/wt/app/feat-metricas-eventos/test/core/analytics/posthog_transport_test.dart: no new event name leaves while consent is withdrawn
+  /home/decruce/dev/wt/app/feat-metricas-eventos/test/core/analytics/posthog_transport_test.dart: withdrawal tells native to forget the anonymous ID, a context change does not
