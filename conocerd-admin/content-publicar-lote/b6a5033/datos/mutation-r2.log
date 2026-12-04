@@ -1,0 +1,60 @@
+# R2 at b6a5033, with R2.patch applied
+# $ pnpm exec vitest run src/editorial/publicar-lote.test.ts
+
+ RUN  v4.1.10 /home/decruce/dev/wt/admin/content-publicar-lote
+
+ ❯ src/editorial/publicar-lote.test.ts (13 tests | 2 failed) 108ms
+     × publica solo los publicables no excluidos, por el motor, con hasPhoto, photoMeta y publishedAt 21ms
+     × deja quién lo corrió y cuándo en la auditoría 14ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/editorial/publicar-lote.test.ts > --apply (R2) > publica solo los publicables no excluidos, por el motor, con hasPhoto, photoMeta y publishedAt
+AssertionError: expected [ 'uno', 'dos' ] to deeply equal [ 'uno' ]
+
+- Expected
++ Received
+
+  [
+    "uno",
++   "dos",
+  ]
+
+ ❯ src/editorial/publicar-lote.test.ts:110:32
+    108|     const m = montaje([entrada('uno'), entrada('dos'), entrada('tres',…
+    109|     const informe = await ejecutarLote(m.dep, op({ apply: true, projec…
+    110|     expect(informe.publicados).toEqual(['uno']);
+       |                                ^
+    111|     expect([...m.destinos.keys()]).toEqual(['uno']);
+    112|     const doc = m.destinos.get('uno')!;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/editorial/publicar-lote.test.ts > --apply (R2) > deja quién lo corrió y cuándo en la auditoría
+AssertionError: expected [ { accion: 'publicar-lote', …(10) } ] to deeply equal [ { accion: 'publicar-lote', …(10) } ]
+
+- Expected
++ Received
+
+@@ -12,8 +12,9 @@
+      "fecha": "2026-12-04T15:00:00.000Z",
+      "provincia": "bahoruco",
+      "proyecto": "demo-conocerd",
+      "publicados": [
+        "uno",
++       "dos",
+      ],
+    },
+  ]
+
+ ❯ src/editorial/publicar-lote.test.ts:120:26
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 11 passed (13)
+   Start at  15:18:51
+   Duration  666ms (transform 208ms, setup 0ms, import 433ms, tests 108ms, environment 0ms)
+
