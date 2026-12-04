@@ -1,0 +1,35 @@
+# R4 at 48a326a, with R4.patch applied
+# $ pnpm exec vitest run src/catalogo/cobertura.test.ts -t "suman el total"
+
+ RUN  v4.1.10 /home/decruce/dev/wt/admin/content-catalogo-10-por-provincia
+
+ ❯ src/catalogo/cobertura.test.ts (7 tests | 1 failed | 6 skipped) 9ms
+     × las filas suman el total del catálogo, también las fichas sin provincia 8ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/catalogo/cobertura.test.ts > coberturaPorProvincia > las filas suman el total del catálogo, también las fichas sin provincia
+AssertionError: expected 8 to be 10 // Object.is equality
+
+- Expected
++ Received
+
+- 10
++ 8
+
+ ❯ src/catalogo/cobertura.test.ts:65:57
+     63|     const { filas, totalPublicadas } = await coberturaPorProvincia(eje…
+     64|     expect(totalPublicadas).toBe(10);
+     65|     expect(filas.reduce((n, f) => n + f.publicadas, 0)).toBe(totalPubl…
+       |                                                         ^
+     66|     expect(filas.at(-1)!.publicadas).toBe(2);
+     67|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 skipped (7)
+   Start at  10:26:07
+   Duration  577ms (transform 121ms, setup 0ms, import 399ms, tests 9ms, environment 0ms)
+
