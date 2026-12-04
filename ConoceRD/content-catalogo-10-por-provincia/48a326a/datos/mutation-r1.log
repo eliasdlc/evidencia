@@ -1,0 +1,50 @@
+# R1 at 48a326a, with R1.patch applied
+# $ pnpm exec vitest run src/editorial/lote-provincia.test.ts -t "pasa el esquema del lote diario"
+
+ RUN  v4.1.10 /home/decruce/dev/wt/admin/content-catalogo-10-por-provincia
+
+ ❯ src/editorial/lote-provincia.test.ts (12 tests | 1 failed | 11 skipped) 13ms
+     × pasa el esquema del lote diario, sin tocarlo 11ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/editorial/lote-provincia.test.ts > un lugar mínimo como lugar del lote > pasa el esquema del lote diario, sin tocarlo
+ZodError: [
+  {
+    "origin": "string",
+    "code": "too_small",
+    "minimum": 1,
+    "inclusive": true,
+    "path": [
+      "registro",
+      "description",
+      "es"
+    ],
+    "message": "Too small: expected string to have >=1 characters"
+  },
+  {
+    "code": "custom",
+    "path": [
+      "registro",
+      "description"
+    ],
+    "message": "Falta descripción ES"
+  }
+]
+ ❯ aLugarDelLote src/editorial/lote-provincia.ts:84:23
+     82|   const provincia = provinciaDe(lugar);
+     83|   const nota = `Overture Maps places${lugar.sourceRelease ? ` ${lugar.…
+     84|   return lugarDelLote.parse({
+       |                       ^
+     85|     id,
+     86|     registro: {
+ ❯ src/editorial/lote-provincia.test.ts:18:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 11 skipped (12)
+   Start at  10:25:42
+   Duration  559ms (transform 187ms, setup 0ms, import 322ms, tests 13ms, environment 0ms)
+
