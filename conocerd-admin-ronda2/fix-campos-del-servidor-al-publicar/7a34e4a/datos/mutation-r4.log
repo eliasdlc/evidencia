@@ -1,0 +1,108 @@
+# R4 at 7a34e4a, with r4.patch applied
+# $ pnpm exec vitest run src/catalogo/servidor.test.ts src/editorial/publicacion-politica.test.ts
+
+ RUN  v4.1.10 /home/decruce/dev/wt/admin/fix-campos-del-servidor-al-publicar
+
+ ❯ src/catalogo/servidor.test.ts (18 tests | 5 failed) 31ms
+     × un guardado posterior conserva la fecha de la primera vez 5ms
+     × un guardado conserva el true que dejó un backfill 2ms
+     × un import: la fila nueva lo recibe y la que ya existía lo conserva 5ms
+     × están en la lista de campos del backend 1ms
+     × aunque la entrada los traiga, preparar pone los del servidor 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/catalogo/servidor.test.ts > R3: publishedAt se estampa una vez > un guardado posterior conserva la fecha de la primera vez
+AssertionError: expected undefined to be 2026-01-01T00:00:00.000Z // Object.is equality
+
+- Expected:
+2026-01-01T00:00:00.000Z
+
++ Received:
+undefined
+
+ ❯ src/catalogo/servidor.test.ts:108:44
+    106|     docs.set('destinations/playa-fixture', existente());
+    107|     await guardar('playa-fixture', preparar(formulario(), existente())…
+    108|     expect(escritos[0]!.datos.publishedAt).toBe(ANTES);
+       |                                            ^
+    109|     expect(escritos[0]!.datos.publishedAtEstimated).toBe(false);
+    110|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  src/catalogo/servidor.test.ts > R3: publishedAt se estampa una vez > un guardado conserva el true que dejó un backfill
+AssertionError: expected undefined to be true // Object.is equality
+
+- Expected:
+true
+
++ Received:
+undefined
+
+ ❯ src/catalogo/servidor.test.ts:116:53
+    114|     docs.set('destinations/playa-fixture', estimada);
+    115|     await guardar('playa-fixture', preparar(formulario(), estimada));
+    116|     expect(escritos[0]!.datos.publishedAtEstimated).toBe(true);
+       |                                                     ^
+    117|   });
+    118|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  src/catalogo/servidor.test.ts > R3: publishedAt se estampa una vez > un import: la fila nueva lo recibe y la que ya existía lo conserva
+AssertionError: expected undefined to be 2026-01-01T00:00:00.000Z // Object.is equality
+
+- Expected:
+2026-01-01T00:00:00.000Z
+
++ Received:
+undefined
+
+ ❯ src/catalogo/servidor.test.ts:138:64
+    136|     expect(porRuta.get('destinations/nueva')!.publishedAt).toEqual(Fie…
+    137|     expect(porRuta.get('destinations/nueva')!.publishedAtEstimated).to…
+    138|     expect(porRuta.get('destinations/ya-estaba')!.publishedAt).toBe(AN…
+       |                                                                ^
+    139|     expect(porRuta.get('destinations/ya-estaba')!.publishedAtEstimated…
+    140|     expect(porRuta.get('destinations/ya-estaba')!.photoMeta).toHaveLen…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  src/catalogo/servidor.test.ts > R4: el panel no puede escribir estos campos > están en la lista de campos del backend
+AssertionError: expected [ 'countryCode', 'tier', …(18) ] to include 'hasPhoto'
+ ❯ src/catalogo/servidor.test.ts:146:61
+    144| describe('R4: el panel no puede escribir estos campos', () => {
+    145|   it('están en la lista de campos del backend', () => {
+    146|     for (const campo of CAMPOS_DEL_SERVIDOR) expect(AJENOS).toContain(…
+       |                                                             ^
+    147|   });
+    148|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  src/catalogo/servidor.test.ts > R4: el panel no puede escribir estos campos > aunque la entrada los traiga, preparar pone los del servidor
+AssertionError: expected 'forjado' to be 2026-01-01T00:00:00.000Z // Object.is equality
+
+- Expected:
+2026-01-01T00:00:00.000Z
+
++ Received:
+"forjado"
+
+ ❯ src/catalogo/servidor.test.ts:160:31
+    158|     );
+    159|     expect(datos.hasPhoto).toBe(true);
+    160|     expect(datos.publishedAt).toBe(ANTES);
+       |                               ^
+    161|     expect(datos.publishedAtEstimated).toBe(false);
+    162|     expect((datos.photoMeta as { blurhash: string }[])[0]!.blurhash).t…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  5 failed | 48 passed (53)
+   Start at  15:04:28
+   Duration  805ms (transform 277ms, setup 0ms, import 693ms, tests 396ms, environment 0ms)
+
