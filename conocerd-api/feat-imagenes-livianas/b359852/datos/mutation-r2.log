@@ -1,0 +1,100 @@
+# R2 at b359852, with R2.patch applied
+# $ pnpm exec vitest run src/lib/photo-meta.test.ts
+
+ RUN  v3.2.7 /home/decruce/dev/wt/api/feat-imagenes-livianas
+
+ ❯ src/lib/photo-meta.test.ts (14 tests | 5 failed) 364ms
+   × hasPhotoOf > sin portada ni galería 76ms
+     → expected true to be false // Object.is equality
+   × hasPhotoOf > galería vacía 5ms
+     → expected true to be false // Object.is equality
+   × hasPhotoOf > solo espacios 6ms
+     → expected true to be false // Object.is equality
+   ✓ hasPhotoOf > solo portada 1ms
+   ✓ hasPhotoOf > solo galería 1ms
+   × hasPhoto en la proyección de la galería > una ficha sin fotos publicadas queda en false aunque haya una en revisión 5ms
+     → expected true to be false // Object.is equality
+   ✓ hasPhoto en la proyección de la galería > con una foto de dueño publicada es true y su entrada lleva las variantes y el blurhash 5ms
+   ✓ hasPhoto en la proyección de la galería > conserva las entradas del equipo y reescribe solo las de dueño 9ms
+   ✓ hasPhoto en la proyección de la galería > una foto de dueño sin variantes (anterior al relleno) no inventa una entrada 2ms
+   × hasPhoto en la proyección de la galería > quitar la única foto publicada deja hasPhoto en false y borra su entrada 48ms
+     → expected { imageUrls: [], …(4) } to match object { Object (imageUrls, hasPhoto, ...) }
+(1 matching property omitted from actual)
+   ✓ hasPhoto en la proyección de la galería > una foto publicada que se lee del documento trae su media 2ms
+   ✓ mediaOf > lee lo que escribió el servidor y descarta lo que no cuadra 4ms
+   ✓ storeVariants > escribe las variantes con token y caché, y no toca el original 159ms
+   ✓ storeVariants > una foto ilegible no escribe nada 18ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/photo-meta.test.ts > hasPhotoOf > sin portada ni galería
+ FAIL  src/lib/photo-meta.test.ts > hasPhotoOf > galería vacía
+ FAIL  src/lib/photo-meta.test.ts > hasPhotoOf > solo espacios
+AssertionError: expected true to be false // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- false[39m
+[31m+ true[39m
+
+ ❯ src/lib/photo-meta.test.ts:35:31
+     33|     ['solo galería', { imageUrls: [team], coverImageUrl: undefined }, …
+     34|   ])('%s', (_name, input, expected) => {
+     35|     expect(hasPhotoOf(input)).toBe(expected);
+       |                               ^
+     36|   });
+     37| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  src/lib/photo-meta.test.ts > hasPhoto en la proyección de la galería > una ficha sin fotos publicadas queda en false aunque haya una en revisión
+AssertionError: expected true to be false // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- false[39m
+[31m+ true[39m
+
+ ❯ src/lib/photo-meta.test.ts:50:30
+     48|     const gallery = projectGallery({ destinationId: D, imageUrls: [], …
+     49| 
+     50|     expect(gallery.hasPhoto).toBe(false);
+       |                              ^
+     51|     expect(gallery.photoMeta).toBeNull();
+     52|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  src/lib/photo-meta.test.ts > hasPhoto en la proyección de la galería > quitar la única foto publicada deja hasPhoto en false y borra su entrada
+AssertionError: expected { imageUrls: [], …(4) } to match object { Object (imageUrls, hasPhoto, ...) }
+(1 matching property omitted from actual)
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[2m    "coverCleared": true,[22m
+[32m-   "hasPhoto": false,[39m
+[31m+   "hasPhoto": true,[39m
+[2m    "imageUrls": [],[22m
+[2m    "photoMeta": [],[22m
+[2m  }[22m
+
+ ❯ src/lib/photo-meta.test.ts:121:26
+    119| 
+    120|     if (plan.kind !== 'remove') throw new Error('esperaba remove');
+    121|     expect(plan.gallery).toMatchObject({ imageUrls: [], hasPhoto: fals…
+       |                          ^
+    122|     // Se borran la copia y las tres variantes.
+    123|     expect(plan.paths).toEqual([publishedPathOf(D, photoId), ...media.…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 9 passed (14)
+   Start at  11:50:54
+   Duration  12.56s (transform 2.34s, setup 596ms, collect 8.51s, tests 364ms, environment 0ms, prepare 890ms)
+
