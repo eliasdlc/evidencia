@@ -1,0 +1,52 @@
+# R1 at a6f73f8, with min2.patch applied
+# $ pnpm exec vitest run src/editorial/fotos-limites.test.ts
+
+ RUN  v4.1.10 /home/decruce/dev/wt/admin/chore-minimo-de-fotos
+
+ ❯ src/editorial/fotos-limites.test.ts (2 tests | 2 failed) 7ms
+     × es una foto, como decidió Elias, y el máximo sigue en treinta 5ms
+     × el motivo y el paso del panel dicen los mismos números que las constantes 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/editorial/fotos-limites.test.ts > el mínimo de fotos para publicar (CO1-T940) > es una foto, como decidió Elias, y el máximo sigue en treinta
+AssertionError: expected 2 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 2
+
+ ❯ src/editorial/fotos-limites.test.ts:7:32
+      5| describe('el mínimo de fotos para publicar (CO1-T940)', () => {
+      6|   it('es una foto, como decidió Elias, y el máximo sigue en treinta', …
+      7|     expect(MIN_FOTOS_PUBLICAR).toBe(1);
+       |                                ^
+      8|     expect(MAX_FOTOS_PUBLICAR).toBe(30);
+      9|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/editorial/fotos-limites.test.ts > el mínimo de fotos para publicar (CO1-T940) > el motivo y el paso del panel dicen los mismos números que las constantes
+AssertionError: expected 'Se requieren entre una y treinta fotos' to be 'Se requieren entre dos y treinta fotos' // Object.is equality
+
+Expected: "Se requieren entre dos y treinta fotos"
+Received: "Se requieren entre una y treinta fotos"
+
+ ❯ src/editorial/fotos-limites.test.ts:13:35
+     11|   it('el motivo y el paso del panel dicen los mismos números que las c…
+     12|     const palabras: Record<number, string> = { 1: 'una', 2: 'dos', 30:…
+     13|     expect(MOTIVO_CANTIDAD_FOTOS).toBe(`Se requieren entre ${palabras[…
+       |                                   ^
+     14|     const pasos = pasosDe([{ campo: 'fotos', motivo: MOTIVO_CANTIDAD_F…
+     15|     expect(pasos.find((p) => p.clave === 'fotos')!.faltas).toEqual([`H…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+   Start at  18:22:55
+   Duration  158ms (transform 39ms, setup 0ms, import 53ms, tests 7ms, environment 0ms)
+
