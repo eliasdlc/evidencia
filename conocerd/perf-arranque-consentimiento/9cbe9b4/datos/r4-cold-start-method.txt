@@ -1,0 +1,41 @@
+R4 cold start to the first destination card, ConoceRD app, PR perf/arranque-consentimiento
+
+Device: Android emulator, not a phone. AVD Pixel7_API35 (sdk_gphone64_x86_64, Android 15, x86_64),
+headless (-no-window -no-audio -no-boot-anim), -gpu host, port 5580, on the laptop.
+
+Builds: flutter build apk --profile --target-platform android-x64 --dart-define-from-file=dart_define.json
+  before = origin/dev 6f3d8cc, after = 9cbe9b4 (this PR head).
+  Both carry the same startup probe patch: debugPrint "CRD_STARTUP useful_frame <route>" at the
+  first useful frame and "CRD_STARTUP content" at the first destination card. Before also carries
+  "CRD_PROBE consent_read_start" and "consent_read_end" around readLastKnown, plus one
+  "CRD_PROBE state" line in start_state_provider; after has no consent read to time.
+  The probes are not in the PR.
+
+Account: the seeded test account, signed in, warm Firestore cache, landing on Explorar.
+
+Procedure per round, interleaved before then after:
+  adb install -r <apk> (same data), one unmeasured start (force-stop, am start -W, 14 s),
+  then the measured start: force-stop, sleep 3, logcat -c, am start -W, 14 s, logcat -d -v epoch.
+  splash_frame_ms = am start TotalTime. explore_frame_ms and first_card_ms = probe epoch minus the
+  epoch of the ActivityTaskManager "START u0" line for com.conocerd.app (the launch intent).
+  splash_to_explore_ms = explore_frame_ms minus splash_frame_ms.
+  consent_read_ms = consent_read_end minus consent_read_start, both from the CRD_PROBE lines.
+
+Quiet gate before each round: agents heavy build lock free, at most one emulator running,
+  CPU idle >= 60 % over 3 s from /proc/stat. Round idle seen: 96 %, 80 %, 96 %.
+  The machine was not otherwise empty: load1 2.4 to 5.1 and about 9.4 GB of swap in use from other
+  sessions, recorded per run in the CSV.
+
+Sessions:
+  B (primary): both builds warmed twice after install, then three gated rounds.
+  A (secondary): no warm-up start after reinstall (the warm-up redirect failed), so the first
+    measured start of each build paid the first-run cost. Kept for direction, not for the median.
+
+Medians, first card (ms):
+  B before 2209 (2209, 2606, 2126)   B after 1548 (1548, 3397, 1489)
+  A before 3030 (3859, 2849, 3030)   A after 1606 (1606, 1508, 1991)
+  After B round 2 is an outlier in the platform start: its splash frame alone was 3072 ms.
+Splash frame to Explorar frame (ms): B before 1081, 1456, 1012; B after 329, 255, 349.
+Consent server read in before (ms): B 998, 1453, 961; A 1852, 1412, 1204.
+
+The emulator was stopped with adb emu kill after the runs.
