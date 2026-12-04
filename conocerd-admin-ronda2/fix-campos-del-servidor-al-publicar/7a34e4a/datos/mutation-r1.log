@@ -1,0 +1,118 @@
+# R1 at 7a34e4a, with r1.patch applied
+# $ pnpm exec vitest run src/catalogo/servidor.test.ts src/editorial/publicacion-politica.test.ts
+
+ RUN  v4.1.10 /home/decruce/dev/wt/admin/fix-campos-del-servidor-al-publicar
+
+ ❯ src/catalogo/servidor.test.ts (18 tests | 5 failed) 27ms
+     × {"coverImageUrl":"https://cdn.test/a.webp","imageUrls":[]} da true 6ms
+     × {"imageUrls":["https://cdn.test/b.webp"]} da true 1ms
+     × un alta con foto sube hasPhoto a true, y un alta sin foto lo deja en false 1ms
+     × un alta por el formulario lo escribe con la hora del servidor 1ms
+     × aunque la entrada los traiga, preparar pone los del servidor 1ms
+ ❯ src/editorial/publicacion-politica.test.ts (35 tests | 1 failed) 135ms
+     × hasPhoto se recalcula: un true viejo no sobrevive a una publicación sin fotos nuevas, y uno nuevo sale true 11ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/catalogo/servidor.test.ts > R1: hasPhoto con la regla del API > {"coverImageUrl":"https://cdn.test/a.webp","imageUrls":[]} da true
+ FAIL  src/catalogo/servidor.test.ts > R1: hasPhoto con la regla del API > {"imageUrls":["https://cdn.test/b.webp"]} da true
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/catalogo/servidor.test.ts:53:33
+     51|     [{ coverImageUrl: undefined, imageUrls: undefined }, false],
+     52|   ])('%j da %s', (entrada, esperado) => {
+     53|     expect(hasPhotoOf(entrada)).toBe(esperado);
+       |                                 ^
+     54|   });
+     55|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  src/catalogo/servidor.test.ts > R1: hasPhoto con la regla del API > un alta con foto sube hasPhoto a true, y un alta sin foto lo deja en false
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/catalogo/servidor.test.ts:63:57
+     61|
+     62|   it('un alta con foto sube hasPhoto a true, y un alta sin foto lo dej…
+     63|     expect(preparar(formulario(), null).datos.hasPhoto).toBe(true);
+       |                                                         ^
+     64|     expect(preparar(destinoEditable.parse(base), null).datos.hasPhoto)…
+     65|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  src/catalogo/servidor.test.ts > R3: publishedAt se estampa una vez > un alta por el formulario lo escribe con la hora del servidor
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/catalogo/servidor.test.ts:102:41
+    100|     expect(escritos[0]!.datos.publishedAt).toEqual(FieldValue.serverTi…
+    101|     expect(escritos[0]!.datos.publishedAtEstimated).toBe(false);
+    102|     expect(escritos[0]!.datos.hasPhoto).toBe(true);
+       |                                         ^
+    103|   });
+    104|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  src/catalogo/servidor.test.ts > R4: el panel no puede escribir estos campos > aunque la entrada los traiga, preparar pone los del servidor
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/catalogo/servidor.test.ts:159:28
+    157|       existente(),
+    158|     );
+    159|     expect(datos.hasPhoto).toBe(true);
+       |                            ^
+    160|     expect(datos.publishedAt).toBe(ANTES);
+    161|     expect(datos.publishedAtEstimated).toBe(false);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  src/editorial/publicacion-politica.test.ts > campos del servidor al publicar (CO1-T1023, CO1-T1031) > hasPhoto se recalcula: un true viejo no sobrevive a una publicación sin fotos nuevas, y uno nuevo sale true
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/editorial/publicacion-politica.test.ts:226:34
+    224|   it('hasPhoto se recalcula: un true viejo no sobrevive a una publicac…
+    225|     const { p } = proyectarCon({ hasPhoto: false, publishedAt: 'viejo'…
+    226|     expect(p.resultado.hasPhoto).toBe(true);
+       |                                  ^
+    227|     expect(hasPhotoOf({ coverImageUrl: undefined, imageUrls: [] })).to…
+    228|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  6 failed | 47 passed (53)
+   Start at  15:04:05
+   Duration  555ms (transform 386ms, setup 0ms, import 700ms, tests 162ms, environment 0ms)
+
