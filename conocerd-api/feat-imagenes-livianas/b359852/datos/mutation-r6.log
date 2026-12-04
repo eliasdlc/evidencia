@@ -1,0 +1,47 @@
+# R6 at b359852, with R6.patch applied
+# $ pnpm exec vitest run src/lib/photo-backfill.test.ts -t "relleno, barrido y relleno"
+
+ RUN  v3.2.7 /home/decruce/dev/wt/api/feat-imagenes-livianas
+
+ ❯ src/lib/photo-backfill.test.ts (10 tests | 1 failed | 9 skipped) 18ms
+   ↓ planBackfill > lista las fotos sin variantes y salta las que ya las tienen y las ajenas al Storage
+   ↓ planBackfill > una ficha ya rellenada no tiene nada pendiente: repetir no escribe
+   ↓ planBackfill > hasPhoto falta o está mal: dice el valor correcto
+   ↓ planBackfill > una entrada con variantes a medias no cuenta como hecha
+   ↓ withMedia > conserva el crédito de la entrada y le suma las variantes; añade la que no tenía
+   ↓ photoUrlsOf y catalogKeyOf > une portada y galería sin repetir, y la carpeta de una URL es estable
+   × el relleno y el barrido no se deshacen (fotos de dueño aprobadas antes de las variantes) > relleno, barrido y relleno: la segunda vez no escribe nada y la foto conserva sus variantes 17ms
+     → expected [] to deeply equal [ true ]
+   ↓ el relleno y el barrido no se deshacen (fotos de dueño aprobadas antes de las variantes) > una foto de dueño sin publicar en su documento no se anota: el barrido la quitaría
+   ↓ el relleno y el barrido no se deshacen (fotos de dueño aprobadas antes de las variantes) > una foto de dueño cuyo documento ya tiene media no la vuelve a escribir
+   ↓ el relleno y el barrido no se deshacen (fotos de dueño aprobadas antes de las variantes) > el barrido compara photoMeta sin mirar el orden de las claves: Firestore las devuelve ordenadas
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/photo-backfill.test.ts > el relleno y el barrido no se deshacen (fotos de dueño aprobadas antes de las variantes) > relleno, barrido y relleno: la segunda vez no escribe nada y la foto conserva sus variantes
+AssertionError: expected [] to deeply equal [ true ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [[39m
+[32m-   true,[39m
+[32m- ][39m
+[31m+ [][39m
+
+ ❯ src/lib/photo-backfill.test.ts:104:92
+    102|       isProjectUrl: isMine,
+    103|     });
+    104|     expect(first.ownerMedia.map((owned) => owned.photoId === P1 && own…
+       |                                                                                            ^
+    105|     destination = { ...destination, photoMeta: first.photoMeta };
+    106|     doc = { ...doc, media };
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 9 skipped (10)
+   Start at  11:51:55
+   Duration  2.62s (transform 352ms, setup 32ms, collect 1.70s, tests 18ms, environment 0ms, prepare 316ms)
+
