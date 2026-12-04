@@ -1,0 +1,39 @@
+# R2 at 48a326a, with R2.patch applied
+# $ pnpm exec vitest run src/editorial/lote-provincia.test.ts -t "dos veces seguidas"
+
+ RUN  v4.1.10 /home/decruce/dev/wt/admin/content-catalogo-10-por-provincia
+
+ ❯ src/editorial/lote-provincia.test.ts (12 tests | 1 failed | 11 skipped) 35ms
+     × dos veces seguidas no crea borradores repetidos 33ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/editorial/lote-provincia.test.ts > planificar > dos veces seguidas no crea borradores repetidos
+AssertionError: expected { creados: 20, conflictos: [], …(1) } to match object { creados: 10, conflictos: [], …(1) }
+
+- Expected
++ Received
+
+  {
+    "conflictos": [],
+-   "creados": 10,
++   "creados": 20,
+    "errores": [],
+  }
+
+ ❯ src/editorial/lote-provincia.test.ts:97:21
+     95|     const segunda = await corrida();
+     96|     // La segunda corrida sigue con los diez que faltan, nunca repite …
+     97|     expect(segunda).toMatchObject({ creados: 10, conflictos: [], error…
+       |                     ^
+     98|     expect((await corrida()).creados).toBe(0);
+     99|     expect(guardados.size).toBe(30);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 11 skipped (12)
+   Start at  10:25:50
+   Duration  568ms (transform 243ms, setup 0ms, import 361ms, tests 35ms, environment 0ms)
+
