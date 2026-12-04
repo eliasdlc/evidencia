@@ -1,0 +1,31 @@
+# R1 at 64b7f9b, with revoked.patch applied
+# $ flutter test test/features/auth/legal_consent_revoke_delivery_test.dart
+00:00 +0: loading /home/decruce/dev/wt/app/fix-consent-tests-after-merge/test/features/auth/legal_consent_revoke_delivery_test.dart
+00:00 +0: after revoke() the gate is handed `revoked`, which is what makes the native side forget the anonymous id
+00:00 +1: when the withdrawal write fails the gate still ends at `revoked`
+[38;5;208m┌───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[0m
+[38;5;208m│ #0   _retryWithdrawal (package:conocerd/features/auth/presentation/providers/legal_consent_provider.dart:164:13)[0m
+[38;5;208m│ #1   <asynchronous suspension>[0m
+[38;5;208m├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄[0m
+[38;5;208m│ ⚠️ Consent withdrawal retry failed: StateError[0m
+[38;5;208m└───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[0m
+00:00 +2: with no signal at all the gate ends at `revoked` too
+[38;5;208m┌───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[0m
+[38;5;208m│ #0   _retryWithdrawal (package:conocerd/features/auth/presentation/providers/legal_consent_provider.dart:164:13)[0m
+[38;5;208m│ #1   <asynchronous suspension>[0m
+[38;5;208m├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄[0m
+[38;5;208m│ ⚠️ Consent withdrawal retry failed: StateError[0m
+[38;5;208m└───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[0m
+00:00 +2 -1: with no signal at all the gate ends at `revoked` too [E]
+  Expected: AnalyticsChoice:<AnalyticsChoice.revoked>
+    Actual: <null>
+  seen so far: [null]
+  
+  package:matcher                                                   expect
+  package:flutter_test/src/widget_tester.dart 473:18                expect
+  test/features/auth/legal_consent_revoke_delivery_test.dart 159:7  main.<fn>
+  
+00:00 +2 -1: Some tests failed.
+
+Failing tests:
+  /home/decruce/dev/wt/app/fix-consent-tests-after-merge/test/features/auth/legal_consent_revoke_delivery_test.dart: with no signal at all the gate ends at `revoked` too
