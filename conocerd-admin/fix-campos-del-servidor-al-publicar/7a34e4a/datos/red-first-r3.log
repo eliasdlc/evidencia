@@ -1,0 +1,55 @@
+# R3 at 7a34e4a, with src/catalogo/sello.ts back at 7c017e2
+# $ pnpm exec vitest run src/catalogo/servidor.test.ts src/editorial/publicacion-politica.test.ts
+
+ RUN  v4.1.10 /home/decruce/dev/wt/admin/fix-campos-del-servidor-al-publicar
+
+ ❯ src/catalogo/servidor.test.ts (18 tests | 2 failed) 90ms
+     × un alta por el formulario lo escribe con la hora del servidor 14ms
+     × un import: la fila nueva lo recibe y la que ya existía lo conserva 10ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/catalogo/servidor.test.ts > R3: publishedAt se estampa una vez > un alta por el formulario lo escribe con la hora del servidor
+AssertionError: expected undefined to deeply equal ServerTimestampTransform{}
+
+- Expected:
+ServerTimestampTransform {}
+
++ Received:
+undefined
+
+ ❯ src/catalogo/servidor.test.ts:100:44
+     98|     await guardar('playa-fixture', preparar(formulario(), null));
+     99|     expect(escritos).toHaveLength(1);
+    100|     expect(escritos[0]!.datos.publishedAt).toEqual(FieldValue.serverTi…
+       |                                            ^
+    101|     expect(escritos[0]!.datos.publishedAtEstimated).toBe(false);
+    102|     expect(escritos[0]!.datos.hasPhoto).toBe(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/catalogo/servidor.test.ts > R3: publishedAt se estampa una vez > un import: la fila nueva lo recibe y la que ya existía lo conserva
+AssertionError: expected undefined to deeply equal ServerTimestampTransform{}
+
+- Expected:
+ServerTimestampTransform {}
+
++ Received:
+undefined
+
+ ❯ src/catalogo/servidor.test.ts:136:60
+    134|     await aplicar(informe);
+    135|     const porRuta = new Map(escritos.map((w) => [w.ruta, w.datos]));
+    136|     expect(porRuta.get('destinations/nueva')!.publishedAt).toEqual(Fie…
+       |                                                            ^
+    137|     expect(porRuta.get('destinations/nueva')!.publishedAtEstimated).to…
+    138|     expect(porRuta.get('destinations/ya-estaba')!.publishedAt).toBe(AN…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  2 failed | 51 passed (53)
+   Start at  15:01:53
+   Duration  1.02s (transform 470ms, setup 0ms, import 1.08s, tests 460ms, environment 0ms)
+
