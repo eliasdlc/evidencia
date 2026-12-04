@@ -1,0 +1,46 @@
+# R7 at 501e302, with R7.patch applied
+# $ pnpm exec vitest run src/lib/photo-backfill.test.ts -t "sin mirar el orden"
+
+ RUN  v3.2.7 /home/decruce/dev/wt/api/feat-imagenes-livianas
+
+ ❯ src/lib/photo-backfill.test.ts (11 tests | 1 failed | 10 skipped) 8ms
+   ↓ planBackfill > lista las fotos sin variantes y salta las que ya las tienen y las ajenas al Storage
+   ↓ planBackfill > una ficha ya rellenada no tiene nada pendiente: repetir no escribe
+   ↓ planBackfill > hasPhoto falta o está mal: dice el valor correcto
+   ↓ planBackfill > una entrada con variantes a medias no cuenta como hecha
+   ↓ withMedia > conserva el crédito de la entrada y le suma las variantes; añade la que no tenía
+   ↓ photoUrlsOf y catalogKeyOf > une portada y galería sin repetir, y la carpeta de una URL es estable
+   ↓ el relleno y el barrido no se deshacen (fotos de dueño aprobadas antes de las variantes) > relleno, barrido y relleno: la segunda vez no escribe nada y la foto conserva sus variantes
+   ↓ el relleno y el barrido no se deshacen (fotos de dueño aprobadas antes de las variantes) > una foto de dueño sin publicar en su documento no se anota: el barrido la quitaría
+   ↓ el relleno y el barrido no se deshacen (fotos de dueño aprobadas antes de las variantes) > una foto de dueño cuyo documento ya tiene media no la vuelve a escribir
+   × el relleno y el barrido no se deshacen (fotos de dueño aprobadas antes de las variantes) > el barrido compara photoMeta sin mirar el orden de las claves: Firestore las devuelve ordenadas 7ms
+     → expected false to be true // Object.is equality
+   ↓ applyProjectError > --apply pide --project con el mismo id que FIREBASE_PROJECT_ID
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/photo-backfill.test.ts > el relleno y el barrido no se deshacen (fotos de dueño aprobadas antes de las variantes) > el barrido compara photoMeta sin mirar el orden de las claves: Firestore las devuelve ordenadas
+AssertionError: expected false to be true // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+ ❯ src/lib/photo-backfill.test.ts:158:35
+    156|       published: [{ id: P1, data: photoDoc({ media }) }],
+    157|     });
+    158|     expect(heal.gallery === null).toBe(true);
+       |                                   ^
+    159| 
+    160|     const changed = planHeal({
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 10 skipped (11)
+   Start at  13:56:24
+   Duration  540ms (transform 115ms, setup 9ms, collect 353ms, tests 8ms, environment 0ms, prepare 49ms)
+
