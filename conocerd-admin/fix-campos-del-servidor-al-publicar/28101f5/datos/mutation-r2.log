@@ -1,0 +1,135 @@
+# R2 at 28101f5, with r2.patch applied
+# $ pnpm exec vitest run src/catalogo/servidor.test.ts src/editorial/publicacion-politica.test.ts
+
+ RUN  v4.1.10 /home/decruce/dev/wt/admin/fix-campos-del-servidor-al-publicar
+
+ ❯ src/editorial/publicacion-politica.test.ts (35 tests | 1 failed) 651ms
+     × conserva las variantes de la URL que sigue y descarta las de la que se quitó 140ms
+ ❯ src/catalogo/servidor.test.ts (17 tests | 3 failed) 72ms
+     × un guardado del formulario las arrastra y suelta las de la foto quitada 23ms
+     × la publicación editorial pone el crédito nuevo y trae las variantes de la URL que ya existía 3ms
+     × aunque la entrada los traiga, preparar pone los del servidor 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/catalogo/servidor.test.ts > R2: photoMeta conserva variantes y blurhash de las fotos que siguen > un guardado del formulario las arrastra y suelta las de la foto quitada
+AssertionError: expected { Object (url, author, ...) } to match object { Object (url, author, ...) }
+(5 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "author": "Ana",
+-   "blurhash": "LEHV6nWB2yk8",
+-   "height": 900,
+    "url": "https://cdn.test/a.webp",
+-   "variants": [
+-     {
+-       "height": 360,
+-       "url": "https://cdn.test/a.webp?w=640",
+-       "width": 640,
+-     },
+-   ],
+-   "width": 1600,
+  }
+
+ ❯ src/catalogo/servidor.test.ts:73:21
+     71|     const meta = datos.photoMeta as Record<string, unknown>[];
+     72|     expect(meta).toHaveLength(1);
+     73|     expect(meta[0]).toMatchObject({ url: A, author: 'Ana', ...variante…
+       |                     ^
+     74|     expect(JSON.stringify(meta)).not.toContain(B);
+     75|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  src/catalogo/servidor.test.ts > R2: photoMeta conserva variantes y blurhash de las fotos que siguen > la publicación editorial pone el crédito nuevo y trae las variantes de la URL que ya existía
+AssertionError: expected { Object (url, author, ...) } to match object { Object (url, author, ...) }
+(2 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "author": "Otra",
+-   "blurhash": "LEHV6nWB2yk8",
+-   "height": 900,
+    "url": "https://cdn.test/a.webp",
+-   "variants": [
+-     {
+-       "height": 360,
+-       "url": "https://cdn.test/a.webp?w=640",
+-       "width": 640,
+-     },
+-   ],
+-   "width": 1600,
+  }
+
+ ❯ src/catalogo/servidor.test.ts:81:21
+     79|     const urls = new Set([A, 'https://cdn.test/c.webp']);
+     80|     const meta = photoMetaConservado(nuevo, existente().photoMeta, url…
+     81|     expect(meta[0]).toMatchObject({ url: A, author: 'Otra', ...variant…
+       |                     ^
+     82|     expect(meta[1]).toEqual({ url: 'https://cdn.test/c.webp', author: …
+     83|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  src/catalogo/servidor.test.ts > R4: el panel no puede escribir estos campos > aunque la entrada los traiga, preparar pone los del servidor
+AssertionError: expected undefined to be 'LEHV6nWB2yk8' // Object.is equality
+
+- Expected:
+"LEHV6nWB2yk8"
+
++ Received:
+undefined
+
+ ❯ src/catalogo/servidor.test.ts:147:70
+    145|     expect(datos.hasPhoto).toBe(true);
+    146|     expect(datos.publishedAt).toBe(ANTES);
+    147|     expect((datos.photoMeta as { blurhash: string }[])[0]!.blurhash).t…
+       |                                                                      ^
+    148|     expect(preparar({ ...formulario(), publishedAt: 'forjado' } as nev…
+    149|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  src/editorial/publicacion-politica.test.ts > campos del servidor al publicar (CO1-T1023, CO1-T1031) > conserva las variantes de la URL que sigue y descarta las de la que se quitó
+AssertionError: expected { …(7) } to match object { …(6) }
+(5 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "addedBy": "fixture-admin",
+-   "blurhash": "LEHV6nWB2yk8",
+-   "height": 900,
+    "url": "https://example.test/3ac308f59b5c3633e7f5d9f07f25e575a231b889bccba521c6ac29839eab364e",
+-   "variants": [
+-     {
+-       "height": 360,
+-       "url": "https://cdn.test/v.webp",
+-       "width": 640,
+-     },
+-   ],
+-   "width": 1600,
+  }
+
+ ❯ src/editorial/publicacion-politica.test.ts:237:21
+    235|     const meta = p.resultado.photoMeta as Record<string, unknown>[];
+    236|     expect(meta).toHaveLength(1);
+    237|     expect(meta[0]).toMatchObject({ url: url(0), addedBy: 'fixture-adm…
+       |                     ^
+    238|     expect(meta[0]!.author).not.toBe('Vieja');
+    239|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  4 failed | 48 passed (52)
+   Start at  13:39:42
+   Duration  2.50s (transform 1.23s, setup 0ms, import 3.51s, tests 723ms, environment 1ms)
+
