@@ -1,0 +1,28 @@
+# R3 at 84150cb, with R3.patch applied
+# $ flutter test test/features/auth/legal_consent_revoke_delivery_test.dart
+00:00 +0: loading /home/decruce/dev/wt/app/feat-metricas-consentimiento/test/features/auth/legal_consent_revoke_delivery_test.dart
+00:00 +0: after revoke() the gate is handed `revoked`, which is what makes the native side forget the anonymous id
+00:00 +0 -1: after revoke() the gate is handed `revoked`, which is what makes the native side forget the anonymous id [E]
+  Expected: AnalyticsChoice:<AnalyticsChoice.revoked>
+    Actual: <null>
+  
+  package:matcher                                                   expect
+  package:flutter_test/src/widget_tester.dart 473:18                expect
+  test/features/auth/legal_consent_revoke_delivery_test.dart 110:5  main.<fn>
+  
+00:00 +0 -1: when the withdrawal write fails the gate still ends at `revoked`
+00:00 +0 -2: when the withdrawal write fails the gate still ends at `revoked` [E]
+  Expected: AnalyticsChoice:<AnalyticsChoice.revoked>
+    Actual: <null>
+  
+  package:matcher                                                   expect
+  package:flutter_test/src/widget_tester.dart 473:18                expect
+  test/features/auth/legal_consent_revoke_delivery_test.dart 127:7  main.<fn>
+  
+00:00 +0 -2: with no signal at all the gate ends at `revoked` too
+  Skip: Red on origin/dev: consentFromReceipt drops an unconfirmed receipt, so the gate stays at null and the native side never forgets. Fix lives in lib/core/analytics/product_analytics_provider.dart (another lane): `(!receipt.confirmed && receipt.analyticsChoice != 'revoked')`. Drop this skip when it lands.
+00:00 +0 ~1 -2: Some tests failed.
+
+Failing tests:
+  /home/decruce/dev/wt/app/feat-metricas-consentimiento/test/features/auth/legal_consent_revoke_delivery_test.dart: after revoke() the gate is handed `revoked`, which is what makes the native side forget the anonymous id
+  /home/decruce/dev/wt/app/feat-metricas-consentimiento/test/features/auth/legal_consent_revoke_delivery_test.dart: when the withdrawal write fails the gate still ends at `revoked`
