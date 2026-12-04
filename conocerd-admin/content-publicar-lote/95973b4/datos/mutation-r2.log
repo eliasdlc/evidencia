@@ -1,0 +1,92 @@
+# R2 at 95973b4, with R2.patch applied
+# $ pnpm exec vitest run src/editorial/publicar-lote.test.ts
+
+ RUN  v4.1.10 /home/decruce/dev/wt/admin/content-publicar-lote
+
+ ❯ src/editorial/publicar-lote.test.ts (13 tests | 3 failed) 116ms
+     × un excluido no es publicable aunque lo sea; un id que no está en el lote frena 8ms
+     × publica solo los publicables no excluidos, por el motor, con hasPhoto, photoMeta y publishedAt 14ms
+     × deja quién lo corrió y cuándo en la auditoría 16ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/editorial/publicar-lote.test.ts > clasificar > un excluido no es publicable aunque lo sea; un id que no está en el lote frena
+AssertionError: expected [ 'uno', 'dos' ] to deeply equal [ 'uno' ]
+
+- Expected
++ Received
+
+  [
+    "uno",
++   "dos",
+  ]
+
+ ❯ src/editorial/publicar-lote.test.ts:82:42
+     80|   it('un excluido no es publicable aunque lo sea; un id que no está en…
+     81|     const c = clasificar([entrada('uno'), entrada('dos')], ['dos']);
+     82|     expect(c.publicables.map(f => f.id)).toEqual(['uno']);
+       |                                          ^
+     83|     expect(c.excluidos.map(f => f.id)).toEqual(['dos']);
+     84|     expect(() => clasificar([entrada('uno')], ['uno', 'tres'])).toThro…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  src/editorial/publicar-lote.test.ts > --apply (R2) > publica solo los publicables no excluidos, por el motor, con hasPhoto, photoMeta y publishedAt
+AssertionError: expected [ 'uno', 'dos' ] to deeply equal [ 'uno' ]
+
+- Expected
++ Received
+
+  [
+    "uno",
++   "dos",
+  ]
+
+ ❯ src/editorial/publicar-lote.test.ts:110:32
+    108|     const m = montaje([entrada('uno'), entrada('dos'), entrada('tres',…
+    109|     const informe = await ejecutarLote(m.dep, op({ apply: true, projec…
+    110|     expect(informe.publicados).toEqual(['uno']);
+       |                                ^
+    111|     expect([...m.destinos.keys()]).toEqual(['uno']);
+    112|     const doc = m.destinos.get('uno')!;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  src/editorial/publicar-lote.test.ts > --apply (R2) > deja quién lo corrió y cuándo en la auditoría
+AssertionError: expected [ { accion: 'publicar-lote', …(10) } ] to deeply equal [ { accion: 'publicar-lote', …(10) } ]
+
+- Expected
++ Received
+
+@@ -3,17 +3,16 @@
+      "accion": "publicar-lote",
+      "actor": "uid-admin",
+      "categoria": "restaurante",
+      "completados": [],
+      "ejecutadoPor": "elias@example.test",
+-     "excluidos": [
+-       "dos",
+-     ],
++     "excluidos": [],
+      "fallidos": [],
+      "fecha": "2026-12-04T15:00:00.000Z",
+      "provincia": "bahoruco",
+      "proyecto": "demo-conocerd",
+      "publicados": [
+        "uno",
++       "dos",
+      ],
+    },
+  ]
+
+ ❯ src/editorial/publicar-lote.test.ts:120:26
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 10 passed (13)
+   Start at  14:08:53
+   Duration  780ms (transform 288ms, setup 0ms, import 535ms, tests 116ms, environment 0ms)
+
