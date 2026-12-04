@@ -1,0 +1,39 @@
+# R11 at 501e302, with R11.patch applied
+# $ pnpm exec vitest run src/lib/photo-backfill.test.ts -t "applyProjectError"
+
+ RUN  v3.2.7 /home/decruce/dev/wt/api/feat-imagenes-livianas
+
+ ❯ src/lib/photo-backfill.test.ts (11 tests | 1 failed | 10 skipped) 6ms
+   ↓ planBackfill > lista las fotos sin variantes y salta las que ya las tienen y las ajenas al Storage
+   ↓ planBackfill > una ficha ya rellenada no tiene nada pendiente: repetir no escribe
+   ↓ planBackfill > hasPhoto falta o está mal: dice el valor correcto
+   ↓ planBackfill > una entrada con variantes a medias no cuenta como hecha
+   ↓ withMedia > conserva el crédito de la entrada y le suma las variantes; añade la que no tenía
+   ↓ photoUrlsOf y catalogKeyOf > une portada y galería sin repetir, y la carpeta de una URL es estable
+   ↓ el relleno y el barrido no se deshacen (fotos de dueño aprobadas antes de las variantes) > relleno, barrido y relleno: la segunda vez no escribe nada y la foto conserva sus variantes
+   ↓ el relleno y el barrido no se deshacen (fotos de dueño aprobadas antes de las variantes) > una foto de dueño sin publicar en su documento no se anota: el barrido la quitaría
+   ↓ el relleno y el barrido no se deshacen (fotos de dueño aprobadas antes de las variantes) > una foto de dueño cuyo documento ya tiene media no la vuelve a escribir
+   ↓ el relleno y el barrido no se deshacen (fotos de dueño aprobadas antes de las variantes) > el barrido compara photoMeta sin mirar el orden de las claves: Firestore las devuelve ordenadas
+   × applyProjectError > --apply pide --project con el mismo id que FIREBASE_PROJECT_ID 5ms
+     → .toMatch() expects to receive a string, but got object
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/photo-backfill.test.ts > applyProjectError > --apply pide --project con el mismo id que FIREBASE_PROJECT_ID
+TypeError: .toMatch() expects to receive a string, but got object
+ ❯ src/lib/photo-backfill.test.ts:174:64
+    172|     expect(applyProjectError(null, 'conocerd-dev')).toMatch(/--project…
+    173|     expect(applyProjectError('', 'conocerd-dev')).toMatch(/--project/);
+    174|     expect(applyProjectError('conocerd-prod', 'conocerd-dev')).toMatch…
+       |                                                                ^
+    175|     expect(applyProjectError('conocerd-dev', undefined)).toMatch(/no e…
+    176|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 10 skipped (11)
+   Start at  13:57:33
+   Duration  543ms (transform 113ms, setup 10ms, collect 364ms, tests 6ms, environment 0ms, prepare 45ms)
+
