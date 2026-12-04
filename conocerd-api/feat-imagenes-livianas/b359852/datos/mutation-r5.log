@@ -1,0 +1,82 @@
+# R5 at b359852, with R5.patch applied
+# $ pnpm exec vitest run test/business-photos-review.test.ts -t "aprobar guarda las variantes"
+
+ RUN  v3.2.7 /home/decruce/dev/wt/api/feat-imagenes-livianas
+
+ ❯ test/business-photos-review.test.ts (34 tests | 1 failed | 33 skipped) 27ms
+   × planReview, puro > aprobar guarda las variantes en la foto y en photoMeta, y deja hasPhoto en true; rechazar no 23ms
+     → expected undefined to be { width: 64, height: 48, …(2) } // Object.is equality
+   ↓ planReview, puro > A4 y A18: la aprobada va al final de imageUrls, el equipo en su orden, y a su excursión
+   ↓ planReview, puro > A13: con 30 URL del equipo, aprobar es gallery_full; rechazar no
+   ↓ planReview, puro > A17 y A9: una decisión sobre el estado equivocado es batch_stale con sus ids; otra de otro negocio es 404
+   ↓ planReview, puro > A14 y A16: la cara y lo no permitido se borran al decidir; borrosa a los 7 días; quitada al momento y sin URL pública
+   ↓ planReview, puro > A11 e I10: un lote guardado con el mismo cuerpo es repetición; con otro, batch_id_taken
+   ↓ planReview, puro > A15: otro sin mensaje es owner_message_required; el mensaje de otro motivo no se guarda
+   ↓ planReview, puro > el cuerpo: UUID v4, 1 a 12 decisiones sin repetir, nada de más
+   ↓ fotos del dueño: revisión del equipo, contra los emuladores > A1 a A3: la puerta y lo que el admin lee > A1: sin rol admin las tres rutas reales son 403, también para el dueño
+   ↓ fotos del dueño: revisión del equipo, contra los emuladores > A1 a A3: la puerta y lo que el admin lee > A2: la cola, la espera más vieja primero, con su cuenta por negocio
+   ↓ fotos del dueño: revisión del equipo, contra los emuladores > A1 a A3: la puerta y lo que el admin lee > A3: el detalle firma 600 s como image/jpeg, nombra a quien subió y da el sitio libre
+   ↓ fotos del dueño: revisión del equipo, contra los emuladores > I1, I5, I6 e I12: aprobar publica después de copiar (A4 a A6, A13, A18, A21) > A4: copia con token, URL al final de imageUrls, equipo en su orden, staging borrado antes del correo, un correo
+   ↓ fotos del dueño: revisión del equipo, contra los emuladores > I1, I5, I6 e I12: aprobar publica después de copiar (A4 a A6, A13, A18, A21) > A5: si la copia falla, 503 storage_unavailable, la foto sigue en revisión y nadie recibe correo
+   ↓ fotos del dueño: revisión del equipo, contra los emuladores > I1, I5, I6 e I12: aprobar publica después de copiar (A4 a A6, A13, A18, A21) > A6: si el commit falla después de copiar, 500, la galería igual, sin correo; la copia queda para el barrido
+   ↓ fotos del dueño: revisión del equipo, contra los emuladores > I1, I5, I6 e I12: aprobar publica después de copiar (A4 a A6, A13, A18, A21) > A13: con 30 URL del equipo, aprobar es gallery_full y no escribe nada
+   ↓ fotos del dueño: revisión del equipo, contra los emuladores > I1, I5, I6 e I12: aprobar publica después de copiar (A4 a A6, A13, A18, A21) > A18: una foto de excursión va a imageUrls y a tourImageUrls de esa excursión
+   ↓ fotos del dueño: revisión del equipo, contra los emuladores > I1, I5, I6 e I12: aprobar publica después de copiar (A4 a A6, A13, A18, A21) > A21 e I13: la URL pública, la ruta publicada y los metadatos de la copia no llevan el uid
+   ↓ fotos del dueño: revisión del equipo, contra los emuladores > I1, I5, I6 e I12: aprobar publica después de copiar (A4 a A6, A13, A18, A21) > A23 (parte API): la ficha que deja la revisión sigue con la forma que validBizContent acepta
+   ↓ fotos del dueño: revisión del equipo, contra los emuladores > I7 e I9: un lote es un solo hecho (A9, A12, A17) > A9: una foto quitada después de cargar la página: batch_stale con su id, nada escrito ni enviado
+   ↓ fotos del dueño: revisión del equipo, contra los emuladores > I7 e I9: un lote es un solo hecho (A9, A12, A17) > A17: aprobar una publicada, o quitar de la app una en revisión, es batch_stale
+   ↓ fotos del dueño: revisión del equipo, contra los emuladores > I7 e I9: un lote es un solo hecho (A9, A12, A17) > A12: dos admins aprueban la misma foto a la vez: un 200, un 409, la URL una vez y con el token de la copia
+   ↓ fotos del dueño: revisión del equipo, contra los emuladores > I10: el mismo lote otra vez (A10, A11) > A10: repetido, 200 con lo mismo, cero escrituras y las mismas claves de correo
+   ↓ fotos del dueño: revisión del equipo, contra los emuladores > I10: el mismo lote otra vez (A10, A11) > A11: el mismo batchId con otras decisiones es batch_id_taken
+   ↓ fotos del dueño: revisión del equipo, contra los emuladores > I11 e I12: a quién se avisa y qué se borra (A7, A8, A14 a A16, A22) > A7: una aprobada y una borrosa de la misma persona: un correo con las dos líneas y la cuenta del lote
+   ↓ fotos del dueño: revisión del equipo, contra los emuladores > I11 e I12: a quién se avisa y qué se borra (A7, A8, A14 a A16, A22) > A8: fotos de dos personas: un correo a cada una, con solo las suyas
+   ↓ fotos del dueño: revisión del equipo, contra los emuladores > I11 e I12: a quién se avisa y qué se borra (A7, A8, A14 a A16, A22) > un encargado que ya salió del negocio no recibe el correo
+   ↓ fotos del dueño: revisión del equipo, contra los emuladores > I11 e I12: a quién se avisa y qué se borra (A7, A8, A14 a A16, A22) > A14: una cara se borra antes del correo y el dueño ve la fila sin imagen; borrosa guarda el archivo 7 días
+   ↓ fotos del dueño: revisión del equipo, contra los emuladores > I11 e I12: a quién se avisa y qué se borra (A7, A8, A14 a A16, A22) > A15: otro sin mensaje es 422 owner_message_required; con mensaje, el dueño lee ese mensaje
+   ↓ fotos del dueño: revisión del equipo, contra los emuladores > I11 e I12: a quién se avisa y qué se borra (A7, A8, A14 a A16, A22) > A16: quitar de la app una publicada: fuera de la galería en el commit, archivo borrado, el dueño la ve quitada
+   ↓ fotos del dueño: revisión del equipo, contra los emuladores > I11 e I12: a quién se avisa y qué se borra (A7, A8, A14 a A16, A22) > A22: si la cuenta de quien subió se borró, la foto se publica igual y notified queda vacío
+   ↓ fotos del dueño: revisión del equipo, contra los emuladores > I8: nada se escribe después del correo (A19) > A19 (throw): 200, sent false, y el estado al enviar es el de después y el de 300 ms más tarde
+   ↓ fotos del dueño: revisión del equipo, contra los emuladores > I8: nada se escribe después del correo (A19) > A19 (not_sent): 200, sent false, y el estado al enviar es el de después y el de 300 ms más tarde
+   ↓ fotos del dueño: revisión del equipo, contra los emuladores > I8: nada se escribe después del correo (A19) > A19 (provider_5xx): 200, sent false, y el estado al enviar es el de después y el de 300 ms más tarde
+   ↓ fotos del dueño: revisión del equipo, contra los emuladores > I8: nada se escribe después del correo (A19) > A19 (test_mode): 200, sent false, y el estado al enviar es el de después y el de 300 ms más tarde
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/business-photos-review.test.ts > planReview, puro > aprobar guarda las variantes en la foto y en photoMeta, y deja hasPhoto en true; rechazar no
+AssertionError: expected undefined to be { width: 64, height: 48, …(2) } // Object.is equality
+
+[32m- Expected:[39m 
+{
+  "blurhash": "LEHV6nWB2yk8pyo0adR*.7kCMdnj",
+  "height": 48,
+  "variants": [
+    {
+      "bytes": 300,
+      "height": 48,
+      "path": "destinations/negocio-1/photo-variants/x/64.webp",
+      "url": "https://firebasestorage.googleapis.com/v0/b/demo-conocerd.firebasestorage.app/o/destinations%2Fnegocio-1%2Fphoto-variants%2Fx%2F64.webp?alt=media&token=tok",
+      "width": 64,
+    },
+  ],
+  "width": 64,
+}
+
+[31m+ Received:[39m 
+undefined
+
+ ❯ test/business-photos-review.test.ts:88:46
+     86|     const approved = plan([approve(P(1))], { [P(1)]: photo('in_review'…
+     87|     if (approved.kind !== 'apply') throw new Error('esperaba apply');
+     88|     expect(approved.photos[0]!.update.media).toBe(MEDIA);
+       |                                              ^
+     89|     expect(approved.gallery?.hasPhoto).toBe(true);
+     90|     expect(approved.gallery?.photoMeta).toEqual([expect.objectContaini…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 33 skipped (34)
+   Start at  11:51:39
+   Duration  2.98s (transform 884ms, setup 29ms, collect 2.37s, tests 27ms, environment 0ms, prepare 173ms)
+
