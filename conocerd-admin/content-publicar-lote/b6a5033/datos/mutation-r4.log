@@ -1,0 +1,71 @@
+# R4 at b6a5033, with R4.patch applied
+# $ pnpm exec vitest run src/editorial/publicar-lote.test.ts
+
+ RUN  v4.1.10 /home/decruce/dev/wt/admin/content-publicar-lote
+
+ ❯ src/editorial/publicar-lote.test.ts (13 tests | 1 failed) 230ms
+     × con --project conocerd-dev se niega antes de leer o escribir 56ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/editorial/publicar-lote.test.ts > --project (R4) > con --project conocerd-dev se niega antes de leer o escribir
+AssertionError: promise resolved "{ modo: 'apply', …(10) }" instead of rejecting
+
+- Expected
++ Received
+
+- Error {
+-   "message": "rejected promise",
++ {
++   "auditoria": {
++     "accion": "publicar-lote",
++     "actor": "uid-admin",
++     "categoria": "restaurante",
++     "completados": [],
++     "ejecutadoPor": "x",
++     "excluidos": [],
++     "fallidos": [],
++     "fecha": "2026-12-04T15:00:00.000Z",
++     "provincia": "bahoruco",
++     "proyecto": "demo-conocerd",
++     "publicados": [
++       "uno",
++     ],
++   },
++   "categoria": "restaurante",
++   "completados": [],
++   "excluidos": [],
++   "fallidos": [],
++   "modo": "apply",
++   "noPublicables": [],
++   "provincia": "bahoruco",
++   "publicables": [
++     {
++       "id": "uno",
++       "nombre": "Restaurante uno",
++       "razones": [],
++       "yaPublicado": false,
++     },
++   ],
++   "publicados": [
++     "uno",
++   ],
++   "total": 1,
+  }
+
+ ❯ src/editorial/publicar-lote.test.ts:160:80
+    158|   it.each([[undefined, '--apply exige --project'], ['conocerd-dev', 'n…
+    159|     const m = montaje([entrada('uno')]);
+    160|     await expect(ejecutarLote(m.dep, op({ apply: true, project, actor:…
+       |                                                                                ^
+    161|     expect(m.leer).not.toHaveBeenCalled();
+    162|     expect(m.llamadas).toEqual({ previsualizar: 0, aprobar: 0, publica…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 12 passed (13)
+   Start at  15:19:04
+   Duration  994ms (transform 311ms, setup 0ms, import 603ms, tests 230ms, environment 0ms)
+
