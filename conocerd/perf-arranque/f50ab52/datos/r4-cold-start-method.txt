@@ -1,0 +1,21 @@
+Cold start to useful content, ConoceRD app, 4 Dec 2026, laptop decruces-omarchy.
+
+Device: Android emulator, AVD Pixel7_API35 (x86_64, API 35, 1080x2340, density 420),
+  booted headless: emulator -avd Pixel7_API35 -no-window -no-audio -no-boot-anim -gpu host
+  This is an emulator with host GPU, not a phone.
+Builds: flutter build apk --profile --target-platform android-x64 --dart-define-from-file=dart_define.json
+  (Flutter 3.47.9 locally; CI runs 3.44.1). Each build carried the same uncommitted measurement
+  patch: a debugPrint of "CRD_STARTUP content" on the first frame after the first
+  CatalogDestinationCard builds, and CRD_PROBE lines around the consent receipt read.
+  "after cb4919b + consent patch" adds a local, never committed change to
+  lib/features/auth/presentation/providers/legal_consent_provider.dart: the startup receipt is read
+  from the shared users/{uid} listener (cache first, unconfirmed) instead of a server get.
+Account: seeded test account pruebas-nav@conocerd.test, signed in, consent accepted, cache warm.
+Procedure per run: am force-stop com.conocerd.app; sleep 3; logcat -c; am start -W; wait 14 s;
+  logcat -v epoch. Interleaved sessions reinstall each APK over the same data (adb install -r),
+  do one unmeasured start, then one measured start, rotating builds round by round.
+Columns: first_frame_ms = am start -W TotalTime (the splash frame); explore_frame_ms = ActivityTaskManager
+  START to "CRD_STARTUP useful_frame /explore"; first_card_ms = START to "CRD_STARTUP content";
+  card_after_frame_ms = first_card_ms - explore_frame_ms.
+Load: other lanes were building on the same machine; uptime load average 4.2 to 7.9 during session A
+  and 12.3 (1 min) at the end of session B. Every run taken is listed, none discarded.
