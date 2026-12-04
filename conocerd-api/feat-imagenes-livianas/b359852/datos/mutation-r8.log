@@ -1,0 +1,176 @@
+# R8 at b359852, with R8.patch applied
+# $ pnpm exec vitest run test/business-data-route.test.ts -t "sale de las URL"
+
+ RUN  v3.2.7 /home/decruce/dev/wt/api/feat-imagenes-livianas
+
+ ❯ test/business-data-route.test.ts (148 tests | 1 failed | 147 skipped) 50ms
+   ↓ contactSummary > lee la parte general de contactsByItem.general y nunca la lista como excursión (forma de PR 47)
+   ↓ contactSummary > todo en general no deja excursiones y el total sigue siendo el guardado
+   ↓ contactSummary > la parte general sale del cubo general, no de restar: si el cubo y la resta no coinciden manda el cubo
+   ↓ contactSummary > el total de cada tipo es su parte general más la suma de sus excursiones
+   ↓ contactSummary > toques solo en excursiones no inventan una parte general negativa
+   ↓ contactSummary > si las excursiones suman más que el total guardado, manda lo que se puede mostrar
+   ↓ contactSummary > sin teléfono no hay cifra de llamadas en ningún lado
+   ↓ contactSummary > contacto es WhatsApp y llamadas: cómo llegar, reservar y ver van aparte y no suman
+   ↓ contactSummary > un campo ausente o torcido cuenta cero
+   ↓ contactSummary > el desglose por día es null debajo de k y existe en k
+   ↓ resolvePeriod > usa el mes en curso de Santo Domingo, aun cuando en UTC ya es otro
+   ↓ resolvePeriod > acepta hasta 12 meses atrás y rechaza el futuro, el formato roto y lo más viejo
+   ↓ resolvePeriod > el mes anterior de enero es diciembre
+   ↓ profile > normaliza el número: dígitos, con el 1 dominicano, de 8 a 15
+   ↓ profile > guarda 809-555-0100 como 18095550100, un número que marca bien en tel:+<dígitos>
+   ↓ profile > guarda 829 555 0100 como 18295550100, un número que marca bien en tel:+<dígitos>
+   ↓ profile > guarda 849.555.0100 como 18495550100, un número que marca bien en tel:+<dígitos>
+   ↓ profile > guarda (849)5550100 como 18495550100, un número que marca bien en tel:+<dígitos>
+   ↓ profile > guarda 8095550100  como 18095550100, un número que marca bien en tel:+<dígitos>
+   ↓ profile > guarda 18095550100 como 18095550100, un número que marca bien en tel:+<dígitos>
+   ↓ profile > guarda 1 (809) 555-0100 como 18095550100, un número que marca bien en tel:+<dígitos>
+   ↓ profile > guarda +1 809 555 0100 como 18095550100, un número que marca bien en tel:+<dígitos>
+   ↓ profile > guarda +1 212 555 0100 como 12125550100, un número que marca bien en tel:+<dígitos>
+   ↓ profile > guarda +34 612 345 678 como 34612345678, un número que marca bien en tel:+<dígitos>
+   ↓ profile > guarda 0034612345678 como 34612345678, un número que marca bien en tel:+<dígitos>
+   ↓ profile > guarda 00 34 612 345 678 como 34612345678, un número que marca bien en tel:+<dígitos>
+   ↓ profile > guarda 011 34 612345678 como 34612345678, un número que marca bien en tel:+<dígitos>
+   ↓ profile > guarda +44 20 7946 0958 como 442079460958, un número que marca bien en tel:+<dígitos>
+   ↓ profile > rechaza diez cifras de otro país sin prefijo con un mensaje en español
+   ↓ profile > rechaza diez cifras de otro país con paréntesis con un mensaje en español
+   ↓ profile > rechaza España sin prefijo con un mensaje en español
+   ↓ profile > rechaza España con el código pero sin prefijo con un mensaje en español
+   ↓ profile > rechaza una extensión con ext con un mensaje en español
+   ↓ profile > rechaza una extensión con x con un mensaje en español
+   ↓ profile > rechaza una extensión con almohadilla con un mensaje en español
+   ↓ profile > rechaza una extensión con coma con un mensaje en español
+   ↓ profile > rechaza letras con un mensaje en español
+   ↓ profile > rechaza muy corto sin prefijo con un mensaje en español
+   ↓ profile > rechaza demasiado largo con prefijo con un mensaje en español
+   ↓ profile > rechaza demasiado largo en el mundo con un mensaje en español
+   ↓ profile > rechaza corto con prefijo con un mensaje en español
+   ↓ profile > rechaza un país que empieza en 0 con un mensaje en español
+   ↓ profile > rechaza un 00 con país en 0 con un mensaje en español
+   ↓ profile > rechaza un más en medio con un mensaje en español
+   ↓ profile > rechaza solo el más con un mensaje en español
+   ↓ profile > lo que falta sale de los datos y nunca incluye un campo ya puesto
+   × profile > la lista de pendientes sale de las URL, no del hasPhoto guardado, que el panel aún deja viejo 44ms
+     → expected [ 'description', 'openingHours', …(8) ] to not include 'photos'
+   ↓ profile > un WhatsApp o teléfono nuevo es contacto público; vaciarlo o repetirlo no
+   ↓ profile > rechaza campo desconocido
+   ↓ profile > rechaza sin campos de la ficha
+   ↓ profile > rechaza idioma que no existe
+   ↓ profile > rechaza descripción larga
+   ↓ profile > rechaza tarifa larga
+   ↓ profile > rechaza número corto
+   ↓ profile > rechaza número largo
+   ↓ profile > rechaza instagram largo
+   ↓ profile > rechaza sitio sin https
+   ↓ profile > rechaza sitio largo
+   ↓ profile > rechaza demasiados servicios
+   ↓ profile > rechaza horario con forma rota
+   ↓ profile > rechaza horario largo
+   ↓ profile > rechaza imágenes
+   ↓ profile > __proto__ junto a un campo válido es un 422 y no se descarta en silencio
+   ↓ profile > constructor junto a un campo válido es un 422 y no se descarta en silencio
+   ↓ profile > prototype junto a un campo válido es un 422 y no se descarta en silencio
+   ↓ profile > __proto__ anidado en dias es un 422 y los otros dos nombres también
+   ↓ profile > __proto__ anidado en un rango es un 422 y los otros dos nombres también
+   ↓ profile > __proto__ anidado en una excepción es un 422 y los otros dos nombres también
+   ↓ profile > __proto__ anidado en el motivo de una excepción es un 422 y los otros dos nombres también
+   ↓ profile > __proto__ anidado en la nota del horario es un 422 y los otros dos nombres también
+   ↓ profile > __proto__ anidado en un elemento de una lista es un 422 y los otros dos nombres también
+   ↓ profile > la guarda corta en 20 niveles exactos: 20 pasa y 21 no, para objetos y para listas
+   ↓ profile > un valor devuelto tal cual no se valida y se descarta del PATCH: el esquema no lo sustituye por lo guardado
+   ↓ profile > un cuerpo con más de 20 niveles es un 422 sin recursión, y uno de 5000 no revienta
+   ↓ profile > acepta null para vaciar un campo que tiene valor, y limpia espacios; null sobre un campo vacío es un eco
+   ↓ datos del panel de negocios contra el emulador > GET /business/{id}/overview > el dueño de A nunca ve nada de B, ni sus cifras ni sus ids
+   ↓ datos del panel de negocios contra el emulador > GET /business/{id}/overview > byDay es null debajo de k y trae el desglose desde k, para visitas y para toques
+   ↓ datos del panel de negocios contra el emulador > GET /business/{id}/overview > los totales son la suma de sus partes y sin teléfono no hay llamadas
+   ↓ datos del panel de negocios contra el emulador > GET /business/{id}/overview > un mes con solo vistas y cómo llegar tiene contacto 0, y esas cifras salen aparte
+   ↓ datos del panel de negocios contra el emulador > GET /business/{id}/overview > con teléfono la cifra de llamadas aparece
+   ↓ datos del panel de negocios contra el emulador > GET /business/{id}/overview > lo que falta excluye lo ya puesto
+   ↓ datos del panel de negocios contra el emulador > GET /business/{id}/overview > compara con el mes anterior y entrega los guardados al cierre de un mes pasado
+   ↓ datos del panel de negocios contra el emulador > GET /business/{id}/overview > un mes sin agregado da ceros, no un error
+   ↓ datos del panel de negocios contra el emulador > GET /business/{id}/overview > cuenta las reseñas nuevas del periodo y las que no tienen respuesta
+   ↓ datos del panel de negocios contra el emulador > GET /business/{id}/overview > rechaza sin token, a quien no es dueño, a un plan minimal y un periodo malo
+   ↓ datos del panel de negocios contra el emulador > GET /business/{id}/reviews > pagina de la más nueva a la más vieja con un cursor, sin repetir ni saltar
+   ↓ datos del panel de negocios contra el emulador > GET /business/{id}/reviews > no trae reseñas retiradas ni de otro negocio, y trae la respuesta
+   ↓ datos del panel de negocios contra el emulador > GET /business/{id}/reviews > responde 422 a un limit o un cursor malos, 403 a un ajeno y 401 sin token
+   ↓ datos del panel de negocios contra el emulador > GET y PATCH /business/{id}/profile > lee la ficha con lo que hay y vacíos donde no hay
+   ↓ datos del panel de negocios contra el emulador > GET y PATCH /business/{id}/profile > escribe el destino y su línea de bitácora, con el antes y el después
+   ↓ datos del panel de negocios contra el emulador > GET y PATCH /business/{id}/profile > es atómico: si la bitácora no entra, el destino tampoco cambia
+   ↓ datos del panel de negocios contra el emulador > GET y PATCH /business/{id}/profile > un número nuevo exige la confirmación de contacto público y la deja anotada
+   ↓ datos del panel de negocios contra el emulador > GET y PATCH /business/{id}/profile > repetir lo que ya hay no escribe nada ni deja bitácora
+   ↓ datos del panel de negocios contra el emulador > GET y PATCH /business/{id}/profile > rechaza un campo desconocido con 422 y no escribe nada
+   ↓ datos del panel de negocios contra el emulador > GET y PATCH /business/{id}/profile > rechaza un campo desconocido junto a uno válido con 422 y no escribe nada
+   ↓ datos del panel de negocios contra el emulador > GET y PATCH /business/{id}/profile > rechaza un cuerpo vacío con 422 y no escribe nada
+   ↓ datos del panel de negocios contra el emulador > GET y PATCH /business/{id}/profile > rechaza un idioma que no existe con 422 y no escribe nada
+   ↓ datos del panel de negocios contra el emulador > GET y PATCH /business/{id}/profile > rechaza un número corto con 422 y no escribe nada
+   ↓ datos del panel de negocios contra el emulador > GET y PATCH /business/{id}/profile > rechaza un sitio sin https con 422 y no escribe nada
+   ↓ datos del panel de negocios contra el emulador > GET y PATCH /business/{id}/profile > rechaza imágenes con 422 y no escribe nada
+   ↓ datos del panel de negocios contra el emulador > GET y PATCH /business/{id}/profile > If-Match con un updatedAt viejo responde 409 y no escribe
+   ↓ datos del panel de negocios contra el emulador > GET y PATCH /business/{id}/profile > un dueño ajeno recibe 403 y su edición no toca el otro negocio
+   ↓ datos del panel de negocios contra el emulador > GET y PATCH /business/{id}/profile > exige correo verificado para escribir, no para leer
+   ↓ datos del panel de negocios contra el emulador > GET y PATCH /business/{id}/profile > rechaza sin token y un cuerpo que no es JSON
+   ↓ datos del panel de negocios contra el emulador > casos de la primera revisión > el resumen lee lo que PR 47 escribe: la parte general sale de contactsByItem.general
+   ↓ datos del panel de negocios contra el emulador > casos de la primera revisión > visits.updatedAt es null siempre, debajo de k y desde k
+   ↓ datos del panel de negocios contra el emulador > casos de la primera revisión > un token revocado recibe 401 en los cuatro verbos y no escribe
+   ↓ datos del panel de negocios contra el emulador > casos de la primera revisión > el plan minimal recibe 403 dashboard_not_included en reseñas y en la ficha, al leer y al escribir
+   ↓ datos del panel de negocios contra el emulador > casos de la primera revisión > un id con caracteres reservados nunca da 500 ni cruza a otro negocio
+   ↓ datos del panel de negocios contra el emulador > casos de la primera revisión > un sustituto UTF-16 suelto en el PATCH da 422 invalid_body y no escribe nada (PR 52)
+   ↓ datos del panel de negocios contra el emulador > casos de la primera revisión > tres PATCH en paralelo con el mismo If-Match: uno gana, los otros 409 y la bitácora cuenta una línea
+   ↓ datos del panel de negocios contra el emulador > casos de la primera revisión > números de otro país: sin prefijo 422 con el mensaje en español, con prefijo se guardan completos
+   ↓ datos del panel de negocios contra el emulador > casos de la primera revisión > el viaje de ida y vuelta: GET da +dígitos, PATCH lo acepta igual y no cambia nada, también con un número extranjero
+   ↓ datos del panel de negocios contra el emulador > casos de la primera revisión > __proto__ junto a un campo válido da 422 y no escribe nada
+   ↓ datos del panel de negocios contra el emulador > casos de la primera revisión > constructor junto a un campo válido da 422 y no escribe nada
+   ↓ datos del panel de negocios contra el emulador > casos de la primera revisión > prototype junto a un campo válido da 422 y no escribe nada
+   ↓ datos del panel de negocios contra el emulador > casos de la primera revisión > un cursor falsificado da 422 invalid_cursor al instante y no filtra reseñas de otro negocio
+   ↓ datos del panel de negocios contra el emulador > casos de la primera revisión > ninguna hora de las estadísticas sale en el resumen: visitas 6 y un toque real de contacto
+   ↓ datos del panel de negocios contra el emulador > casos de la primera revisión > un cuerpo de muchos niveles (un objeto, 5000) da 422 y no escribe
+   ↓ datos del panel de negocios contra el emulador > casos de la primera revisión > un cuerpo de muchos niveles (una lista, 5000) da 422 y no escribe
+   ↓ datos del panel de negocios contra el emulador > casos de la primera revisión > un cuerpo de muchos niveles (un objeto, 100000) da 422 y no escribe
+   ↓ datos del panel de negocios contra el emulador > casos de la primera revisión > un cuerpo de muchos niveles (una lista, 100000) da 422 y no escribe
+   ↓ datos del panel de negocios contra el emulador > casos de la primera revisión > un número guardado como "0018095550100" > GET lo muestra como "+18095550100" y PATCH con el guardado o con lo mostrado no cambia nada
+   ↓ datos del panel de negocios contra el emulador > casos de la primera revisión > un número guardado como "123456789012345" > GET lo muestra como "123456789012345" y PATCH con el guardado o con lo mostrado no cambia nada
+   ↓ datos del panel de negocios contra el emulador > casos de la primera revisión > un número guardado como "8095550100" > GET lo muestra como "+18095550100" y PATCH con el guardado o con lo mostrado no cambia nada
+   ↓ datos del panel de negocios contra el emulador > casos de la primera revisión > un número guardado como "8295550100" > GET lo muestra como "+18295550100" y PATCH con el guardado o con lo mostrado no cambia nada
+   ↓ datos del panel de negocios contra el emulador > casos de la primera revisión > un número guardado como "8495550100" > GET lo muestra como "+18495550100" y PATCH con el guardado o con lo mostrado no cambia nada
+   ↓ datos del panel de negocios contra el emulador > casos de la primera revisión > un número guardado como "809-555-0100" > GET lo muestra como "809-555-0100" y PATCH con el guardado o con lo mostrado no cambia nada
+   ↓ datos del panel de negocios contra el emulador > casos de la primera revisión > un número guardado como "+18095550100" > GET lo muestra como "+18095550100" y PATCH con el guardado o con lo mostrado no cambia nada
+   ↓ datos del panel de negocios contra el emulador > casos de la primera revisión > un número guardado como " 18095550100 " > GET lo muestra como " 18095550100 " y PATCH con el guardado o con lo mostrado no cambia nada
+   ↓ datos del panel de negocios contra el emulador > casos de la primera revisión > un número guardado como "18095550100" > GET lo muestra como "+18095550100" y PATCH con el guardado o con lo mostrado no cambia nada
+   ↓ datos del panel de negocios contra el emulador > casos de la primera revisión > un número guardado como "34612345678" > GET lo muestra como "+34612345678" y PATCH con el guardado o con lo mostrado no cambia nada
+   ↓ datos del panel de negocios contra el emulador > casos de la primera revisión > lo que GET muestra, PATCH lo acepta de vuelta (todos los campos) > T2: los siete valores viejos vuelven, juntos y de uno en uno: 200, changed vacío, sin bitácora y sin tocar el documento
+   ↓ datos del panel de negocios contra el emulador > casos de la primera revisión > lo que GET muestra, PATCH lo acepta de vuelta (todos los campos) > T3: el cuerpo entero de GET con instagram cambiado cambia solo instagram, y sin confirmación de contacto
+   ↓ datos del panel de negocios contra el emulador > casos de la primera revisión > lo que GET muestra, PATCH lo acepta de vuelta (todos los campos) > T4: cada número se compara con el suyo: el teléfono no vale como eco del WhatsApp
+   ↓ datos del panel de negocios contra el emulador > casos de la primera revisión > lo que GET muestra, PATCH lo acepta de vuelta (todos los campos) > T6: un cuerpo de solo ecos es 200 changed vacío, no un 422 de campo faltante
+   ↓ datos del panel de negocios contra el emulador > casos de la primera revisión > lo que GET muestra, PATCH lo acepta de vuelta (todos los campos) > T7: en una ficha sin esos valores, un WhatsApp de 61 dígitos sigue siendo un 422 y no escribe
+   ↓ datos del panel de negocios contra el emulador > casos de la primera revisión > lo que GET muestra, PATCH lo acepta de vuelta (todos los campos) > T7: en una ficha sin esos valores, un sitio con http sigue siendo un 422 y no escribe
+   ↓ datos del panel de negocios contra el emulador > casos de la primera revisión > lo que GET muestra, PATCH lo acepta de vuelta (todos los campos) > T7: en una ficha sin esos valores, un Instagram de 35 caracteres sigue siendo un 422 y no escribe
+   ↓ datos del panel de negocios contra el emulador > casos de la primera revisión > lo que GET muestra, PATCH lo acepta de vuelta (todos los campos) > T7: en una ficha sin esos valores, 21 servicios sigue siendo un 422 y no escribe
+   ↓ datos del panel de negocios contra el emulador > casos de la primera revisión > lo que GET muestra, PATCH lo acepta de vuelta (todos los campos) > T7: en una ficha sin esos valores, un horario con 9:00 sigue siendo un 422 y no escribe
+   ↓ datos del panel de negocios contra el emulador > casos de la primera revisión > T1: constructor como día del horario da 422 y no escribe, nunca 500
+   ↓ datos del panel de negocios contra el emulador > casos de la primera revisión > T1: toString como día del horario da 422 y no escribe, nunca 500
+   ↓ datos del panel de negocios contra el emulador > casos de la primera revisión > T1: valueOf como día del horario da 422 y no escribe, nunca 500
+   ↓ datos del panel de negocios contra el emulador > casos de la primera revisión > T1: hasOwnProperty como día del horario da 422 y no escribe, nunca 500
+   ↓ datos del panel de negocios contra el emulador > casos de la primera revisión > T1: __proto__ como día del horario da 422 y no escribe, nunca 500
+   ↓ datos del panel de negocios contra el emulador > casos de la primera revisión > K1: un id de cursor de 1500 bytes pasa y uno de 1501 es invalid_cursor
+   ↓ datos del panel de negocios contra el emulador > casos de la primera revisión > un id de reseña de más de 150 caracteres (destino más autor) sigue paginando
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/business-data-route.test.ts > profile > la lista de pendientes sale de las URL, no del hasPhoto guardado, que el panel aún deja viejo
+AssertionError: expected [ 'description', 'openingHours', …(8) ] to not include 'photos'
+ ❯ test/business-data-route.test.ts:245:82
+    243|   it('la lista de pendientes sale de las URL, no del hasPhoto guardado…
+    244|     // El equipo publicó una foto y el panel no actualizó hasPhoto.
+    245|     expect(missingOf({ hasPhoto: false, coverImageUrl: 'https://x/y.jp…
+       |                                                                                  ^
+    246|     expect(missingOf({ hasPhoto: false, imageUrls: ['https://x/y.jpg']…
+    247|     // El equipo quitó la última foto y hasPhoto sigue en true.
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 147 skipped (148)
+   Start at  11:52:26
+   Duration  2.24s (transform 612ms, setup 26ms, collect 1.67s, tests 50ms, environment 0ms, prepare 157ms)
+
