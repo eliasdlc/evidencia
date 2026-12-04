@@ -1,0 +1,76 @@
+# R7 at 59aca27, with package.json, src/destinos/fila.ts back at 9095598
+# $ pnpm exec vitest run src/destinos/fila.test.ts -t "filtro exacto por provincia"
+
+ RUN  v4.1.10 /home/decruce/dev/wt/admin/content-catalogo-10-por-provincia
+
+ ❯ src/destinos/fila.test.ts (12 tests | 3 failed | 9 skipped) 14ms
+       × Santiago excluye a Santiago Rodríguez y a la ficha que solo lo lleva en el nombre 9ms
+       × Sin provincia devuelve solo las fichas que no tienen ninguna 1ms
+       × sin filtro devuelve todas, y la URL solo acepta claves conocidas 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/destinos/fila.test.ts > fila de destino > filtro exacto por provincia > Santiago excluye a Santiago Rodríguez y a la ficha que solo lo lleva en el nombre
+AssertionError: expected [ 'monumento', 'rio', 'cafe', 'sin' ] to deeply equal [ 'monumento' ]
+
+- Expected
++ Received
+
+  [
+    "monumento",
++   "rio",
++   "cafe",
++   "sin",
+  ]
+
+ ❯ src/destinos/fila.test.ts:114:31
+    112|
+    113|     it('Santiago excluye a Santiago Rodríguez y a la ficha que solo lo…
+    114|       expect(ids('santiago')).toEqual(['monumento']);
+       |                               ^
+    115|       expect(ids('santiago-rodriguez')).toEqual(['rio']);
+    116|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  src/destinos/fila.test.ts > fila de destino > filtro exacto por provincia > Sin provincia devuelve solo las fichas que no tienen ninguna
+AssertionError: expected [ 'monumento', 'rio', 'cafe', 'sin' ] to deeply equal [ 'sin' ]
+
+- Expected
++ Received
+
+  [
++   "monumento",
++   "rio",
++   "cafe",
+    "sin",
+  ]
+
+ ❯ src/destinos/fila.test.ts:119:40
+    117|
+    118|     it('Sin provincia devuelve solo las fichas que no tienen ninguna',…
+    119|       expect(ids(SIN_PROVINCIA_CLAVE)).toEqual(['sin']);
+       |                                        ^
+    120|     });
+    121|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  src/destinos/fila.test.ts > fila de destino > filtro exacto por provincia > sin filtro devuelve todas, y la URL solo acepta claves conocidas
+TypeError: provinciaDe is not a function
+ ❯ src/destinos/fila.test.ts:124:14
+    122|     it('sin filtro devuelve todas, y la URL solo acepta claves conocid…
+    123|       expect(ids(null)).toHaveLength(4);
+    124|       expect(provinciaDe({ provincia: 'santiago' })).toBe('santiago');
+       |              ^
+    125|       expect(provinciaDe({ provincia: SIN_PROVINCIA_CLAVE })).toBe(SIN…
+    126|       expect(provinciaDe({ provincia: 'atlantida' })).toBeNull();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 9 skipped (12)
+   Start at  11:17:49
+   Duration  318ms (transform 98ms, setup 0ms, import 127ms, tests 14ms, environment 0ms)
+
