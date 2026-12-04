@@ -1,0 +1,60 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v4.1.10 /home/decruce/dev/wt/web/feat-pagina-del-lugar
+
+ ❯ src/app/[lang]/d/[id]/page.test.ts (6 tests | 2 failed) 56ms
+     × carries og:title, og:image and the description of the place 24ms
+     × answers 404 for an id the catalog does not publish 5ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/app/[lang]/d/[id]/page.test.ts > /d/<id> metadata > carries og:title, og:image and the description of the place
+AssertionError: expected { type: 'website', …(5) } to match object { …(3) }
+(4 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "description": "Arena blanca, agua baja y ni un hotel en la orilla. Lo más común es llegar en lancha, desde un pueblo de pescadores.",
+-   "images": [
+-     {
+-       "url": StringMatching /\/assets\/destino-aguilas\.webp$/,
+-     },
+-   ],
+    "title": "Bahía de las Águilas, Pedernales",
+  }
+
+ ❯ src/app/[lang]/d/[id]/page.test.ts:20:28
+     18|     expect(meta.title).toBe("Bahía de las Águilas, Pedernales");
+     19|     expect(meta.description).toContain("Arena blanca");
+     20|     expect(meta.openGraph).toMatchObject({
+       |                            ^
+     21|       title: "Bahía de las Águilas, Pedernales",
+     22|       description: meta.description,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/app/[lang]/d/[id]/page.test.ts > /d/<id> page > answers 404 for an id the catalog does not publish
+AssertionError: promise resolved "{ …(10) }" instead of rejecting
+
+- Expected
++ Received
+
+- Error {
+-   "message": "rejected promise",
+- }
++ <React.Fragment />
+
+ ❯ src/app/[lang]/d/[id]/page.test.ts:53:54
+     51|
+     52|   it("answers 404 for an id the catalog does not publish", async () =>…
+     53|     await expect(LugarPage(props("es", "no-existe"))).rejects.toMatchO…
+       |                                                      ^
+     54|   });
+     55| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
