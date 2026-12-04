@@ -1,0 +1,59 @@
+# R1 at b6a5033, with R1.patch applied
+# $ pnpm exec vitest run src/editorial/publicar-lote.test.ts
+
+ RUN  v4.1.10 /home/decruce/dev/wt/admin/content-publicar-lote
+
+ ❯ src/editorial/publicar-lote.test.ts (13 tests | 2 failed) 101ms
+     × parte el lote en publicables y no publicables, cada uno con las razones de la política del panel 16ms
+     × lista publicables y no publicables y no escribe nada: ni motor ni auditoría 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/editorial/publicar-lote.test.ts > clasificar > parte el lote en publicables y no publicables, cada uno con las razones de la política del panel
+AssertionError: expected [ 'uno', 'dos' ] to deeply equal [ 'uno' ]
+
+- Expected
++ Received
+
+  [
+    "uno",
++   "dos",
+  ]
+
+ ❯ src/editorial/publicar-lote.test.ts:75:42
+     73|   it('parte el lote en publicables y no publicables, cada uno con las …
+     74|     const c = clasificar([entrada('uno'), entrada('dos', { sinDescripc…
+     75|     expect(c.publicables.map(f => f.id)).toEqual(['uno']);
+       |                                          ^
+     76|     expect(c.noPublicables.map(f => f.id)).toEqual(['dos', 'tres']);
+     77|     expect(c.noPublicables[0]!.razones).toContain('description.es: Fal…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/editorial/publicar-lote.test.ts > ensayo (R1) > lista publicables y no publicables y no escribe nada: ni motor ni auditoría
+AssertionError: expected [ 'uno', 'dos' ] to deeply equal [ 'uno' ]
+
+- Expected
++ Received
+
+  [
+    "uno",
++   "dos",
+  ]
+
+ ❯ src/editorial/publicar-lote.test.ts:98:48
+     96|     const informe = await ejecutarLote({ leer: m.leer, publicacion: m.…
+     97|     expect(informe.modo).toBe('ensayo (sin escrituras)');
+     98|     expect(informe.publicables.map(f => f.id)).toEqual(['uno']);
+       |                                                ^
+     99|     expect(informe.noPublicables.map(f => f.id)).toEqual(['dos']);
+    100|     expect(m.llamadas).toEqual({ previsualizar: 0, aprobar: 0, publica…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 11 passed (13)
+   Start at  15:18:43
+   Duration  914ms (transform 383ms, setup 0ms, import 718ms, tests 101ms, environment 0ms)
+
