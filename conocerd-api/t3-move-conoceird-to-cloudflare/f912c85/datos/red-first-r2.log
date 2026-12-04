@@ -1,0 +1,61 @@
+# R2 at f912c85, with vercel.json back at e9d14ef
+# $ pnpm exec vitest run test/cron-worker.test.ts
+
+ RUN  v3.2.7 /home/decruce/.t3/worktrees/ConoceRD/t3-732622af-a58435d555ef67c0/api
+
+ ❯ test/cron-worker.test.ts (5 tests | 1 failed) 10ms
+   ✓ cron worker > declara en wrangler exactamente los crons de jobs.ts 1ms
+   ✓ cron worker > apunta cada cron a una ruta que existe 0ms
+   × cron worker > vercel.json ya no declara crons, para que no corran dos veces 5ms
+     → expected [ { …(2) }, { …(2) }, { …(2) }, …(2) ] to deeply equal []
+   ✓ cron worker > llama a la ruta del cron con el secreto como Bearer 2ms
+   ✓ cron worker > falla si la API no responde 2xx o el cron no tiene ruta 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/cron-worker.test.ts > cron worker > vercel.json ya no declara crons, para que no corran dos veces
+AssertionError: expected [ { …(2) }, { …(2) }, { …(2) }, …(2) ] to deeply equal []
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   {[39m
+[31m+     "path": "/cron/review-notices",[39m
+[31m+     "schedule": "0 * * * *",[39m
+[31m+   },[39m
+[31m+   {[39m
+[31m+     "path": "/cron/owner-requests",[39m
+[31m+     "schedule": "15 * * * *",[39m
+[31m+   },[39m
+[31m+   {[39m
+[31m+     "path": "/cron/business-photos",[39m
+[31m+     "schedule": "30 * * * *",[39m
+[31m+   },[39m
+[31m+   {[39m
+[31m+     "path": "/cron/membership-grants",[39m
+[31m+     "schedule": "45 * * * *",[39m
+[31m+   },[39m
+[31m+   {[39m
+[31m+     "path": "/cron/monthly-report",[39m
+[31m+     "schedule": "0 */6 1-6 * *",[39m
+[31m+   },[39m
+[31m+ ][39m
+
+ ❯ test/cron-worker.test.ts:30:32
+     28|   it('vercel.json ya no declara crons, para que no corran dos veces', …
+     29|     const vercel = JSON.parse(readFileSync(join(root, 'vercel.json'), …
+     30|     expect(vercel.crons ?? []).toEqual([]);
+       |                                ^
+     31|   });
+     32| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (5)
+   Start at  20:38:14
+   Duration  214ms (transform 43ms, setup 11ms, collect 34ms, tests 10ms, environment 0ms, prepare 39ms)
+
