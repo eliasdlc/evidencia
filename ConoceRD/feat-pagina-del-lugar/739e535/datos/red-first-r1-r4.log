@@ -1,0 +1,110 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v4.1.10 /home/decruce/dev/wt/web/feat-pagina-del-lugar
+
+ ❯ src/lib/assetlinks-headers.test.ts (1 test | 1 failed) 11ms
+     × is served as application/json 7ms
+ ❯ src/lib/lugar.test.ts (11 tests | 1 failed) 60ms
+     × previews every place, with or without a photo, with its 1200x630 card 17ms
+ ❯ src/app/[lang]/d/[id]/page.test.ts (7 tests | 2 failed) 87ms
+     × carries og:title, og:image and the description of the place 32ms
+     × points a place without a photo at a 1200x630 image too 5ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/assetlinks-headers.test.ts > /.well-known/assetlinks.json headers > is served as application/json
+TypeError: undefined is not iterable (cannot read property Symbol(Symbol.iterator))
+ ❯ src/lib/assetlinks-headers.test.ts:10:28
+      8|     const reglas = (await nextConfig.headers?.()) ?? [];
+      9|     const regla = reglas.find((r) => r.source === "/.well-known/assetl…
+     10|     expect(regla?.headers).toContainEqual({ key: "Content-Type", value…
+       |                            ^
+     11|   });
+     12| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  src/lib/lugar.test.ts > lugarDeCompartir > previews every place, with or without a photo, with its 1200x630 card
+AssertionError: expected 'https://www.conocerd.app/assets/desti…' to match /^https:\/\/.+\/d\/aguilas\/tarjeta$/\
+
+- Expected:
+/^https:\/\/.+\/d\/aguilas\/tarjeta$/
+
++ Received:
+"https://www.conocerd.app/assets/destino-aguilas.webp"
+
+ ❯ src/lib/lugar.test.ts:43:65
+     41|
+     42|   it("previews every place, with or without a photo, with its 1200x630…
+     43|     expect(lugarDeCompartir(RESPALDO, "aguilas", "es")?.imagen).toMatc…
+       |                                                                 ^
+     44|     const sinFoto = RESPALDO.guias.find((g) => !g.image);
+     45|     expect(sinFoto).toBeDefined();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  src/app/[lang]/d/[id]/page.test.ts > /d/<id> metadata > carries og:title, og:image and the description of the place
+AssertionError: expected { type: 'website', …(6) } to match object { …(3) }
+(5 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "description": "Arena blanca, agua baja y ni un hotel en la orilla. Lo más común es llegar en lancha, desde un pueblo de pescadores.",
+    "images": [
+      {
+-       "height": 630,
+-       "url": StringMatching /\/d\/aguilas\/tarjeta$/,
+-       "width": 1200,
++       "url": "https://www.conocerd.app/assets/destino-aguilas.webp",
+      },
+    ],
+    "title": "Bahía de las Águilas, Pedernales",
+  }
+
+ ❯ src/app/[lang]/d/[id]/page.test.ts:20:28
+     18|     expect(meta.title).toBe("Bahía de las Águilas, Pedernales");
+     19|     expect(meta.description).toContain("Arena blanca");
+     20|     expect(meta.openGraph).toMatchObject({
+       |                            ^
+     21|       title: "Bahía de las Águilas, Pedernales",
+     22|       description: meta.description,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  src/app/[lang]/d/[id]/page.test.ts > /d/<id> metadata > points a place without a photo at a 1200x630 image too
+AssertionError: expected { type: 'website', …(6) } to match object { images: [ { …(3) } ] }
+(7 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "images": [
+      {
+-       "height": 630,
+        "url": "https://www.conocerd.app/d/punta-rucia/tarjeta",
+-       "width": 1200,
+      },
+    ],
+  }
+
+ ❯ src/app/[lang]/d/[id]/page.test.ts:30:28
+     28|   it("points a place without a photo at a 1200x630 image too", async (…
+     29|     const meta = await generateMetadata(props("es", "punta-rucia"));
+     30|     expect(meta.openGraph).toMatchObject({
+       |                            ^
+     31|       images: [{ url: expect.stringMatching(/\/d\/punta-rucia\/tarjeta…
+     32|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  3 failed (3)
+      Tests  4 failed | 15 passed (19)
+   Start at  11:18:27
+   Duration  1.83s (transform 1.53s, setup 0ms, import 2.83s, tests 158ms, environment 1ms)
+
