@@ -1,0 +1,201 @@
+# R4 at 7a34e4a, with src/catalogo/repositorio.ts back at 7c017e2
+# $ pnpm exec vitest run src/catalogo/servidor.test.ts src/editorial/publicacion-politica.test.ts
+
+ RUN  v4.1.10 /home/decruce/dev/wt/admin/fix-campos-del-servidor-al-publicar
+
+ ❯ src/catalogo/servidor.test.ts (18 tests | 10 failed) 57ms
+     × un guardado que quita todas las fotos baja hasPhoto aunque el documento viejo dijera true 18ms
+     × un alta con foto sube hasPhoto a true, y un alta sin foto lo deja en false 4ms
+     × un guardado del formulario las arrastra y suelta las de la foto quitada 3ms
+     × un alta por el formulario lo escribe con la hora del servidor 2ms
+     × un guardado posterior conserva la fecha de la primera vez 5ms
+     × un guardado conserva el true que dejó un backfill 3ms
+     × una ficha vieja sin fecha no recibe la de hoy 2ms
+     × un import: la fila nueva lo recibe y la que ya existía lo conserva 3ms
+     × están en la lista de campos del backend 1ms
+     × aunque la entrada los traiga, preparar pone los del servidor 2ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/catalogo/servidor.test.ts > R1: hasPhoto con la regla del API > un guardado que quita todas las fotos baja hasPhoto aunque el documento viejo dijera true
+AssertionError: expected undefined to be false // Object.is equality
+
+- Expected:
+false
+
++ Received:
+undefined
+
+ ❯ src/catalogo/servidor.test.ts:59:28
+     57|     const e = existente();
+     58|     const { datos } = preparar({ ...base, coverImageUrl: undefined, im…
+     59|     expect(datos.hasPhoto).toBe(false);
+       |                            ^
+     60|   });
+     61|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/10]⎯
+
+ FAIL  src/catalogo/servidor.test.ts > R1: hasPhoto con la regla del API > un alta con foto sube hasPhoto a true, y un alta sin foto lo deja en false
+AssertionError: expected undefined to be true // Object.is equality
+
+- Expected:
+true
+
++ Received:
+undefined
+
+ ❯ src/catalogo/servidor.test.ts:63:57
+     61|
+     62|   it('un alta con foto sube hasPhoto a true, y un alta sin foto lo dej…
+     63|     expect(preparar(formulario(), null).datos.hasPhoto).toBe(true);
+       |                                                         ^
+     64|     expect(preparar(destinoEditable.parse(base), null).datos.hasPhoto)…
+     65|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/10]⎯
+
+ FAIL  src/catalogo/servidor.test.ts > R2: photoMeta conserva variantes y blurhash de las fotos que siguen > un guardado del formulario las arrastra y suelta las de la foto quitada
+AssertionError: Target cannot be null or undefined.
+ ❯ src/catalogo/servidor.test.ts:72:18
+     70|     const { datos } = preparar(formulario({ coverImageUrl: A, imageUrl…
+     71|     const meta = datos.photoMeta as Record<string, unknown>[];
+     72|     expect(meta).toHaveLength(1);
+       |                  ^
+     73|     expect(meta[0]).toMatchObject({ url: A, author: 'Ana', ...variante…
+     74|     expect(JSON.stringify(meta)).not.toContain(B);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/10]⎯
+
+ FAIL  src/catalogo/servidor.test.ts > R3: publishedAt se estampa una vez > un alta por el formulario lo escribe con la hora del servidor
+AssertionError: expected undefined to be true // Object.is equality
+
+- Expected:
+true
+
++ Received:
+undefined
+
+ ❯ src/catalogo/servidor.test.ts:102:41
+    100|     expect(escritos[0]!.datos.publishedAt).toEqual(FieldValue.serverTi…
+    101|     expect(escritos[0]!.datos.publishedAtEstimated).toBe(false);
+    102|     expect(escritos[0]!.datos.hasPhoto).toBe(true);
+       |                                         ^
+    103|   });
+    104|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/10]⎯
+
+ FAIL  src/catalogo/servidor.test.ts > R3: publishedAt se estampa una vez > un guardado posterior conserva la fecha de la primera vez
+AssertionError: expected ServerTimestampTransform{} to be 2026-01-01T00:00:00.000Z // Object.is equality
+
+- Expected:
+2026-01-01T00:00:00.000Z
+
++ Received:
+ServerTimestampTransform {}
+
+ ❯ src/catalogo/servidor.test.ts:108:44
+    106|     docs.set('destinations/playa-fixture', existente());
+    107|     await guardar('playa-fixture', preparar(formulario(), existente())…
+    108|     expect(escritos[0]!.datos.publishedAt).toBe(ANTES);
+       |                                            ^
+    109|     expect(escritos[0]!.datos.publishedAtEstimated).toBe(false);
+    110|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/10]⎯
+
+ FAIL  src/catalogo/servidor.test.ts > R3: publishedAt se estampa una vez > un guardado conserva el true que dejó un backfill
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/catalogo/servidor.test.ts:116:53
+    114|     docs.set('destinations/playa-fixture', estimada);
+    115|     await guardar('playa-fixture', preparar(formulario(), estimada));
+    116|     expect(escritos[0]!.datos.publishedAtEstimated).toBe(true);
+       |                                                     ^
+    117|   });
+    118|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/10]⎯
+
+ FAIL  src/catalogo/servidor.test.ts > R3: publishedAt se estampa una vez > una ficha vieja sin fecha no recibe la de hoy
+AssertionError: expected { Object (name, province, ...) } to not have property "publishedAt"
+
+- Expected:
+undefined
+
++ Received:
+ServerTimestampTransform {}
+
+ ❯ src/catalogo/servidor.test.ts:125:36
+    123|     docs.set('destinations/playa-fixture', vieja);
+    124|     await guardar('playa-fixture', preparar(formulario(), vieja));
+    125|     expect(escritos[0]!.datos).not.toHaveProperty('publishedAt');
+       |                                    ^
+    126|     expect(escritos[0]!.datos).not.toHaveProperty('publishedAtEstimate…
+    127|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/10]⎯
+
+ FAIL  src/catalogo/servidor.test.ts > R3: publishedAt se estampa una vez > un import: la fila nueva lo recibe y la que ya existía lo conserva
+AssertionError: expected undefined to be 2026-01-01T00:00:00.000Z // Object.is equality
+
+- Expected:
+2026-01-01T00:00:00.000Z
+
++ Received:
+undefined
+
+ ❯ src/catalogo/servidor.test.ts:138:64
+    136|     expect(porRuta.get('destinations/nueva')!.publishedAt).toEqual(Fie…
+    137|     expect(porRuta.get('destinations/nueva')!.publishedAtEstimated).to…
+    138|     expect(porRuta.get('destinations/ya-estaba')!.publishedAt).toBe(AN…
+       |                                                                ^
+    139|     expect(porRuta.get('destinations/ya-estaba')!.publishedAtEstimated…
+    140|     expect(porRuta.get('destinations/ya-estaba')!.photoMeta).toHaveLen…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/10]⎯
+
+ FAIL  src/catalogo/servidor.test.ts > R4: el panel no puede escribir estos campos > están en la lista de campos del backend
+AssertionError: expected [ 'countryCode', 'tier', …(18) ] to include 'hasPhoto'
+ ❯ src/catalogo/servidor.test.ts:146:61
+    144| describe('R4: el panel no puede escribir estos campos', () => {
+    145|   it('están en la lista de campos del backend', () => {
+    146|     for (const campo of CAMPOS_DEL_SERVIDOR) expect(AJENOS).toContain(…
+       |                                                             ^
+    147|   });
+    148|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/10]⎯
+
+ FAIL  src/catalogo/servidor.test.ts > R4: el panel no puede escribir estos campos > aunque la entrada los traiga, preparar pone los del servidor
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/catalogo/servidor.test.ts:159:28
+    157|       existente(),
+    158|     );
+    159|     expect(datos.hasPhoto).toBe(true);
+       |                            ^
+    160|     expect(datos.publishedAt).toBe(ANTES);
+    161|     expect(datos.publishedAtEstimated).toBe(false);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/10]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  10 failed | 43 passed (53)
+   Start at  15:02:01
+   Duration  871ms (transform 482ms, setup 0ms, import 1.08s, tests 250ms, environment 0ms)
+
