@@ -1,0 +1,71 @@
+# R4 at 9f50b44, with R4.patch applied
+# $ pnpm exec vitest run src/lib/photo-backfill.test.ts
+
+ RUN  v3.2.7 /home/decruce/dev/wt/api/feat-imagenes-livianas
+
+ ❯ src/lib/photo-backfill.test.ts (6 tests | 2 failed) 74ms
+   × planBackfill > lista las fotos sin variantes y salta las que ya las tienen y las ajenas al Storage 58ms
+     → expected [ …(2) ] to deeply equal [ Array(1) ]
+   × planBackfill > una ficha ya rellenada no tiene nada pendiente: repetir no escribe 6ms
+     → expected { …(4) } to deeply equal { pending: [], done: 1, …(2) }
+   ✓ planBackfill > hasPhoto falta o está mal: dice el valor correcto 1ms
+   ✓ planBackfill > una entrada con variantes a medias no cuenta como hecha 0ms
+   ✓ withMedia > conserva el crédito de la entrada y le suma las variantes; añade la que no tenía 3ms
+   ✓ photoUrlsOf y catalogKeyOf > une portada y galería sin repetir, y la carpeta de una URL es estable 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/photo-backfill.test.ts > planBackfill > lista las fotos sin variantes y salta las que ya las tienen y las ajenas al Storage
+AssertionError: expected [ …(2) ] to deeply equal [ Array(1) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[31m+   "https://firebasestorage.googleapis.com/v0/b/b/o/hecha.jpg?alt=media&token=t",[39m
+[2m    "https://firebasestorage.googleapis.com/v0/b/b/o/nueva.jpg?alt=media&token=t",[22m
+[2m  ][22m
+
+ ❯ src/lib/photo-backfill.test.ts:28:26
+     26|     );
+     27| 
+     28|     expect(plan.pending).toEqual([mine('nueva.jpg')]);
+       |                          ^
+     29|     expect(plan.done).toBe(1);
+     30|     expect(plan.skipped).toEqual([{ url: 'https://upload.wikimedia.org…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/lib/photo-backfill.test.ts > planBackfill > una ficha ya rellenada no tiene nada pendiente: repetir no escribe
+AssertionError: expected { …(4) } to deeply equal { pending: [], done: 1, …(2) }
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "done": 1,[39m
+[31m+   "done": 0,[39m
+[2m    "hasPhoto": null,[22m
+[32m-   "pending": [],[39m
+[31m+   "pending": [[39m
+[31m+     "https://firebasestorage.googleapis.com/v0/b/b/o/a.jpg?alt=media&token=t",[39m
+[31m+   ],[39m
+[2m    "skipped": [],[22m
+[2m  }[22m
+
+ ❯ src/lib/photo-backfill.test.ts:38:18
+     36|     const plan = planBackfill({ imageUrls: [url], photoMeta: [{ url, .…
+     37| 
+     38|     expect(plan).toEqual({ pending: [], done: 1, skipped: [], hasPhoto…
+       |                  ^
+     39|   });
+     40| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 4 passed (6)
+   Start at  10:22:24
+   Duration  414ms (transform 78ms, setup 12ms, collect 79ms, tests 74ms, environment 0ms, prepare 48ms)
+
