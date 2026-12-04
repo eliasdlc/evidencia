@@ -1,0 +1,43 @@
+# R1 at 1d4eebf, with dash-mutate-r1.patch applied
+# $ pnpm exec vitest run src/hosting-headers.test.ts
+
+ RUN  v5.0.5 /home/decruce/.t3/worktrees/ConoceRD/t3-732622af-a58435d555ef67c0/dashboard
+
+ ❯ src/hosting-headers.test.ts (2 tests | 1 failed) 7ms
+   ❯ hosting config (2)
+     × sends the same security headers on Cloudflare as on Vercel 6ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/hosting-headers.test.ts > hosting config > sends the same security headers on Cloudflare as on Vercel
+AssertionError: expected { …(7) } to deeply equal { …(7) }
+
+- Expected
++ Received
+
+@@ -3,7 +3,7 @@
+    "Cross-Origin-Opener-Policy": "same-origin-allow-popups",
+    "Permissions-Policy": "camera=(self), microphone=(), geolocation=(), payment=(), usb=()",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+    "Strict-Transport-Security": "max-age=63072000; includeSubDomains",
+    "X-Content-Type-Options": "nosniff",
+-   "X-Frame-Options": "DENY",
++   "X-Frame-Options": "SAMEORIGIN",
+  }
+
+ ❯ src/hosting-headers.test.ts:33:33
+     31| describe('hosting config', () => {
+     32|   it('sends the same security headers on Cloudflare as on Vercel', () …
+     33|     expect(cloudflareHeaders()).toEqual(vercelHeaders())
+       |                                 ^
+     34|   })
+     35|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+   Start at  20:39:23
+   Duration  97ms (tests 37%, import 34%, transform 14%, worker 14%, environment 1%)
+
