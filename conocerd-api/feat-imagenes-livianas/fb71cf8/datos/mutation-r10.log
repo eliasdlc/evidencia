@@ -1,0 +1,80 @@
+# R10 at fb71cf8, with R10.patch applied
+# $ firebase emulators:exec --only auth,firestore,storage --project demo-conocerd "pnpm exec vitest run test/business-photos-sweep.test.ts -t 'variantes huérfanas'"
+i  emulators: Starting emulators: auth, firestore, storage
+i  emulators: Detected demo project ID "demo-conocerd", emulated services will use a demo configuration and attempts to access non-emulated services for this project will fail.
+⚠  firestore: Cloud Firestore Emulator does not support multiple databases yet.
+⚠  firestore: Did not find a Cloud Firestore rules file specified in a firebase.json config file.
+⚠  firestore: The emulator will default to allowing all reads and writes. Learn more about this option: https://firebase.google.com/docs/emulator-suite/install_and_configure#security_rules_configuration.
+i  firestore: Firestore Emulator logging to firestore-debug.log
+✔  firestore: Firestore Emulator was started in standard edition.
+✔  firestore: Firestore Emulator UI websocket is running on 9150.
+⚠  Unexpected rules runtime error: WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::arrayBaseOffset has been called by com.google.protobuf.UnsafeUtil$MemoryAccessor (file:/home/decruce/.cache/firebase/emulators/cloud-storage-rules-runtime-v1.1.3.jar)
+WARNING: Please consider reporting this to the maintainers of class com.google.protobuf.UnsafeUtil$MemoryAccessor
+WARNING: sun.misc.Unsafe::arrayBaseOffset will be removed in a future release
+
+i  Running script: pnpm exec vitest run test/business-photos-sweep.test.ts -t 'variantes huérfanas'
+
+ RUN  v3.2.7 /home/decruce/dev/wt/api/feat-imagenes-livianas
+
+ ❯ test/business-photos-sweep.test.ts (22 tests | 1 failed | 21 skipped) 3193ms
+   ↓ planificadores del barrido, puros > dueFilesOf: una publicada solo pierde su staging, nunca la copia pública
+   ↓ planificadores del barrido, puros > dueFilesOf: rechazadas y quitadas pierden staging y copia; en revisión nunca; nada antes del plazo
+   ↓ planificadores del barrido, puros > stagingNeeded, publishedKept y graceOver
+   ↓ planificadores del barrido, puros > variantKept: la nombra el media de la foto de dueño o el photoMeta de la ficha, y nada más
+   ↓ planificadores del barrido, puros > planHeal: vuelve la publicada que faltaba, se va la que no lo está, el equipo en su orden, y nada si ya cuadra
+   ↓ planificadores del barrido, puros > planHeal: una excursión que ya no está pierde su clave y su foto sigue en imageUrls
+   ↓ barrido de fotos del dueño, contra el emulador de Firestore > T1: una rechazada de hace 6 días conserva su archivo; la de hace 8 lo pierde y anota fileDeletedAt
+   ↓ barrido de fotos del dueño, contra el emulador de Firestore > riesgo de #68: en una publicada vencida se borra el staging y nunca la copia pública ni su URL
+   ↓ barrido de fotos del dueño, contra el emulador de Firestore > una quitada o una sacada de la app pierden staging y copia; una en revisión de 30 h se queda y se cuenta (T5)
+   ↓ barrido de fotos del dueño, contra el emulador de Firestore > T2 y T3: los huérfanos de más de 24 h se van, los de 2 h se quedan, y lo que una foto necesita no se toca
+   × barrido de fotos del dueño, contra el emulador de Firestore > las variantes huérfanas de más de 24 h se van; las que nombra un media o un photoMeta, y las de 2 h, se quedan 3068ms
+     → expected +0 to be 1 // Object.is equality
+   ↓ barrido de fotos del dueño, contra el emulador de Firestore > T4: la galería vuelve a lo que dicen las fotos, con una línea de bitácora por URL y el equipo en su orden
+   ↓ barrido de fotos del dueño, contra el emulador de Firestore > T6: una excursión borrada pierde su clave en tourImageUrls y su foto sigue en la galería
+   ↓ barrido de fotos del dueño, contra el emulador de Firestore > T8: el segundo barrido no escribe nada ni borra nada
+   ↓ barrido de fotos del dueño, contra el emulador de Firestore > T7: la ruta cron sin CRON_SECRET es 503, con una cabecera mala 401, y en ninguno de los dos toca nada
+   ↓ barrido de fotos del dueño, contra el emulador de Firestore > un fallo de Storage en una foto no frena a las demás, y la corrida siguiente lo termina
+   ↓ reenvío de un lote de fotos revisadas, contra los emuladores > la ruta exige admin: el dueño recibe 403
+   ↓ reenvío de un lote de fotos revisadas, contra los emuladores > T9: reenvía a cada persona con la misma clave del original, con solo sus fotos, y no escribe nada
+   ↓ reenvío de un lote de fotos revisadas, contra los emuladores > un lote que no existe es 404 y no sale nada
+   ↓ reenvío de un lote de fotos revisadas, contra los emuladores > I8: el estado al llamar al correo es el de después de responder y 300 ms más tarde > reenvío con el proveedor accepted
+   ↓ reenvío de un lote de fotos revisadas, contra los emuladores > I8: el estado al llamar al correo es el de después de responder y 300 ms más tarde > reenvío con el proveedor rejected
+   ↓ reenvío de un lote de fotos revisadas, contra los emuladores > I8: el estado al llamar al correo es el de después de responder y 300 ms más tarde > reenvío con el proveedor throws
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/business-photos-sweep.test.ts > barrido de fotos del dueño, contra el emulador de Firestore > las variantes huérfanas de más de 24 h se van; las que nombra un media o un photoMeta, y las de 2 h, se quedan
+AssertionError: expected +0 to be 1 // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 1[39m
+[31m+ 0[39m
+
+ ❯ test/business-photos-sweep.test.ts:344:35
+    342|     const result = await sweep.sweepBusinessPhotos(deps(db, store));
+    343| 
+    344|     expect(result.orphansDeleted).toBe(1);
+       |                                   ^
+    345|     expect(store.has(lost)).toBe(false);
+    346|     for (const path of [variant(owner.id), variant(catalog), fresh]) e…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 21 skipped (22)
+   Start at  13:53:20
+   Duration  5.07s (transform 396ms, setup 41ms, collect 1.29s, tests 3.19s, environment 1ms, prepare 205ms)
+
+⚠  Script exited unsuccessfully (code 1)
+i  emulators: Shutting down emulators.
+i  firestore: Stopping Firestore Emulator
+i  auth: Stopping Authentication Emulator
+i  storage: Stopping Storage Emulator
+i  hub: Stopping emulator hub
+i  logging: Stopping Logging Emulator
+
+Error: Script "pnpm exec vitest run test/business-photos-sweep.test.ts -t 'variantes huérfanas'" exited with code 1
