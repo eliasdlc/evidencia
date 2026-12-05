@@ -1,0 +1,51 @@
+# R1 at 3226695, with api-hidden.patch applied
+# $ pnpm exec vitest run src/lib/photo-backfill.test.ts
+
+ RUN  v3.2.7 /home/decruce/dev/wt/api/fix-variantes-de-ocultos
+
+ ❯ src/lib/photo-backfill.test.ts (14 tests | 1 failed) 20ms
+   ✓ planBackfill > lista las fotos sin variantes y salta las que ya las tienen y las ajenas al Storage 1ms
+   ✓ planBackfill > una ficha ya rellenada no tiene nada pendiente: repetir no escribe 0ms
+   ✓ planBackfill > hasPhoto falta o está mal: dice el valor correcto 0ms
+   ✓ planBackfill > una entrada con variantes a medias no cuenta como hecha 0ms
+   ✓ withMedia > conserva el crédito de la entrada y le suma las variantes; añade la que no tenía 1ms
+   ✓ photoUrlsOf y catalogKeyOf > une portada y galería sin repetir, y la carpeta de una URL es estable 1ms
+   ✓ el relleno y el barrido no se deshacen (fotos de dueño aprobadas antes de las variantes) > relleno, barrido y relleno: la segunda vez no escribe nada y la foto conserva sus variantes 2ms
+   ✓ el relleno y el barrido no se deshacen (fotos de dueño aprobadas antes de las variantes) > una foto de dueño sin publicar en su documento no se anota: el barrido la quitaría 0ms
+   ✓ el relleno y el barrido no se deshacen (fotos de dueño aprobadas antes de las variantes) > una foto de dueño cuyo documento ya tiene media no la vuelve a escribir 0ms
+   ✓ el relleno y el barrido no se deshacen (fotos de dueño aprobadas antes de las variantes) > el barrido compara photoMeta sin mirar el orden de las claves: Firestore las devuelve ordenadas 0ms
+   ✓ applyProjectError > --apply pide --project con el mismo id que FIREBASE_PROJECT_ID 0ms
+   × las fichas ocultas (hiddenDestinations) entran al relleno > sin opción recorre las dos colecciones; con una, solo esa; otra cosa se rechaza 6ms
+     → expected [ 'destinations' ] to deeply equal [ Array(2) ]
+   ✓ las fichas ocultas (hiddenDestinations) entran al relleno > el plan incluye la ficha oculta con sus fotos por procesar y su hasPhoto, en su colección 7ms
+   ✓ las fichas ocultas (hiddenDestinations) entran al relleno > aplicado el relleno, la ficha oculta queda con hasPhoto y variantes, y repetirlo no escribe nada 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/photo-backfill.test.ts > las fichas ocultas (hiddenDestinations) entran al relleno > sin opción recorre las dos colecciones; con una, solo esa; otra cosa se rechaza
+AssertionError: expected [ 'destinations' ] to deeply equal [ Array(2) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[2m    "destinations",[22m
+[32m-   "hiddenDestinations",[39m
+[2m  ][22m
+
+ ❯ src/lib/photo-backfill.test.ts:192:33
+    190| 
+    191|   it('sin opción recorre las dos colecciones; con una, solo esa; otra …
+    192|     expect(collectionsOf(null)).toEqual(['destinations', 'hiddenDestin…
+       |                                 ^
+    193|     expect(collectionsOf('all')).toEqual(['destinations', 'hiddenDesti…
+    194|     expect(collectionsOf('hiddenDestinations')).toEqual(['hiddenDestin…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 13 passed (14)
+   Start at  22:55:34
+   Duration  533ms (transform 123ms, setup 11ms, collect 351ms, tests 20ms, environment 0ms, prepare 44ms)
+
