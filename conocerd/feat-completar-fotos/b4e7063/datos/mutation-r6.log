@@ -1,0 +1,30 @@
+# R6 at b4e7063, with r6.patch applied
+# $ pnpm exec vitest run src/editorial/completar-fotos-escritura.test.ts
+
+ RUN  v4.1.10 /home/decruce/dev/wt/admin/feat-completar-fotos
+
+ ❯ src/editorial/completar-fotos-escritura.test.ts (17 tests | 1 failed) 18ms
+     × si la auditoría falla después de guardar, no borra el archivo que el lugar ya usa y lo reporta como guardada sin auditar 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/editorial/completar-fotos-escritura.test.ts > publicado: qué se deshace > si la auditoría falla después de guardar, no borra el archivo que el lugar ya usa y lo reporta como guardada sin auditar
+Error: bitácora caída
+ ❯ Object.auditar src/editorial/completar-fotos-escritura.test.ts:35:65
+     33|
+     34|   it('si la auditoría falla después de guardar, no borra el archivo qu…
+     35|     const { p, orden } = puertos({ auditar: async () => { throw new Er…
+       |                                                                 ^
+     36|     const r = await agregarAPublicado(p, ficha('publicado'), foto, ent…
+     37|     expect(orden).not.toContain('deshacer');
+ ❯ Module.agregarAPublicado src/editorial/completar-fotos-escritura.ts:69:17
+ ❯ src/editorial/completar-fotos-escritura.test.ts:36:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 16 passed (17)
+   Start at  23:05:37
+   Duration  466ms (transform 232ms, setup 0ms, import 352ms, tests 18ms, environment 0ms)
+
