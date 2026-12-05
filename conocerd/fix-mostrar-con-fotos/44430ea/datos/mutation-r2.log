@@ -1,0 +1,122 @@
+# R2 at 44430ea, with admin-mostrar.patch applied
+# $ pnpm exec vitest run src/catalogo/mostrar.test.ts
+
+ RUN  v4.1.10 /home/decruce/dev/wt/admin/fix-mostrar-con-fotos
+
+ ❯ src/catalogo/mostrar.test.ts (6 tests | 5 failed) 12ms
+     × un destino oculto con fotos y sin hasPhoto vuelve con hasPhoto true y sus variantes intactas 5ms
+     × un hasPhoto false guardado con fotos se corrige a true 1ms
+     × sin fotos pone hasPhoto false, aunque el documento dijera true 0ms
+     × una foto solo en la portada cuenta 0ms
+     × no cambia nada más: el resto vuelve exactamente como se guardó, menos el rastro de oculto 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/catalogo/mostrar.test.ts > mostrar recalcula hasPhoto y nada más (CO1-T1045) > un destino oculto con fotos y sin hasPhoto vuelve con hasPhoto true y sus variantes intactas
+AssertionError: expected undefined to be true // Object.is equality
+
+- Expected:
+true
+
++ Received:
+undefined
+
+ ❯ src/catalogo/mostrar.test.ts:49:30
+     47|
+     48|     const visible = docs.get(VISIBLE)!;
+     49|     expect(visible.hasPhoto).toBe(true);
+       |                              ^
+     50|     const meta = visible.photoMeta as { variants: { width: number }[] …
+     51|     expect(meta.map((entrada) => entrada.variants.map((v) => v.width))…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  src/catalogo/mostrar.test.ts > mostrar recalcula hasPhoto y nada más (CO1-T1045) > un hasPhoto false guardado con fotos se corrige a true
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/catalogo/mostrar.test.ts:60:41
+     58|     await mostrar('playa');
+     59|
+     60|     expect(docs.get(VISIBLE)!.hasPhoto).toBe(true);
+       |                                         ^
+     61|   });
+     62|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  src/catalogo/mostrar.test.ts > mostrar recalcula hasPhoto y nada más (CO1-T1045) > sin fotos pone hasPhoto false, aunque el documento dijera true
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ src/catalogo/mostrar.test.ts:68:41
+     66|     await mostrar('playa');
+     67|
+     68|     expect(docs.get(VISIBLE)!.hasPhoto).toBe(false);
+       |                                         ^
+     69|   });
+     70|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  src/catalogo/mostrar.test.ts > mostrar recalcula hasPhoto y nada más (CO1-T1045) > una foto solo en la portada cuenta
+AssertionError: expected undefined to be true // Object.is equality
+
+- Expected:
+true
+
++ Received:
+undefined
+
+ ❯ src/catalogo/mostrar.test.ts:76:41
+     74|     await mostrar('playa');
+     75|
+     76|     expect(docs.get(VISIBLE)!.hasPhoto).toBe(true);
+       |                                         ^
+     77|   });
+     78|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  src/catalogo/mostrar.test.ts > mostrar recalcula hasPhoto y nada más (CO1-T1045) > no cambia nada más: el resto vuelve exactamente como se guardó, menos el rastro de oculto
+AssertionError: expected { name: { es: 'Playa' }, …(7) } to deeply equal { name: { es: 'Playa' }, …(8) }
+
+- Expected
++ Received
+
+@@ -1,8 +1,7 @@
+  {
+    "coverImageUrl": "https://cdn.test/a.jpg",
+-   "hasPhoto": true,
+    "imageUrls": [
+      "https://cdn.test/a.jpg",
+      "https://cdn.test/b.jpg",
+    ],
+    "name": {
+
+ ❯ src/catalogo/mostrar.test.ts:88:31
+     86|     delete esperado.hiddenAt;
+     87|     delete esperado.hiddenBy;
+     88|     expect(docs.get(VISIBLE)).toEqual(esperado);
+       |                               ^
+     89|   });
+     90|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 1 passed (6)
+   Start at  22:43:54
+   Duration  417ms (transform 78ms, setup 0ms, import 265ms, tests 12ms, environment 0ms)
+
