@@ -1,0 +1,70 @@
+# R1 at 8177400, with r1.patch applied
+# $ flutter test test/features/auth/legal_consent_live_withdrawal_test.dart
+00:00 +0: loading /home/decruce/dev/wt/app/feat-retiro-en-vivo/test/features/auth/legal_consent_live_withdrawal_test.dart
+00:00 +0: a withdrawal written from another session while the app is open reaches the gate as `revoked` and turns Crashlytics off, with no restart and no action
+00:00 +0 -1: a withdrawal written from another session while the app is open reaches the gate as `revoked` and turns Crashlytics off, with no restart and no action [E]
+  Expected: AnalyticsChoice:<AnalyticsChoice.revoked>
+    Actual: AnalyticsChoice:<AnalyticsChoice.accepted>
+  
+  package:matcher                                                   expect
+  package:flutter_test/src/widget_tester.dart 473:18                expect
+  test/features/auth/legal_consent_live_withdrawal_test.dart 204:5  main.<fn>
+  
+00:00 +0 -1: a refusal written from another session takes consent away too, and the receipt refreshes once with no read of its own
+00:00 +0 -2: a refusal written from another session takes consent away too, and the receipt refreshes once with no read of its own [E]
+  Expected: 'refused'
+    Actual: 'accepted'
+     Which: is different.
+            Expected: refused
+              Actual: accepted
+                      ^
+             Differ at offset 0
+  
+  package:matcher                                                   expect
+  package:flutter_test/src/widget_tester.dart 473:18                expect
+  test/features/auth/legal_consent_live_withdrawal_test.dart 221:5  main.<fn>
+  
+00:00 +0 -2: a copy from the cache or with a write pending, whose choice differs, changes nothing
+00:00 +1 -2: an accept from another session is not applied live: only taking consent away is
+00:00 +1 -3: an accept from another session is not applied live: only taking consent away is [E]
+  Expected: AnalyticsChoice:<AnalyticsChoice.revoked>
+    Actual: AnalyticsChoice:<AnalyticsChoice.accepted>
+  
+  package:matcher                                                   expect
+  package:flutter_test/src/widget_tester.dart 473:18                expect
+  test/features/auth/legal_consent_live_withdrawal_test.dart 259:5  main.<fn>
+  
+00:00 +1 -3: a copy that lags behind an accept made here cannot take it back
+00:00 +2 -3: the same withdrawal repeated, and metadata-only repeats of it, refresh once: no loop
+00:00 +2 -4: the same withdrawal repeated, and metadata-only repeats of it, refresh once: no loop [E]
+  Expected: an object with length of <1>
+    Actual: WhereIterable<AsyncValue<LegalConsentReceipt?>>:[]
+     Which: has length of <0>
+  
+  package:matcher                                                   expect
+  package:flutter_test/src/widget_tester.dart 473:18                expect
+  test/features/auth/legal_consent_live_withdrawal_test.dart 305:5  main.<fn>
+  
+00:00 +2 -4: a local withdrawal is not undone by a copy that still says accepted
+00:00 +3 -4: a withdrawal that arrives while the build still waits on the withdrawal store is not lost
+00:00 +3 -5: a withdrawal that arrives while the build still waits on the withdrawal store is not lost [E]
+  Expected: 'revoked'
+    Actual: 'accepted'
+     Which: is different.
+            Expected: revoked
+              Actual: accepted
+                      ^
+             Differ at offset 0
+  
+  package:matcher                                                   expect
+  package:flutter_test/src/widget_tester.dart 473:18                expect
+  test/features/auth/legal_consent_live_withdrawal_test.dart 352:5  main.<fn>
+  
+00:00 +3 -5: Some tests failed.
+
+Failing tests:
+  /home/decruce/dev/wt/app/feat-retiro-en-vivo/test/features/auth/legal_consent_live_withdrawal_test.dart: a refusal written from another session takes consent away too, and the receipt refreshes once with no read of its own
+  /home/decruce/dev/wt/app/feat-retiro-en-vivo/test/features/auth/legal_consent_live_withdrawal_test.dart: a withdrawal that arrives while the build still waits on the withdrawal store is not lost
+  /home/decruce/dev/wt/app/feat-retiro-en-vivo/test/features/auth/legal_consent_live_withdrawal_test.dart: a withdrawal written from another session while the app is open reaches the gate as `revoked` and turns Crashlytics off, with no restart and no action
+  /home/decruce/dev/wt/app/feat-retiro-en-vivo/test/features/auth/legal_consent_live_withdrawal_test.dart: an accept from another session is not applied live: only taking consent away is
+  /home/decruce/dev/wt/app/feat-retiro-en-vivo/test/features/auth/legal_consent_live_withdrawal_test.dart: the same withdrawal repeated, and metadata-only repeats of it, refresh once: no loop
