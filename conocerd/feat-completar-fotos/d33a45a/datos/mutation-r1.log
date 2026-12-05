@@ -1,0 +1,198 @@
+# R1 at d33a45a, with r1.patch applied
+# $ pnpm exec vitest run src/editorial/completar-fotos.test.ts
+
+ RUN  v4.1.10 /home/decruce/dev/wt/admin/feat-completar-fotos
+
+ ❯ src/editorial/completar-fotos.test.ts (17 tests | 7 failed) 31ms
+     × lista exactamente los lugares con menos de dos fotos, publicados y borradores 13ms
+     × agrupa por provincia con 0 y 1 foto, publicados y borradores aparte 2ms
+     × la tabla en Markdown lleva id, nombre, provincia, cantidad y tipo 3ms
+     × el ensayo por defecto no llama a ninguna escritura 1ms
+     × un lugar completado por el archivo sale de pendientes y uno que no, se queda 2ms
+     × no pasa de la meta: la tercera foto de un lugar con una se rechaza como ya completo 1ms
+     × rechaza un id desconocido, uno que ya tiene dos fotos, un duplicado dentro del archivo y una foto pequeña 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/editorial/completar-fotos.test.ts > lista de pendientes > lista exactamente los lugares con menos de dos fotos, publicados y borradores
+AssertionError: expected [ 'a', 'e' ] to deeply equal [ 'a', 'b', 'e', 'f' ]
+
+- Expected
++ Received
+
+  [
+    "a",
+-   "b",
+    "e",
+-   "f",
+  ]
+
+ ❯ src/editorial/completar-fotos.test.ts:21:53
+     19|   it('lista exactamente los lugares con menos de dos fotos, publicados…
+     20|     const todas = [ficha('a', 0), ficha('b', 1), ficha('c', 2), ficha(…
+     21|     expect(pendientes(todas).map(f => f.id).sort()).toEqual(['a', 'b',…
+       |                                                     ^
+     22|   });
+     23|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  src/editorial/completar-fotos.test.ts > lista de pendientes > agrupa por provincia con 0 y 1 foto, publicados y borradores aparte
+AssertionError: expected [ { provincia: 'Azua', …(3) }, …(1) ] to deeply equal [ { provincia: 'Azua', …(3) }, …(1) ]
+
+- Expected
++ Received
+
+@@ -12,15 +12,15 @@
+      "total": 1,
+    },
+    {
+      "borradores": {
+        "sinFotos": 0,
+-       "unaFoto": 1,
++       "unaFoto": 0,
+      },
+      "provincia": "Bahoruco",
+      "publicados": {
+        "sinFotos": 1,
+-       "unaFoto": 1,
++       "unaFoto": 0,
+      },
+-     "total": 3,
++     "total": 1,
+    },
+  ]
+
+ ❯ src/editorial/completar-fotos.test.ts:32:21
+     30|   it('agrupa por provincia con 0 y 1 foto, publicados y borradores apa…
+     31|     const resumen = resumenPorProvincia(pendientes([ficha('a', 0), fic…
+     32|     expect(resumen).toEqual([
+       |                     ^
+     33|       { provincia: 'Azua', publicados: { sinFotos: 0, unaFoto: 0 }, bo…
+     34|       { provincia: 'Bahoruco', publicados: { sinFotos: 1, unaFoto: 1 }…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  src/editorial/completar-fotos.test.ts > lista de pendientes > la tabla en Markdown lleva id, nombre, provincia, cantidad y tipo
+AssertionError: expected '# Fotos pendientes (meta: 2 fotos por…' to contain '| a | Lugar a | Bahoruco | 1 | borrad…'
+
+- Expected
++ Received
+
+- | a | Lugar a | Bahoruco | 1 | borrador |
++ # Fotos pendientes (meta: 2 fotos por ficha)
++
++ Lugares con menos de 2 fotos: 0. Publicar sigue pidiendo 1; esto es calidad, no una condición.
++
++ | Provincia | Publicados 0 fotos | Publicados 1 foto | Borradores 0 fotos | Borradores 1 foto | Total |
++ |---|---|---|---|---|---|
++ | Total | 0 | 0 | 0 | 0 | 0 |
++
++ | Id | Nombre | Provincia | Fotos | Tipo |
++ |---|---|---|---|---|
++
+
+ ❯ src/editorial/completar-fotos.test.ts:40:16
+     38|   it('la tabla en Markdown lleva id, nombre, provincia, cantidad y tip…
+     39|     const md = tablaMarkdown(pendientes([ficha('a', 1, 'borrador')]));
+     40|     expect(md).toContain('| a | Lugar a | Bahoruco | 1 | borrador |');
+       |                ^
+     41|     expect(md).toContain('| Total | 0 | 0 | 0 | 1 | 1 |');
+     42|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  src/editorial/completar-fotos.test.ts > --apply > el ensayo por defecto no llama a ninguna escritura
+AssertionError: expected [] to deeply equal [ 'a' ]
+
+- Expected
++ Received
+
+- [
+-   "a",
+- ]
++ []
+
+ ❯ src/editorial/completar-fotos.test.ts:102:47
+    100|     const informe = await ejecutarCompletar({ apply: false }, dep);
+    101|     expect(informe.modo).toBe('ensayo (sin escrituras)');
+    102|     expect(informe.pendientes.map(f => f.id)).toEqual(['a']);
+       |                                               ^
+    103|     expect(llamadas.agregar).toBe(0);
+    104|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  src/editorial/completar-fotos.test.ts > --apply > un lugar completado por el archivo sale de pendientes y uno que no, se queda
+AssertionError: expected [ 'b:https://fotos.test/b-1.jpg' ] to deeply equal [ Array(2) ]
+
+- Expected
++ Received
+
+  [
+-   "a:https://fotos.test/a-1.jpg",
+    "b:https://fotos.test/b-1.jpg",
+  ]
+
+ ❯ src/editorial/completar-fotos.test.ts:109:22
+    107|     const { dep, escritas } = mundo([ficha('a', 1), ficha('b', 0), fic…
+    108|     const informe = await ejecutarCompletar({ apply: true, project: 'c…
+    109|     expect(escritas).toEqual(['a:https://fotos.test/a-1.jpg', 'b:https…
+       |                      ^
+    110|     expect(informe.pendientesDespues.map(f => [f.id, f.fotos])).toEqua…
+    111|     expect(informe.rechazadas).toEqual([expect.objectContaining({ id: …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+ FAIL  src/editorial/completar-fotos.test.ts > --apply > no pasa de la meta: la tercera foto de un lugar con una se rechaza como ya completo
+AssertionError: expected [] to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ src/editorial/completar-fotos.test.ts:117:22
+    115|     const { dep, escritas } = mundo([ficha('a', 1)]);
+    116|     const informe = await ejecutarCompletar({ apply: true, project: 'c…
+    117|     expect(escritas).toHaveLength(1);
+       |                      ^
+    118|     expect(informe.rechazadas).toEqual([expect.objectContaining({ moti…
+    119|     expect(informe.pendientesDespues).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+
+ FAIL  src/editorial/completar-fotos.test.ts > --apply > rechaza un id desconocido, uno que ya tiene dos fotos, un duplicado dentro del archivo y una foto pequeña
+AssertionError: expected [ Array(4) ] to deeply equal [ Array(4) ]
+
+- Expected
++ Received
+
+@@ -11,8 +11,8 @@
+      "a",
+      "duplicada",
+    ],
+    [
+      "p",
+-     "muy-pequena",
++     "ya-completo",
+    ],
+  ]
+
+ ❯ src/editorial/completar-fotos.test.ts:128:59
+    126|     ] }, dep);
+    127|     expect(escritas).toEqual(['a:https://fotos.test/a-1.jpg']);
+    128|     expect(informe.rechazadas.map(r => [r.id, r.motivo])).toEqual([['z…
+       |                                                           ^
+    129|   });
+    130|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  7 failed | 10 passed (17)
+   Start at  22:42:16
+   Duration  545ms (transform 262ms, setup 0ms, import 403ms, tests 31ms, environment 0ms)
+
