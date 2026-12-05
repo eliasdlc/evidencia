@@ -1,0 +1,47 @@
+# R10 at b4e7063, with r10.patch applied
+# $ pnpm exec vitest run src/editorial/completar-fotos-escritura.test.ts
+
+ RUN  v4.1.10 /home/decruce/dev/wt/admin/feat-completar-fotos
+
+ ❯ src/editorial/completar-fotos-escritura.test.ts (17 tests | 2 failed) 51ms
+     × si guardar se confirmó pero devolvió error, no borra la foto que el destino ya usa y lo reporta 3ms
+     × si después del error no se puede releer el destino, no borra nada y falla diciendo que la copia quedó 5ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/editorial/completar-fotos-escritura.test.ts > publicado: qué se deshace > si guardar se confirmó pero devolvió error, no borra la foto que el destino ya usa y lo reporta
+Error: DEADLINE_EXCEEDED
+ ❯ Object.guardar src/editorial/completar-fotos-escritura.test.ts:52:134
+     50|     const { p, orden } = puertos({
+     51|       leer: async () => guardado,
+     52|       guardar: async () => { orden.push('guardar'); guardado = { ...gu…
+       |                                                                                                                                      ^
+     53|     });
+     54|     const r = await agregarAPublicado(p, ficha('publicado'), foto, ent…
+ ❯ Module.agregarAPublicado src/editorial/completar-fotos-escritura.ts:55:17
+ ❯ src/editorial/completar-fotos-escritura.test.ts:54:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/editorial/completar-fotos-escritura.test.ts > publicado: qué se deshace > si después del error no se puede releer el destino, no borra nada y falla diciendo que la copia quedó
+AssertionError: expected [Function] to throw error including 'la copia queda en el bucket' but got 'UNAVAILABLE'
+
+Expected: "la copia queda en el bucket"
+Received: "UNAVAILABLE"
+
+ ❯ src/editorial/completar-fotos-escritura.test.ts:65:76
+     63|       guardar: async () => { throw new Error('UNAVAILABLE'); },
+     64|     });
+     65|     await expect(agregarAPublicado(p, ficha('publicado'), foto, entrad…
+       |                                                                            ^
+     66|     expect(orden).not.toContain('deshacer');
+     67|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 15 passed (17)
+   Start at  23:06:04
+   Duration  1.41s (transform 524ms, setup 0ms, import 944ms, tests 51ms, environment 1ms)
+
