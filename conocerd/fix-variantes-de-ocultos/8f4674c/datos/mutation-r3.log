@@ -1,0 +1,109 @@
+# R3 at 8f4674c, with api-sweep.patch applied
+# $ pnpm exec vitest run test/business-photos-sweep.test.ts
+
+ RUN  v3.2.7 /home/decruce/dev/wt/api/fix-variantes-de-ocultos
+
+ ❯ test/business-photos-sweep.test.ts (26 tests | 3 failed | 16 skipped) 16ms
+   ✓ planificadores del barrido, puros > dueFilesOf: una publicada solo pierde su staging, nunca la copia pública 1ms
+   ✓ planificadores del barrido, puros > dueFilesOf: rechazadas y quitadas pierden staging y copia; en revisión nunca; nada antes del plazo 1ms
+   ✓ planificadores del barrido, puros > stagingNeeded, publishedKept y graceOver 1ms
+   ✓ planificadores del barrido, puros > variantKept: la nombra el media de la foto de dueño o el photoMeta de la ficha, y nada más 0ms
+   × planificadores del barrido, puros > el barrido de variantes con un lugar oculto (CO1-T1045), sin emulador > placeOf prefiere destinations, cae a hiddenDestinations y da undefined si no está en ninguna 7ms
+     → expected undefined to deeply equal { from: 'oculto' }
+   × planificadores del barrido, puros > el barrido de variantes con un lugar oculto (CO1-T1045), sin emulador > placeOf lee las dos colecciones en el mismo instante: un mostrar entre dos lecturas no lo pierde 1ms
+     → expected undefined to deeply equal { from: 'oculto' }
+   × planificadores del barrido, puros > el barrido de variantes con un lugar oculto (CO1-T1045), sin emulador > un lugar oculto conserva las variantes que nombra su photoMeta pasada la gracia 3ms
+     → expected { deleted: 1, kept: false } to deeply equal { deleted: +0, kept: true }
+   ✓ planificadores del barrido, puros > el barrido de variantes con un lugar oculto (CO1-T1045), sin emulador > lo que ningún photoMeta nombra se borra igual en un lugar oculto, y un id en ninguna colección sigue como hoy 0ms
+   ✓ planificadores del barrido, puros > planHeal: vuelve la publicada que faltaba, se va la que no lo está, el equipo en su orden, y nada si ya cuadra 1ms
+   ✓ planificadores del barrido, puros > planHeal: una excursión que ya no está pierde su clave y su foto sigue en imageUrls 1ms
+   ↓ barrido de fotos del dueño, contra el emulador de Firestore > T1: una rechazada de hace 6 días conserva su archivo; la de hace 8 lo pierde y anota fileDeletedAt
+   ↓ barrido de fotos del dueño, contra el emulador de Firestore > riesgo de #68: en una publicada vencida se borra el staging y nunca la copia pública ni su URL
+   ↓ barrido de fotos del dueño, contra el emulador de Firestore > una quitada o una sacada de la app pierden staging y copia; una en revisión de 30 h se queda y se cuenta (T5)
+   ↓ barrido de fotos del dueño, contra el emulador de Firestore > T2 y T3: los huérfanos de más de 24 h se van, los de 2 h se quedan, y lo que una foto necesita no se toca
+   ↓ barrido de fotos del dueño, contra el emulador de Firestore > las variantes huérfanas de más de 24 h se van; las que nombra un media o un photoMeta, y las de 2 h, se quedan
+   ↓ barrido de fotos del dueño, contra el emulador de Firestore > T4: la galería vuelve a lo que dicen las fotos, con una línea de bitácora por URL y el equipo en su orden
+   ↓ barrido de fotos del dueño, contra el emulador de Firestore > T6: una excursión borrada pierde su clave en tourImageUrls y su foto sigue en la galería
+   ↓ barrido de fotos del dueño, contra el emulador de Firestore > T8: el segundo barrido no escribe nada ni borra nada
+   ↓ barrido de fotos del dueño, contra el emulador de Firestore > T7: la ruta cron sin CRON_SECRET es 503, con una cabecera mala 401, y en ninguno de los dos toca nada
+   ↓ barrido de fotos del dueño, contra el emulador de Firestore > un fallo de Storage en una foto no frena a las demás, y la corrida siguiente lo termina
+   ↓ reenvío de un lote de fotos revisadas, contra los emuladores > la ruta exige admin: el dueño recibe 403
+   ↓ reenvío de un lote de fotos revisadas, contra los emuladores > T9: reenvía a cada persona con la misma clave del original, con solo sus fotos, y no escribe nada
+   ↓ reenvío de un lote de fotos revisadas, contra los emuladores > un lote que no existe es 404 y no sale nada
+   ↓ reenvío de un lote de fotos revisadas, contra los emuladores > I8: el estado al llamar al correo es el de después de responder y 300 ms más tarde > reenvío con el proveedor accepted
+   ↓ reenvío de un lote de fotos revisadas, contra los emuladores > I8: el estado al llamar al correo es el de después de responder y 300 ms más tarde > reenvío con el proveedor rejected
+   ↓ reenvío de un lote de fotos revisadas, contra los emuladores > I8: el estado al llamar al correo es el de después de responder y 300 ms más tarde > reenvío con el proveedor throws
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/business-photos-sweep.test.ts > planificadores del barrido, puros > el barrido de variantes con un lugar oculto (CO1-T1045), sin emulador > placeOf prefiere destinations, cae a hiddenDestinations y da undefined si no está en ninguna
+AssertionError: expected undefined to deeply equal { from: 'oculto' }
+
+[32m- Expected:[39m 
+{
+  "from": "oculto",
+}
+
+[31m+ Received:[39m 
+undefined
+
+ ❯ test/business-photos-sweep.test.ts:137:38
+    135|       const db = memoryDb({ 'destinations/a': { from: 'visible' }, 'hi…
+    136|       expect(await placeOf(db, 'a')).toEqual({ from: 'visible' });
+    137|       expect(await placeOf(db, 'b')).toEqual({ from: 'oculto' });
+       |                                      ^
+    138|       expect(await placeOf(db, 'c')).toBeUndefined();
+    139|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  test/business-photos-sweep.test.ts > planificadores del barrido, puros > el barrido de variantes con un lugar oculto (CO1-T1045), sin emulador > placeOf lee las dos colecciones en el mismo instante: un mostrar entre dos lecturas no lo pierde
+AssertionError: expected undefined to deeply equal { from: 'oculto' }
+
+[32m- Expected:[39m 
+{
+  "from": "oculto",
+}
+
+[31m+ Received:[39m 
+undefined
+
+ ❯ test/business-photos-sweep.test.ts:163:42
+    161|         getAll: async (...refs: { path: string }[]) => refs.map((r) =>…
+    162|       } as unknown as Firestore;
+    163|       expect(await placeOf(db, 'lugar')).toEqual({ from: 'oculto' });
+       |                                          ^
+    164|     });
+    165| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  test/business-photos-sweep.test.ts > planificadores del barrido, puros > el barrido de variantes con un lugar oculto (CO1-T1045), sin emulador > un lugar oculto conserva las variantes que nombra su photoMeta pasada la gracia
+AssertionError: expected { deleted: 1, kept: false } to deeply equal { deleted: +0, kept: true }
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "deleted": 0,[39m
+[32m-   "kept": true,[39m
+[31m+   "deleted": 1,[39m
+[31m+   "kept": false,[39m
+[2m  }[22m
+
+ ❯ test/business-photos-sweep.test.ts:168:90
+    166|     it('un lugar oculto conserva las variantes que nombra su photoMeta…
+    167|       const path = variant('lugar', 'cat0000000000000000000001');
+    168|       expect(await run({ 'hiddenDestinations/lugar': { photoMeta: meta…
+       |                                                                                          ^
+    169|     });
+    170| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 7 passed | 16 skipped (26)
+   Start at  23:01:24
+   Duration  577ms (transform 154ms, setup 11ms, collect 398ms, tests 16ms, environment 0ms, prepare 44ms)
+
