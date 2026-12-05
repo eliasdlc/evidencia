@@ -1,0 +1,63 @@
+# R8 at b4e7063, with r8.patch applied
+# $ pnpm exec vitest run src/editorial/completar-fotos.test.ts
+
+ RUN  v4.1.10 /home/decruce/dev/wt/admin/feat-completar-fotos
+
+ ❯ src/editorial/completar-fotos.test.ts (19 tests | 2 failed) 115ms
+     × rechaza una URL http, y una que ya es un archivo de nuestro bucket, sin descargar 20ms
+     × rechaza como duplicada la misma miniatura aunque los bytes sean otros 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/editorial/completar-fotos.test.ts > motivos de rechazo > rechaza una URL http, y una que ya es un archivo de nuestro bucket, sin descargar
+AssertionError: expected { ok: true, foto: { …(5) } } to match object { ok: false, motivo: 'propia' }
+(6 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "motivo": "propia",
+-   "ok": false,
++   "ok": true,
+  }
+
+ ❯ src/editorial/completar-fotos.test.ts:72:147
+     70|     expect(await evaluarFoto(entrada('a', 1, { sourceUrl: 'http://foto…
+     71|     const propia = 'https://firebasestorage.googleapis.com/v0/b/conoce…
+     72|     expect(await evaluarFoto(entrada('a', 1, { sourceUrl: propia }), v…
+       |                                                                                                                                                   ^
+     73|     expect(descargar).not.toHaveBeenCalled();
+     74|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/editorial/completar-fotos.test.ts > motivos de rechazo > rechaza como duplicada la misma miniatura aunque los bytes sean otros
+AssertionError: expected { ok: true, foto: { …(6) } } to match object { ok: false, motivo: 'duplicada' }
+(7 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "motivo": "duplicada",
+-   "ok": false,
++   "ok": true,
+  }
+
+ ❯ src/editorial/completar-fotos.test.ts:77:145
+     75|   it('rechaza como duplicada la misma miniatura aunque los bytes sean …
+     76|     const existentes = { urls: new Set<string>(), hashes: new Set<stri…
+     77|     expect(await evaluarFoto(entrada('a', 1), existentes, dep({ medir:…
+       |                                                                                                                                                 ^
+     78|     expect((await evaluarFoto(entrada('a', 1), existentes, dep({ medir…
+     79|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 17 passed (19)
+   Start at  23:05:51
+   Duration  1.85s (transform 1.12s, setup 0ms, import 1.62s, tests 115ms, environment 0ms)
+
