@@ -1,0 +1,32 @@
+# R9 at c155928, with r9.patch applied
+# $ pnpm exec vitest run src/editorial/completar-fotos-escritura.test.ts
+
+ RUN  v4.1.10 /home/decruce/dev/wt/admin/feat-completar-fotos
+
+ ❯ src/editorial/completar-fotos-escritura.test.ts (15 tests | 1 failed) 21ms
+     × no confirma identidad ni nombra a un juez, y el texto dice la misma licencia que el campo 5ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/editorial/completar-fotos-escritura.test.ts > derechos sin afirmaciones falsas > no confirma identidad ni nombra a un juez, y el texto dice la misma licencia que el campo
+AssertionError: expected 'Foto aportada por Equipo desde https:…' to contain 'sin juez'
+
+Expected: "sin juez"
+Received: "Foto aportada por Equipo desde https://fotos.test/a-1.jpg; juez confirmó. Licencia declarada por quien la aportó: cc_by."
+
+ ❯ src/editorial/completar-fotos-escritura.test.ts:126:35
+    124|     expect(con.licencia).toBe('cc_by');
+    125|     expect(con.evidenciaDerechos).toContain('cc_by');
+    126|     expect(con.evidenciaDerechos).toContain('sin juez');
+       |                                   ^
+    127|     expect(con.evidenciaDerechos).not.toMatch(/juez confirm/i);
+    128|     const sin = derechosAportados('a', entrada());
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 14 passed (15)
+   Start at  22:56:50
+   Duration  560ms (transform 286ms, setup 0ms, import 427ms, tests 21ms, environment 0ms)
+
