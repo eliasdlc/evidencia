@@ -1,0 +1,93 @@
+# R1 at 3d6a7a5, with mutacion.patch applied
+# $ pnpm exec vitest run src/catalogo/relleno-publicado.test.ts
+
+ RUN  v4.1.10 /home/decruce/dev/wt/admin/feat-relleno-publicado
+
+ ❯ src/catalogo/relleno-publicado.test.ts (23 tests | 3 failed) 37ms
+     × con publishedAt (cualquier tipo): no se toca 13ms
+     × el ensayo cuenta y no escribe 3ms
+     × es idempotente: la segunda corrida no escribe nada ni cambia un documento 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/catalogo/relleno-publicado.test.ts > planificarRelleno > con publishedAt (cualquier tipo): no se toca
+AssertionError: expected { accion: 'real', …(2) } to deeply equal { accion: 'tiene' }
+
+- Expected
++ Received
+
+  {
+-   "accion": "tiene",
++   "accion": "real",
++   "fecha": 2026-03-10T12:00:00.000Z,
++   "fuente": "createdAt",
+  }
+
+ ❯ src/catalogo/relleno-publicado.test.ts:49:103
+     47|   it('con publishedAt (cualquier tipo): no se toca', () => {
+     48|     for (const publishedAt of [timestamp('2026-01-01T00:00:00Z'), new …
+     49|       expect(planificarRelleno({ publishedAt, createdAt: timestamp('20…
+       |                                                                                                       ^
+     50|     }
+     51|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  src/catalogo/relleno-publicado.test.ts > ejecutarRelleno > el ensayo cuenta y no escribe
+AssertionError: expected { …(11) } to match object { …(7) }
+(6 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "escritos": 0,
+-   "fechaEstimada": 2,
++   "fechaEstimada": 3,
+    "fechaReal": 1,
+    "modo": "ensayo (sin escrituras)",
+    "porFuente": {
+      "createdAt": 1,
+-     "migracion": 2,
++     "migracion": 3,
+    },
+    "total": 4,
+-   "yaTienen": 1,
++   "yaTienen": 0,
+  }
+
+ ❯ src/catalogo/relleno-publicado.test.ts:90:21
+     88|     const antes = structuredClone(colecciones);
+     89|     const informe = await ejecutarRelleno(almacen, { apply: false, aho…
+     90|     expect(informe).toMatchObject({
+       |                     ^
+     91|       modo: 'ensayo (sin escrituras)', total: 4, yaTienen: 1, fechaRea…
+     92|       porFuente: { createdAt: 1, migracion: 2 },
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  src/catalogo/relleno-publicado.test.ts > ejecutarRelleno > es idempotente: la segunda corrida no escribe nada ni cambia un documento
+AssertionError: expected 4 to be 3 // Object.is equality
+
+- Expected
++ Received
+
+- 3
++ 4
+
+ ❯ src/catalogo/relleno-publicado.test.ts:110:30
+    108|     const { almacen, colecciones, lotes } = crearAlmacen(inicial());
+    109|     const primera = await ejecutarRelleno(almacen, { apply: true, proj…
+    110|     expect(primera.escritos).toBe(3);
+       |                              ^
+    111|     const despues = structuredClone(colecciones);
+    112|     const llamadas = lotes.length;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 20 passed (23)
+   Start at  22:38:42
+   Duration  313ms (transform 71ms, setup 0ms, import 92ms, tests 37ms, environment 0ms)
+
