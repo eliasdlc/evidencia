@@ -1,0 +1,36 @@
+# R1 at af5d4ba, with package.json back at dce0360
+# $ pnpm exec vitest run src/hosting-headers.test.ts
+
+ RUN  v5.0.5 /home/decruce/dev/wt/dashboard/cloudflare-assets
+
+ ❯ src/hosting-headers.test.ts (3 tests | 1 failed) 6ms
+   ❯ hosting config (3)
+     × builds dist before every Cloudflare preview or deploy 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/hosting-headers.test.ts > hosting config > builds dist before every Cloudflare preview or deploy
+AssertionError: expected undefined to be 'vite build && wrangler dev' // Object.is equality
+
+- Expected:
+"vite build && wrangler dev"
+
++ Received:
+undefined
+
+ ❯ src/hosting-headers.test.ts:44:35
+     42|   it('builds dist before every Cloudflare preview or deploy', () => {
+     43|     const scripts = JSON.parse(readFileSync(join(root, 'package.json')…
+     44|     expect(scripts['cf:preview']).toBe('vite build && wrangler dev')
+       |                                   ^
+     45|     expect(scripts['cf:deploy']).toBe('vite build && wrangler deploy')
+     46|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (3)
+   Start at  18:34:15
+   Duration  221ms (import 31%, transform 29%, worker 21%, tests 18%, environment 1%)
+
