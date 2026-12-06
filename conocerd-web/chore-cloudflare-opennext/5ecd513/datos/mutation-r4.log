@@ -1,0 +1,35 @@
+# R4 at 5ecd513, with R4.patch applied
+# $ pnpm exec vitest run src/middleware.test.ts
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v4.1.10 /home/decruce/dev/wt/web/cloudflare-opennext
+
+ ❯ src/middleware.test.ts (3 tests | 1 failed) 89ms
+     × rewrites the root to /es and /en without a trailing slash, which 404s on Workers 53ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/middleware.test.ts > request middleware > rewrites the root to /es and /en without a trailing slash, which 404s on Workers
+AssertionError: expected '/es/' to be '/es' // Object.is equality
+
+Expected: "/es"
+Received: "/es/"
+
+ ❯ src/middleware.test.ts:16:36
+     14|
+     15|   it("rewrites the root to /es and /en without a trailing slash, which…
+     16|     expect(rutaInterna("es", "/")).toBe("/es");
+       |                                    ^
+     17|     expect(rutaInterna("en", "/")).toBe("/en");
+     18|     expect(rutaInterna("es", "/destinos/samana")).toBe("/es/destinos/s…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (3)
+   Start at  18:57:02
+   Duration  1.10s (transform 267ms, setup 0ms, import 576ms, tests 89ms, environment 0ms)
+
