@@ -1,0 +1,40 @@
+# R5 at 5ecd513, with R5.patch applied
+# $ pnpm exec vitest run src/lib/archivos-publicos.test.ts
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v4.1.10 /home/decruce/dev/wt/web/cloudflare-opennext
+
+ ❯ src/lib/archivos-publicos.test.ts (2 tests | 1 failed) 24ms
+     × goes through lib/archivos-publicos: node:fs fails on Workers with 'no such file or directory' 20ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/archivos-publicos.test.ts > reading public/ at request time > goes through lib/archivos-publicos: node:fs fails on Workers with 'no such file or directory'
+AssertionError: expected [ 'lib/og.tsx' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "lib/og.tsx",
++ ]
+
+ ❯ src/lib/archivos-publicos.test.ts:31:53
+     29|       .filter((f) => /from ["'](node:)?fs(\/promises)?["']|import\(["'…
+     30|       .map((f) => relative(SRC, f));
+     31|     expect(conFs.filter((f) => !PERMITIDOS.has(f))).toEqual([]);
+       |                                                     ^
+     32|   });
+     33|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+   Start at  18:57:10
+   Duration  225ms (transform 38ms, setup 0ms, import 56ms, tests 24ms, environment 0ms)
+
