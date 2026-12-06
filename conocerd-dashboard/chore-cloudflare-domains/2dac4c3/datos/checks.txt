@@ -1,0 +1,38 @@
+$ pnpm typecheck  [agents evidence scrubbed U+2014 x1 as "-", U+00B7 x1 as "."]
+$ tsc --noEmit && tsc --noEmit -p tsconfig.node.json
+exit 0
+$ pnpm lint
+$ oxlint
+exit 0
+$ pnpm test
+
+    Isolate  47 workers spawned . ~714ms startup each (spawn + environment, per file)
+             at least ~1.52s faster with isolate: false - reuses workers across files instead of one per file
+
+[ELIFECYCLE] Test failed. See above for more details.
+exit 1
+$ python3 -m unittest discover -s scripts/tests
+.......
+----------------------------------------------------------------------
+Ran 7 tests in 0.011s
+
+OK
+exit 0
+$ pnpm build
+dist/assets/firebase-qTEKVHFr.js           87.16 kB │ gzip: 25.53 kB
+dist/assets/jsx-runtime-BLXb7D90.js       105.34 kB │ gzip: 34.73 kB
+dist/assets/index-pVDWmOh8.js             247.27 kB │ gzip: 78.67 kB
+
+✓ built in 813ms
+exit 0
+$ npx wrangler deploy --dry-run
+ ⛅️ wrangler 4.170.0
+────────────────────
+✨ Read 55 files from the assets directory /home/decruce/dev/wt/dashboard/cloudflare-domains/dist
+Total Upload: 0.44 KiB / gzip: 0.30 KiB
+No bindings found.
+--dry-run: exiting now.
+$ pnpm test (second run; the first hit the known router.test.tsx 5 s timeout flake)
+ Test Files  47 passed (47)
+      Tests  947 passed (947)
+exit 0
