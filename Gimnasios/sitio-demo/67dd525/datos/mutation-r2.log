@@ -1,0 +1,36 @@
+# R2 at 67dd525, with r2.patch applied
+# $ pnpm exec vitest run lib/preinscripcion.test.ts
+
+ RUN  v4.1.12 /home/decruce/dev/projects/gimnasios
+
+ ❯ lib/preinscripcion.test.ts (8 tests | 1 failed) 20ms
+     × wa.me lleva el número y el texto codificado, con acentos y saltos de línea 5ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  lib/preinscripcion.test.ts > enlaces > wa.me lleva el número y el texto codificado, con acentos y saltos de línea
+AssertionError: expected 'https://wa.me/18092414024?text=Hola, …' to be 'https://wa.me/18092414024?text=Hola%2…' // Object.is equality
+
+- Expected
++ Received
+
+- https://wa.me/18092414024?text=Hola%2C%20Vip.%0APlan%3A%20P%C3%A9rez
++ https://wa.me/18092414024?text=Hola, Vip.
++ Plan: Pérez
+
+ ❯ lib/preinscripcion.test.ts:50:70
+     48| describe("enlaces", () => {
+     49|   it("wa.me lleva el número y el texto codificado, con acentos y salto…
+     50|     expect(enlaceWhatsApp("18092414024", "Hola, Vip.\nPlan: Pérez")).t…
+       |                                                                      ^
+     51|   });
+     52|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 passed (8)
+   Start at  00:13:33
+   Duration  154ms (transform 26ms, setup 0ms, import 35ms, tests 20ms, environment 0ms)
+
