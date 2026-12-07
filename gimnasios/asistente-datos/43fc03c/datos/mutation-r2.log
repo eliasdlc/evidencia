@@ -1,0 +1,44 @@
+# R2 at 43fc03c, with r2.patch applied
+# $ pnpm exec vitest run lib/asistente/asistente.test.ts
+
+ RUN  v4.1.12 /home/decruce/dev/wt/gimnasios/asistente-datos
+
+ ❯ lib/asistente/asistente.test.ts (52 tests | 1 failed) 176ms
+     × un feriado que el gimnasio no abre sale como cerrado 9ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  lib/asistente/asistente.test.ts > cada intención > un feriado que el gimnasio no abre sale como cerrado
+AssertionError: expected 'Abierto ahora. Hasta la 1:00 p.m.\nHo…' to contain 'Cerramos: Día de los Santos Reyes, 4 …'
+
+- Expected
++ Received
+
+- Cerramos: Día de los Santos Reyes, 4 de enero
++ Abierto ahora. Hasta la 1:00 p.m.
++ Hoy es Navidad: horario de feriado.
++
++ Lunes a viernes: 5:00 a.m. a 10:00 p.m.
++ Sábado: 8:00 a.m. a 3:00 p.m.
++ Domingo: cerrado
++ Feriados: 9:00 a.m. a 1:00 p.m. (Navidad, 25 de diciembre; Año Nuevo, 1 de enero)
++ Clase de ahora
++ Cómo llegar
++ Menú
+
+ ❯ lib/asistente/asistente.test.ts:115:30
+    113|     const r = await responder(boton("horario"), estadoInicial, ctx);
+    114|     expect(todo(r.mensajes)).toContain("Feriados: 9:00 a.m. a 1:00 p.m…
+    115|     expect(todo(r.mensajes)).toContain("Cerramos: Día de los Santos Re…
+       |                              ^
+    116|   });
+    117| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 51 passed (52)
+   Start at  12:43:08
+   Duration  506ms (transform 164ms, setup 0ms, import 203ms, tests 176ms, environment 0ms)
+
