@@ -1,0 +1,162 @@
+# R4 at e9d6ae1, with components/ubicacion.tsx back at c51b5f6
+# $ pnpm exec vitest run app/paginas.test.ts
+
+ RUN  v4.1.12 /home/decruce/dev/wt/gimnasios/pagina-google
+
+ ❯ app/paginas.test.ts (6 tests | 1 failed) 12ms
+     × ningún componente arma un wa.me sin origen 8ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  app/paginas.test.ts > los enlaces de WhatsApp > ningún componente arma un wa.me sin origen
+AssertionError: components/ubicacion.tsx: usa propsWhatsApp de lib/whatsapp.ts: expected 'import Image from "next/image";\nimpo…' not to match /https:\/\/wa\.me|\benlaceWhatsApp\b[…/\
+
+- Expected:
+/https:\/\/wa\.me|\benlaceWhatsApp\b[^;]*from "@\/lib\/preinscripcion"/
+
++ Received:
+"import Image from \"next/image\";
+import { InstagramLogo, MapTrifold, Phone, WhatsappLogo } from \"@phosphor-icons/react/dist/ssr\";
+import type { Gimnasio } from \"@/gimnasios/tipo\";
+import { diasSemana, horaTexto, type Estado as EstadoAhora, type Momento } from \"@/lib/horario\";
+import { enlaceLlamar, enlaceWhatsApp } from \"@/lib/preinscripcion\";
+import { Mapa } from \"./mapa\";
+import { boton, Contenedor, Estado, Titulo } from \"./ui\";
+
+/** Días con el mismo horario se juntan en una fila: \"Lunes a viernes\". */
+function filasDeHorario(gimnasio: Gimnasio) {
+  const orden = [1, 2, 3, 4, 5, 6, 0];
+  const filas: { dias: number[]; texto: string }[] = [];
+  for (const dia of orden) {
+    const j = gimnasio.jornadas[dia];
+    const texto = j ? `${horaTexto(j.abre)} a ${horaTexto(j.cierra)}` : \"Cerrado\";
+    const ultima = filas.at(-1);
+    if (ultima && ultima.texto === texto) ultima.dias.push(dia);
+    else filas.push({ dias: [dia], texto });
+  }
+  return filas.map((fila) => {
+    const primero = diasSemana[fila.dias[0]];
+    const nombre = fila.dias.length === 1 ? primero : `${primero} a ${diasSemana[fila.dias.at(-1)!]}`;
+    return {
+      ...fila,
+      nombre: nombre.charAt(0).toUpperCase() + nombre.slice(1),
+    };
+  });
+}
+
+/** Un ícono redondo de contacto: círculo perfecto, nunca óvalo (DESIGN.md, Radius). */
+const circulo = \"inline-flex size-12 items-center justify-center rounded-full border-2 border-ink text-ink transition-colors hover:bg-ink hover:text-tiza\";
+
+/** Una fila del horario: la de hoy lleva la barra roja a la izquierda y la palabra \"hoy\". */
+function Fila({ nombre, texto, hoy, primera }: { nombre: string; texto: string; hoy: boolean; primera: boolean }) {
+  return (
+    <div className={`flex items-baseline justify-between gap-4 py-3.5 ${primera ? \"\" : \"border-t border-ln-tiza\"} ${hoy ? \"-ml-6 border-l-4 border-l-led pl-5 sm:-ml-8 sm:pl-7\" : \"\"}`}>
+      <dt className={`font-medium ${hoy ? \"text-tiza\" : \"text-tiza2\"}`}>
+        {nombre}
+        {hoy ? <span className=\"rotulo ml-2 text-led\">hoy</span> : null}
+      </dt>
+      <dd className={`tabular text-right ${hoy ? \"font-semibold text-tiza\" : \"text-tiza2\"}`}>{texto}</dd>
+    </div>
+  );
+}
+
+/**
+ * Dónde está y su horario con el estado de ahora: el mapa con la fachada montada en su esquina, la
+ * dirección con su referencia, y el horario en negro al lado. Mapa y fachada se encienden a color
+ * al pasarles el ratón.
+ */
+export function Ubicacion({ gimnasio, estado, momento }: { gimnasio: Gimnasio; estado: EstadoAhora; momento: Momento }) {
+  const filas = filasDeHorario(gimnasio);
+  const feriado = gimnasio.jornadaFeriado;
+  const { fachada } = gimnasio;
+  return (
+    <section id=\"ubicacion\" aria-labelledby=\"titulo-ubicacion\" className=\"bg-bg py-20 sm:py-28\">
+      <Contenedor>
+        <Titulo id=\"titulo-ubicacion\" titulo=\"Dónde estamos\" />
+
+        <div className=\"mt-10 grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-14\">
+          <div>
+            {/* El mapa y la fachada son una sola pieza: la foto de la puerta se monta sobre la esquina
+                del mapa, cortada al mismo ángulo, en el mismo blanco y negro que se enciende al pasarles el ratón. */}
+            <div className=\"relative pb-[18%] sm:pb-[12%]\">
+              <div className=\"aspect-[4/3] sm:aspect-[16/10]\" data-entra=\"foto\">
+                <Mapa plano={gimnasio.plano} nombre={gimnasio.nombre} referencia={gimnasio.direccion.referencia} enlace={gimnasio.mapa} />
+              </div>
+              {/* Abajo a la derecha: es la esquina más vacía del plano; a la izquierda quedan La Sirena y la autopista. */}
+              <figure className=\"group ventana absolute right-0 bottom-0 z-10 aspect-[16/10] w-[52%] sm:w-[40%]\" data-paralaje=\"-8\">
+                {/* Un filo del color de la sección la despega del mapa. */}
+                <div aria-hidden=\"true\" className=\"marco-corte absolute -inset-2 bg-bg\" />
+                <div className=\"marco-corte grano absolute inset-0 overflow-hidden bg-carbon\">
+                  <Image src={fachada.src} alt={fachada.alt} width={fachada.ancho} height={fachada.alto} sizes=\"(min-width: 1024px) 26vw, 56vw\" className=\"foto-viva absolute inset-0 size-full object-cover\" />
+                </div>
+              </figure>
+            </div>
+            <address className=\"mt-8 not-italic\">
+              <span className=\"titular block text-5xl text-ink sm:text-6xl\">{gimnasio.direccion.linea}</span>
+              <span className=\"mt-2 block text-lg text-body\">
+                {gimnasio.direccion.referencia ? `${gimnasio.direccion.referencia}, ` : \"\"}
+                {gimnasio.direccion.ciudad}
+              </span>
+            </address>
+            <div className=\"mt-6 flex flex-wrap items-center gap-3\">
+              <a href={gimnasio.mapa} target=\"_blank\" rel=\"noopener noreferrer\" className={boton.principal} data-iman>
+                <MapTrifold size={20} weight=\"bold\" aria-hidden=\"true\" />
+                Cómo llegar
+              </a>
+              {/* Los tres círculos se parten juntos de línea, nunca uno solo abajo. */}
+              <span className=\"flex items-center gap-3\">
+                <a href={enlaceLlamar(gimnasio.telefono.e164)} className={circulo} aria-label={`Llamar al ${gimnasio.telefono.visible}`}>
+                  <Phone size={22} weight=\"bold\" aria-hidden=\"true\" />
+                </a>
+                <a
+                  href={enlaceWhatsApp(gimnasio.whatsapp, `Hola, ${gimnasio.saludo}. Tengo una pregunta.`)}
+                  target=\"_blank\"
+                  rel=\"noopener noreferrer\"
+                  className={circulo}
+                  aria-label=\"Escribir por WhatsApp\"
+                >
+                  <WhatsappLogo size={22} weight=\"bold\" aria-hidden=\"true\" />
+                </a>
+                <a href={gimnasio.instagram.url} target=\"_blank\" rel=\"noopener noreferrer\" className={circulo} aria-label={`Instagram ${gimnasio.instagram.usuario}`}>
+                  <InstagramLogo size={22} weight=\"bold\" aria-hidden=\"true\" />
+                </a>
+              </span>
+            </div>
+          </div>
+
+          <div className=\"oscuro self-start rounded-caja bg-negro p-6 text-tiza sm:p-8\" data-entra=\"sube\">
+            <div className=\"flex flex-wrap items-center justify-between gap-3\">
+              <h3 className=\"titular text-5xl text-tiza\">Horario</h3>
+              <Estado {...estado} tono=\"oscuro\" corto />
+            </div>
+            {estado.feriado ? <p className=\"mt-4 text-[0.9375rem] font-semibold text-tiza\">Hoy es {estado.feriado}.</p> : null}
+            <dl className=\"mt-6\">
+              {filas.map((fila, indice) => (
+                <Fila key={fila.nombre} nombre={fila.nombre} texto={fila.texto} hoy={!estado.feriado && fila.dias.includes(momento.dia)} primera={indice === 0} />
+              ))}
+              {feriado ? <Fila nombre=\"Feriados\" texto={`${horaTexto(feriado.abre)} a ${horaTexto(feriado.cierra)}`} hoy={Boolean(estado.feriado)} primera={false} /> : null}
+            </dl>
+          </div>
+        </div>
+      </Contenedor>
+    </section>
+  );
+}
+"
+
+ ❯ app/paginas.test.ts:54:89
+     52|     for (const archivo of readdirSync(componentes).filter((f) => f.end…
+     53|       const codigo = readFileSync(join(componentes, archivo), "utf8");
+     54|       expect(codigo, `components/${archivo}: usa propsWhatsApp de lib/…
+       |                                                                                         ^
+     55|     }
+     56|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 passed (6)
+   Start at  12:28:49
+   Duration  738ms (transform 55ms, setup 0ms, import 637ms, tests 12ms, environment 0ms)
+
