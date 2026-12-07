@@ -1,0 +1,67 @@
+# R2 at c51b5f6, with app/page.tsx, components/arranque.tsx, components/elegir-plan.tsx, components/encabezado.tsx, components/membresias.tsx, components/menu-telefono.tsx, components/pie.tsx, components/plan-enero.tsx, components/preinscripcion.tsx, components/promo.tsx, gimnasios/tipo.ts, gimnasios/vip-fitness.ts, lib/preinscripcion.ts, lib/promo.ts, lib/whatsapp.ts back at 3af33f5
+# $ pnpm exec vitest run lib/preinscripcion.test.ts
+
+ RUN  v4.1.12 /home/decruce/dev/wt/gimnasios/pagina-arranque
+
+ ❯ lib/preinscripcion.test.ts (10 tests | 2 failed) 30ms
+     × con un pase de un día pide el pase, sin plan, duración ni promoción 7ms
+     × un pase para un grupo dice cuántos vienen 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  lib/preinscripcion.test.ts > mensajePreinscripcion > con un pase de un día pide el pase, sin plan, duración ni promoción
+AssertionError: expected 'Hola, Vip Fitness. Quiero pre-inscrib…' to be 'Hola, Vip Fitness. Quiero un pase de …' // Object.is equality
+
+- Expected
++ Received
+
+- Hola, Vip Fitness. Quiero un pase de un día.
++ Hola, Vip Fitness. Quiero pre-inscribirme.
++ Plan: Individual, 3 meses.
+  Nombre: Ana Pérez.
+  Horario que prefiero: temprano (5 a 9 a.m.).
+- Quiero venir el lunes 4 de enero.
++ Quiero empezar el lunes 4 de enero.
++ Lo vi en el Plan Enero de su página.
+
+ ❯ lib/preinscripcion.test.ts:45:19
+     43|   it("con un pase de un día pide el pase, sin plan, duración ni promoc…
+     44|     const texto = mensajePreinscripcion({ ...base, pase: "un pase de u…
+     45|     expect(texto).toBe(
+       |                   ^
+     46|       ["Hola, Vip Fitness. Quiero un pase de un día.", "Nombre: Ana Pé…
+     47|     );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  lib/preinscripcion.test.ts > mensajePreinscripcion > un pase para un grupo dice cuántos vienen
+AssertionError: expected 'Hola, Vip Fitness. Quiero pre-inscrib…' to contain 'Quiero un pase de un día.\nSomos 3 pe…'
+
+- Expected
++ Received
+
+- Quiero un pase de un día.
+- Somos 3 personas.
++ Hola, Vip Fitness. Quiero pre-inscribirme.
++ Plan: Individual, 3 meses.
++ Somos 3 personas.
++ Nombre: Ana Pérez.
++ Horario que prefiero: temprano (5 a 9 a.m.).
++ Quiero empezar el lunes 4 de enero.
+
+ ❯ lib/preinscripcion.test.ts:53:19
+     51|   it("un pase para un grupo dice cuántos vienen", () => {
+     52|     const texto = mensajePreinscripcion({ ...base, pase: "un pase de u…
+     53|     expect(texto).toContain("Quiero un pase de un día.\nSomos 3 person…
+       |                   ^
+     54|   });
+     55|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 8 passed (10)
+   Start at  12:12:37
+   Duration  178ms (transform 24ms, setup 0ms, import 39ms, tests 30ms, environment 0ms)
+
