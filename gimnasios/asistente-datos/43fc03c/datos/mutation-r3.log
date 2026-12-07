@@ -1,0 +1,74 @@
+# R3 at 43fc03c, with r3.patch applied
+# $ pnpm exec vitest run lib/asistente/asistente.test.ts
+
+ RUN  v4.1.12 /home/decruce/dev/wt/gimnasios/asistente-datos
+
+ ❯ lib/asistente/asistente.test.ts (52 tests | 3 failed) 301ms
+     × ofrece los turnos de lunes a jueves 6:00 y 7:30 p.m. y sábado 9:00 a.m., con Carla 16ms
+     × confirma con nombre, hora, anfitriona y 'No tienes que saber nada' 8ms
+     × el Arranque del asistente es el de la página: mismo nombre, cupo, semanas, entrenadora y horas 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  lib/asistente/asistente.test.ts > el Arranque > ofrece los turnos de lunes a jueves 6:00 y 7:30 p.m. y sábado 9:00 a.m., con Carla
+AssertionError: expected 'Quedan 8 de 8. Te recibe la entrenado…' to be 'Quedan 8 de 8. Te recibe Carla.' // Object.is equality
+
+Expected: "Quedan 8 de 8. Te recibe Carla."
+Received: "Quedan 8 de 8. Te recibe la entrenadora."
+
+ ❯ lib/asistente/asistente.test.ts:278:40
+    276|     expect(lista.filas.slice(0, 3).map((f) => f.titulo)).toEqual(["Lun…
+    277|     expect(lista.filas.some((f) => f.titulo === "Sáb 12 dic, 9:00 a.m.…
+    278|     expect(lista.filas[0].descripcion).toBe("Quedan 8 de 8. Te recibe …
+       |                                        ^
+    279|   });
+    280|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  lib/asistente/asistente.test.ts > el Arranque > confirma con nombre, hora, anfitriona y 'No tienes que saber nada'
+AssertionError: expected 'Listo, Ana Pérez. Tu primera clase de…' to contain 'Te recibe Carla.'
+
+- Expected
++ Received
+
+- Te recibe Carla.
++ Listo, Ana Pérez. Tu primera clase del Arranque Vip es el martes 8 de diciembre a las 6:00 p.m.
++ Te recibe la entrenadora.
++ No tienes que saber nada: es un grupo de hasta 8, con la misma entrenadora a la misma hora durante 6 semanas.
++ Trae ropa cómoda y agua. Te recordamos el día antes por aquí.
++ Cómo llegar
++ Menú
+
+ ❯ lib/asistente/asistente.test.ts:288:15
+    286|     const t = todo(r.mensajes);
+    287|     expect(t).toContain("Listo, Ana Pérez. Tu primera clase del Arranq…
+    288|     expect(t).toContain("Te recibe Carla.");
+       |               ^
+    289|     expect(t).toContain("No tienes que saber nada: es un grupo de hast…
+    290|     expect(almacen.reservas).toHaveLength(1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  lib/asistente/asistente.test.ts > datos de muestra > el Arranque del asistente es el de la página: mismo nombre, cupo, semanas, entrenadora y horas
+AssertionError: expected 'la entrenadora' to be 'Carla' // Object.is equality
+
+Expected: "Carla"
+Received: "la entrenadora"
+
+ ❯ lib/asistente/asistente.test.ts:390:32
+    388|     expect(arranque.cupo).toBe(vipFitness.arranque.cupo);
+    389|     expect(arranque.semanas).toBe(vipFitness.arranque.semanas);
+    390|     expect(arranque.anfitrion).toBe(vipFitness.arranque.entrenador.nom…
+       |                                ^
+    391|     expect(arranque.turnos).toEqual(vipFitness.arranque.horarios);
+    392|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 49 passed (52)
+   Start at  12:43:15
+   Duration  1.03s (transform 383ms, setup 0ms, import 453ms, tests 301ms, environment 0ms)
+
