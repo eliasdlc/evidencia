@@ -1,0 +1,62 @@
+# R8 at e9533ae, with r-stale.patch applied
+# $ pnpm exec vitest run src/lib/cloudflare-config.test.ts
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v4.1.10 /home/decruce/dev/wt/web/cloudflare-free-plan
+
+ ❯ src/lib/cloudflare-config.test.ts (4 tests | 1 failed) 9ms
+     × dates every cache entry when it is read, so nothing ever goes stale 5ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/cloudflare-config.test.ts > Cloudflare Workers config on the Free plan > dates every cache entry when it is read, so nothing ever goes stale
+AssertionError: expected 'import { defineCloudflareConfig } fro…' to match /lastModified:\s*Date\.now\(\)/
+
+- Expected:
+/lastModified:\s*Date\.now\(\)/
+
++ Received:
+"import { defineCloudflareConfig } from \"@opennextjs/cloudflare\";
+import staticAssetsIncrementalCache from \"@opennextjs/cloudflare/overrides/incremental-cache/static-assets-incremental-cache\";
+
+process.env.CONOCERD_BUILD_TARGET = \"cloudflare\";
+
+type IncrementalCache = Exclude<
+  NonNullable<Parameters<typeof defineCloudflareConfig>[0]>[\"incrementalCache\"],
+  undefined | ((...args: never[]) => unknown)
+>;
+
+const cacheDeSoloLectura: IncrementalCache = {
+  name: staticAssetsIncrementalCache.name,
+  async get(key, cacheType) {
+    const entrada = await staticAssetsIncrementalCache.get(key, cacheType);
+    return entrada;
+  },
+  set: (key, value, cacheType) => staticAssetsIncrementalCache.set(key, value, cacheType),
+  delete: () => staticAssetsIncrementalCache.delete(),
+};
+
+export default defineCloudflareConfig({
+  incrementalCache: cacheDeSoloLectura,
+  enableCacheInterception: true,
+});
+"
+
+ ❯ src/lib/cloudflare-config.test.ts:33:20
+     31|   it("dates every cache entry when it is read, so nothing ever goes st…
+     32|     const config = sinComentarios("open-next.config.ts");
+     33|     expect(config).toMatch(/lastModified:\s*Date\.now\(\)/);
+       |                    ^
+     34|     expect(config).toMatch(/name:\s*staticAssetsIncrementalCache\.name…
+     35|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (4)
+   Start at  10:53:02
+   Duration  157ms (transform 21ms, setup 0ms, import 31ms, tests 9ms, environment 0ms)
+
