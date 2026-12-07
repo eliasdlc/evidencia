@@ -1,0 +1,35 @@
+# R1 at 67dd525, with r1.patch applied
+# $ pnpm exec vitest run lib/horario.test.ts
+
+ RUN  v4.1.12 /home/decruce/dev/projects/gimnasios
+
+ ❯ lib/horario.test.ts (24 tests | 1 failed) 18ms
+     × en Vercel la hora es siempre la real, aunque la petición traiga x-reloj 7ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  lib/horario.test.ts > ahoraDelServidor > en Vercel la hora es siempre la real, aunque la petición traiga x-reloj
+AssertionError: expected 2026-12-08T22:20:00.000Z to be 2026-11-29T15:00:00.000Z // Object.is equality
+
+- Expected
++ Received
+
+- 2026-11-29T15:00:00.000Z
++ 2026-12-08T22:20:00.000Z
+
+ ❯ lib/horario.test.ts:47:73
+     45|
+     46|   it("en Vercel la hora es siempre la real, aunque la petición traiga …
+     47|     expect(ahoraDelServidor("2026-12-08T18:20", { VERCEL: "1" }, real)…
+       |                                                                         ^
+     48|   });
+     49|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 23 passed (24)
+   Start at  00:13:28
+   Duration  402ms (transform 170ms, setup 0ms, import 192ms, tests 18ms, environment 0ms)
+
