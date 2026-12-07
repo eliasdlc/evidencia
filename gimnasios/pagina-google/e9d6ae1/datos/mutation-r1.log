@@ -1,0 +1,85 @@
+# R1 at e9d6ae1, with r1.patch applied
+# $ pnpm exec vitest run lib/seo.test.ts
+
+ RUN  v4.1.12 /home/decruce/dev/wt/gimnasios/pagina-google
+
+ ❯ lib/seo.test.ts (13 tests | 3 failed) 10ms
+     × sin la variable el sitio sigue siendo un demo que no se indexa 5ms
+     × robots.txt cierra todo sin la variable y no anuncia el mapa del sitio 2ms
+     × cada página lleva el robots de la variable, no uno fijo 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  lib/seo.test.ts > INDEXAR > sin la variable el sitio sigue siendo un demo que no se indexa
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ lib/seo.test.ts:13:25
+     11| describe("INDEXAR", () => {
+     12|   it("sin la variable el sitio sigue siendo un demo que no se indexa",…
+     13|     expect(indexar({})).toBe(false);
+       |                         ^
+     14|     expect(indexar({ INDEXAR: "0" })).toBe(false);
+     15|     expect(indexar({ INDEXAR: "si" })).toBe(false);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  lib/seo.test.ts > INDEXAR > robots.txt cierra todo sin la variable y no anuncia el mapa del sitio
+AssertionError: expected { …(2) } to deeply equal { rules: { userAgent: '*', …(1) } }
+
+- Expected
++ Received
+
+  {
+    "rules": {
+-     "disallow": "/",
++     "allow": "/",
+      "userAgent": "*",
+    },
++   "sitemap": "https://vipfitness-demo-vert.vercel.app/sitemap.xml",
+  }
+
+ ❯ lib/seo.test.ts:26:22
+     24|   it("robots.txt cierra todo sin la variable y no anuncia el mapa del …
+     25|     vi.stubEnv("INDEXAR", "");
+     26|     expect(robots()).toEqual({ rules: { userAgent: "*", disallow: "/" …
+       |                      ^
+     27|   });
+     28|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  lib/seo.test.ts > INDEXAR > cada página lleva el robots de la variable, no uno fijo
+AssertionError: expected { index: true, follow: true } to deeply equal { index: false, follow: false }
+
+- Expected
++ Received
+
+  {
+-   "follow": false,
+-   "index": false,
++   "follow": true,
++   "index": true,
+  }
+
+ ❯ lib/seo.test.ts:37:55
+     35|   it("cada página lleva el robots de la variable, no uno fijo", () => {
+     36|     const pagina = { ruta: "/blog", titulo: "Blog", descripcion: "Entr…
+     37|     expect(metadataDe(vipFitness, pagina, {}).robots).toEqual({ index:…
+       |                                                       ^
+     38|     expect(metadataDe(vipFitness, pagina, { INDEXAR: "1" }).robots).to…
+     39|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 10 passed (13)
+   Start at  12:28:36
+   Duration  278ms (transform 87ms, setup 0ms, import 121ms, tests 10ms, environment 0ms)
+
