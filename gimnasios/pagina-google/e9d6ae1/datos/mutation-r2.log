@@ -1,0 +1,111 @@
+# R2 at e9d6ae1, with r2.patch applied
+# $ pnpm exec vitest run lib/feriados.test.ts lib/horario.test.ts
+
+ RUN  v4.1.12 /home/decruce/dev/wt/gimnasios/pagina-google
+
+ ❯ lib/feriados.test.ts (35 tests | 4 failed) 14ms
+     × trabajo se libra el 2026-05-04 4ms
+     × constitucion se libra el 2026-11-09 0ms
+     × jueves al lunes de después 0ms
+     × viernes al lunes de después 0ms
+ ❯ lib/horario.test.ts (26 tests | 1 failed) 20ms
+     × un feriado movido por la Ley 139-97 cuenta el lunes, no el día de la fiesta 5ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  lib/feriados.test.ts > el calendario del Ministerio de Trabajo de 2026 > trabajo se libra el 2026-05-04
+AssertionError: expected '2026-05-01' to be '2026-05-04' // Object.is equality
+
+Expected: "2026-05-04"
+Received: "2026-05-01"
+
+ ❯ lib/feriados.test.ts:48:28
+     46|   it.each(oficiales[anio])("%s se libra el %s", (clave, fecha, origina…
+     47|     const feriado = calculados.find((f) => f.clave === clave);
+     48|     expect(feriado?.fecha).toBe(fecha);
+       |                            ^
+     49|     expect(feriado?.original).toBe(original);
+     50|     expect(feriadoEn(fecha)?.clave).toBe(clave);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  lib/feriados.test.ts > el calendario del Ministerio de Trabajo de 2026 > constitucion se libra el 2026-11-09
+AssertionError: expected '2026-11-06' to be '2026-11-09' // Object.is equality
+
+Expected: "2026-11-09"
+Received: "2026-11-06"
+
+ ❯ lib/feriados.test.ts:48:28
+     46|   it.each(oficiales[anio])("%s se libra el %s", (clave, fecha, origina…
+     47|     const feriado = calculados.find((f) => f.clave === clave);
+     48|     expect(feriado?.fecha).toBe(fecha);
+       |                            ^
+     49|     expect(feriado?.original).toBe(original);
+     50|     expect(feriadoEn(fecha)?.clave).toBe(clave);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  lib/feriados.test.ts > la regla de la Ley 139-97 > jueves al lunes de después
+AssertionError: expected '2026-01-01' to be '2026-01-05' // Object.is equality
+
+Expected: "2026-01-05"
+Received: "2026-01-01"
+
+ ❯ lib/feriados.test.ts:65:37
+     63|     ["domingo", "2026-08-16", "2026-08-16"],
+     64|   ])("%s", (_, fecha, lunes) => {
+     65|     expect(trasladoLey13997(fecha)).toBe(lunes);
+       |                                     ^
+     66|   });
+     67| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  lib/feriados.test.ts > la regla de la Ley 139-97 > viernes al lunes de después
+AssertionError: expected '2026-05-01' to be '2026-05-04' // Object.is equality
+
+Expected: "2026-05-04"
+Received: "2026-05-01"
+
+ ❯ lib/feriados.test.ts:65:37
+     63|     ["domingo", "2026-08-16", "2026-08-16"],
+     64|   ])("%s", (_, fecha, lunes) => {
+     65|     expect(trasladoLey13997(fecha)).toBe(lunes);
+       |                                     ^
+     66|   });
+     67| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  lib/horario.test.ts > estadoDe en Vip Fitness > un feriado movido por la Ley 139-97 cuenta el lunes, no el día de la fiesta
+AssertionError: expected { abierto: true, …(2) } to match object { abierto: false, …(3) }
+(1 matching property omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "abierto": false,
+-   "detalle": "Abre hoy a las 9:00 a.m.",
+-   "feriado": "Día del Trabajo",
+-   "feriadoOriginal": "2026-05-01",
++   "abierto": true,
++   "detalle": "Hasta las 10:00 p.m.",
+  }
+
+ ❯ lib/horario.test.ts:86:37
+     84|   it("un feriado movido por la Ley 139-97 cuenta el lunes, no el día d…
+     85|     // Día del Trabajo 2026: viernes 1 de mayo, se trabaja y se libra …
+     86|     expect(estado("2026-05-04", 8)).toMatchObject({ abierto: false, de…
+       |                                     ^
+     87|     expect(estado("2026-05-04", 14)).toMatchObject({ abierto: false, d…
+     88|     expect(estado("2026-05-01", 6)).toMatchObject({ abierto: true, det…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  5 failed | 56 passed (61)
+   Start at  12:28:42
+   Duration  201ms (transform 82ms, setup 0ms, import 130ms, tests 34ms, environment 0ms)
+
