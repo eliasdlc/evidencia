@@ -1,0 +1,26 @@
+# checks at e9533ae, 7 Dec 2026 (pnpm build, the budget and pnpm cf:build ran on the same product files before the last test and docs edits)
+$ pnpm typecheck
+exit 0
+$ pnpm lint
+exit 0
+$ pnpm test
+ Test Files  69 passed (69)
+      Tests  516 passed (516)
+exit 0
+$ python3 -m unittest discover -s scripts/tests
+Ran 19 tests in 0.627s
+OK
+exit 0
+$ pnpm build
+✓ Compiled successfully in 7.6s
+$ node scripts/medir-presupuesto.mjs
+Shared JS                      556 KB
+Total client JS                3182 KB
+CSS                            225 KB
+Fonts                          608 KB
+$ pnpm cf:build
+✓ Compiled successfully in 7.5s
+OpenNext build complete.
+cf-estaticos: 2623 pages, 1724 routes behind the Worker, 441 public files; 9455 asset files after the cache copy (Free plan limit 20000)
+budget ceilings (perf/budget.json): {"shared_js_kb":612,"total_js_kb":3185,"css_kb":229,"font_kb":669,"home_image_kb":285}
+exit 0 exit 0 exit 0 
