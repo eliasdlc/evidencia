@@ -1,0 +1,55 @@
+# R4 at b0c51eb, with r4.patch applied
+# $ pnpm exec vitest run lib/whatsapp-api/whatsapp.test.ts -t "el aviso a recepción"
+
+ RUN  v4.1.12 /home/decruce/dev/wt/gimnasios/asistente-whatsapp
+
+ ❯ lib/whatsapp-api/whatsapp.test.ts (22 tests | 2 failed | 17 skipped) 9ms
+     × de 9:00 p.m. a 7:00 a.m. de Santo Domingo no sale: queda en la cola para la mañana 4ms
+     × la ventana de silencio usa la hora de Santo Domingo, no la del servidor 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  lib/whatsapp-api/whatsapp.test.ts > el aviso a recepción > de 9:00 p.m. a 7:00 a.m. de Santo Domingo no sale: queda en la cola para la mañana
+AssertionError: expected [ { para: '18095550199', …(1) } ] to have a length of +0 but got 1
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ lib/whatsapp-api/whatsapp.test.ts:286:26
+    284|     await procesar(pideUnaPersona, c);
+    285|     expect(alCliente().length).toBeGreaterThan(0);
+    286|     expect(aRecepcion()).toHaveLength(0);
+       |                          ^
+    287|     expect(await almacen.avisosPendientes()).toEqual([
+    288|       { contacto: CLIENTE, texto: `Asistente: Ana Prueba (+${CLIENTE})…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  lib/whatsapp-api/whatsapp.test.ts > el aviso a recepción > la ventana de silencio usa la hora de Santo Domingo, no la del servidor
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ lib/whatsapp-api/whatsapp.test.ts:294:59
+    292|   it("la ventana de silencio usa la hora de Santo Domingo, no la del s…
+    293|     expect(enSilencio(instanteDe("2026-12-07", 20 * 60 + 59))).toBe(fa…
+    294|     expect(enSilencio(instanteDe("2026-12-07", 21 * 60))).toBe(true);
+       |                                                           ^
+    295|     expect(enSilencio(instanteDe("2026-12-08", 0))).toBe(true);
+    296|     expect(enSilencio(instanteDe("2026-12-08", 6 * 60 + 59))).toBe(tru…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 3 passed | 17 skipped (22)
+   Start at  12:33:13
+   Duration  248ms (transform 125ms, setup 0ms, import 152ms, tests 9ms, environment 0ms)
+
