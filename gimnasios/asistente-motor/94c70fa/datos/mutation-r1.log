@@ -1,0 +1,83 @@
+# R1 at 94c70fa, with r1.patch applied
+# $ pnpm exec vitest run lib/asistente/asistente.test.ts
+
+ RUN  v4.1.12 /home/decruce/dev/wt/gimnasios/asistente-motor
+
+ ❯ lib/asistente/asistente.test.ts (48 tests | 2 failed) 310ms
+     × quiero congelar mi membresía, me voy de viaje 15ms
+     × una pausa o cancelación del Arranque no la resuelve el bot 9ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  lib/asistente/asistente.test.ts > cada intención > quiero congelar mi membresía, me voy de viaje
+AssertionError: expected 'El Arranque Vip es para empezar de ce…' to contain 'se puede pausar'
+
+- Expected
++ Received
+
+- se puede pausar
++ El Arranque Vip es para empezar de cero: un grupo de hasta 8, con el mismo entrenador a la misma hora durante 6 semanas.
++ Tu primera clase es la de prueba. Escoge el día:
++
++ (Datos de muestra.)
++ Ver horarios
++ Lun 7 dic, 6:00 p.m.
++ Quedan 8 de 8. Te recibe Carla.
++ Lun 7 dic, 7:30 p.m.
++ Quedan 8 de 8. Te recibe Carla.
++ Mar 8 dic, 6:00 p.m.
++ Quedan 8 de 8. Te recibe Carla.
++ Mar 8 dic, 7:30 p.m.
++ Quedan 8 de 8. Te recibe Carla.
++ Mié 9 dic, 6:00 p.m.
++ Quedan 8 de 8. Te recibe Carla.
++ Mié 9 dic, 7:30 p.m.
++ Quedan 8 de 8. Te recibe Carla.
++ Jue 10 dic, 6:00 p.m.
++ Quedan 8 de 8. Te recibe Carla.
++ Jue 10 dic, 7:30 p.m.
++ Quedan 8 de 8. Te recibe Carla.
++ Sáb 12 dic, 9:00 a.m.
++ Quedan 8 de 8. Te recibe Carla.
+
+ ❯ lib/asistente/asistente.test.ts:67:17
+     65|     ["soy principiante y quiero probar", (t) => expect(t).toContain("A…
+     66|     ["quiero congelar mi membresía, me voy de viaje", (t, r) => {
+     67|       expect(t).toContain("se puede pausar");
+       |                 ^
+     68|       expect(r.eventos).toEqual([{ tipo: "humano", motivo: "pausa" }]);
+     69|     }],
+ ❯ lib/asistente/asistente.test.ts:81:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  lib/asistente/asistente.test.ts > el Arranque > una pausa o cancelación del Arranque no la resuelve el bot
+AssertionError: expected [] to deeply equal [ { tipo: 'humano', motivo: 'pausa' } ]
+
+- Expected
++ Received
+
+- [
+-   {
+-     "motivo": "pausa",
+-     "tipo": "humano",
+-   },
+- ]
++ []
+
+ ❯ lib/asistente/asistente.test.ts:320:23
+    318|   it("una pausa o cancelación del Arranque no la resuelve el bot", asy…
+    319|     const r = await responder(texto("quiero pausar el arranque"), esta…
+    320|     expect(r.eventos).toEqual([{ tipo: "humano", motivo: "pausa" }]);
+       |                       ^
+    321|     expect(todo(r.mensajes)).toContain("Sí, la membresía se puede paus…
+    322|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 46 passed (48)
+   Start at  12:19:36
+   Duration  1.34s (transform 547ms, setup 0ms, import 622ms, tests 310ms, environment 0ms)
+
