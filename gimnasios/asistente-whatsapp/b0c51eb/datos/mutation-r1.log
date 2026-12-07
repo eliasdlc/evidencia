@@ -1,0 +1,55 @@
+# R1 at b0c51eb, with r1.patch applied
+# $ pnpm exec vitest run lib/whatsapp-api/whatsapp.test.ts -t "el webhook"
+
+ RUN  v4.1.12 /home/decruce/dev/wt/gimnasios/asistente-whatsapp
+
+ ❯ lib/whatsapp-api/whatsapp.test.ts (22 tests | 2 failed | 14 skipped) 39ms
+     × acepta solo la firma HMAC-SHA256 en hex del cuerpo crudo 6ms
+       × 401 con firma mala o sin firma, y no procesa nada 25ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  lib/whatsapp-api/whatsapp.test.ts > el webhook > acepta solo la firma HMAC-SHA256 en hex del cuerpo crudo
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ lib/whatsapp-api/whatsapp.test.ts:60:66
+     58|     const cuerpo = fixture("texto");
+     59|     expect(firmaValida(cuerpo, firmar(cuerpo, SECRETO), SECRETO)).toBe…
+     60|     expect(firmaValida(cuerpo, firmar(cuerpo, "otro"), SECRETO)).toBe(…
+       |                                                                  ^
+     61|     expect(firmaValida(`${cuerpo} `, firmar(cuerpo, SECRETO), SECRETO)…
+     62|     expect(firmaValida(cuerpo, `sha256=${firmar(cuerpo, SECRETO)}`, SE…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  lib/whatsapp-api/whatsapp.test.ts > el webhook > la ruta > 401 con firma mala o sin firma, y no procesa nada
+AssertionError: expected 200 to be 401 // Object.is equality
+
+- Expected
++ Received
+
+- 401
++ 200
+
+ ❯ lib/whatsapp-api/whatsapp.test.ts:129:67
+    127|     it("401 con firma mala o sin firma, y no procesa nada", async () =…
+    128|       const cuerpo = fixture("texto");
+    129|       expect((await post(cuerpo, firmar(cuerpo, "otro"))).status).toBe…
+       |                                                                   ^
+    130|       expect((await post(cuerpo, null)).status).toBe(401);
+    131|       expect(pendientes).toHaveLength(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 6 passed | 14 skipped (22)
+   Start at  12:32:55
+   Duration  294ms (transform 130ms, setup 0ms, import 158ms, tests 39ms, environment 0ms)
+
