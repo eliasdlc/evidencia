@@ -1,0 +1,41 @@
+# R1 at c51b5f6, with app/page.tsx, components/arranque.tsx, components/elegir-plan.tsx, components/encabezado.tsx, components/membresias.tsx, components/menu-telefono.tsx, components/pie.tsx, components/plan-enero.tsx, components/preinscripcion.tsx, components/promo.tsx, gimnasios/tipo.ts, gimnasios/vip-fitness.ts, lib/preinscripcion.ts, lib/promo.ts, lib/whatsapp.ts back at 3af33f5
+# $ pnpm exec vitest run gimnasios/gimnasios.test.ts
+
+ RUN  v4.1.12 /home/decruce/dev/wt/gimnasios/pagina-arranque
+
+ ❯ gimnasios/gimnasios.test.ts (18 tests | 2 failed) 27ms
+     × el Arranque cae en horas abiertas, con grupo chico y la reevaluación dentro de sus semanas 5ms
+     × los pases tienen nombre y frase, y no chocan con una duración 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  gimnasios/gimnasios.test.ts > módulo 'vip-fitness' > el Arranque cae en horas abiertas, con grupo chico y la reevaluación dentro de sus semanas
+TypeError: Cannot read properties of undefined (reading 'cupo')
+ ❯ gimnasios/gimnasios.test.ts:117:14
+    115|   it("el Arranque cae en horas abiertas, con grupo chico y la reevalua…
+    116|     const a = g.arranque;
+    117|     expect(a.cupo).toBeGreaterThan(1);
+       |              ^
+    118|     expect(a.cupo).toBeLessThanOrEqual(12);
+    119|     expect(a.reevaluacion).toBeLessThanOrEqual(a.semanas * 7);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  gimnasios/gimnasios.test.ts > módulo 'vip-fitness' > los pases tienen nombre y frase, y no chocan con una duración
+TypeError: g.pases is not iterable
+ ❯ gimnasios/gimnasios.test.ts:135:26
+    133|   it("los pases tienen nombre y frase, y no chocan con una duración", …
+    134|     const ids = new Set(g.duraciones.map((d) => String(d.meses)));
+    135|     for (const pase of g.pases) {
+       |                          ^
+    136|       expect(pase.nombre && pase.frase, pase.id).toBeTruthy();
+    137|       expect(ids.has(pase.id), pase.id).toBe(false);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 16 passed (18)
+   Start at  12:12:30
+   Duration  306ms (transform 96ms, setup 0ms, import 126ms, tests 27ms, environment 0ms)
+
