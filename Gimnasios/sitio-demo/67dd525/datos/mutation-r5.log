@@ -1,0 +1,211 @@
+# R5 at 67dd525, with r5.patch applied
+# $ pnpm exec vitest run components/movimiento.test.ts
+
+ RUN  v4.1.12 /home/decruce/dev/projects/gimnasios
+
+ ❯ components/movimiento.test.ts (4 tests | 1 failed) 8ms
+     × ninguna entrada usa once: true, que tumba la página cuando abre ya bajada (/#planes, recargar tras tocar el menú) 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  components/movimiento.test.ts > el movimiento de la página > ninguna entrada usa once: true, que tumba la página cuando abre ya bajada (/#planes, recargar tras tocar el menú)
+AssertionError: movimiento.tsx: usa toggleActions: "play none none none" en vez de once: true: expected '"use client";\n\nimport gsap from "gs…' not to match /once:\s*true/
+
+- Expected:
+/once:\s*true/
+
++ Received:
+"\"use client\";
+
+import gsap from \"gsap\";
+import { ScrollToPlugin } from \"gsap/ScrollToPlugin\";
+import { ScrollTrigger } from \"gsap/ScrollTrigger\";
+import { SplitText } from \"gsap/SplitText\";
+import { useGSAP } from \"@gsap/react\";
+
+gsap.registerPlugin(ScrollToPlugin, ScrollTrigger, SplitText, useGSAP);
+
+/**
+ * El movimiento de la página, en un solo lugar y por atributos. Rápido y firme, sin temblores: el
+ * único golpe de la página es la llegada del cartel (Elias, 6 dic 2026: \"todos los títulos, todos
+ * los componentes tienen como esos movimientos, esos como terremotos, y eso no se ve bien\").
+ * - `data-entra=\"titular\"`: las letras suben inclinadas y se enderezan, una tras otra. Solo en
+ *   elementos que React no vuelve a pintar (componentes de servidor), porque parte el texto.
+ * - `data-entra=\"sube\"`: el bloque sube corto al entrar en pantalla.
+ * - `data-entra=\"foto\"`: la foto se abre de un tajo de izquierda a derecha.
+ * - `data-choque`: el bloque entra de lado y se asienta.
+ * - `data-choque=\"lote\"`: sus `[data-choque-pieza]` entran de lado uno tras otro.
+ * - `data-paralaje=\"N\"`: el elemento se corre N% de su alto contra el scroll.
+ * - `data-iman`: el botón se acerca al puntero cuando pasa cerca (solo con ratón).
+ * - Un enlace a `#seccion` viaja hasta ella en vez de saltar, y al llegar el tajo rojo destapa su título.
+ * Con menos movimiento pedido no corre nada y todo queda en su estado final.
+ */
+export function Movimiento() {
+  useGSAP(() => {
+    const medios = gsap.matchMedia();
+    medios.add(\"(prefers-reduced-motion: no-preference)\", () => {
+      const partidos: SplitText[] = [];
+      // Corre una vez al entrar y no vuelve atrás. Sin la opción `once`: si la página abre ya bajada
+      // (`/#planes`, o recargar después de tocar el menú), un trigger ya pasado se mataba a sí mismo
+      // dentro de su propio refresh y GSAP 3.15 entraba en recursión hasta tumbar la página.
+      const alEntrar = (trigger: Element, inicio = \"top 85%\") => ({ trigger, start: inicio, once: true });
+
+      for (const titular of gsap.utils.toArray<HTMLElement>('[data-entra=\"titular\"]')) {
+        partidos.push(
+          SplitText.create(titular, {
+            type: \"words,chars\",
+            autoSplit: true,
+            onSplit: (partido) =>
+              gsap.from(partido.chars, {
+                yPercent: 60,
+                skewX: -14,
+                autoAlpha: 0,
+                duration: 0.5,
+                ease: \"expo.out\",
+                stagger: 0.022,
+                scrollTrigger: alEntrar(titular, \"top 88%\"),
+              }),
+          }),
+        );
+      }
+
+      for (const bloque of gsap.utils.toArray<HTMLElement>('[data-entra=\"sube\"]')) {
+        gsap.from(bloque, { y: 24, autoAlpha: 0, duration: 0.5, ease: \"power3.out\", scrollTrigger: alEntrar(bloque, \"top 90%\") });
+      }
+
+      for (const foto of gsap.utils.toArray<HTMLElement>('[data-entra=\"foto\"]')) {
+        const imagenes = foto.querySelectorAll(\"img\");
+        gsap
+          .timeline({ scrollTrigger: alEntrar(foto) })
+          .fromTo(foto, { clipPath: \"inset(0% 100% 0% 0%)\" }, { clipPath: \"inset(0% 0% 0% 0%)\", duration: 0.6, ease: \"expo.out\", clearProps: \"clipPath\" })
+          .fromTo(imagenes, { scale: 1.18 }, { scale: 1, duration: 0.9, ease: \"power3.out\", clearProps: \"transform\" }, 0);
+      }
+
+      for (const bloque of gsap.utils.toArray<HTMLElement>('[data-choque]:not([data-choque=\"lote\"])')) {
+        gsap.from(bloque, { xPercent: 12, skewX: -8, autoAlpha: 0, duration: 0.5, ease: \"expo.out\", scrollTrigger: alEntrar(bloque) });
+      }
+
+      for (const lote of gsap.utils.toArray<HTMLElement>('[data-choque=\"lote\"]')) {
+        gsap.from(lote.querySelectorAll(\"[data-choque-pieza]\"), {
+          xPercent: 24,
+          skewX: -8,
+          autoAlpha: 0,
+          duration: 0.55,
+          ease: \"expo.out\",
+          stagger: 0.08,
+          clearProps: \"transform\",
+          scrollTrigger: alEntrar(lote, \"top 80%\"),
+        });
+      }
+
+      for (const elemento of gsap.utils.toArray<HTMLElement>(\"[data-paralaje]\")) {
+        const cuanto = Number(elemento.dataset.paralaje) || 10;
+        gsap.fromTo(
+          elemento,
+          { yPercent: -cuanto / 2 },
+          { yPercent: cuanto / 2, ease: \"none\", scrollTrigger: { trigger: elemento.parentElement, start: \"top bottom\", end: \"bottom top\", scrub: true } },
+        );
+      }
+
+      // La llegada a una sección desde un enlace de la página (el menú, \"Ver planes\"): el viaje se
+      // ve, y al llegar un tajo rojo cruza el título y el título se asienta detrás de él
+      // (Elias, 6 dic 2026: \"ahora mismo simplemente llegas, pero quiero una animación de entrada\").
+      const tajo = document.querySelector<HTMLElement>(\"[data-tajo]\");
+      const entrar = (destino: HTMLElement) => {
+        const entrada = gsap.timeline();
+        const titulo = destino.querySelector<HTMLElement>(\"h2\");
+        if (titulo && tajo) {
+          const caja = titulo.getBoundingClientRect();
+          gsap.set(tajo, { top: caja.top - 10, height: caja.height + 20, xPercent: -115, skewX: -12, autoAlpha: 1 });
+          // Nada se esconde: el tajo tapa el título al pasar, y detrás el título queda corrido y se asienta.
+          entrada
+            .to(tajo, { xPercent: 115, duration: 0.7, ease: \"power3.inOut\" }, 0)
+            .fromTo(titulo, { x: -70, skewX: -10 }, { x: 0, skewX: 0, duration: 0.7, ease: \"expo.out\", clearProps: \"transform\" }, 0.3)
+            .set(tajo, { autoAlpha: 0 });
+        }
+        // Lo de la sección ya entra solo mientras se acerca (sus propias entradas); no se repite, para no rebotar.
+      };
+      let viaje: gsap.core.Tween | undefined;
+      const alTocar = (evento: MouseEvent) => {
+        if (evento.defaultPrevented || evento.button !== 0 || evento.metaKey || evento.ctrlKey || evento.shiftKey || evento.altKey) return;
+        const enlace = (evento.target as Element | null)?.closest<HTMLAnchorElement>('a[href^=\"#\"]');
+        const id = enlace?.getAttribute(\"href\")?.slice(1);
+        const destino = id ? document.getElementById(id) : null;
+        if (!id || !destino) return;
+        evento.preventDefault();
+        history.pushState(null, \"\", `#${id}`);
+        viaje?.kill();
+        // Dos cuadros de espera: la cortina del menú del teléfono suelta el scroll antes de viajar.
+        requestAnimationFrame(() =>
+          requestAnimationFrame(() => {
+            // Lo mismo que un salto normal: la sección queda pegada bajo el encabezado (scroll-padding-top).
+            const encabezado = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 64;
+            const llegada = id === \"inicio\" ? 0 : destino.getBoundingClientRect().top + window.scrollY - encabezado;
+            const distancia = Math.abs(llegada - window.scrollY);
+            viaje = gsap.to(window, {
+              scrollTo: { y: llegada, autoKill: true },
+              duration: gsap.utils.clamp(0.7, 1.5, 0.5 + distancia / 5000),
+              ease: \"power3.inOut\",
+              onComplete: () => {
+                destino.setAttribute(\"tabindex\", \"-1\");
+                destino.focus({ preventScroll: true });
+                if (id !== \"inicio\") entrar(destino);
+              },
+            });
+          }),
+        );
+      };
+      document.addEventListener(\"click\", alTocar);
+
+      return () => {
+        document.removeEventListener(\"click\", alTocar);
+        viaje?.kill();
+        partidos.forEach((p) => p.revert());
+      };
+    });
+
+    // El imán: solo con un puntero fino que pasa por encima, nunca en pantalla táctil.
+    medios.add(\"(prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine)\", () => {
+      const limpiar: (() => void)[] = [];
+      for (const boton of gsap.utils.toArray<HTMLElement>(\"[data-iman]\")) {
+        const x = gsap.quickTo(boton, \"x\", { duration: 0.5, ease: \"power3.out\" });
+        const y = gsap.quickTo(boton, \"y\", { duration: 0.5, ease: \"power3.out\" });
+        // El campo del imán: el botón y un margen alrededor, para que llame antes de tocarlo.
+        const alcance = 70;
+        const mover = (evento: PointerEvent) => {
+          const caja = boton.getBoundingClientRect();
+          const dx = evento.clientX - (caja.left + caja.width / 2);
+          const dy = evento.clientY - (caja.top + caja.height / 2);
+          const dentro = Math.abs(dx) < caja.width / 2 + alcance && Math.abs(dy) < caja.height / 2 + alcance;
+          x(dentro ? dx * 0.32 : 0);
+          y(dentro ? dy * 0.42 : 0);
+        };
+        window.addEventListener(\"pointermove\", mover, { passive: true });
+        limpiar.push(() => window.removeEventListener(\"pointermove\", mover));
+      }
+      return () => limpiar.forEach((f) => f());
+    });
+    return () => medios.revert();
+  });
+
+  // El tajo de la llegada: un corte rojo de lado a lado, escondido hasta que cruza un título.
+  return <span aria-hidden=\"true\" className=\"pointer-events-none invisible fixed left-0 z-[45] w-screen bg-ac\" data-tajo />;
+}
+"
+
+ ❯ components/movimiento.test.ts:29:102
+     27|   it("ninguna entrada usa once: true, que tumba la página cuando abre …
+     28|     for (const { archivo, texto } of componentes) {
+     29|       expect(texto, `${archivo}: usa toggleActions: "play none none no…
+       |                                                                                                      ^
+     30|     }
+     31|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (4)
+   Start at  00:13:51
+   Duration  133ms (transform 14ms, setup 0ms, import 25ms, tests 8ms, environment 0ms)
+
