@@ -1,0 +1,32 @@
+# R3 at 67dd525, with r3.patch applied
+# $ pnpm exec vitest run gimnasios/gimnasios.test.ts
+
+ RUN  v4.1.12 /home/decruce/dev/projects/gimnasios
+
+ ❯ gimnasios/gimnasios.test.ts (15 tests | 1 failed) 15ms
+     × las entradas del blog abren el blog del propio gimnasio 6ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  gimnasios/gimnasios.test.ts > módulo 'vip-fitness' > las entradas del blog abren el blog del propio gimnasio
+AssertionError: Los 5 mandamientos para que tu entrenamiento realmente funcione: expected 'vipfitnessrd.com' to be 'otro-sitio.com' // Object.is equality
+
+Expected: "otro-sitio.com"
+Received: "vipfitnessrd.com"
+
+ ❯ gimnasios/gimnasios.test.ts:99:60
+     97|     const sitio = new URL(g.blog.enlace).host;
+     98|     for (const entrada of g.blog.entradas) {
+     99|       expect(new URL(entrada.enlace).host, entrada.titulo).toBe(sitio);
+       |                                                            ^
+    100|       expect(entrada.minutos, entrada.titulo).toBeGreaterThan(0);
+    101|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 14 passed (15)
+   Start at  00:13:38
+   Duration  214ms (transform 60ms, setup 0ms, import 77ms, tests 15ms, environment 0ms)
+
