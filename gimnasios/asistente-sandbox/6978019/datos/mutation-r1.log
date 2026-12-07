@@ -1,0 +1,66 @@
+# R1 at 6978019, with r1.patch applied
+# $ pnpm exec vitest run lib/whatsapp-api/whatsapp.test.ts
+
+ RUN  v4.1.12 /home/decruce/dev/wt/gimnasios/asistente-sandbox
+
+ ❯ lib/whatsapp-api/whatsapp.test.ts (24 tests | 2 failed) 141ms
+     × lee el evento de Kapso del sandbox (tipo kapso), suelto o en lote, e ignora lo saliente 12ms
+       × el evento de Kapso del sandbox también se contesta por el proxy 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  lib/whatsapp-api/whatsapp.test.ts > el webhook > lee el evento de Kapso del sandbox (tipo kapso), suelto o en lote, e ignora lo saliente
+AssertionError: expected [] to deeply equal [ { tipo: 'mensaje', …(4) } ]
+
+- Expected
++ Received
+
+- [
+-   {
+-     "contacto": "18095550101",
+-     "entrada": {
+-       "texto": "hola, cuánto cuesta?",
+-       "tipo": "texto",
+-     },
+-     "id": "wamid.kapso-texto-1",
+-     "nombre": "Ana Prueba",
+-     "tipo": "mensaje",
+-   },
+- ]
++ []
+
+ ❯ lib/whatsapp-api/whatsapp.test.ts:86:38
+     84|     const texto = { tipo: "mensaje", id: "wamid.kapso-texto-1", contac…
+     85|     const boton = { tipo: "mensaje", id: "wamid.kapso-boton-1", contac…
+     86|     expect(sucesosDe("kapso-texto")).toEqual([texto]);
+       |                                      ^
+     87|     expect(sucesosDe("kapso-boton")).toEqual([boton]);
+     88|     expect(sucesosDe("kapso-lote")).toEqual([texto, boton]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  lib/whatsapp-api/whatsapp.test.ts > el webhook > la ruta > el evento de Kapso del sandbox también se contesta por el proxy
+AssertionError: expected [] to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ lib/whatsapp-api/whatsapp.test.ts:169:26
+    167|       const cuerpo = fixture("kapso-texto").replace("wamid.kapso-texto…
+    168|       expect((await post(cuerpo, firmar(cuerpo, SECRETO))).status).toB…
+    169|       expect(pendientes).toHaveLength(1);
+       |                          ^
+    170|       await pendientes[0]();
+    171|       expect(enviadas.length).toBeGreaterThan(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 22 passed (24)
+   Start at  15:29:36
+   Duration  802ms (transform 356ms, setup 0ms, import 411ms, tests 141ms, environment 0ms)
+
