@@ -1,0 +1,114 @@
+# R7 at e9533ae, with r-front.patch applied
+# $ pnpm exec vitest run src/worker/frente.test.ts src/lib/enrutado.test.ts
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v4.1.10 /home/decruce/dev/wt/web/cloudflare-free-plan
+
+ ❯ src/worker/frente.test.ts (10 tests | 5 failed) 46ms
+     × serves a prerendered page from the assets without Next 28ms
+     × serves the English page at its English URL 4ms
+     × answers the client router with the RSC payload or the segment it asks for 2ms
+     × serves share cards and OG images with their own content type 1ms
+     × answers HEAD with the headers and no body 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/worker/frente.test.ts > Workers front > serves a prerendered page from the assets without Next
+AssertionError: expected "vi.fn()" to not be called at all, but actually been called 1 times
+
+Received:
+
+  1st vi.fn() call:
+
+    Array [
+      Request {},
+    ]
+
+
+Number of calls: 1
+
+ ❯ src/worker/frente.test.ts:53:27
+     51|   it("serves a prerendered page from the assets without Next", async (…
+     52|     const { respuesta, siguiente } = await pedir("/destinos/samana");
+     53|     expect(siguiente).not.toHaveBeenCalled();
+       |                           ^
+     54|     expect(respuesta.status).toBe(200);
+     55|     expect(respuesta.headers.get("content-type")).toBe("text/html; cha…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  src/worker/frente.test.ts > Workers front > serves the English page at its English URL
+AssertionError: expected 'next' to be '<html>samana en</html>' // Object.is equality
+
+Expected: "<html>samana en</html>"
+Received: "next"
+
+ ❯ src/worker/frente.test.ts:61:36
+     59|   it("serves the English page at its English URL", async () => {
+     60|     const { respuesta } = await pedir("/en/destinations/samana");
+     61|     expect(await respuesta.text()).toBe("<html>samana en</html>");
+       |                                    ^
+     62|   });
+     63|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  src/worker/frente.test.ts > Workers front > answers the client router with the RSC payload or the segment it asks for
+AssertionError: expected 'next' to be 'FULL' // Object.is equality
+
+Expected: "FULL"
+Received: "next"
+
+ ❯ src/worker/frente.test.ts:66:45
+     64|   it("answers the client router with the RSC payload or the segment it…
+     65|     const completo = await pedir("/destinos/samana?_rsc=1", { headers:…
+     66|     expect(await completo.respuesta.text()).toBe("FULL");
+       |                                             ^
+     67|     expect(completo.respuesta.headers.get("etag")).toBe("full");
+     68|     expect(completo.respuesta.headers.get("x-nextjs-rewritten-path")).…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  src/worker/frente.test.ts > Workers front > serves share cards and OG images with their own content type
+AssertionError: expected 'text/plain;charset=UTF-8' to be 'image/png' // Object.is equality
+
+Expected: "image/png"
+Received: "text/plain;charset=UTF-8"
+
+ ❯ src/worker/frente.test.ts:81:56
+     79|   it("serves share cards and OG images with their own content type", a…
+     80|     const card = await pedir("/d/samana/tarjeta", { headers: { "user-a…
+     81|     expect(card.respuesta.headers.get("content-type")).toBe("image/png…
+       |                                                        ^
+     82|     expect(await card.respuesta.text()).toBe("PNG");
+     83|     const og = await pedir("/es/opengraph-image/tarjeta?abc", { header…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  src/worker/frente.test.ts > Workers front > answers HEAD with the headers and no body
+AssertionError: expected 299 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 299
+
+ ❯ src/worker/frente.test.ts:89:30
+     87|   it("answers HEAD with the headers and no body", async () => {
+     88|     const { respuesta } = await pedir("/destinos/samana", { method: "H…
+     89|     expect(respuesta.status).toBe(200);
+       |                              ^
+     90|     expect(await respuesta.text()).toBe("");
+     91|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  5 failed | 12 passed (17)
+   Start at  10:52:55
+   Duration  407ms (transform 297ms, setup 0ms, import 431ms, tests 53ms, environment 0ms)
+
