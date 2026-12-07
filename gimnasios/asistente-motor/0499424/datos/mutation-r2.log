@@ -1,0 +1,59 @@
+# R2 at 0499424, with r2.patch applied
+# $ pnpm exec vitest run lib/asistente/asistente.test.ts -t "el clasificador con el modelo"
+
+ RUN  v4.1.12 /home/decruce/dev/wt/gimnasios/asistente-motor
+
+ ❯ lib/asistente/asistente.test.ts (48 tests | 2 failed | 39 skipped) 32ms
+     × cae a las palabras clave con un id fuera de la lista 6ms
+     × leerIntencion solo acepta un objeto con un id de la lista 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  lib/asistente/asistente.test.ts > el clasificador con el modelo > cae a las palabras clave con un id fuera de la lista
+AssertionError: expected { intencion: 'RD$999', via: 'modelo' } to deeply equal { intencion: 'horario', …(1) }
+
+- Expected
++ Received
+
+  {
+-   "intencion": "horario",
+-   "via": "palabras",
++   "intencion": "RD$999",
++   "via": "modelo",
+  }
+
+ ❯ lib/asistente/asistente.test.ts:204:52
+    202|     it(`cae a las palabras clave con ${nombre}`, async () => {
+    203|       const clasificar = conModelo({ clave: "k", fetch: traer as unkno…
+    204|       expect(await clasificar("a que hora abren")).toEqual({ intencion…
+       |                                                    ^
+    205|     });
+    206|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  lib/asistente/asistente.test.ts > el clasificador con el modelo > leerIntencion solo acepta un objeto con un id de la lista
+AssertionError: expected 'regalar' to be null
+
+- Expected:
+null
+
++ Received:
+"regalar"
+
+ ❯ lib/asistente/asistente.test.ts:227:118
+    225|   it("leerIntencion solo acepta un objeto con un id de la lista", () =…
+    226|     expect(leerIntencion({ stop_reason: "end_turn", content: [{ type: …
+    227|     expect(leerIntencion({ stop_reason: "end_turn", content: [{ type: …
+       |                                                                                                                      ^
+    228|     expect(leerIntencion(null)).toBeNull();
+    229|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 7 passed | 39 skipped (48)
+   Start at  12:17:40
+   Duration  253ms (transform 105ms, setup 0ms, import 129ms, tests 32ms, environment 0ms)
+
