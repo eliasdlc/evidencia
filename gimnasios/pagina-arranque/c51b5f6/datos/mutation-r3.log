@@ -1,0 +1,95 @@
+# R3 at c51b5f6, with r3.patch applied
+# $ pnpm exec vitest run lib/whatsapp.test.ts
+
+ RUN  v4.1.12 /home/decruce/dev/wt/gimnasios/pagina-arranque
+
+ ❯ lib/whatsapp.test.ts (7 tests | 4 failed) 8ms
+     × pone la sección en la última línea 4ms
+     × no deja una línea vacía antes del origen 1ms
+     × lleva el número, el texto codificado y el origen 0ms
+     × los props marcan la sección para la analítica y abren pestaña nueva 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  lib/whatsapp.test.ts > conOrigen > pone la sección en la última línea
+AssertionError: expected 'Hola, Vip Fitness. Tengo una pregunta.' to be 'Hola, Vip Fitness. Tengo una pregunta…' // Object.is equality
+
+- Expected
++ Received
+
+  Hola, Vip Fitness. Tengo una pregunta.
+- (desde: Pie)
+
+ ❯ lib/whatsapp.test.ts:6:72
+      4| describe("conOrigen", () => {
+      5|   it("pone la sección en la última línea", () => {
+      6|     expect(conOrigen("Hola, Vip Fitness. Tengo una pregunta.", "Pie"))…
+       |                                                                        ^
+      7|   });
+      8|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  lib/whatsapp.test.ts > conOrigen > no deja una línea vacía antes del origen
+AssertionError: expected 'Hola.\n\n' to be 'Hola.\n(desde: Planes)' // Object.is equality
+
+- Expected
++ Received
+
+  Hola.
+- (desde: Planes)
++
++
+
+ ❯ lib/whatsapp.test.ts:10:46
+      8|
+      9|   it("no deja una línea vacía antes del origen", () => {
+     10|     expect(conOrigen("Hola.\n\n", "Planes")).toBe("Hola.\n(desde: Plan…
+       |                                              ^
+     11|   });
+     12| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  lib/whatsapp.test.ts > enlaceWhatsApp > lleva el número, el texto codificado y el origen
+AssertionError: expected 'Hola, Vip.\nPlan: Pérez' to be 'Hola, Vip.\nPlan: Pérez\n(desde: Plan…' // Object.is equality
+
+- Expected
++ Received
+
+  Hola, Vip.
+  Plan: Pérez
+- (desde: Planes)
+
+ ❯ lib/whatsapp.test.ts:19:19
+     17|     expect(enlace.startsWith("https://wa.me/18092414024?text=")).toBe(…
+     18|     const texto = decodeURIComponent(new URL(enlace).searchParams.get(…
+     19|     expect(texto).toBe("Hola, Vip.\nPlan: Pérez\n(desde: Planes)");
+       |                   ^
+     20|   });
+     21|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  lib/whatsapp.test.ts > enlaceWhatsApp > los props marcan la sección para la analítica y abren pestaña nueva
+AssertionError: expected 'https://wa.me/18092414024?text=Hola' to contain '(desde%3A%20Arranque%20Vip)'
+
+Expected: "(desde%3A%20Arranque%20Vip)"
+Received: "https://wa.me/18092414024?text=Hola"
+
+ ❯ lib/whatsapp.test.ts:27:24
+     25|     expect(props.target).toBe("_blank");
+     26|     expect(props.rel).toContain("noopener");
+     27|     expect(props.href).toContain(encodeURIComponent("(desde: Arranque …
+       |                        ^
+     28|   });
+     29| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 3 passed (7)
+   Start at  12:13:10
+   Duration  123ms (transform 21ms, setup 0ms, import 29ms, tests 8ms, environment 0ms)
+
