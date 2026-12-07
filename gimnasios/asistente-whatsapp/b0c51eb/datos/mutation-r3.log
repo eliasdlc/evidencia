@@ -1,0 +1,75 @@
+# R3 at b0c51eb, with r3.patch applied
+# $ pnpm exec vitest run lib/whatsapp-api/whatsapp.test.ts -t "la pausa de recepción"
+
+ RUN  v4.1.12 /home/decruce/dev/wt/gimnasios/asistente-whatsapp
+
+ ❯ lib/whatsapp-api/whatsapp.test.ts (22 tests | 3 failed | 18 skipped) 10ms
+     × después de un eco, el cliente que escribe queda anotado y sin respuesta 7ms
+     × sigue callado a 1:59 y contesta cuando pasan 2 horas sin que recepción escriba 1ms
+     × cada respuesta de recepción vuelve a contar las 2 horas 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  lib/whatsapp-api/whatsapp.test.ts > la pausa de recepción > después de un eco, el cliente que escribe queda anotado y sin respuesta
+AssertionError: expected [ { para: '18095550101', …(1) } ] to have a length of +0 but got 1
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ lib/whatsapp-api/whatsapp.test.ts:227:25
+    225|     await procesar(eco, c);
+    226|     await procesar(mensaje("m-1"), { ...c, ahora: new Date(lunes.getTi…
+    227|     expect(alCliente()).toHaveLength(0);
+       |                         ^
+    228|     expect(almacen.recibidos).toEqual([{ contacto: CLIENTE, entrada: {…
+    229|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  lib/whatsapp-api/whatsapp.test.ts > la pausa de recepción > sigue callado a 1:59 y contesta cuando pasan 2 horas sin que recepción escriba
+AssertionError: expected [ { para: '18095550101', …(1) } ] to have a length of +0 but got 1
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ lib/whatsapp-api/whatsapp.test.ts:235:25
+    233|     await procesar(eco, c);
+    234|     await procesar(mensaje("m-1"), { ...c, ahora: new Date(lunes.getTi…
+    235|     expect(alCliente()).toHaveLength(0);
+       |                         ^
+    236|     await procesar(mensaje("m-2"), { ...c, ahora: new Date(lunes.getTi…
+    237|     expect(alCliente().length).toBeGreaterThan(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  lib/whatsapp-api/whatsapp.test.ts > la pausa de recepción > cada respuesta de recepción vuelve a contar las 2 horas
+AssertionError: expected [ { para: '18095550101', …(1) } ] to have a length of +0 but got 1
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ lib/whatsapp-api/whatsapp.test.ts:246:25
+    244|     await procesar([{ tipo: "recepcion", id: "eco-2", contacto: CLIENT…
+    245|     await procesar(mensaje("m-1"), { ...c, ahora: new Date(lunes.getTi…
+    246|     expect(alCliente()).toHaveLength(0);
+       |                         ^
+    247|   });
+    248|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 1 passed | 18 skipped (22)
+   Start at  12:33:07
+   Duration  325ms (transform 166ms, setup 0ms, import 202ms, tests 10ms, environment 0ms)
+
