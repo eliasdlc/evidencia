@@ -1,0 +1,63 @@
+# R3 at 0499424, with r3-precios.patch applied
+# $ pnpm exec vitest run lib/asistente/asistente.test.ts -t "los precios salen solo de los datos"
+
+ RUN  v4.1.12 /home/decruce/dev/wt/gimnasios/asistente-motor
+
+ ❯ lib/asistente/asistente.test.ts (48 tests | 2 failed | 44 skipped) 25ms
+     × la lista de planes no lleva montos: hay que tocar uno 5ms
+     × fuzz: ningún texto libre ni botón fuera de planes y pases produce un monto 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  lib/asistente/asistente.test.ts > los precios salen solo de los datos > la lista de planes no lleva montos: hay que tocar uno
+AssertionError: expected [ 'RD$2,500', 'RD$2,100', 'RD$1,800' ] to be null
+
+- Expected:
+null
+
++ Received:
+[
+  "RD$2,500",
+  "RD$2,100",
+  "RD$1,800",
+]
+
+ ❯ lib/asistente/asistente.test.ts:126:43
+    124|   it("la lista de planes no lleva montos: hay que tocar uno", async ()…
+    125|     const r = await responder(texto("precios"), estadoInicial, context…
+    126|     expect(todo(r.mensajes).match(MONTO)).toBeNull();
+       |                                           ^
+    127|     expect(r.mensajes[0].tipo).toBe("botones");
+    128|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  lib/asistente/asistente.test.ts > los precios salen solo de los datos > fuzz: ningún texto libre ni botón fuera de planes y pases produce un monto
+AssertionError: {"tipo":"boton","id":"precios"}: expected [ 'RD$2,500', 'RD$2,100', 'RD$1,800' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "RD$2,500",
++   "RD$2,100",
++   "RD$1,800",
++ ]
+
+ ❯ lib/asistente/asistente.test.ts:164:62
+    162|       // Un monto solo puede salir del botón de un plan o un pase, y e…
+    163|       const dePrecio = entrada.tipo === "boton" && /^(plan|pase):/.tes…
+    164|       if (!dePrecio) expect(montos, JSON.stringify(entrada)).toEqual([…
+       |                                                              ^
+    165|       for (const monto of montos) expect(datos.has(monto)).toBe(true);
+    166|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 2 passed | 44 skipped (48)
+   Start at  12:17:47
+   Duration  256ms (transform 116ms, setup 0ms, import 139ms, tests 25ms, environment 0ms)
+
