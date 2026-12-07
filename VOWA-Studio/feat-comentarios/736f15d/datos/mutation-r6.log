@@ -1,0 +1,54 @@
+# R6 at 736f15d, with r6-unfix.patch applied
+# $ POSTPLAN_TEST_DATABASE_URL=postgres://postgres:x@127.0.0.1:55433/postgres node --test --test-reporter=./test/support/proof-reporter.mjs test/comments-pg.test.js
+PASS test/comments-pg.test.js > comments: numbering under concurrency, replies, resolve, soft delete
+PASS test/comments-pg.test.js > assets: pieces, commit, ranges across pieces
+FAIL test/comments-pg.test.js > assets: a piece put during a commit cannot swap the bytes it hashed
+  AssertionError: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    Buffer(16) [Uint8Array] [
+  +   65,
+  +   65,
+  +   65,
+  +   65,
+  +   65,
+  +   65,
+  +   65,
+  +   65,
+  +   65,
+  +   65,
+  +   65,
+  +   65,
+  +   65,
+  +   65,
+  +   65,
+  +   65
+  -   239,
+  -   15,
+  -   4,
+  -   202,
+  -   57,
+  -   92,
+  -   166,
+  -   29,
+  -   1,
+  -   22,
+  -   63,
+  -   169,
+  -   40,
+  -   143,
+  -   115,
+  -   35
+    ]
+  
+FAIL test/comments-pg.test.js > assets: a piece another account uploaded is not replaced
+  TypeError: Cannot read properties of undefined (reading 'ok')
+FAIL test/comments-pg.test.js > assets: pending pieces are capped per hash and per account
+  TypeError: Cannot read properties of undefined (reading 'ok')
+FAIL test/comments-pg.test.js > initDb does not lock asset_chunks once its storage is set
+  AssertionError: Expected values to be strictly equal:
+  
+  'blocked' !== 'done'
+  
+
+Tests  2 passed | 4 failed | 0 skipped
