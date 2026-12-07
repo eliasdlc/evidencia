@@ -1,0 +1,102 @@
+# R4 at c51b5f6, with r4.patch applied
+# $ pnpm exec vitest run lib/promo.test.ts
+
+ RUN  v4.1.12 /home/decruce/dev/wt/gimnasios/pagina-arranque
+
+ ❯ lib/promo.test.ts (15 tests | 4 failed) 9ms
+     × sale la primera vigente, y el último día todavía cuenta 3ms
+     × pasado su último día, no sale 1ms
+     × si todas las de la hoja vencieron, no sale ninguna 0ms
+     × la del módulo también vence 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  lib/promo.test.ts > promoDelDia > sale la primera vigente, y el último día todavía cuenta
+AssertionError: expected 'Vieja' to be 'Nueva' // Object.is equality
+
+Expected: "Nueva"
+Received: "Vieja"
+
+ ❯ lib/promo.test.ts:71:54
+     69|     expect(promoDelDia(promos, "2026-12-07")?.texto).toBe("Vieja");
+     70|     expect(promoDelDia(promos, "2026-12-10")?.texto).toBe("Vieja");
+     71|     expect(promoDelDia(promos, "2026-12-11")?.texto).toBe("Nueva");
+       |                                                      ^
+     72|   });
+     73|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  lib/promo.test.ts > promoDelDia > pasado su último día, no sale
+AssertionError: expected { texto: 'Vieja', hasta: '2026-12-10' } to be undefined
+
+- Expected:
+undefined
+
++ Received:
+{
+  "hasta": "2026-12-10",
+  "texto": "Vieja",
+}
+
+ ❯ lib/promo.test.ts:75:47
+     73|
+     74|   it("pasado su último día, no sale", () => {
+     75|     expect(promoDelDia(promos, "2027-01-01")).toBeUndefined();
+       |                                               ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  lib/promo.test.ts > cargarPromo > si todas las de la hoja vencieron, no sale ninguna
+AssertionError: expected { texto: 'X', hasta: '2026-12-20' } to be undefined
+
+- Expected:
+undefined
+
++ Received:
+{
+  "hasta": "2026-12-20",
+  "texto": "X",
+}
+
+ ❯ lib/promo.test.ts:102:106
+    100|
+    101|   it("si todas las de la hoja vencieron, no sale ninguna", async () =>…
+    102|     expect(await cargarPromo("https://hoja", respaldo, "2026-12-25", h…
+       |                                                                                                          ^
+    103|   });
+    104|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  lib/promo.test.ts > cargarPromo > la del módulo también vence
+AssertionError: expected { texto: 'Del módulo', …(2) } to be undefined
+
+- Expected:
+undefined
+
++ Received:
+{
+  "hasta": "2026-12-31",
+  "muestra": true,
+  "texto": "Del módulo",
+}
+
+ ❯ lib/promo.test.ts:106:76
+    104|
+    105|   it("la del módulo también vence", async () => {
+    106|     expect(await cargarPromo(undefined, respaldo, "2027-01-01", hoja("…
+       |                                                                            ^
+    107|   });
+    108| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 11 passed (15)
+   Start at  12:13:11
+   Duration  132ms (transform 30ms, setup 0ms, import 37ms, tests 9ms, environment 0ms)
+
