@@ -1,0 +1,120 @@
+# R1 at c6a5d9c, with open-next.config.ts, wrangler.jsonc back at c16630c
+# $ pnpm exec vitest run src/lib/cloudflare-config.test.ts
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v4.1.10 /home/decruce/dev/wt/web/cloudflare-free-plan
+
+ ❯ src/lib/cloudflare-config.test.ts (2 tests | 2 failed) 10ms
+     × uses the static-assets incremental cache with no queue or tag cache 5ms
+     × binds no R2, KV, D1 or Durable Object, and no route or custom domain 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/cloudflare-config.test.ts > Cloudflare Workers config on the Free plan > uses the static-assets incremental cache with no queue or tag cache
+AssertionError: expected 'import { defineCloudflareConfig } fro…' to match /incrementalCache:\s*staticAssetsIncre…/
+
+- Expected:
+/incrementalCache:\s*staticAssetsIncrementalCache/
+
++ Received:
+"import { defineCloudflareConfig } from \"@opennextjs/cloudflare\";
+import r2IncrementalCache from \"@opennextjs/cloudflare/overrides/incremental-cache/r2-incremental-cache\";
+import { withRegionalCache } from \"@opennextjs/cloudflare/overrides/incremental-cache/regional-cache\";
+import doQueue from \"@opennextjs/cloudflare/overrides/queue/do-queue\";
+import d1NextTagCache from \"@opennextjs/cloudflare/overrides/tag-cache/d1-next-tag-cache\";
+
+process.env.CONOCERD_BUILD_TARGET = \"cloudflare\";
+
+export default defineCloudflareConfig({
+  incrementalCache: withRegionalCache(r2IncrementalCache, { mode: \"short-lived\" }),
+  queue: doQueue,
+  tagCache: d1NextTagCache,
+});
+"
+
+ ❯ src/lib/cloudflare-config.test.ts:23:20
+     21|   it("uses the static-assets incremental cache with no queue or tag ca…
+     22|     const config = sinComentarios("open-next.config.ts");
+     23|     expect(config).toMatch(/incrementalCache:\s*staticAssetsIncrementa…
+       |                    ^
+     24|     expect(config).not.toMatch(/r2-incremental-cache|kv-incremental-ca…
+     25|     expect(config).not.toMatch(/\bqueue:|\btagCache:/);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/lib/cloudflare-config.test.ts > Cloudflare Workers config on the Free plan > binds no R2, KV, D1 or Durable Object, and no route or custom domain
+AssertionError: expected '{\n\t"$schema": "node_modules/wrangle…' not to contain '"r2_buckets"'
+
+- Expected
++ Received
+
+- "r2_buckets"
++ {
++ 	"$schema": "node_modules/wrangler/config-schema.json",
++ 	"name": "conocerd-web",
++ 	"main": ".open-next/worker.js",
++ 	"compatibility_date": "2026-12-01",
++ 	"compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
++ 	"assets": {
++ 		"directory": ".open-next/assets",
++ 		"binding": "ASSETS"
++ 	},
++ 	"services": [
++ 		{
++ 			"binding": "WORKER_SELF_REFERENCE",
++ 			"service": "conocerd-web"
++ 		}
++ 	],
++ 	"r2_buckets": [
++ 		{
++ 			"binding": "NEXT_INC_CACHE_R2_BUCKET",
++ 			"bucket_name": "conocerd-web-opennext-cache"
++ 		}
++ 	],
++ 	"d1_databases": [
++ 		{
++ 			"binding": "NEXT_TAG_CACHE_D1",
++ 			"database_name": "conocerd-web-tag-cache"
++ 		}
++ 	],
++ 	"durable_objects": {
++ 		"bindings": [
++ 			{
++ 				"name": "NEXT_CACHE_DO_QUEUE",
++ 				"class_name": "DOQueueHandler"
++ 			}
++ 		]
++ 	},
++ 	"migrations": [
++ 		{
++ 			"tag": "v1",
++ 			"new_sqlite_classes": ["DOQueueHandler"]
++ 		}
++ 	],
++ 	"images": {
++ 		"binding": "IMAGES"
++ 	},
++ 	"observability": {
++ 		"enabled": true
++ 	}
++ }
++
+
+ ❯ src/lib/cloudflare-config.test.ts:31:28
+     29|     const wrangler = sinComentarios("wrangler.jsonc");
+     30|     for (const clave of ["r2_buckets", "kv_namespaces", "d1_databases"…
+     31|       expect(wrangler).not.toContain(`"${clave}"`);
+       |                            ^
+     32|     }
+     33|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+   Start at  02:10:51
+   Duration  129ms (transform 15ms, setup 0ms, import 22ms, tests 10ms, environment 0ms)
+
