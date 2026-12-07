@@ -1,0 +1,42 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v4.1.10 /home/decruce/dev/wt/web/cloudflare-www-domain
+
+ ❯ src/lib/cloudflare-config.test.ts (5 tests | 1 failed) 10ms
+     × serves www.conocerd.app as its only address 5ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/cloudflare-config.test.ts > Cloudflare Workers config on the Free plan > serves www.conocerd.app as its only address
+AssertionError: expected undefined to deeply equal [ { …(2) } ]
+
+- Expected:
+[
+  {
+    "custom_domain": true,
+    "pattern": "www.conocerd.app",
+  },
+]
+
++ Received:
+undefined
+
+ ❯ src/lib/cloudflare-config.test.ts:53:27
+     51|   it("serves www.conocerd.app as its only address", () => {
+     52|     const config = JSON.parse(sinComentarios("wrangler.jsonc"));
+     53|     expect(config.routes).toEqual([{ pattern: "www.conocerd.app", cust…
+       |                           ^
+     54|     expect(config.route).toBeUndefined();
+     55|     expect(config.workers_dev).toBe(false);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (5)
+   Start at  11:24:14
+   Duration  178ms (transform 32ms, setup 0ms, import 43ms, tests 10ms, environment 0ms)
+
+exit 1
