@@ -1,0 +1,222 @@
+# R1 at e9533ae, with open-next.config.ts, package.json, wrangler.jsonc back at c16630c
+# $ pnpm exec vitest run src/lib/cloudflare-config.test.ts
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v4.1.10 /home/decruce/dev/wt/web/cloudflare-free-plan
+
+ ❯ src/lib/cloudflare-config.test.ts (4 tests | 4 failed) 17ms
+     × uses the static-assets incremental cache with no queue or tag cache 7ms
+     × dates every cache entry when it is read, so nothing ever goes stale 1ms
+     × enters the Worker through the front that serves the baked files 6ms
+     × binds no R2, KV, D1 or Durable Object, and no route or custom domain 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/cloudflare-config.test.ts > Cloudflare Workers config on the Free plan > uses the static-assets incremental cache with no queue or tag cache
+AssertionError: expected 'import { defineCloudflareConfig } fro…' to match /incrementalCache:\s*cacheDeSoloLectura/
+
+- Expected:
+/incrementalCache:\s*cacheDeSoloLectura/
+
++ Received:
+"import { defineCloudflareConfig } from \"@opennextjs/cloudflare\";
+import r2IncrementalCache from \"@opennextjs/cloudflare/overrides/incremental-cache/r2-incremental-cache\";
+import { withRegionalCache } from \"@opennextjs/cloudflare/overrides/incremental-cache/regional-cache\";
+import doQueue from \"@opennextjs/cloudflare/overrides/queue/do-queue\";
+import d1NextTagCache from \"@opennextjs/cloudflare/overrides/tag-cache/d1-next-tag-cache\";
+
+process.env.CONOCERD_BUILD_TARGET = \"cloudflare\";
+
+export default defineCloudflareConfig({
+  incrementalCache: withRegionalCache(r2IncrementalCache, { mode: \"short-lived\" }),
+  queue: doQueue,
+  tagCache: d1NextTagCache,
+});
+"
+
+ ❯ src/lib/cloudflare-config.test.ts:23:20
+     21|   it("uses the static-assets incremental cache with no queue or tag ca…
+     22|     const config = sinComentarios("open-next.config.ts");
+     23|     expect(config).toMatch(/incrementalCache:\s*cacheDeSoloLectura/);
+       |                    ^
+     24|     expect(config).toMatch(/staticAssetsIncrementalCache\.get\(/);
+     25|     expect(config).not.toMatch(/r2-incremental-cache|kv-incremental-ca…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  src/lib/cloudflare-config.test.ts > Cloudflare Workers config on the Free plan > dates every cache entry when it is read, so nothing ever goes stale
+AssertionError: expected 'import { defineCloudflareConfig } fro…' to match /lastModified:\s*Date\.now\(\)/
+
+- Expected:
+/lastModified:\s*Date\.now\(\)/
+
++ Received:
+"import { defineCloudflareConfig } from \"@opennextjs/cloudflare\";
+import r2IncrementalCache from \"@opennextjs/cloudflare/overrides/incremental-cache/r2-incremental-cache\";
+import { withRegionalCache } from \"@opennextjs/cloudflare/overrides/incremental-cache/regional-cache\";
+import doQueue from \"@opennextjs/cloudflare/overrides/queue/do-queue\";
+import d1NextTagCache from \"@opennextjs/cloudflare/overrides/tag-cache/d1-next-tag-cache\";
+
+process.env.CONOCERD_BUILD_TARGET = \"cloudflare\";
+
+export default defineCloudflareConfig({
+  incrementalCache: withRegionalCache(r2IncrementalCache, { mode: \"short-lived\" }),
+  queue: doQueue,
+  tagCache: d1NextTagCache,
+});
+"
+
+ ❯ src/lib/cloudflare-config.test.ts:33:20
+     31|   it("dates every cache entry when it is read, so nothing ever goes st…
+     32|     const config = sinComentarios("open-next.config.ts");
+     33|     expect(config).toMatch(/lastModified:\s*Date\.now\(\)/);
+       |                    ^
+     34|     expect(config).toMatch(/name:\s*staticAssetsIncrementalCache\.name…
+     35|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  src/lib/cloudflare-config.test.ts > Cloudflare Workers config on the Free plan > enters the Worker through the front that serves the baked files
+AssertionError: expected '{\n\t"$schema": "node_modules/wrangle…' to contain '"main": "src/worker/index.ts"'
+
+- Expected
++ Received
+
+- "main": "src/worker/index.ts"
++ {
++ 	"$schema": "node_modules/wrangler/config-schema.json",
++ 	"name": "conocerd-web",
++ 	"main": ".open-next/worker.js",
++ 	"compatibility_date": "2026-12-01",
++ 	"compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
++ 	"assets": {
++ 		"directory": ".open-next/assets",
++ 		"binding": "ASSETS"
++ 	},
++ 	"services": [
++ 		{
++ 			"binding": "WORKER_SELF_REFERENCE",
++ 			"service": "conocerd-web"
++ 		}
++ 	],
++ 	"r2_buckets": [
++ 		{
++ 			"binding": "NEXT_INC_CACHE_R2_BUCKET",
++ 			"bucket_name": "conocerd-web-opennext-cache"
++ 		}
++ 	],
++ 	"d1_databases": [
++ 		{
++ 			"binding": "NEXT_TAG_CACHE_D1",
++ 			"database_name": "conocerd-web-tag-cache"
++ 		}
++ 	],
++ 	"durable_objects": {
++ 		"bindings": [
++ 			{
++ 				"name": "NEXT_CACHE_DO_QUEUE",
++ 				"class_name": "DOQueueHandler"
++ 			}
++ 		]
++ 	},
++ 	"migrations": [
++ 		{
++ 			"tag": "v1",
++ 			"new_sqlite_classes": ["DOQueueHandler"]
++ 		}
++ 	],
++ 	"images": {
++ 		"binding": "IMAGES"
++ 	},
++ 	"observability": {
++ 		"enabled": true
++ 	}
++ }
++
+
+ ❯ src/lib/cloudflare-config.test.ts:39:22
+     37|   it("enters the Worker through the front that serves the baked files"…
+     38|     const wrangler = sinComentarios("wrangler.jsonc");
+     39|     expect(wrangler).toContain('"main": "src/worker/index.ts"');
+       |                      ^
+     40|     expect(wrangler).toContain('"open-next-worker": "./.open-next/work…
+     41|     expect(wrangler).not.toContain('"run_worker_first"');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  src/lib/cloudflare-config.test.ts > Cloudflare Workers config on the Free plan > binds no R2, KV, D1 or Durable Object, and no route or custom domain
+AssertionError: expected '{\n\t"$schema": "node_modules/wrangle…' not to contain '"r2_buckets"'
+
+- Expected
++ Received
+
+- "r2_buckets"
++ {
++ 	"$schema": "node_modules/wrangler/config-schema.json",
++ 	"name": "conocerd-web",
++ 	"main": ".open-next/worker.js",
++ 	"compatibility_date": "2026-12-01",
++ 	"compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
++ 	"assets": {
++ 		"directory": ".open-next/assets",
++ 		"binding": "ASSETS"
++ 	},
++ 	"services": [
++ 		{
++ 			"binding": "WORKER_SELF_REFERENCE",
++ 			"service": "conocerd-web"
++ 		}
++ 	],
++ 	"r2_buckets": [
++ 		{
++ 			"binding": "NEXT_INC_CACHE_R2_BUCKET",
++ 			"bucket_name": "conocerd-web-opennext-cache"
++ 		}
++ 	],
++ 	"d1_databases": [
++ 		{
++ 			"binding": "NEXT_TAG_CACHE_D1",
++ 			"database_name": "conocerd-web-tag-cache"
++ 		}
++ 	],
++ 	"durable_objects": {
++ 		"bindings": [
++ 			{
++ 				"name": "NEXT_CACHE_DO_QUEUE",
++ 				"class_name": "DOQueueHandler"
++ 			}
++ 		]
++ 	},
++ 	"migrations": [
++ 		{
++ 			"tag": "v1",
++ 			"new_sqlite_classes": ["DOQueueHandler"]
++ 		}
++ 	],
++ 	"images": {
++ 		"binding": "IMAGES"
++ 	},
++ 	"observability": {
++ 		"enabled": true
++ 	}
++ }
++
+
+ ❯ src/lib/cloudflare-config.test.ts:47:28
+     45|     const wrangler = sinComentarios("wrangler.jsonc");
+     46|     for (const clave of ["r2_buckets", "kv_namespaces", "d1_databases"…
+     47|       expect(wrangler).not.toContain(`"${clave}"`);
+       |                            ^
+     48|     }
+     49|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed (4)
+   Start at  10:52:24
+   Duration  336ms (transform 123ms, setup 0ms, import 141ms, tests 17ms, environment 0ms)
+
