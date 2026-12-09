@@ -1,0 +1,94 @@
+# R10 at 0bd1551, with R10.patch applied
+# $ firebase emulators:exec --config /tmp/p26fix2/firebase.json --only auth,firestore,storage --project demo-conocerd "pnpm exec vitest run test/review-photo-moderation.test.ts -t 'R10:'"
+i  emulators: Starting emulators: auth, firestore, storage
+i  emulators: Detected demo project ID "demo-conocerd", emulated services will use a demo configuration and attempts to access non-emulated services for this project will fail.
+⚠  firestore: Cloud Firestore Emulator does not support multiple databases yet.
+⚠  firestore: Did not find a Cloud Firestore rules file specified in a firebase.json config file.
+⚠  firestore: The emulator will default to allowing all reads and writes. Learn more about this option: https://firebase.google.com/docs/emulator-suite/install_and_configure#security_rules_configuration.
+i  firestore: Firestore Emulator logging to firestore-debug.log
+✔  firestore: Firestore Emulator was started in standard edition.
+✔  firestore: Firestore Emulator UI websocket is running on 9150.
+i  Running script: pnpm exec vitest run test/review-photo-moderation.test.ts -t 'R10:'
+
+ RUN  v3.2.7 /home/decruce/.t3/worktrees/ConoceRD/t3-1eef9030-54e023e5e7aaa851/api
+
+stdout | test/review-photo-moderation.test.ts > reseñas con foto y filtro de texto contra el emulador > R10: una reseña retenida paga, cuenta y avisa la primera vez que sale a la vista, y borrarla sin restaurar no resta
+App Check omitido: emuladores demo
+
+stdout | test/review-photo-moderation.test.ts > reseñas con foto y filtro de texto contra el emulador > R10: una reseña retenida paga, cuenta y avisa la primera vez que sale a la vista, y borrarla sin restaurar no resta
+[app-check] valido /reviews emuladores-demo
+
+stderr | test/review-photo-moderation.test.ts > reseñas con foto y filtro de texto contra el emulador > R10: una reseña retenida paga, cuenta y avisa la primera vez que sale a la vista, y borrarla sin restaurar no resta
+[conocerd-api] el aviso de reseña nueva queda para el barrido
+
+stdout | test/review-photo-moderation.test.ts > reseñas con foto y filtro de texto contra el emulador > R10: una reseña retenida paga, cuenta y avisa la primera vez que sale a la vista, y borrarla sin restaurar no resta
+[app-check] valido /reviews emuladores-demo
+
+stderr | test/review-photo-moderation.test.ts > reseñas con foto y filtro de texto contra el emulador > R10: una reseña retenida paga, cuenta y avisa la primera vez que sale a la vista, y borrarla sin restaurar no resta
+[conocerd-api] el aviso de reseña nueva queda para el barrido
+
+ ❯ test/review-photo-moderation.test.ts (21 tests | 1 failed | 20 skipped) 3610ms
+   ↓ reseñas con foto y filtro de texto contra el emulador > R1: una reseña con foto publica el texto al momento y deja la foto en revisión, con el aviso para la app
+   ↓ reseñas con foto y filtro de texto contra el emulador > R1: una URL de staging de la app de hoy también espera, y el staging se vacía
+   ↓ reseñas con foto y filtro de texto contra el emulador > R1: una foto con EXIF se rechaza con el error de los aportes y no escribe nada
+   ↓ reseñas con foto y filtro de texto contra el emulador > R2: una reseña con una palabra de la lista va a moderación, no se publica, no cuenta ni paga
+   ↓ reseñas con foto y filtro de texto contra el emulador > R2: editar una reseña publicada con un teléfono la retira de la vista y de los contadores
+   ↓ reseñas con foto y filtro de texto contra el emulador > R3: aceptar la foto la publica en la reseña y paga 15 XP una sola vez, aunque se acepte dos veces a la vez
+   ↓ reseñas con foto y filtro de texto contra el emulador > R3: rechazar guarda el motivo, borra la foto y no paga
+   ↓ reseñas con foto y filtro de texto contra el emulador > R3: con la autoridad de estadísticas apagada, aceptar es 503 y no publica ni paga
+   ↓ reseñas con foto y filtro de texto contra el emulador > R4: la cola lista las fotos pendientes con URL firmada, y solo un admin la ve o decide
+   ↓ reseñas con foto y filtro de texto contra el emulador > R5: un commit que se aplicó pero cuya respuesta se perdió no borra la foto que publicó
+   ↓ reseñas con foto y filtro de texto contra el emulador > R6: borrar la cuenta se lleva sus filas de la cola y las fotos que esperaban
+   ↓ reseñas con foto y filtro de texto contra el emulador > borrar la reseña se lleva las fotos que esperaban
+   ↓ reseñas con foto y filtro de texto contra el emulador > una reseña no pasa de cuatro fotos contando las que esperan
+   ↓ reseñas con foto y filtro de texto contra el emulador > R7: con más de 200 filas la cola sale en orden: pendientes de la más vieja, decididas de la más nueva
+   ↓ reseñas con foto y filtro de texto contra el emulador > R8: una edición conserva la foto que el panel aceptó mientras tanto
+   ↓ reseñas con foto y filtro de texto contra el emulador > R8: una edición borra solo lo que el autor quitó, nunca la copia de una aceptación en vuelo
+   × reseñas con foto y filtro de texto contra el emulador > R10: una reseña retenida paga, cuenta y avisa la primera vez que sale a la vista, y borrarla sin restaurar no resta 2242ms
+     → expected { helpfulCount: +0, …(12) } to match object { counted: true, visible: true }
+(15 matching properties omitted from actual)
+   ↓ reseñas con foto y filtro de texto contra el emulador > R11: una escritura cuyo commit se aplicó y cuya respuesta se perdió no borra las fotos que encoló
+   ↓ reseñas con foto y filtro de texto contra el emulador > R12: borrar la cuenta barre las fotos en revisión de cada reseña suya, con fila o sin ella, y sus filas de cobro
+   ↓ reseñas con foto y filtro de texto contra el emulador > R13: aceptar la foto de una reseña retenida es 409 review_held y no publica; restaurada, se acepta
+   ↓ reseñas con foto y filtro de texto contra el emulador > R14: un doble envío con la misma foto de staging la encola una sola vez
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/review-photo-moderation.test.ts > reseñas con foto y filtro de texto contra el emulador > R10: una reseña retenida paga, cuenta y avisa la primera vez que sale a la vista, y borrarla sin restaurar no resta
+AssertionError: expected { helpfulCount: +0, …(12) } to match object { counted: true, visible: true }
+(15 matching properties omitted from actual)
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "counted": true,[39m
+[31m+   "counted": false,[39m
+[2m    "visible": true,[22m
+[2m  }[22m
+
+ ❯ test/review-photo-moderation.test.ts:522:32
+    520| 
+    521|     expect((await write({ text: 'El encargado fue amable' })).body).to…
+    522|     expect(await reviewOf(id)).toMatchObject({ counted: true, visible:…
+       |                                ^
+    523|     expect(await count()).toBe(4);
+    524|     expect(await timelineOf(place)).toMatchObject({ type: 'review', xp…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 20 skipped (21)
+   Start at  05:23:31
+   Duration  4.82s (transform 728ms, setup 32ms, collect 716ms, tests 3.61s, environment 1ms, prepare 162ms)
+
+⚠  Script exited unsuccessfully (code 1)
+i  emulators: Shutting down emulators.
+i  firestore: Stopping Firestore Emulator
+i  auth: Stopping Authentication Emulator
+i  storage: Stopping Storage Emulator
+i  hub: Stopping emulator hub
+i  logging: Stopping Logging Emulator
+
+Error: Script "pnpm exec vitest run test/review-photo-moderation.test.ts -t 'R10:'" exited with code 1
