@@ -1,0 +1,67 @@
+
+ RUN  v3.2.7 /home/decruce/.t3/worktrees/ConoceRD/t3-6458edb7-f896e2d5571fecc7/api
+
+stdout | test/own-review-route.test.ts > la reseña propia contra el emulador > R21: la reseña de otra persona nunca sale: el id viene del token del caller
+App Check omitido: emuladores demo
+
+stdout | test/own-review-route.test.ts > la reseña propia contra el emulador > R21: la reseña de otra persona nunca sale: el id viene del token del caller
+[app-check] valido /reviews emuladores-demo
+
+stderr | test/own-review-route.test.ts > la reseña propia contra el emulador > R21: la reseña de otra persona nunca sale: el id viene del token del caller
+[conocerd-api] el aviso de reseña nueva queda para el barrido
+
+stdout | test/own-review-route.test.ts > la reseña propia contra el emulador > R21: la reseña de otra persona nunca sale: el id viene del token del caller
+[app-check] valido /reviews/mine emuladores-demo
+
+ ❯ test/own-review-route.test.ts (7 tests | 1 failed | 6 skipped) 2061ms
+   ↓ la reseña propia contra el emulador > R20: el autor lee su reseña retenida por el filtro con visible false y retiredBy, sin ningún uid
+   ↓ la reseña propia contra el emulador > R20: una reseña retirada por un moderador dice moderator y nunca el uid de quien la retiró
+   ↓ la reseña propia contra el emulador > R20: una reseña publicada sale visible con retiredBy null y updatedAt tras editarla
+   × la reseña propia contra el emulador > R21: la reseña de otra persona nunca sale: el id viene del token del caller 421ms
+     → expected { review: { …(12) } } to deeply equal { review: null }
+   ↓ la reseña propia contra el emulador > R22: sin un destinationId válido responde 400 bad_request
+   ↓ la reseña propia contra el emulador > R23: sin sesión responde 401
+   ↓ la reseña propia contra el emulador > R24: sin reseña en ese lugar devuelve review null
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/own-review-route.test.ts > la reseña propia contra el emulador > R21: la reseña de otra persona nunca sale: el id viene del token del caller
+AssertionError: expected { review: { …(12) } } to deeply equal { review: null }
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "review": null,[39m
+[31m+   "review": {[39m
+[31m+     "authorId": "fgpII4JFyWouNe-5oonlVW",[39m
+[31m+     "authorName": "Otra",[39m
+[31m+     "createdAt": "2026-12-09T15:36:26.743Z",[39m
+[31m+     "destinationId": "lugar-de-la-resena-propia",[39m
+[31m+     "helpfulCount": 0,[39m
+[31m+     "id": "lugar-de-la-resena-propia_fgpII4JFyWouNe-5oonlVW",[39m
+[31m+     "photoUrls": [],[39m
+[31m+     "photosInReview": 0,[39m
+[31m+     "rating": 4,[39m
+[31m+     "retiredBy": "word_filter",[39m
+[31m+     "text": "Reservas al 809-555-1234",[39m
+[31m+     "visible": false,[39m
+[31m+   },[39m
+[2m  }[22m
+
+ ❯ test/own-review-route.test.ts:115:49
+    113| 
+    114|     // Sin reseña propia, null, aunque la de otra persona exista en el…
+    115|     expect((await readMine(caller.token)).body).toEqual({ review: null…
+       |                                                 ^
+    116|     // Pasar el authorId ajeno en la consulta no cambia nada.
+    117|     const withForeignId = await readMine(caller.token, `destinationId=…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 skipped (7)
+   Start at  11:36:24
+   Duration  2.46s (transform 696ms, setup 23ms, collect 76ms, tests 2.06s, environment 0ms, prepare 101ms)
+
