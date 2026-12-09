@@ -1,0 +1,48 @@
+
+ RUN  v4.1.10 /home/decruce/.t3/worktrees/ConoceRD/t3-00af795a-0d7c5cc1b470bfb1/admin
+
+ ❯ src/app/moderacion/retenidas.test.ts (4 tests | 2 failed) 36ms
+     × R4: el repositorio lee retiredBy y la retenida por el filtro cae en Retiradas 13ms
+     × R4: en la cola, la retenida por el filtro lleva su etiqueta y la que retiró una persona no 15ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/app/moderacion/retenidas.test.ts > R4: reseñas retenidas por el filtro de palabras > R4: el repositorio lee retiredBy y la retenida por el filtro cae en Retiradas
+AssertionError: expected [ null ] to deeply equal [ 'word_filter' ]
+
+- Expected
++ Received
+
+  [
+-   "word_filter",
++   null,
+  ]
+
+ ❯ src/app/moderacion/retenidas.test.ts:80:54
+     78|     const { retiradas, recientes } = await cola();
+     79|     expect(recientes).toHaveLength(0);
+     80|     expect(retiradas.map((e) => e.resena.retiredBy)).toEqual(['word_fi…
+       |                                                      ^
+     81|     expect(retenidaPorElFiltro(retiradas[0]?.resena.retiredBy ?? null)…
+     82|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/app/moderacion/retenidas.test.ts > R4: reseñas retenidas por el filtro de palabras > R4: en la cola, la retenida por el filtro lleva su etiqueta y la que retiró una persona no
+AssertionError: Target cannot be null or undefined.
+ ❯ src/app/moderacion/retenidas.test.ts:86:51
+     84|   it('R4: en la cola, la retenida por el filtro lleva su etiqueta y la…
+     85|     const html = lista([resena('r1', { retiredBy: 'word_filter' }), re…
+     86|     expect(html.match(/Retenida por el filtro/g)).toHaveLength(1);
+       |                                                   ^
+     87|     expect(html.indexOf('Retenida por el filtro')).toBeLessThan(html.i…
+     88|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 2 passed (4)
+   Start at  04:16:48
+   Duration  386ms (transform 112ms, setup 0ms, import 196ms, tests 36ms, environment 0ms)
+
