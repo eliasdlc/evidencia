@@ -1,0 +1,49 @@
+
+ RUN  v3.2.7 /home/decruce/.t3/worktrees/ConoceRD/t3-6458edb7-f896e2d5571fecc7/api
+
+stdout | test/own-review-route.test.ts > la reseña propia contra el emulador > R22: sin un destinationId válido responde 400 bad_request
+App Check omitido: emuladores demo
+
+stdout | test/own-review-route.test.ts > la reseña propia contra el emulador > R22: sin un destinationId válido responde 400 bad_request
+[app-check] valido /reviews/mine emuladores-demo
+
+stdout | test/own-review-route.test.ts > la reseña propia contra el emulador > R22: sin un destinationId válido responde 400 bad_request
+[app-check] valido /reviews/mine emuladores-demo
+
+ ❯ test/own-review-route.test.ts (7 tests | 1 failed | 6 skipped) 2472ms
+   ↓ la reseña propia contra el emulador > R20: el autor lee su reseña retenida por el filtro con visible false y retiredBy, sin ningún uid
+   ↓ la reseña propia contra el emulador > R20: una reseña retirada por un moderador dice moderator y nunca el uid de quien la retiró
+   ↓ la reseña propia contra el emulador > R20: una reseña publicada sale visible con retiredBy null y updatedAt tras editarla
+   ↓ la reseña propia contra el emulador > R21: la reseña de otra persona nunca sale: el id viene del token del caller
+   × la reseña propia contra el emulador > R22: sin un destinationId válido responde 400 bad_request 475ms
+     → destinationId=: expected 200 to be 400 // Object.is equality
+   ↓ la reseña propia contra el emulador > R23: sin sesión responde 401
+   ↓ la reseña propia contra el emulador > R24: sin reseña en ese lugar devuelve review null
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/own-review-route.test.ts > la reseña propia contra el emulador > R22: sin un destinationId válido responde 400 bad_request
+AssertionError: destinationId=: expected 200 to be 400 // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 400[39m
+[31m+ 200[39m
+
+ ❯ test/own-review-route.test.ts:130:34
+    128|     for (const query of ['', 'destinationId=', 'destinationId=a%2Fb', …
+    129|       const read = await readMine(caller.token, query);
+    130|       expect(read.status, query).toBe(400);
+       |                                  ^
+    131|       expect(read.body.error, query).toBe('bad_request');
+    132|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 skipped (7)
+   Start at  11:36:32
+   Duration  3.04s (transform 722ms, setup 25ms, collect 131ms, tests 2.47s, environment 0ms, prepare 145ms)
+
