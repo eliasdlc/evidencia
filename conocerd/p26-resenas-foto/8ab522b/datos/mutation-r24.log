@@ -1,0 +1,60 @@
+
+ RUN  v3.2.7 /home/decruce/.t3/worktrees/ConoceRD/t3-6458edb7-f896e2d5571fecc7/api
+
+stdout | test/own-review-route.test.ts > la reseña propia contra el emulador > R24: sin reseña en ese lugar devuelve review null
+App Check omitido: emuladores demo
+
+stdout | test/own-review-route.test.ts > la reseña propia contra el emulador > R24: sin reseña en ese lugar devuelve review null
+[app-check] valido /reviews/mine emuladores-demo
+
+ ❯ test/own-review-route.test.ts (7 tests | 1 failed | 6 skipped) 1020ms
+   ↓ la reseña propia contra el emulador > R20: el autor lee su reseña retenida por el filtro con visible false y retiredBy, sin ningún uid
+   ↓ la reseña propia contra el emulador > R20: una reseña retirada por un moderador dice moderator y nunca el uid de quien la retiró
+   ↓ la reseña propia contra el emulador > R20: una reseña publicada sale visible con retiredBy null y updatedAt tras editarla
+   ↓ la reseña propia contra el emulador > R21: la reseña de otra persona nunca sale: el id viene del token del caller
+   ↓ la reseña propia contra el emulador > R22: sin un destinationId válido responde 400 bad_request
+   ↓ la reseña propia contra el emulador > R23: sin sesión responde 401
+   × la reseña propia contra el emulador > R24: sin reseña en ese lugar devuelve review null 176ms
+     → expected { review: { …(11) } } to deeply equal { review: null }
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/own-review-route.test.ts > la reseña propia contra el emulador > R24: sin reseña en ese lugar devuelve review null
+AssertionError: expected { review: { …(11) } } to deeply equal { review: null }
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "review": null,[39m
+[31m+   "review": {[39m
+[31m+     "authorId": "",[39m
+[31m+     "authorName": "",[39m
+[31m+     "createdAt": "1970-01-01T00:00:00.000Z",[39m
+[31m+     "destinationId": "",[39m
+[31m+     "id": "lugar-de-la-resena-propia_amHXFAk7ujFNNvs7mWOlyo",[39m
+[31m+     "photoUrls": [],[39m
+[31m+     "photosInReview": 0,[39m
+[31m+     "rating": 0,[39m
+[31m+     "retiredBy": null,[39m
+[31m+     "text": "",[39m
+[31m+     "visible": true,[39m
+[31m+   },[39m
+[2m  }[22m
+
+ ❯ test/own-review-route.test.ts:145:23
+    143|     const read = await readMine(caller.token);
+    144|     expect(read.status).toBe(200);
+    145|     expect(read.body).toEqual({ review: null });
+       |                       ^
+    146|   });
+    147| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 skipped (7)
+   Start at  11:36:47
+   Duration  1.39s (transform 381ms, setup 22ms, collect 74ms, tests 1.02s, environment 0ms, prepare 85ms)
+
