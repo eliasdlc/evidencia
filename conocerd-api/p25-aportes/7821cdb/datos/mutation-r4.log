@@ -1,0 +1,76 @@
+# R4 at 7821cdb, with R4.patch applied
+# $ firebase emulators:exec --only auth,firestore --project demo-conocerd "pnpm exec vitest run src/lib/contributions/contributions-emulator.test.ts -t 'R4'"
+i  emulators: Starting emulators: auth, firestore
+i  emulators: Detected demo project ID "demo-conocerd", emulated services will use a demo configuration and attempts to access non-emulated services for this project will fail.
+⚠  firestore: Cloud Firestore Emulator does not support multiple databases yet.
+⚠  firestore: Did not find a Cloud Firestore rules file specified in a firebase.json config file.
+⚠  firestore: The emulator will default to allowing all reads and writes. Learn more about this option: https://firebase.google.com/docs/emulator-suite/install_and_configure#security_rules_configuration.
+i  firestore: Firestore Emulator logging to firestore-debug.log
+✔  firestore: Firestore Emulator was started in standard edition.
+✔  firestore: Firestore Emulator UI websocket is running on 9150.
+i  Running script: pnpm exec vitest run src/lib/contributions/contributions-emulator.test.ts -t 'R4'
+
+ RUN  v3.2.7 /home/decruce/.t3/worktrees/ConoceRD/t3-c52733af-7991c857ddb144d2/api
+
+stdout | src/lib/contributions/contributions-emulator.test.ts > aportes contra el emulador > R4: rechazar guarda el motivo y no paga
+App Check omitido: emuladores demo
+
+stdout | src/lib/contributions/contributions-emulator.test.ts > aportes contra el emulador > R4: rechazar guarda el motivo y no paga
+[app-check] valido /contributions emuladores-demo
+
+stdout | src/lib/contributions/contributions-emulator.test.ts > aportes contra el emulador > R4: rechazar guarda el motivo y no paga
+[app-check] valido /admin/contributions/jFrkkBOyYSSYJx7LdWaJ/decision emuladores-demo
+
+ ❯ src/lib/contributions/contributions-emulator.test.ts (10 tests | 1 failed | 9 skipped) 1487ms
+   ↓ aportes contra el emulador > R1: un aporte pendiente no paga XP; al aceptarlo paga una sola vez, aunque se acepte dos veces a la vez
+   ↓ aportes contra el emulador > R1: sin la autoridad de estadísticas aceptar es 503 y no escribe nada
+   ↓ aportes contra el emulador > R2: un segundo crédito para la misma persona y el mismo lugar el mismo día se rechaza
+   ↓ aportes contra el emulador > R3: aceptar publica en el documento del lugar que lee la app
+   × aportes contra el emulador > R4: rechazar guarda el motivo y no paga 795ms
+     → expected { …(11) } to match object { status: 'rejected', …(2) }
+(15 matching properties omitted from actual)
+   ↓ aportes contra el emulador > R5: el tope diario se cumple en el servidor
+   ↓ aportes contra el emulador > R5: el crédito y los aportes se borran con la cuenta
+   ↓ aportes contra el emulador > el primer aporte exige elegir cómo aparecer, y la foto con EXIF se rechaza
+   ↓ aportes contra el emulador > la cola del panel es solo de admin y lista lo pendiente con la foto firmada
+   ↓ aportes contra el emulador > reportar una foto: una vez por persona y foto
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/contributions/contributions-emulator.test.ts > aportes contra el emulador > R4: rechazar guarda el motivo y no paga
+AssertionError: expected { …(11) } to match object { status: 'rejected', …(2) }
+(15 matching properties omitted from actual)
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "reasonCode": "inaccurate",[39m
+[2m    "reasonNote": "Sigue abierto",[22m
+[2m    "status": "rejected",[22m
+[2m  }[22m
+
+ ❯ src/lib/contributions/contributions-emulator.test.ts:236:36
+    234|     const rejected = await decide(id, { decision: 'reject', reasonCode…
+    235|     expect(rejected.status).toBe(200);
+    236|     expect(await contribution(id)).toMatchObject({ status: 'rejected',…
+       |                                    ^
+    237|     expect((await summary())?.xp).toBe(0);
+    238|     expect((await db.collection('contributionCredits').where('uid', '=…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 9 skipped (10)
+   Start at  02:29:13
+   Duration  2.08s (transform 483ms, setup 15ms, collect 398ms, tests 1.49s, environment 0ms, prepare 51ms)
+
+⚠  Script exited unsuccessfully (code 1)
+i  emulators: Shutting down emulators.
+i  firestore: Stopping Firestore Emulator
+i  auth: Stopping Authentication Emulator
+i  hub: Stopping emulator hub
+i  logging: Stopping Logging Emulator
+
+Error: Script "pnpm exec vitest run src/lib/contributions/contributions-emulator.test.ts -t 'R4'" exited with code 1
