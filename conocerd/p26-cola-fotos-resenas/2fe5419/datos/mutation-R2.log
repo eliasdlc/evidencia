@@ -1,0 +1,92 @@
+
+ RUN  v4.1.10 /home/decruce/.t3/worktrees/ConoceRD/t3-00af795a-0d7c5cc1b470bfb1/admin
+
+ ❯ src/resenas/decision.test.ts (20 tests | 2 failed | 10 skipped) 15ms
+     × R2: rechazar sin motivo, o con uno que no es de la lista, no se manda 8ms
+     × R2: "Otro" exige la nota 1ms
+ ❯ src/app/resenas/acciones.test.ts (17 tests | 1 failed | 13 skipped) 18ms
+     × R2: rechazar sin motivo, con uno fuera de la lista o con "Otro" sin nota no llega a la API 6ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/resenas/decision.test.ts > R2: el cuerpo de la decisión > R2: rechazar sin motivo, o con uno que no es de la lista, no se manda
+AssertionError: expected { ok: true, cuerpo: { …(2) } } to deeply equal { ok: false, errores: [ …(1) ] }
+
+- Expected
++ Received
+
+  {
+-   "errores": [
+-     StringContaining "motivo",
+-   ],
+-   "ok": false,
++   "cuerpo": {
++     "decision": "reject",
++     "reasonCode": "",
++   },
++   "ok": true,
+  }
+
+ ❯ src/resenas/decision.test.ts:13:73
+     11|
+     12|   it('R2: rechazar sin motivo, o con uno que no es de la lista, no se …
+     13|     expect(armarDecision({ decision: 'reject', motivo: '', nota: '' })…
+       |                                                                         ^
+     14|       ok: false,
+     15|       errores: [expect.stringContaining('motivo')],
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  src/resenas/decision.test.ts > R2: el cuerpo de la decisión > R2: "Otro" exige la nota
+AssertionError: expected { ok: true, cuerpo: { …(2) } } to deeply equal { ok: false, errores: [ …(1) ] }
+
+- Expected
++ Received
+
+  {
+-   "errores": [
+-     StringContaining "necesita una nota",
+-   ],
+-   "ok": false,
++   "cuerpo": {
++     "decision": "reject",
++     "reasonCode": "other",
++   },
++   "ok": true,
+  }
+
+ ❯ src/resenas/decision.test.ts:21:81
+     19|
+     20|   it('R2: "Otro" exige la nota', () => {
+     21|     expect(armarDecision({ decision: 'reject', motivo: 'other', nota: …
+       |                                                                                 ^
+     22|       ok: false,
+     23|       errores: [expect.stringContaining('necesita una nota')],
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  src/app/resenas/acciones.test.ts > decidir una foto de reseña > R2: rechazar sin motivo, con uno fuera de la lista o con "Otro" sin nota no llega a la API
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ src/app/resenas/acciones.test.ts:64:58
+     62|       { decision: 'reject', motivo: 'other', nota: '  ' },
+     63|     ]) {
+     64|       expect((await decidir({ id: 'f1', eleccion })).ok).toBe(false);
+       |                                                          ^
+     65|     }
+     66|     expect(llamarApi).not.toHaveBeenCalled();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  3 failed | 11 passed | 23 skipped (37)
+   Start at  04:16:41
+   Duration  606ms (transform 142ms, setup 0ms, import 531ms, tests 33ms, environment 0ms)
+
