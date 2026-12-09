@@ -1,0 +1,39 @@
+mutation: src/app/aportes/acciones.ts restored to ccb8e90 (no SIN_CONFIRMAR branch)
+
+ RUN  v4.1.10 /home/decruce/.t3/worktrees/ConoceRD/t3-d4eb6ac3-a2c226e51ebfba9e/admin
+
+ ❯ src/app/aportes/acciones.test.ts (21 tests | 1 failed | 20 skipped) 16ms
+     × R5: si la decisión salió y la respuesta no se pudo leer, no dice que no se decidió y refresca la cola 14ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/app/aportes/acciones.test.ts > decidir un aporte > R5: si la decisión salió y la respuesta no se pudo leer, no dice que no se decidió y refresca la cola
+AssertionError: expected { ok: false, …(1) } to deeply equal { ok: false, errores: [ …(1) ] }
+
+- Expected
++ Received
+
+  {
+    "errores": [
+-     StringContaining "no confirmó el resultado",
++     "No se pudo hablar con la API de ConoceRD. No se decidió nada: vuelve a intentarlo en un momento.",
+    ],
+    "ok": false,
+  }
+
+ ❯ src/app/aportes/acciones.test.ts:152:15
+    150|     const r = await decidir({ id: 'a1', eleccion: { decision: 'accept'…
+    151|     expect(posts()).toHaveLength(1);
+    152|     expect(r).toEqual({ ok: false, errores: [expect.stringContaining('…
+       |               ^
+    153|     expect(revalidatePath).toHaveBeenCalledTimes(1);
+    154|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 20 skipped (21)
+   Start at  03:41:02
+   Duration  495ms (transform 96ms, setup 0ms, import 365ms, tests 16ms, environment 0ms)
+
