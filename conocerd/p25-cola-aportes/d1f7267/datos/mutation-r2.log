@@ -1,0 +1,144 @@
+# R2 at d1f7267, with R2.patch applied
+# $ pnpm exec vitest run src/aportes/decision.test.ts src/app/aportes/acciones.test.ts -t "R2:"
+
+ RUN  v4.1.10 /home/decruce/.t3/worktrees/ConoceRD/t3-d4eb6ac3-a2c226e51ebfba9e/admin
+
+ ❯ src/aportes/decision.test.ts (24 tests | 3 failed | 13 skipped) 26ms
+     × un lugar nuevo manda solo destinationId 15ms
+     × una corrección manda solo publish, con el teléfono en dígitos 3ms
+     × una corrección publica horario y sitio web tal cual, recortados 2ms
+ ❯ src/app/aportes/acciones.test.ts (17 tests | 2 failed | 14 skipped) 45ms
+     × R2: aceptar un lugar nuevo manda destinationId a la ruta de decisión 34ms
+     × R2: aceptar una corrección manda publish 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/aportes/decision.test.ts > R2: aceptar arma el cuerpo de cada tipo > un lugar nuevo manda solo destinationId
+AssertionError: expected { ok: true, …(1) } to deeply equal { ok: true, cuerpo: { …(2) } }
+
+- Expected
++ Received
+
+  {
+    "cuerpo": {
+      "decision": "accept",
+-     "destinationId": "charco-los-militares",
+    },
+    "ok": true,
+  }
+
+ ❯ src/aportes/decision.test.ts:8:129
+      6| describe('R2: aceptar arma el cuerpo de cada tipo', () => {
+      7|   it('un lugar nuevo manda solo destinationId', () => {
+      8|     expect(armarDecision('new_place', { decision: 'accept', destinoId:…
+       |                                                                                                                                 ^
+      9|       ok: true,
+     10|       cuerpo: { decision: 'accept', destinationId: 'charco-los-militar…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  src/aportes/decision.test.ts > R2: aceptar arma el cuerpo de cada tipo > una corrección manda solo publish, con el teléfono en dígitos
+AssertionError: expected { ok: true, …(1) } to deeply equal { ok: true, cuerpo: { …(2) } }
+
+- Expected
++ Received
+
+  {
+    "cuerpo": {
+      "decision": "accept",
+-     "publish": {
+-       "field": "phone",
+-       "value": "18095550101",
+-     },
+    },
+    "ok": true,
+  }
+
+ ❯ src/aportes/decision.test.ts:20:127
+     18|
+     19|   it('una corrección manda solo publish, con el teléfono en dígitos', …
+     20|     expect(armarDecision('correction', { decision: 'accept', destinoId…
+       |                                                                                                                               ^
+     21|       ok: true,
+     22|       cuerpo: { decision: 'accept', publish: { field: 'phone', value: …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  src/aportes/decision.test.ts > R2: aceptar arma el cuerpo de cada tipo > una corrección publica horario y sitio web tal cual, recortados
+AssertionError: expected { ok: true, …(1) } to deeply equal { ok: true, cuerpo: { …(2) } }
+
+- Expected
++ Received
+
+  {
+    "cuerpo": {
+      "decision": "accept",
+-     "publish": {
+-       "field": "openingHours",
+-       "value": "Lun a dom, 8:00 a 17:00",
+-     },
+    },
+    "ok": true,
+  }
+
+ ❯ src/aportes/decision.test.ts:27:124
+     25|
+     26|   it('una corrección publica horario y sitio web tal cual, recortados'…
+     27|     expect(armarDecision('correction', { decision: 'accept', campo: 'o…
+       |                                                                                                                            ^
+     28|       ok: true,
+     29|       cuerpo: { decision: 'accept', publish: { field: 'openingHours', …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  src/app/aportes/acciones.test.ts > decidir un aporte > R2: aceptar un lugar nuevo manda destinationId a la ruta de decisión
+AssertionError: expected { decision: 'accept' } to deeply equal { decision: 'accept', …(1) }
+
+- Expected
++ Received
+
+  {
+    "decision": "accept",
+-   "destinationId": "charco-los-militares",
+  }
+
+ ❯ src/app/aportes/acciones.test.ts:49:34
+     47|     expect(posts()).toHaveLength(1);
+     48|     expect(posts()[0]?.[1]).toBe('/admin/contributions/a2/decision');
+     49|     expect(posts()[0]?.[2].body).toEqual({ decision: 'accept', destina…
+       |                                  ^
+     50|   });
+     51|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  src/app/aportes/acciones.test.ts > decidir un aporte > R2: aceptar una corrección manda publish
+AssertionError: expected { decision: 'accept' } to deeply equal { decision: 'accept', …(1) }
+
+- Expected
++ Received
+
+  {
+    "decision": "accept",
+-   "publish": {
+-     "field": "phone",
+-     "value": "18095550101",
+-   },
+  }
+
+ ❯ src/app/aportes/acciones.test.ts:55:34
+     53|     api(() => aceptado('a3', 'correction', 20));
+     54|     await decidir({ id: 'a3', eleccion: { decision: 'accept', campo: '…
+     55|     expect(posts()[0]?.[2].body).toEqual({ decision: 'accept', publish…
+       |                                  ^
+     56|   });
+     57|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  5 failed | 9 passed | 27 skipped (41)
+   Start at  02:55:19
+   Duration  718ms (transform 128ms, setup 0ms, import 645ms, tests 71ms, environment 0ms)
+
