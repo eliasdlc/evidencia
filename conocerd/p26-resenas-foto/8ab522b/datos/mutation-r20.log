@@ -1,0 +1,108 @@
+
+ RUN  v3.2.7 /home/decruce/.t3/worktrees/ConoceRD/t3-6458edb7-f896e2d5571fecc7/api
+
+stdout | test/own-review-route.test.ts > la reseña propia contra el emulador > R20: el autor lee su reseña retenida por el filtro con visible false y retiredBy, sin ningún uid
+App Check omitido: emuladores demo
+
+stdout | test/own-review-route.test.ts > la reseña propia contra el emulador > R20: el autor lee su reseña retenida por el filtro con visible false y retiredBy, sin ningún uid
+[app-check] valido /reviews emuladores-demo
+
+stderr | test/own-review-route.test.ts > la reseña propia contra el emulador > R20: el autor lee su reseña retenida por el filtro con visible false y retiredBy, sin ningún uid
+[conocerd-api] el aviso de reseña nueva queda para el barrido
+
+stdout | test/own-review-route.test.ts > la reseña propia contra el emulador > R20: el autor lee su reseña retenida por el filtro con visible false y retiredBy, sin ningún uid
+[app-check] valido /reviews/mine emuladores-demo
+
+stdout | test/own-review-route.test.ts > la reseña propia contra el emulador > R20: una reseña retirada por un moderador dice moderator y nunca el uid de quien la retiró
+[app-check] valido /reviews emuladores-demo
+
+stderr | test/own-review-route.test.ts > la reseña propia contra el emulador > R20: una reseña retirada por un moderador dice moderator y nunca el uid de quien la retiró
+[conocerd-api] el aviso de reseña nueva queda para el barrido
+
+stdout | test/own-review-route.test.ts > la reseña propia contra el emulador > R20: una reseña retirada por un moderador dice moderator y nunca el uid de quien la retiró
+[app-check] valido /reviews/mine emuladores-demo
+
+stdout | test/own-review-route.test.ts > la reseña propia contra el emulador > R20: una reseña publicada sale visible con retiredBy null y updatedAt tras editarla
+[app-check] valido /reviews emuladores-demo
+
+stderr | test/own-review-route.test.ts > la reseña propia contra el emulador > R20: una reseña publicada sale visible con retiredBy null y updatedAt tras editarla
+[conocerd-api] el aviso de reseña nueva queda para el barrido
+
+stdout | test/own-review-route.test.ts > la reseña propia contra el emulador > R20: una reseña publicada sale visible con retiredBy null y updatedAt tras editarla
+[app-check] valido /reviews emuladores-demo
+
+stdout | test/own-review-route.test.ts > la reseña propia contra el emulador > R20: una reseña publicada sale visible con retiredBy null y updatedAt tras editarla
+[app-check] valido /reviews/mine emuladores-demo
+
+ ❯ test/own-review-route.test.ts (7 tests | 2 failed | 4 skipped) 2108ms
+   × la reseña propia contra el emulador > R20: el autor lee su reseña retenida por el filtro con visible false y retiredBy, sin ningún uid 490ms
+     → expected { …(12) } to match object { …(11) }
+(1 matching property omitted from actual)
+   × la reseña propia contra el emulador > R20: una reseña retirada por un moderador dice moderator y nunca el uid de quien la retiró 179ms
+     → expected { …(12) } to match object { …(3) }
+(9 matching properties omitted from actual)
+   ✓ la reseña propia contra el emulador > R20: una reseña publicada sale visible con retiredBy null y updatedAt tras editarla 212ms
+   ↓ la reseña propia contra el emulador > R21: la reseña de otra persona nunca sale: el id viene del token del caller
+   ↓ la reseña propia contra el emulador > R22: sin un destinationId válido responde 400 bad_request
+   ↓ la reseña propia contra el emulador > R23: sin sesión responde 401
+   ↓ la reseña propia contra el emulador > R24: sin reseña en ese lugar devuelve review null
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/own-review-route.test.ts > la reseña propia contra el emulador > R20: el autor lee su reseña retenida por el filtro con visible false y retiredBy, sin ningún uid
+AssertionError: expected { …(12) } to match object { …(11) }
+(1 matching property omitted from actual)
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[33m@@ -7,7 +7,7 @@[39m
+[2m    "photoUrls": [],[22m
+[2m    "photosInReview": 0,[22m
+[2m    "rating": 4,[22m
+[2m    "retiredBy": "word_filter",[22m
+[2m    "text": "Reservas al 809-555-1234",[22m
+[32m-   "visible": false,[39m
+[31m+   "visible": true,[39m
+[2m  }[22m
+
+ ❯ test/own-review-route.test.ts:67:20
+     65|     expect(read.status).toBe(200);
+     66|     const review = read.body.review as Record<string, unknown>;
+     67|     expect(review).toMatchObject({
+       |                    ^
+     68|       id,
+     69|       destinationId: PLACE,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  test/own-review-route.test.ts > la reseña propia contra el emulador > R20: una reseña retirada por un moderador dice moderator y nunca el uid de quien la retiró
+AssertionError: expected { …(12) } to match object { …(3) }
+(9 matching properties omitted from actual)
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[2m    "id": "lugar-de-la-resena-propia_oGfR_btgNCfa2CceVqeHxd",[22m
+[2m    "retiredBy": "moderator",[22m
+[32m-   "visible": false,[39m
+[31m+   "visible": true,[39m
+[2m  }[22m
+
+ ❯ test/own-review-route.test.ts:94:30
+     92| 
+     93|     const read = await readMine(author.token);
+     94|     expect(read.body.review).toMatchObject({ id, visible: false, retir…
+       |                              ^
+     95|     expect(read.raw).not.toContain(moderatorUid);
+     96|     expect(read.raw).not.toContain(author.uid);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 1 passed | 4 skipped (7)
+   Start at  11:36:16
+   Duration  2.40s (transform 588ms, setup 14ms, collect 52ms, tests 2.11s, environment 0ms, prepare 52ms)
+
