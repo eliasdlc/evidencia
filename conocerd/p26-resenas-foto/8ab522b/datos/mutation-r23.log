@@ -1,0 +1,40 @@
+
+ RUN  v3.2.7 /home/decruce/.t3/worktrees/ConoceRD/t3-6458edb7-f896e2d5571fecc7/api
+
+ ❯ test/own-review-route.test.ts (7 tests | 1 failed | 6 skipped) 1503ms
+   ↓ la reseña propia contra el emulador > R20: el autor lee su reseña retenida por el filtro con visible false y retiredBy, sin ningún uid
+   ↓ la reseña propia contra el emulador > R20: una reseña retirada por un moderador dice moderator y nunca el uid de quien la retiró
+   ↓ la reseña propia contra el emulador > R20: una reseña publicada sale visible con retiredBy null y updatedAt tras editarla
+   ↓ la reseña propia contra el emulador > R21: la reseña de otra persona nunca sale: el id viene del token del caller
+   ↓ la reseña propia contra el emulador > R22: sin un destinationId válido responde 400 bad_request
+   × la reseña propia contra el emulador > R23: sin sesión responde 401 196ms
+     → expected 200 to be 401 // Object.is equality
+   ↓ la reseña propia contra el emulador > R24: sin reseña en ese lugar devuelve review null
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/own-review-route.test.ts > la reseña propia contra el emulador > R23: sin sesión responde 401
+AssertionError: expected 200 to be 401 // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 401[39m
+[31m+ 200[39m
+
+ ❯ test/own-review-route.test.ts:137:25
+    135|   it('R23: sin sesión responde 401', async () => {
+    136|     const read = await readMine(null);
+    137|     expect(read.status).toBe(401);
+       |                         ^
+    138|     expect(read.body).not.toHaveProperty('review');
+    139|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 skipped (7)
+   Start at  11:36:39
+   Duration  2.05s (transform 607ms, setup 21ms, collect 97ms, tests 1.50s, environment 0ms, prepare 115ms)
+
