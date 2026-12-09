@@ -1,0 +1,99 @@
+# R3 at ccb8e90, with R3.patch applied
+# $ pnpm exec vitest run src/aportes/decision.test.ts src/app/aportes/acciones.test.ts -t "R3:"
+
+ RUN  v4.1.10 /home/decruce/.t3/worktrees/ConoceRD/t3-378b2592-119660acb2d48b7e/admin
+
+ ❯ src/aportes/decision.test.ts (40 tests | 2 failed | 36 skipped) 40ms
+     × exige un motivo de la lista 29ms
+     × "Otro" exige la nota 5ms
+ ❯ src/app/aportes/acciones.test.ts (20 tests | 1 failed | 18 skipped) 13ms
+     × R3: rechazar sin motivo, o con "otro" sin nota, no llega a la API 10ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/aportes/decision.test.ts > R3: rechazar > exige un motivo de la lista
+AssertionError: expected { ok: true, cuerpo: { …(2) } } to deeply equal { ok: false, errores: [ …(1) ] }
+
+- Expected
++ Received
+
+  {
+-   "errores": [
+-     StringContaining "motivo",
+-   ],
+-   "ok": false,
++   "cuerpo": {
++     "decision": "reject",
++     "reasonCode": "other",
++   },
++   "ok": true,
+  }
+
+ ❯ src/aportes/decision.test.ts:47:82
+     45| describe('R3: rechazar', () => {
+     46|   it('exige un motivo de la lista', () => {
+     47|     expect(armarDecision('photo', { decision: 'reject', motivo: '', no…
+       |                                                                                  ^
+     48|     expect(armarDecision('photo', { decision: 'reject', motivo: 'borro…
+     49|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  src/aportes/decision.test.ts > R3: rechazar > "Otro" exige la nota
+AssertionError: expected { ok: true, cuerpo: { …(2) } } to deeply equal { ok: false, errores: [ …(1) ] }
+
+- Expected
++ Received
+
+  {
+-   "errores": [
+-     StringContaining "necesita una nota",
+-   ],
+-   "ok": false,
++   "cuerpo": {
++     "decision": "reject",
++     "reasonCode": "other",
++   },
++   "ok": true,
+  }
+
+ ❯ src/aportes/decision.test.ts:52:90
+     50|
+     51|   it('"Otro" exige la nota', () => {
+     52|     expect(armarDecision('photo', { decision: 'reject', motivo: 'other…
+       |                                                                                          ^
+     53|       ok: false,
+     54|       errores: [expect.stringContaining('necesita una nota')],
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  src/app/aportes/acciones.test.ts > decidir un aporte > R3: rechazar sin motivo, o con "otro" sin nota, no llega a la API
+AssertionError: expected { ok: false, …(1) } to deeply equal { ok: false, errores: [ …(1) ] }
+
+- Expected
++ Received
+
+  {
+    "errores": [
+-     StringContaining "necesita una nota",
++     "No se pudo hablar con la API de ConoceRD. No se decidió nada: vuelve a intentarlo en un momento.",
+    ],
+    "ok": false,
+  }
+
+ ❯ src/app/aportes/acciones.test.ts:86:15
+     84|     expect((await decidir({ id: 'a1', eleccion: { decision: 'reject', …
+     85|     const r = await decidir({ id: 'a1', eleccion: { decision: 'reject'…
+     86|     expect(r).toEqual({ ok: false, errores: [expect.stringContaining('…
+       |               ^
+     87|     expect(posts()).toHaveLength(0);
+     88|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  3 failed | 3 passed | 54 skipped (60)
+   Start at  03:22:15
+   Duration  1.49s (transform 632ms, setup 0ms, import 1.58s, tests 54ms, environment 0ms)
+
