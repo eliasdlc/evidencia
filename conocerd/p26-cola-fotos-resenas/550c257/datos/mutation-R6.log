@@ -1,0 +1,40 @@
+
+ RUN  v4.1.10 /home/decruce/.t3/worktrees/ConoceRD/t3-a36e1a75-1f9776353413ce9e/admin
+
+ ❯ src/app/resenas/acciones.test.ts (24 tests | 2 failed | 22 skipped) 113ms
+     × R6: si el canje del token falla (502 canje_fallido) antes del POST, dice que no se decidió nada 97ms
+     × R6: si el canje del token falla (500 sin_api_key) antes del POST, dice que no se decidió nada 9ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/app/resenas/acciones.test.ts > decidir una foto de reseña > R6: si el canje del token falla (502 canje_fallido) antes del POST, dice que no se decidió nada
+ FAIL  src/app/resenas/acciones.test.ts > decidir una foto de reseña > R6: si el canje del token falla (500 sin_api_key) antes del POST, dice que no se decidió nada
+AssertionError: expected { ok: false, …(1) } to deeply equal { ok: false, errores: [ …(1) ] }
+
+- Expected
++ Received
+
+  {
+    "errores": [
+-     StringContaining "No se decidió nada",
++     "La decisión se envió, pero la API no confirmó el resultado. Revisa la cola antes de repetirla.",
+    ],
+    "ok": false,
+  }
+
+ ❯ src/app/resenas/acciones.test.ts:154:15
+    152|     });
+    153|     const r = await decidir({ id: 'f1', eleccion: { decision: 'accept'…
+    154|     expect(r).toEqual({ ok: false, errores: [expect.stringContaining('…
+       |               ^
+    155|     expect(revalidatePath).not.toHaveBeenCalled();
+    156|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+
+ Test Files  1 failed | 1 skipped (2)
+      Tests  2 failed | 42 skipped (44)
+   Start at  05:01:02
+   Duration  2.31s (transform 993ms, setup 0ms, import 2.20s, tests 113ms, environment 0ms)
+
