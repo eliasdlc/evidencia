@@ -1,0 +1,110 @@
+# R2 at 7abbbbe, with R2.patch applied
+# $ firebase emulators:exec --config /tmp/s26/firebase.json --only auth,firestore --project demo-conocerd "pnpm exec vitest run test/review-photo-moderation.test.ts -t 'R2:'"
+i  emulators: Starting emulators: auth, firestore
+i  emulators: Detected demo project ID "demo-conocerd", emulated services will use a demo configuration and attempts to access non-emulated services for this project will fail.
+⚠  firestore: Cloud Firestore Emulator does not support multiple databases yet.
+⚠  firestore: Did not find a Cloud Firestore rules file specified in a firebase.json config file.
+⚠  firestore: The emulator will default to allowing all reads and writes. Learn more about this option: https://firebase.google.com/docs/emulator-suite/install_and_configure#security_rules_configuration.
+i  firestore: Firestore Emulator logging to firestore-debug.log
+✔  firestore: Firestore Emulator was started in standard edition.
+✔  firestore: Firestore Emulator UI websocket is running on 9150.
+i  Running script: pnpm exec vitest run test/review-photo-moderation.test.ts -t 'R2:'
+
+ RUN  v3.2.7 /home/decruce/.t3/worktrees/ConoceRD/t3-e6c0b47d-f12fde9cf55fd017/api
+
+stdout | test/review-photo-moderation.test.ts > reseñas con foto y filtro de texto contra el emulador > R2: una reseña con una palabra de la lista va a moderación, no se publica, no cuenta ni paga
+App Check omitido: emuladores demo
+
+stdout | test/review-photo-moderation.test.ts > reseñas con foto y filtro de texto contra el emulador > R2: una reseña con una palabra de la lista va a moderación, no se publica, no cuenta ni paga
+[app-check] valido /reviews emuladores-demo
+
+stderr | test/review-photo-moderation.test.ts > reseñas con foto y filtro de texto contra el emulador > R2: una reseña con una palabra de la lista va a moderación, no se publica, no cuenta ni paga
+[conocerd-api] el aviso de reseña nueva queda para el barrido
+
+stdout | test/review-photo-moderation.test.ts > reseñas con foto y filtro de texto contra el emulador > R2: editar una reseña publicada con un teléfono la retira de la vista y de los contadores
+[app-check] valido /reviews emuladores-demo
+
+stderr | test/review-photo-moderation.test.ts > reseñas con foto y filtro de texto contra el emulador > R2: editar una reseña publicada con un teléfono la retira de la vista y de los contadores
+[conocerd-api] el aviso de reseña nueva queda para el barrido
+
+stdout | test/review-photo-moderation.test.ts > reseñas con foto y filtro de texto contra el emulador > R2: editar una reseña publicada con un teléfono la retira de la vista y de los contadores
+[app-check] valido /reviews emuladores-demo
+
+ ❯ test/review-photo-moderation.test.ts (11 tests | 2 failed | 9 skipped) 3375ms
+   ↓ reseñas con foto y filtro de texto contra el emulador > R1: una reseña con foto publica el texto al momento y deja la foto en revisión, con el aviso para la app
+   ↓ reseñas con foto y filtro de texto contra el emulador > R1: una URL de staging de la app de hoy también espera, y el staging se vacía
+   ↓ reseñas con foto y filtro de texto contra el emulador > R1: una foto con EXIF se rechaza con el error de los aportes y no escribe nada
+   × reseñas con foto y filtro de texto contra el emulador > R2: una reseña con una palabra de la lista va a moderación, no se publica, no cuenta ni paga 1509ms
+     → expected { status: 'published', …(2) } to deeply equal { status: 'held', …(2) }
+   × reseñas con foto y filtro de texto contra el emulador > R2: editar una reseña publicada con un teléfono la retira de la vista y de los contadores 177ms
+     → expected { status: 'published', …(2) } to match object { status: 'held' }
+(2 matching properties omitted from actual)
+   ↓ reseñas con foto y filtro de texto contra el emulador > R3: aceptar la foto la publica en la reseña y paga 15 XP una sola vez, aunque se acepte dos veces a la vez
+   ↓ reseñas con foto y filtro de texto contra el emulador > R3: rechazar guarda el motivo, borra la foto y no paga
+   ↓ reseñas con foto y filtro de texto contra el emulador > R3: con la autoridad de estadísticas apagada, aceptar es 503 y no publica ni paga
+   ↓ reseñas con foto y filtro de texto contra el emulador > R4: la cola lista las fotos pendientes con URL firmada, y solo un admin la ve o decide
+   ↓ reseñas con foto y filtro de texto contra el emulador > borrar la reseña se lleva las fotos que esperaban
+   ↓ reseñas con foto y filtro de texto contra el emulador > una reseña no pasa de cuatro fotos contando las que esperan
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/review-photo-moderation.test.ts > reseñas con foto y filtro de texto contra el emulador > R2: una reseña con una palabra de la lista va a moderación, no se publica, no cuenta ni paga
+AssertionError: expected { status: 'published', …(2) } to deeply equal { status: 'held', …(2) }
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "notice": "review_held",[39m
+[31m+   "notice": null,[39m
+[2m    "photosInReview": 0,[22m
+[32m-   "status": "held",[39m
+[31m+   "status": "published",[39m
+[2m  }[22m
+
+ ❯ test/review-photo-moderation.test.ts:169:34
+    167|     const sent = await write({ text: 'El encargado es un mamagüevo' });
+    168|     expect(sent.status).toBe(201);
+    169|     expect(sent.body.moderation).toEqual({ status: 'held', photosInRev…
+       |                                  ^
+    170| 
+    171|     const review = await reviewOf(String(sent.body.id));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  test/review-photo-moderation.test.ts > reseñas con foto y filtro de texto contra el emulador > R2: editar una reseña publicada con un teléfono la retira de la vista y de los contadores
+AssertionError: expected { status: 'published', …(2) } to match object { status: 'held' }
+(2 matching properties omitted from actual)
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "status": "held",[39m
+[31m+   "status": "published",[39m
+[2m  }[22m
+
+ ❯ test/review-photo-moderation.test.ts:189:36
+    187|     const edited = await write({ text: 'Reservas al 809-555-1234' });
+    188|     expect(edited.status).toBe(200);
+    189|     expect(edited.body.moderation).toMatchObject({ status: 'held' });
+       |                                    ^
+    190|     expect(await reviewOf(String(first.body.id))).toMatchObject({ visi…
+    191|     expect(await placeCounters()).toEqual({ sum: 0, count: 0 });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 9 skipped (11)
+   Start at  03:53:23
+   Duration  3.93s (transform 697ms, setup 26ms, collect 136ms, tests 3.37s, environment 0ms, prepare 139ms)
+
+⚠  Script exited unsuccessfully (code 1)
+i  emulators: Shutting down emulators.
+i  firestore: Stopping Firestore Emulator
+i  auth: Stopping Authentication Emulator
+i  hub: Stopping emulator hub
+i  logging: Stopping Logging Emulator
+
+Error: Script "pnpm exec vitest run test/review-photo-moderation.test.ts -t 'R2:'" exited with code 1
