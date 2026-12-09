@@ -1,0 +1,479 @@
+# R7 at 0bd1551, with R7.patch applied
+# $ firebase emulators:exec --config /tmp/p26fix2/firebase.json --only auth,firestore,storage --project demo-conocerd "pnpm exec vitest run test/review-photo-moderation.test.ts -t 'R7:'"
+i  emulators: Starting emulators: auth, firestore, storage
+i  emulators: Detected demo project ID "demo-conocerd", emulated services will use a demo configuration and attempts to access non-emulated services for this project will fail.
+⚠  firestore: Cloud Firestore Emulator does not support multiple databases yet.
+⚠  firestore: Did not find a Cloud Firestore rules file specified in a firebase.json config file.
+⚠  firestore: The emulator will default to allowing all reads and writes. Learn more about this option: https://firebase.google.com/docs/emulator-suite/install_and_configure#security_rules_configuration.
+i  firestore: Firestore Emulator logging to firestore-debug.log
+✔  firestore: Firestore Emulator was started in standard edition.
+✔  firestore: Firestore Emulator UI websocket is running on 9150.
+i  Running script: pnpm exec vitest run test/review-photo-moderation.test.ts -t 'R7:'
+
+ RUN  v3.2.7 /home/decruce/.t3/worktrees/ConoceRD/t3-1eef9030-54e023e5e7aaa851/api
+
+stdout | test/review-photo-moderation.test.ts > reseñas con foto y filtro de texto contra el emulador > R7: con más de 200 filas la cola sale en orden: pendientes de la más vieja, decididas de la más nueva
+App Check omitido: emuladores demo
+
+stdout | test/review-photo-moderation.test.ts > reseñas con foto y filtro de texto contra el emulador > R7: con más de 200 filas la cola sale en orden: pendientes de la más vieja, decididas de la más nueva
+[app-check] valido /admin/review-photos emuladores-demo
+
+ ❯ test/review-photo-moderation.test.ts (21 tests | 1 failed | 20 skipped) 5723ms
+   ↓ reseñas con foto y filtro de texto contra el emulador > R1: una reseña con foto publica el texto al momento y deja la foto en revisión, con el aviso para la app
+   ↓ reseñas con foto y filtro de texto contra el emulador > R1: una URL de staging de la app de hoy también espera, y el staging se vacía
+   ↓ reseñas con foto y filtro de texto contra el emulador > R1: una foto con EXIF se rechaza con el error de los aportes y no escribe nada
+   ↓ reseñas con foto y filtro de texto contra el emulador > R2: una reseña con una palabra de la lista va a moderación, no se publica, no cuenta ni paga
+   ↓ reseñas con foto y filtro de texto contra el emulador > R2: editar una reseña publicada con un teléfono la retira de la vista y de los contadores
+   ↓ reseñas con foto y filtro de texto contra el emulador > R3: aceptar la foto la publica en la reseña y paga 15 XP una sola vez, aunque se acepte dos veces a la vez
+   ↓ reseñas con foto y filtro de texto contra el emulador > R3: rechazar guarda el motivo, borra la foto y no paga
+   ↓ reseñas con foto y filtro de texto contra el emulador > R3: con la autoridad de estadísticas apagada, aceptar es 503 y no publica ni paga
+   ↓ reseñas con foto y filtro de texto contra el emulador > R4: la cola lista las fotos pendientes con URL firmada, y solo un admin la ve o decide
+   ↓ reseñas con foto y filtro de texto contra el emulador > R5: un commit que se aplicó pero cuya respuesta se perdió no borra la foto que publicó
+   ↓ reseñas con foto y filtro de texto contra el emulador > R6: borrar la cuenta se lleva sus filas de la cola y las fotos que esperaban
+   ↓ reseñas con foto y filtro de texto contra el emulador > borrar la reseña se lleva las fotos que esperaban
+   ↓ reseñas con foto y filtro de texto contra el emulador > una reseña no pasa de cuatro fotos contando las que esperan
+   × reseñas con foto y filtro de texto contra el emulador > R7: con más de 200 filas la cola sale en orden: pendientes de la más vieja, decididas de la más nueva 3802ms
+     → expected [ …(200) ] to deeply equal [ …(200) ]
+   ↓ reseñas con foto y filtro de texto contra el emulador > R8: una edición conserva la foto que el panel aceptó mientras tanto
+   ↓ reseñas con foto y filtro de texto contra el emulador > R8: una edición borra solo lo que el autor quitó, nunca la copia de una aceptación en vuelo
+   ↓ reseñas con foto y filtro de texto contra el emulador > R10: una reseña retenida paga, cuenta y avisa la primera vez que sale a la vista, y borrarla sin restaurar no resta
+   ↓ reseñas con foto y filtro de texto contra el emulador > R11: una escritura cuyo commit se aplicó y cuya respuesta se perdió no borra las fotos que encoló
+   ↓ reseñas con foto y filtro de texto contra el emulador > R12: borrar la cuenta barre las fotos en revisión de cada reseña suya, con fila o sin ella, y sus filas de cobro
+   ↓ reseñas con foto y filtro de texto contra el emulador > R13: aceptar la foto de una reseña retenida es 409 review_held y no publica; restaurada, se acepta
+   ↓ reseñas con foto y filtro de texto contra el emulador > R14: un doble envío con la misma foto de staging la encola una sola vez
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/review-photo-moderation.test.ts > reseñas con foto y filtro de texto contra el emulador > R7: con más de 200 filas la cola sale en orden: pendientes de la más vieja, decididas de la más nueva
+AssertionError: expected [ …(200) ] to deeply equal [ …(200) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[32m-   "zz-r7-eqkwsj91bl-pending-200",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-199",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-198",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-197",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-196",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-195",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-194",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-193",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-192",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-191",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-190",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-189",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-188",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-187",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-186",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-185",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-184",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-183",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-182",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-181",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-180",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-179",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-178",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-177",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-176",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-175",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-174",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-173",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-172",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-171",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-170",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-169",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-168",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-167",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-166",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-165",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-164",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-163",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-162",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-161",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-160",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-159",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-158",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-157",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-156",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-155",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-154",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-153",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-152",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-151",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-150",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-149",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-148",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-147",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-146",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-145",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-144",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-143",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-142",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-141",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-140",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-139",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-138",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-137",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-136",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-135",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-134",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-133",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-132",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-131",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-130",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-129",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-128",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-127",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-126",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-125",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-124",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-123",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-122",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-121",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-120",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-119",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-118",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-117",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-116",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-115",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-114",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-113",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-112",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-111",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-110",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-109",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-108",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-107",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-106",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-105",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-104",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-103",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-102",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-101",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-100",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-099",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-098",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-097",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-096",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-095",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-094",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-093",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-092",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-091",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-090",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-089",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-088",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-087",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-086",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-085",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-084",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-083",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-082",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-081",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-080",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-079",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-078",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-077",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-076",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-075",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-074",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-073",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-072",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-071",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-070",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-069",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-068",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-067",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-066",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-065",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-064",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-063",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-062",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-061",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-060",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-059",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-058",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-057",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-056",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-055",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-054",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-053",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-052",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-051",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-050",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-049",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-048",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-047",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-046",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-045",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-044",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-043",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-042",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-041",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-040",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-039",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-038",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-037",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-036",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-035",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-034",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-033",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-032",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-031",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-030",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-029",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-028",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-027",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-026",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-025",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-024",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-023",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-022",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-021",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-020",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-019",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-018",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-017",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-016",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-015",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-014",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-013",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-012",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-011",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-010",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-009",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-008",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-007",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-006",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-005",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-004",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-003",[39m
+[32m-   "zz-r7-eqkwsj91bl-pending-002",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-000",[39m
+[2m    "zz-r7-eqkwsj91bl-pending-001",[22m
+[31m+   "zz-r7-eqkwsj91bl-pending-002",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-003",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-004",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-005",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-006",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-007",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-008",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-009",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-010",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-011",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-012",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-013",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-014",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-015",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-016",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-017",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-018",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-019",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-020",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-021",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-022",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-023",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-024",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-025",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-026",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-027",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-028",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-029",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-030",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-031",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-032",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-033",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-034",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-035",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-036",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-037",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-038",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-039",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-040",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-041",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-042",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-043",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-044",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-045",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-046",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-047",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-048",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-049",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-050",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-051",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-052",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-053",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-054",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-055",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-056",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-057",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-058",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-059",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-060",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-061",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-062",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-063",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-064",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-065",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-066",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-067",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-068",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-069",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-070",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-071",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-072",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-073",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-074",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-075",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-076",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-077",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-078",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-079",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-080",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-081",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-082",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-083",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-084",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-085",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-086",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-087",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-088",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-089",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-090",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-091",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-092",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-093",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-094",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-095",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-096",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-097",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-098",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-099",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-100",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-101",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-102",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-103",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-104",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-105",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-106",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-107",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-108",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-109",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-110",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-111",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-112",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-113",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-114",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-115",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-116",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-117",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-118",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-119",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-120",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-121",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-122",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-123",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-124",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-125",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-126",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-127",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-128",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-129",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-130",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-131",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-132",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-133",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-134",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-135",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-136",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-137",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-138",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-139",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-140",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-141",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-142",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-143",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-144",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-145",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-146",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-147",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-148",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-149",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-150",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-151",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-152",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-153",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-154",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-155",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-156",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-157",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-158",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-159",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-160",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-161",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-162",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-163",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-164",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-165",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-166",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-167",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-168",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-169",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-170",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-171",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-172",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-173",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-174",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-175",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-176",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-177",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-178",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-179",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-180",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-181",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-182",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-183",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-184",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-185",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-186",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-187",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-188",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-189",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-190",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-191",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-192",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-193",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-194",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-195",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-196",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-197",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-198",[39m
+[31m+   "zz-r7-eqkwsj91bl-pending-199",[39m
+[2m  ][22m
+
+ ❯ test/review-photo-moderation.test.ts:453:47
+    451|       const oldest = (await list()).body.photos as Array<{ id: string …
+    452|       expect(oldest).toHaveLength(200);
+    453|       expect(oldest.map((photo) => photo.id)).toEqual(pending.slice(0,…
+       |                                               ^
+    454| 
+    455|       const newest = (await list(adminToken, 'rejected')).body.photos …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 20 skipped (21)
+   Start at  05:21:01
+   Duration  7.32s (transform 1.03s, setup 43ms, collect 759ms, tests 5.72s, environment 1ms, prepare 268ms)
+
+⚠  Script exited unsuccessfully (code 1)
+i  emulators: Shutting down emulators.
+i  firestore: Stopping Firestore Emulator
+i  auth: Stopping Authentication Emulator
+i  storage: Stopping Storage Emulator
+i  hub: Stopping emulator hub
+i  logging: Stopping Logging Emulator
+
+Error: Script "pnpm exec vitest run test/review-photo-moderation.test.ts -t 'R7:'" exited with code 1
