@@ -1,0 +1,246 @@
+# R2 at ccb8e90, with R2.patch applied
+# $ pnpm exec vitest run src/aportes/decision.test.ts src/app/aportes/acciones.test.ts -t "R2:"
+
+ RUN  v4.1.10 /home/decruce/.t3/worktrees/ConoceRD/t3-378b2592-119660acb2d48b7e/admin
+
+ ❯ src/aportes/decision.test.ts (40 tests | 5 failed | 15 skipped) 56ms
+     × un lugar nuevo manda solo destinationId 22ms
+     × una corrección manda solo publish, nunca destinationId 4ms
+     × R2: el teléfono se publica como whatsapp, en dígitos con el código del país 3ms
+     × R2: el sitio web se publica con https y hasta 300 letras 2ms
+     × R2: el horario se publica como el mapa del editor, nunca como frase 8ms
+ ❯ src/app/aportes/acciones.test.ts (20 tests | 3 failed | 15 skipped) 52ms
+     × R2: aceptar un lugar nuevo manda destinationId a la ruta de decisión 34ms
+     × R2: aceptar y publicar una corrección manda publish con el campo que sale del tema de la API 5ms
+     × R2: aceptar y publicar un horario manda el mapa del editor 5ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/aportes/decision.test.ts > R2: aceptar arma el cuerpo de cada tipo > un lugar nuevo manda solo destinationId
+AssertionError: expected { ok: true, …(1) } to deeply equal { ok: true, cuerpo: { …(2) } }
+
+- Expected
++ Received
+
+  {
+    "cuerpo": {
+      "decision": "accept",
+-     "destinationId": "charco-los-militares",
+    },
+    "ok": true,
+  }
+
+ ❯ src/aportes/decision.test.ts:8:127
+      6| describe('R2: aceptar arma el cuerpo de cada tipo', () => {
+      7|   it('un lugar nuevo manda solo destinationId', () => {
+      8|     expect(armarDecision('new_place', { decision: 'accept', destinoId:…
+       |                                                                                                                               ^
+      9|       ok: true,
+     10|       cuerpo: { decision: 'accept', destinationId: 'charco-los-militar…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+ FAIL  src/aportes/decision.test.ts > R2: aceptar arma el cuerpo de cada tipo > una corrección manda solo publish, nunca destinationId
+AssertionError: expected { ok: true, …(1) } to deeply equal { ok: true, cuerpo: { …(2) } }
+
+- Expected
++ Received
+
+  {
+    "cuerpo": {
+      "decision": "accept",
+-     "publish": {
+-       "field": "whatsapp",
+-       "value": "18095550101",
+-     },
+    },
+    "ok": true,
+  }
+
+ ❯ src/aportes/decision.test.ts:20:134
+     18|
+     19|   it('una corrección manda solo publish, nunca destinationId', () => {
+     20|     expect(armarDecision('correction', { decision: 'accept', destinoId…
+       |                                                                                                                                      ^
+     21|       ok: true,
+     22|       cuerpo: { decision: 'accept', publish: { field: 'whatsapp', valu…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+
+ FAIL  src/aportes/decision.test.ts > R2: aceptar una corrección con el contrato de la API #122 > R2: el teléfono se publica como whatsapp, en dígitos con el código del país
+AssertionError: expected { ok: true, …(1) } to deeply equal { ok: true, cuerpo: { …(2) } }
+
+- Expected
++ Received
+
+  {
+    "cuerpo": {
+      "decision": "accept",
+-     "publish": {
+-       "field": "whatsapp",
+-       "value": "18095550100",
+-     },
+    },
+    "ok": true,
+  }
+
+ ❯ src/aportes/decision.test.ts:111:116
+    109|
+    110|   it('R2: el teléfono se publica como whatsapp, en dígitos con el códi…
+    111|     expect(armarDecision('correction', { decision: 'accept', publicar:…
+       |                                                                                                                    ^
+    112|       ok: true,
+    113|       cuerpo: { decision: 'accept', publish: { field: 'whatsapp', valu…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯
+
+ FAIL  src/aportes/decision.test.ts > R2: aceptar una corrección con el contrato de la API #122 > R2: el sitio web se publica con https y hasta 300 letras
+AssertionError: expected { ok: true, …(1) } to deeply equal { ok: true, cuerpo: { …(2) } }
+
+- Expected
++ Received
+
+  {
+    "cuerpo": {
+      "decision": "accept",
+-     "publish": {
+-       "field": "website",
+-       "value": "https://ejemplo.do",
+-     },
+    },
+    "ok": true,
+  }
+
+ ❯ src/aportes/decision.test.ts:122:121
+    120|
+    121|   it('R2: el sitio web se publica con https y hasta 300 letras', () =>…
+    122|     expect(armarDecision('correction', { decision: 'accept', publicar:…
+       |                                                                                                                         ^
+    123|       ok: true,
+    124|       cuerpo: { decision: 'accept', publish: { field: 'website', value…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯
+
+ FAIL  src/aportes/decision.test.ts > R2: aceptar una corrección con el contrato de la API #122 > R2: el horario se publica como el mapa del editor, nunca como frase
+AssertionError: expected { ok: true, …(1) } to deeply equal { ok: true, cuerpo: { …(2) } }
+
+- Expected
++ Received
+
+  {
+    "cuerpo": {
+      "decision": "accept",
+-     "publish": {
+-       "field": "openingHours",
+-       "value": {
+-         "dias": {
+-           "dom": [
+-             {
+-               "desde": "09:00",
+-               "hasta": "18:00",
+-             },
+-           ],
+-           "mar": [
+-             {
+-               "desde": "09:00",
+-               "hasta": "18:00",
+-             },
+-           ],
+-         },
+-         "tipo": "semanal",
+-       },
+-     },
+    },
+    "ok": true,
+  }
+
+ ❯ src/aportes/decision.test.ts:130:112
+    128|
+    129|   it('R2: el horario se publica como el mapa del editor, nunca como fr…
+    130|     expect(armarDecision('correction', { decision: 'accept', publicar:…
+       |                                                                                                                ^
+    131|       ok: true,
+    132|       cuerpo: { decision: 'accept', publish: { field: 'openingHours', …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/8]⎯
+
+ FAIL  src/app/aportes/acciones.test.ts > decidir un aporte > R2: aceptar un lugar nuevo manda destinationId a la ruta de decisión
+AssertionError: expected { decision: 'accept' } to deeply equal { decision: 'accept', …(1) }
+
+- Expected
++ Received
+
+  {
+    "decision": "accept",
+-   "destinationId": "charco-los-militares",
+  }
+
+ ❯ src/app/aportes/acciones.test.ts:49:34
+     47|     expect(posts()).toHaveLength(1);
+     48|     expect(posts()[0]?.[1]).toBe('/admin/contributions/a2/decision');
+     49|     expect(posts()[0]?.[2].body).toEqual({ decision: 'accept', destina…
+       |                                  ^
+     50|   });
+     51|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/8]⎯
+
+ FAIL  src/app/aportes/acciones.test.ts > decidir un aporte > R2: aceptar y publicar una corrección manda publish con el campo que sale del tema de la API
+AssertionError: expected { decision: 'accept' } to deeply equal { decision: 'accept', …(1) }
+
+- Expected
++ Received
+
+  {
+    "decision": "accept",
+-   "publish": {
+-     "field": "whatsapp",
+-     "value": "18095550100",
+-   },
+  }
+
+ ❯ src/app/aportes/acciones.test.ts:55:34
+     53|     api(() => aceptado('a3', 'correction', 20));
+     54|     await decidir({ id: 'a3', eleccion: { decision: 'accept', publicar…
+     55|     expect(posts()[0]?.[2].body).toEqual({ decision: 'accept', publish…
+       |                                  ^
+     56|   });
+     57|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/8]⎯
+
+ FAIL  src/app/aportes/acciones.test.ts > decidir un aporte > R2: aceptar y publicar un horario manda el mapa del editor
+AssertionError: expected { decision: 'accept' } to deeply equal { decision: 'accept', …(1) }
+
+- Expected
++ Received
+
+  {
+    "decision": "accept",
+-   "publish": {
+-     "field": "openingHours",
+-     "value": {
+-       "nota": {
+-         "es": "Por cita por WhatsApp",
+-       },
+-       "tipo": "sinHorarioFijo",
+-     },
+-   },
+  }
+
+ ❯ src/app/aportes/acciones.test.ts:73:34
+     71|     );
+     72|     await decidir({ id: 'h1', eleccion: { decision: 'accept', publicar…
+     73|     expect(posts()[0]?.[2].body).toEqual({ decision: 'accept', publish…
+       |                                  ^
+     74|   });
+     75|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/8]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  8 failed | 22 passed | 30 skipped (60)
+   Start at  03:22:04
+   Duration  1.19s (transform 313ms, setup 0ms, import 1.14s, tests 107ms, environment 0ms)
+
