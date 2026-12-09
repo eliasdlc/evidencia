@@ -1,0 +1,76 @@
+mutation: src/lib/contributions/decision.ts restored to ecae891 (the catch removes the photo the applied commit published)
+i  emulators: Starting emulators: auth, firestore, storage
+i  emulators: Detected demo project ID "demo-conocerd", emulated services will use a demo configuration and attempts to access non-emulated services for this project will fail.
+⚠  firestore: Cloud Firestore Emulator does not support multiple databases yet.
+⚠  firestore: Did not find a Cloud Firestore rules file specified in a firebase.json config file.
+⚠  firestore: The emulator will default to allowing all reads and writes. Learn more about this option: https://firebase.google.com/docs/emulator-suite/install_and_configure#security_rules_configuration.
+i  firestore: Firestore Emulator logging to firestore-debug.log
+✔  firestore: Firestore Emulator was started in standard edition.
+✔  firestore: Firestore Emulator UI websocket is running on 9151.
+i  Running script: pnpm exec vitest run src/lib/contributions/contributions-emulator.test.ts -t 'R14:'
+
+ RUN  v3.2.7 /home/decruce/.t3/worktrees/ConoceRD/t3-c52733af-7991c857ddb144d2/api
+
+stdout | src/lib/contributions/contributions-emulator.test.ts > aportes contra el emulador > R14: un commit que se aplicó pero cuya respuesta se perdió no borra la foto que publicó
+App Check omitido: emuladores demo
+
+stdout | src/lib/contributions/contributions-emulator.test.ts > aportes contra el emulador > R14: un commit que se aplicó pero cuya respuesta se perdió no borra la foto que publicó
+[app-check] valido /contributions emuladores-demo
+
+ ❯ src/lib/contributions/contributions-emulator.test.ts (18 tests | 1 failed | 17 skipped) 2196ms
+   ↓ aportes contra el emulador > R1: un aporte pendiente no paga XP; al aceptarlo paga una sola vez, aunque se acepte dos veces a la vez
+   ↓ aportes contra el emulador > R1: sin la autoridad de estadísticas aceptar es 503 y no escribe nada
+   ↓ aportes contra el emulador > R2: un segundo crédito para la misma persona y el mismo lugar el mismo día se rechaza
+   ↓ aportes contra el emulador > R3: aceptar publica en el documento del lugar que lee la app
+   ↓ aportes contra el emulador > R4: rechazar guarda el motivo y no paga
+   ↓ aportes contra el emulador > R5: el tope diario se cumple en el servidor
+   ↓ aportes contra el emulador > R5: el crédito y los aportes se borran con la cuenta
+   ↓ aportes contra el emulador > el primer aporte exige elegir cómo aparecer, y la foto con EXIF se rechaza
+   ↓ aportes contra el emulador > la cola del panel es solo de admin y lista lo pendiente con la foto firmada
+   ↓ aportes contra el emulador > reportar una foto: una vez por persona y foto
+   ↓ aportes contra el emulador > R6: dos aceptaciones entrelazadas de una foto: la URL que queda en imageUrls apunta a un objeto vivo con su token
+   ↓ aportes contra el emulador > R7: una corrección se acepta sin publicar nada, y lo que publica tiene la forma que lee la app
+   ↓ aportes contra el emulador > R8: quien ya es dueño aprobado del lugar no gana Descubridor al aceptarse su propuesta
+   ↓ aportes contra el emulador > R10: un destino sale de una sola propuesta: la segunda que lo nombra es 409
+   ↓ aportes contra el emulador > R11: las listas ordenan antes del límite de 200: lo más viejo pendiente y lo más reciente de cada persona y lugar
+   ↓ aportes contra el emulador > R12: el registro de papeles de un lugar guarda el mes y no el id del crédito con el día
+   ↓ aportes contra el emulador > R13: quien llegó al tope de fotos no sube nada a Storage
+   × aportes contra el emulador > R14: un commit que se aplicó pero cuya respuesta se perdió no borra la foto que publicó 1361ms
+     → expected false to be true // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/contributions/contributions-emulator.test.ts > aportes contra el emulador > R14: un commit que se aplicó pero cuya respuesta se perdió no borra la foto que publicó
+AssertionError: expected false to be true // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+ ❯ src/lib/contributions/contributions-emulator.test.ts:502:34
+    500|     const urls = ((await db.doc(`destinations/${place}`).get()).get('i…
+    501|     expect(urls).toHaveLength(1);
+    502|     expect(store.live(urls[0]!)).toBe(true);
+       |                                  ^
+    503|     expect(await contribution(id)).toMatchObject({ status: 'accepted',…
+    504|   }, 30000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 17 skipped (18)
+   Start at  03:47:15
+   Duration  3.45s (transform 718ms, setup 20ms, collect 942ms, tests 2.20s, environment 0ms, prepare 91ms)
+
+⚠  Script exited unsuccessfully (code 1)
+i  emulators: Shutting down emulators.
+i  firestore: Stopping Firestore Emulator
+i  auth: Stopping Authentication Emulator
+i  storage: Stopping Storage Emulator
+i  hub: Stopping emulator hub
+i  logging: Stopping Logging Emulator
+
+Error: Script "pnpm exec vitest run src/lib/contributions/contributions-emulator.test.ts -t 'R14:'" exited with code 1
