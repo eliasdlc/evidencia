@@ -1,0 +1,88 @@
+
+ RUN  v4.1.10 /home/decruce/.t3/worktrees/ConoceRD/t3-a36e1a75-1f9776353413ce9e/admin
+
+ ❯ src/app/resenas/acciones.test.ts (24 tests | 3 failed | 20 skipped) 55ms
+     × R5: un 504 con código error después del POST se da por no confirmado y refresca 41ms
+     × R5: un 502 con código error después del POST se da por no confirmado y refresca 4ms
+     × R5: un 500 con código internal después del POST se da por no confirmado y refresca 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/app/resenas/acciones.test.ts > decidir una foto de reseña > R5: un 504 con código error después del POST se da por no confirmado y refresca
+AssertionError: expected { ok: false, …(1) } to deeply equal { ok: false, errores: [ …(1) ] }
+
+- Expected
++ Received
+
+  {
+    "errores": [
+-     StringContaining "no confirmó el resultado",
++     "POST /admin/review-photos/f1/decision respondió 504",
+    ],
+    "ok": false,
+  }
+
+ ❯ src/app/resenas/acciones.test.ts:133:15
+    131|     const r = await decidir({ id: 'f1', eleccion: { decision: 'accept'…
+    132|     expect(posts()).toHaveLength(1);
+    133|     expect(r).toEqual({ ok: false, errores: [expect.stringContaining('…
+       |               ^
+    134|     expect(revalidatePath).toHaveBeenCalledWith('/resenas', 'layout');
+    135|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  src/app/resenas/acciones.test.ts > decidir una foto de reseña > R5: un 502 con código error después del POST se da por no confirmado y refresca
+AssertionError: expected { ok: false, …(1) } to deeply equal { ok: false, errores: [ …(1) ] }
+
+- Expected
++ Received
+
+  {
+    "errores": [
+-     StringContaining "no confirmó el resultado",
++     "POST /admin/review-photos/f1/decision respondió 502",
+    ],
+    "ok": false,
+  }
+
+ ❯ src/app/resenas/acciones.test.ts:133:15
+    131|     const r = await decidir({ id: 'f1', eleccion: { decision: 'accept'…
+    132|     expect(posts()).toHaveLength(1);
+    133|     expect(r).toEqual({ ok: false, errores: [expect.stringContaining('…
+       |               ^
+    134|     expect(revalidatePath).toHaveBeenCalledWith('/resenas', 'layout');
+    135|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  src/app/resenas/acciones.test.ts > decidir una foto de reseña > R5: un 500 con código internal después del POST se da por no confirmado y refresca
+AssertionError: expected { ok: false, …(1) } to deeply equal { ok: false, errores: [ …(1) ] }
+
+- Expected
++ Received
+
+  {
+    "errores": [
+-     StringContaining "no confirmó el resultado",
++     "Internal error",
+    ],
+    "ok": false,
+  }
+
+ ❯ src/app/resenas/acciones.test.ts:133:15
+    131|     const r = await decidir({ id: 'f1', eleccion: { decision: 'accept'…
+    132|     expect(posts()).toHaveLength(1);
+    133|     expect(r).toEqual({ ok: false, errores: [expect.stringContaining('…
+       |               ^
+    134|     expect(revalidatePath).toHaveBeenCalledWith('/resenas', 'layout');
+    135|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed | 1 skipped (2)
+      Tests  3 failed | 1 passed | 40 skipped (44)
+   Start at  05:00:52
+   Duration  1.88s (transform 521ms, setup 0ms, import 1.67s, tests 55ms, environment 1ms)
+
