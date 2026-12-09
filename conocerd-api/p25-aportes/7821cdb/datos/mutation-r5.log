@@ -1,0 +1,106 @@
+# R5 at 7821cdb, with R5.patch applied
+# $ firebase emulators:exec --only auth,firestore --project demo-conocerd "pnpm exec vitest run src/lib/contributions/contributions-emulator.test.ts -t 'R5'"
+i  emulators: Starting emulators: auth, firestore
+i  emulators: Detected demo project ID "demo-conocerd", emulated services will use a demo configuration and attempts to access non-emulated services for this project will fail.
+⚠  firestore: Cloud Firestore Emulator does not support multiple databases yet.
+⚠  firestore: Did not find a Cloud Firestore rules file specified in a firebase.json config file.
+⚠  firestore: The emulator will default to allowing all reads and writes. Learn more about this option: https://firebase.google.com/docs/emulator-suite/install_and_configure#security_rules_configuration.
+i  firestore: Firestore Emulator logging to firestore-debug.log
+✔  firestore: Firestore Emulator was started in standard edition.
+✔  firestore: Firestore Emulator UI websocket is running on 9150.
+i  Running script: pnpm exec vitest run src/lib/contributions/contributions-emulator.test.ts -t 'R5'
+
+ RUN  v3.2.7 /home/decruce/.t3/worktrees/ConoceRD/t3-c52733af-7991c857ddb144d2/api
+
+stdout | src/lib/contributions/contributions-emulator.test.ts > aportes contra el emulador > R5: el tope diario se cumple en el servidor
+App Check omitido: emuladores demo
+
+stdout | src/lib/contributions/contributions-emulator.test.ts > aportes contra el emulador > R5: el tope diario se cumple en el servidor
+[app-check] valido /contributions emuladores-demo
+
+stdout | src/lib/contributions/contributions-emulator.test.ts > aportes contra el emulador > R5: el tope diario se cumple en el servidor
+[app-check] valido /contributions emuladores-demo
+
+stdout | src/lib/contributions/contributions-emulator.test.ts > aportes contra el emulador > R5: el tope diario se cumple en el servidor
+[app-check] valido /contributions emuladores-demo
+
+stdout | src/lib/contributions/contributions-emulator.test.ts > aportes contra el emulador > R5: el tope diario se cumple en el servidor
+[app-check] valido /contributions emuladores-demo
+
+stdout | src/lib/contributions/contributions-emulator.test.ts > aportes contra el emulador > R5: el crédito y los aportes se borran con la cuenta
+[app-check] valido /contributions emuladores-demo
+
+stdout | src/lib/contributions/contributions-emulator.test.ts > aportes contra el emulador > R5: el crédito y los aportes se borran con la cuenta
+[app-check] valido /contributions emuladores-demo
+
+stdout | src/lib/contributions/contributions-emulator.test.ts > aportes contra el emulador > R5: el crédito y los aportes se borran con la cuenta
+[app-check] valido /admin/contributions/Rk0y5S7P4CC4vmXQ1RW3/decision emuladores-demo
+
+ ❯ src/lib/contributions/contributions-emulator.test.ts (10 tests | 2 failed | 8 skipped) 2136ms
+   ↓ aportes contra el emulador > R1: un aporte pendiente no paga XP; al aceptarlo paga una sola vez, aunque se acepte dos veces a la vez
+   ↓ aportes contra el emulador > R1: sin la autoridad de estadísticas aceptar es 503 y no escribe nada
+   ↓ aportes contra el emulador > R2: un segundo crédito para la misma persona y el mismo lugar el mismo día se rechaza
+   ↓ aportes contra el emulador > R3: aceptar publica en el documento del lugar que lee la app
+   ↓ aportes contra el emulador > R4: rechazar guarda el motivo y no paga
+   × aportes contra el emulador > R5: el tope diario se cumple en el servidor 871ms
+     → expected 201 to be 429 // Object.is equality
+   × aportes contra el emulador > R5: el crédito y los aportes se borran con la cuenta 583ms
+     → expected 1 to be +0 // Object.is equality
+   ↓ aportes contra el emulador > el primer aporte exige elegir cómo aparecer, y la foto con EXIF se rechaza
+   ↓ aportes contra el emulador > la cola del panel es solo de admin y lista lo pendiente con la foto firmada
+   ↓ aportes contra el emulador > reportar una foto: una vez por persona y foto
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/contributions/contributions-emulator.test.ts > aportes contra el emulador > R5: el tope diario se cumple en el servidor
+AssertionError: expected 201 to be 429 // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 429[39m
+[31m+ 201[39m
+
+ ❯ src/lib/contributions/contributions-emulator.test.ts:261:25
+    259|     }
+    260|     const over = await submit({ kind: 'new_place', name: 'Uno más', pl…
+    261|     expect(over.status).toBe(429);
+       |                         ^
+    262|     expect(over.body).toMatchObject({ error: 'daily_cap_reached', kind…
+    263|     expect((await db.collection('contributions').where('uid', '==', ui…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/lib/contributions/contributions-emulator.test.ts > aportes contra el emulador > R5: el crédito y los aportes se borran con la cuenta
+AssertionError: expected 1 to be +0 // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 0[39m
+[31m+ 1[39m
+
+ ❯ src/lib/contributions/contributions-emulator.test.ts:275:93
+    273| 
+    274|     await deleteAccount(uid, { list: async () => [], deleteAll: async …
+    275|     expect((await db.collection('contributionCredits').where('uid', '=…
+       |                                                                                             ^
+    276|     expect((await db.collection('contributions').where('uid', '==', ui…
+    277|     expect((await db.doc(`users/${uid}/contributor/profile`).get()).ex…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 8 skipped (10)
+   Start at  02:29:40
+   Duration  2.72s (transform 511ms, setup 14ms, collect 404ms, tests 2.14s, environment 0ms, prepare 47ms)
+
+⚠  Script exited unsuccessfully (code 1)
+i  emulators: Shutting down emulators.
+i  firestore: Stopping Firestore Emulator
+i  auth: Stopping Authentication Emulator
+i  hub: Stopping emulator hub
+i  logging: Stopping Logging Emulator
+
+Error: Script "pnpm exec vitest run src/lib/contributions/contributions-emulator.test.ts -t 'R5'" exited with code 1
