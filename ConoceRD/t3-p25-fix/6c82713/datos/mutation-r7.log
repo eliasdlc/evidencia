@@ -1,0 +1,1975 @@
+# R7 at 6c82713, with R7.patch applied  [agents evidence scrubbed U+2014 x2 as "-"]
+# $ bash .proof/p25-aporta/rules.sh test_rules/rules.spec.js
+i  emulators: Starting emulators: firestore, storage
+i  emulators: Detected demo project ID "demo-conocerd", emulated services will use a demo configuration and attempts to access non-emulated services for this project will fail.
+⚠  firestore: Cloud Firestore Emulator does not support multiple databases yet.
+⚠  firestore: Did not find a Cloud Firestore rules file specified in a firebase.json config file.
+⚠  firestore: The emulator will default to allowing all reads and writes. Learn more about this option: https://firebase.google.com/docs/emulator-suite/install_and_configure#security_rules_configuration.
+i  firestore: Firestore Emulator logging to firestore-debug.log
+✔  firestore: Firestore Emulator was started in standard edition.
+✔  firestore: Firestore Emulator UI websocket is running on 18560.
+i  storage: Detected demo project ID "demo-conocerd", using a default (open) rules configuration.
+⚠  Unexpected rules runtime error: WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::arrayBaseOffset has been called by com.google.protobuf.UnsafeUtil$MemoryAccessor (file:/home/decruce/.cache/firebase/emulators/cloud-storage-rules-runtime-v1.1.3.jar)
+WARNING: Please consider reporting this to the maintainers of class com.google.protobuf.UnsafeUtil$MemoryAccessor
+WARNING: sun.misc.Unsafe::arrayBaseOffset will be removed in a future release
+
+i  Running script: cd test_rules && npx mocha rules.spec.js storage.spec.js --timeout 30000
+
+
+  destinations
+FAILED test_rules/rules.spec.js: countryless and regionless creates remain denied for ordinary and admin clients
+    ✔ lectura pública sin auth (90ms)
+FAILED test_rules/rules.spec.js: el cliente no crea ni borra destinos
+FAILED test_rules/rules.spec.js: inflar el rating con un delta "con forma de reseña" ya NO pasa
+FAILED test_rules/rules.spec.js: inflar la suma sin tocar el conteo (promedio > 5) no pasa
+FAILED test_rules/rules.spec.js: hundir a un competidor bajando la suma no pasa
+FAILED test_rules/rules.spec.js: tocar cualquier otro campo falla (sponsorTier, name…)
+FAILED test_rules/rules.spec.js: sin auth tampoco
+
+  publishedAt y publishedAtEstimated no los escribe ningún cliente
+FAILED test_rules/rules.spec.js: una cuenta con sesión no escribe publishedAt
+FAILED test_rules/rules.spec.js: sin sesión no escribe publishedAt
+FAILED test_rules/rules.spec.js: el dueño de su destino no escribe publishedAt, ni junto a un campo suyo
+FAILED test_rules/rules.spec.js: una cuenta con sesión no escribe publishedAt con fecha propia
+FAILED test_rules/rules.spec.js: sin sesión no escribe publishedAt con fecha propia
+FAILED test_rules/rules.spec.js: el dueño de su destino no escribe publishedAt con fecha propia, ni junto a un campo suyo
+FAILED test_rules/rules.spec.js: una cuenta con sesión no escribe publishedAtEstimated
+FAILED test_rules/rules.spec.js: sin sesión no escribe publishedAtEstimated
+FAILED test_rules/rules.spec.js: el dueño de su destino no escribe publishedAtEstimated, ni junto a un campo suyo
+FAILED test_rules/rules.spec.js: una cuenta con sesión no escribe publishedAtEstimated en falso
+FAILED test_rules/rules.spec.js: sin sesión no escribe publishedAtEstimated en falso
+FAILED test_rules/rules.spec.js: el dueño de su destino no escribe publishedAtEstimated en falso, ni junto a un campo suyo
+    ✔ el dueño sigue editando su lista blanca, así que la negativa es del campo
+FAILED test_rules/rules.spec.js: un cliente no crea un destino ya estampado como nuevo
+    ✔ todos leen el destino con sus fechas, sin sesión (68ms)
+
+  reviews
+FAILED test_rules/rules.spec.js: sin sesión no se puede leer
+    ✔ con sesión sí se lee: las reseñas son contenido compartido (54ms)
+    el cliente no escribe, en ninguna forma
+FAILED test_rules/rules.spec.js: crear una reseña propia falla
+FAILED test_rules/rules.spec.js: editar la propia falla, aunque sea solo el texto
+FAILED test_rules/rules.spec.js: borrar la propia falla
+FAILED test_rules/rules.spec.js: votar útil falla: los votos también pasan por el servidor
+FAILED test_rules/rules.spec.js: un dueño verificado tampoco escribe la respuesta a mano
+FAILED test_rules/rules.spec.js: ni un admin: el panel también pasa por el backend
+FAILED test_rules/rules.spec.js: el batch de reseña + contadores tampoco, por ninguno de sus dos lados
+
+  destinos con dueño verificado
+    ✔ el dueño edita su lista blanca (49ms)
+FAILED test_rules/rules.spec.js: el dueño de OTRO destino no toca este
+FAILED test_rules/rules.spec.js: una cuenta sin claim biz no edita nada, aunque tenga sesión
+FAILED test_rules/rules.spec.js: el dueño no se sube el tier ni los entitlements
+FAILED test_rules/rules.spec.js: el dueño no toca los contadores de reseñas de su propio negocio
+FAILED test_rules/rules.spec.js: ni la promoción, ni el nombre, ni dónde está
+FAILED test_rules/rules.spec.js: el dueño no escribe a mano los campos del perfil 6A ni su sello
+FAILED test_rules/rules.spec.js: un destino sin plan no se edita, aunque el claim diga que es suyo
+FAILED test_rules/rules.spec.js: crear o borrar destinos sigue siendo imposible desde el cliente
+    las fotos las publica la API, no el dueño
+FAILED test_rules/rules.spec.js: el dueño no cambia una foto de la galería por otra, ni con la misma cantidad
+FAILED test_rules/rules.spec.js: ni la portada, ni junto a un campo que sí puede tocar
+      ✔ el dueño sigue editando lo demás con 30 fotos en la galería
+    el contenido, no solo el campo
+FAILED test_rules/rules.spec.js: un teléfono que no es texto no entra
+FAILED test_rules/rules.spec.js: una descripción que es un número, tampoco
+FAILED test_rules/rules.spec.js: ni una descripción localizada en un idioma inventado
+FAILED test_rules/rules.spec.js: ni un texto sin final
+FAILED test_rules/rules.spec.js: los servicios siguen siendo una lista
+
+  agregados y contenido del negocio
+FAILED test_rules/rules.spec.js: los agregados los ve su dueño y el admin, nadie más
+FAILED test_rules/rules.spec.js: nadie escribe agregados: los calcula el backend
+FAILED test_rules/rules.spec.js: los tratos son públicos porque la app los enseña, pero no se editan a mano
+FAILED test_rules/rules.spec.js: las llegadas con ETA solo las ve el destino al que van
+FAILED test_rules/rules.spec.js: nadie escribe llegadas desde el cliente: las crea la API
+
+  membresías
+    ✔ el dueño ve la suya y el admin todas (72ms)
+FAILED test_rules/rules.spec.js: un tercero no la ve
+FAILED test_rules/rules.spec.js: nadie la escribe desde el cliente, ni el dueño ni el admin
+
+  cobros presenciales
+FAILED test_rules/rules.spec.js: ni el agente levanta el recibo desde el cliente
+FAILED test_rules/rules.spec.js: ni una cuenta sin el rol, claro
+    con un recibo pendiente
+FAILED test_rules/rules.spec.js: un admin tampoco lo confirma desde el cliente
+FAILED test_rules/rules.spec.js: el agente ve su propio recibo; otro agente no
+FAILED test_rules/rules.spec.js: nadie borra un cobro
+
+  reclamos, visitas y canjes
+FAILED test_rules/rules.spec.js: el solicitante ya no lee su reclamo; un tercero tampoco; el admin sí
+FAILED test_rules/rules.spec.js: nadie escribe un reclamo desde un cliente
+FAILED test_rules/rules.spec.js: la visita cruda no la lee nadie, ni el negocio visitado ni el admin
+FAILED test_rules/rules.spec.js: los canjes los ve el negocio donde ocurrieron, no otro
+FAILED test_rules/rules.spec.js: un canje no se inventa desde el cliente
+
+  bitácoras del backend
+FAILED test_rules/rules.spec.js: no se leen ni se escriben desde ningún cliente, tampoco el admin
+
+  panel de negocios: rutas solo del servidor
+FAILED test_rules/rules.spec.js: ownerships: sin sesión no lee ni escribe
+FAILED test_rules/rules.spec.js: ownerships: cuenta sin claims no lee ni escribe
+FAILED test_rules/rules.spec.js: ownerships: dueño con biz del destino no lee ni escribe
+FAILED test_rules/rules.spec.js: ownerships: admin desde un cliente no lee ni escribe
+FAILED test_rules/rules.spec.js: owners: sin sesión no lee ni escribe
+FAILED test_rules/rules.spec.js: owners: cuenta sin claims no lee ni escribe
+FAILED test_rules/rules.spec.js: owners: dueño con biz del destino no lee ni escribe
+FAILED test_rules/rules.spec.js: owners: admin desde un cliente no lee ni escribe
+FAILED test_rules/rules.spec.js: ownerInvitations: sin sesión no lee ni escribe
+FAILED test_rules/rules.spec.js: ownerInvitations: cuenta sin claims no lee ni escribe
+FAILED test_rules/rules.spec.js: ownerInvitations: dueño con biz del destino no lee ni escribe
+FAILED test_rules/rules.spec.js: ownerInvitations: admin desde un cliente no lee ni escribe
+FAILED test_rules/rules.spec.js: profileEdits: sin sesión no lee ni escribe
+FAILED test_rules/rules.spec.js: profileEdits: cuenta sin claims no lee ni escribe
+FAILED test_rules/rules.spec.js: profileEdits: dueño con biz del destino no lee ni escribe
+FAILED test_rules/rules.spec.js: profileEdits: admin desde un cliente no lee ni escribe
+FAILED test_rules/rules.spec.js: monthlyReports: sin sesión no lee ni escribe
+FAILED test_rules/rules.spec.js: monthlyReports: cuenta sin claims no lee ni escribe
+FAILED test_rules/rules.spec.js: monthlyReports: dueño con biz del destino no lee ni escribe
+FAILED test_rules/rules.spec.js: monthlyReports: admin desde un cliente no lee ni escribe
+FAILED test_rules/rules.spec.js: users/alice/contactSignals: sin sesión no lee ni escribe
+FAILED test_rules/rules.spec.js: users/alice/contactSignals: cuenta sin claims no lee ni escribe
+FAILED test_rules/rules.spec.js: users/alice/contactSignals: dueño con biz del destino no lee ni escribe
+FAILED test_rules/rules.spec.js: users/alice/contactSignals: admin desde un cliente no lee ni escribe
+FAILED test_rules/rules.spec.js: ownerRequestTargets: sin sesión no lee ni escribe
+FAILED test_rules/rules.spec.js: ownerRequestTargets: cuenta sin claims no lee ni escribe
+FAILED test_rules/rules.spec.js: ownerRequestTargets: dueño con biz del destino no lee ni escribe
+FAILED test_rules/rules.spec.js: ownerRequestTargets: admin desde un cliente no lee ni escribe
+FAILED test_rules/rules.spec.js: ownerRequestAccounts: sin sesión no lee ni escribe
+FAILED test_rules/rules.spec.js: ownerRequestAccounts: cuenta sin claims no lee ni escribe
+FAILED test_rules/rules.spec.js: ownerRequestAccounts: dueño con biz del destino no lee ni escribe
+FAILED test_rules/rules.spec.js: ownerRequestAccounts: admin desde un cliente no lee ni escribe
+FAILED test_rules/rules.spec.js: apiQuota: sin sesión no lee ni escribe
+FAILED test_rules/rules.spec.js: apiQuota: cuenta sin claims no lee ni escribe
+FAILED test_rules/rules.spec.js: apiQuota: dueño con biz del destino no lee ni escribe
+FAILED test_rules/rules.spec.js: apiQuota: admin desde un cliente no lee ni escribe
+FAILED test_rules/rules.spec.js: passwordLinks: sin sesión no lee ni escribe
+FAILED test_rules/rules.spec.js: passwordLinks: cuenta sin claims no lee ni escribe
+FAILED test_rules/rules.spec.js: passwordLinks: dueño con biz del destino no lee ni escribe
+FAILED test_rules/rules.spec.js: passwordLinks: admin desde un cliente no lee ni escribe
+FAILED test_rules/rules.spec.js: passwordLinkAudits: sin sesión no lee ni escribe
+FAILED test_rules/rules.spec.js: passwordLinkAudits: cuenta sin claims no lee ni escribe
+FAILED test_rules/rules.spec.js: passwordLinkAudits: dueño con biz del destino no lee ni escribe
+FAILED test_rules/rules.spec.js: passwordLinkAudits: admin desde un cliente no lee ni escribe
+FAILED test_rules/rules.spec.js: businessMembers: sin sesión no lee ni escribe
+FAILED test_rules/rules.spec.js: businessMembers: cuenta sin claims no lee ni escribe
+FAILED test_rules/rules.spec.js: businessMembers: dueño con biz del destino no lee ni escribe
+FAILED test_rules/rules.spec.js: businessMembers: admin desde un cliente no lee ni escribe
+FAILED test_rules/rules.spec.js: businessAudits: sin sesión no lee ni escribe
+FAILED test_rules/rules.spec.js: businessAudits: cuenta sin claims no lee ni escribe
+FAILED test_rules/rules.spec.js: businessAudits: dueño con biz del destino no lee ni escribe
+FAILED test_rules/rules.spec.js: businessAudits: admin desde un cliente no lee ni escribe
+FAILED test_rules/rules.spec.js: qrTokens: sin sesión no lee ni escribe
+FAILED test_rules/rules.spec.js: qrTokens: cuenta sin claims no lee ni escribe
+FAILED test_rules/rules.spec.js: qrTokens: dueño con biz del destino no lee ni escribe
+FAILED test_rules/rules.spec.js: qrTokens: admin desde un cliente no lee ni escribe
+FAILED test_rules/rules.spec.js: qrHolders: sin sesión no lee ni escribe
+FAILED test_rules/rules.spec.js: qrHolders: cuenta sin claims no lee ni escribe
+FAILED test_rules/rules.spec.js: qrHolders: dueño con biz del destino no lee ni escribe
+FAILED test_rules/rules.spec.js: qrHolders: admin desde un cliente no lee ni escribe
+FAILED test_rules/rules.spec.js: destinations/d2/benefitDays: sin sesión no lee ni escribe
+FAILED test_rules/rules.spec.js: destinations/d2/benefitDays: cuenta sin claims no lee ni escribe
+FAILED test_rules/rules.spec.js: destinations/d2/benefitDays: dueño con biz del destino no lee ni escribe
+FAILED test_rules/rules.spec.js: destinations/d2/benefitDays: admin desde un cliente no lee ni escribe
+FAILED test_rules/rules.spec.js: destinations/d2/benefitMonths: sin sesión no lee ni escribe
+FAILED test_rules/rules.spec.js: destinations/d2/benefitMonths: cuenta sin claims no lee ni escribe
+FAILED test_rules/rules.spec.js: destinations/d2/benefitMonths: dueño con biz del destino no lee ni escribe
+FAILED test_rules/rules.spec.js: destinations/d2/benefitMonths: admin desde un cliente no lee ni escribe
+FAILED test_rules/rules.spec.js: businessPhotos: sin sesión no lee ni escribe
+FAILED test_rules/rules.spec.js: businessPhotos: cuenta sin claims no lee ni escribe
+FAILED test_rules/rules.spec.js: businessPhotos: dueño con biz del destino no lee ni escribe
+FAILED test_rules/rules.spec.js: businessPhotos: admin desde un cliente no lee ni escribe
+FAILED test_rules/rules.spec.js: businessPhotoTargets: sin sesión no lee ni escribe
+FAILED test_rules/rules.spec.js: businessPhotoTargets: cuenta sin claims no lee ni escribe
+FAILED test_rules/rules.spec.js: businessPhotoTargets: dueño con biz del destino no lee ni escribe
+FAILED test_rules/rules.spec.js: businessPhotoTargets: admin desde un cliente no lee ni escribe
+FAILED test_rules/rules.spec.js: photoReviewBatches: sin sesión no lee ni escribe
+FAILED test_rules/rules.spec.js: photoReviewBatches: cuenta sin claims no lee ni escribe
+FAILED test_rules/rules.spec.js: photoReviewBatches: dueño con biz del destino no lee ni escribe
+FAILED test_rules/rules.spec.js: photoReviewBatches: admin desde un cliente no lee ni escribe
+FAILED test_rules/rules.spec.js: accountDeletionLeases: sin sesión no lee ni escribe
+FAILED test_rules/rules.spec.js: accountDeletionLeases: cuenta sin claims no lee ni escribe
+FAILED test_rules/rules.spec.js: accountDeletionLeases: dueño con biz del destino no lee ni escribe
+FAILED test_rules/rules.spec.js: accountDeletionLeases: admin desde un cliente no lee ni escribe
+FAILED test_rules/rules.spec.js: accountDeletions: sin sesión no lee ni escribe
+FAILED test_rules/rules.spec.js: accountDeletions: cuenta sin claims no lee ni escribe
+FAILED test_rules/rules.spec.js: accountDeletions: dueño con biz del destino no lee ni escribe
+FAILED test_rules/rules.spec.js: accountDeletions: admin desde un cliente no lee ni escribe
+FAILED test_rules/rules.spec.js: problemReports: sin sesión no lee ni escribe
+FAILED test_rules/rules.spec.js: problemReports: cuenta sin claims no lee ni escribe
+FAILED test_rules/rules.spec.js: problemReports: dueño con biz del destino no lee ni escribe
+FAILED test_rules/rules.spec.js: problemReports: admin desde un cliente no lee ni escribe
+FAILED test_rules/rules.spec.js: testerFeedback: sin sesión no lee ni escribe
+FAILED test_rules/rules.spec.js: testerFeedback: cuenta sin claims no lee ni escribe
+FAILED test_rules/rules.spec.js: testerFeedback: dueño con biz del destino no lee ni escribe
+FAILED test_rules/rules.spec.js: testerFeedback: admin desde un cliente no lee ni escribe
+FAILED test_rules/rules.spec.js: arrivalOwners: sin sesión no lee ni escribe
+FAILED test_rules/rules.spec.js: arrivalOwners: cuenta sin claims no lee ni escribe
+FAILED test_rules/rules.spec.js: arrivalOwners: dueño con biz del destino no lee ni escribe
+FAILED test_rules/rules.spec.js: arrivalOwners: admin desde un cliente no lee ni escribe
+FAILED test_rules/rules.spec.js: users/alice/statsReceipts: sin sesión no lee ni escribe
+FAILED test_rules/rules.spec.js: users/alice/statsReceipts: cuenta sin claims no lee ni escribe
+FAILED test_rules/rules.spec.js: users/alice/statsReceipts: dueño con biz del destino no lee ni escribe
+FAILED test_rules/rules.spec.js: users/alice/statsReceipts: admin desde un cliente no lee ni escribe
+FAILED test_rules/rules.spec.js: users/alice/visitIdentity: sin sesión no lee ni escribe
+FAILED test_rules/rules.spec.js: users/alice/visitIdentity: cuenta sin claims no lee ni escribe
+FAILED test_rules/rules.spec.js: users/alice/visitIdentity: dueño con biz del destino no lee ni escribe
+FAILED test_rules/rules.spec.js: users/alice/visitIdentity: admin desde un cliente no lee ni escribe
+FAILED test_rules/rules.spec.js: users/alice/visitedDestinations: sin sesión no lee ni escribe
+FAILED test_rules/rules.spec.js: users/alice/visitedDestinations: cuenta sin claims no lee ni escribe
+FAILED test_rules/rules.spec.js: users/alice/visitedDestinations: dueño con biz del destino no lee ni escribe
+FAILED test_rules/rules.spec.js: users/alice/visitedDestinations: admin desde un cliente no lee ni escribe
+FAILED test_rules/rules.spec.js: users/alice/visitSummary: sin sesión no lee ni escribe
+FAILED test_rules/rules.spec.js: users/alice/visitSummary: cuenta sin claims no lee ni escribe
+FAILED test_rules/rules.spec.js: users/alice/visitSummary: dueño con biz del destino no lee ni escribe
+FAILED test_rules/rules.spec.js: users/alice/visitSummary: admin desde un cliente no lee ni escribe
+FAILED test_rules/rules.spec.js: users/alice/activeArrivals: sin sesión no lee ni escribe
+FAILED test_rules/rules.spec.js: users/alice/activeArrivals: cuenta sin claims no lee ni escribe
+FAILED test_rules/rules.spec.js: users/alice/activeArrivals: dueño con biz del destino no lee ni escribe
+FAILED test_rules/rules.spec.js: users/alice/activeArrivals: admin desde un cliente no lee ni escribe
+FAILED test_rules/rules.spec.js: users/alice/arrivalLimits: sin sesión no lee ni escribe
+FAILED test_rules/rules.spec.js: users/alice/arrivalLimits: cuenta sin claims no lee ni escribe
+FAILED test_rules/rules.spec.js: users/alice/arrivalLimits: dueño con biz del destino no lee ni escribe
+FAILED test_rules/rules.spec.js: users/alice/arrivalLimits: admin desde un cliente no lee ni escribe
+FAILED test_rules/rules.spec.js: contactSignals/current: ni la propia cuenta lo lee
+FAILED test_rules/rules.spec.js: ownerRequestAccounts/{uid}: ni la propia cuenta lo lee ni lo escribe
+
+  trato del negocio: lo que no cambia
+FAILED test_rules/rules.spec.js: benefits/current lo lee cualquiera y no lo escribe nadie, ni su dueño
+FAILED test_rules/rules.spec.js: redemptions: el dueño del destino lee; un miembro sin biz y el dueño de otro no
+
+  moderación y suspensiones
+FAILED test_rules/rules.spec.js: los reportes no los lee nadie, ni quien reportó
+FAILED test_rules/rules.spec.js: un reporte no se escribe desde el cliente
+FAILED test_rules/rules.spec.js: nadie lee por qué se suspendió una cuenta, ni la propia cuenta
+
+  estado de la app
+    ✔ lo lee cualquiera, con sesión y sin ella (53ms)
+FAILED test_rules/rules.spec.js: no lo escribe ningún cliente, tampoco un admin
+
+  rutas publicadas
+    ✔ una ruta aprobada la lee cualquiera, con sesión y sin ella (66ms)
+FAILED test_rules/rules.spec.js: una que espera revisión NO la ve nadie más que su autor
+FAILED test_rules/rules.spec.js: una rechazada la lee su autor, y nadie más
+FAILED test_rules/rules.spec.js: una publicación inexistente no se puede sondear por id
+    ✔ el autor puede consultar sus publicaciones privadas por ownerId (146ms)
+    ✔ el autor puede consultar sus publicaciones aprobadas sin ownerId
+    ✔ Explorar puede listar las aprobadas (48ms)
+FAILED test_rules/rules.spec.js: pero no listar las que esperan revisión
+FAILED test_rules/rules.spec.js: ni barrer la colección entera
+FAILED test_rules/rules.spec.js: no la escribe ningún cliente, ni su autor ni un admin
+
+  colecciones que nadie declaró
+FAILED test_rules/rules.spec.js: una colección nueva no se estrena abierta
+
+  routes
+FAILED test_rules/rules.spec.js: lectura pública, escritura prohibida
+
+  users y subcolecciones
+FAILED test_rules/rules.spec.js: el dueño lee/escribe su doc; otros no
+FAILED test_rules/rules.spec.js: activeTrip/current: solo el dueño
+FAILED test_rules/rules.spec.js: savedRoutes/{routeId}: solo el dueño
+FAILED test_rules/rules.spec.js: stats/summary: solo el dueño (FE-5)
+FAILED test_rules/rules.spec.js: timeline/{eventId}: solo el dueño, y es un registro que no se corrige
+FAILED test_rules/rules.spec.js: routeProgress/{routeId}: solo el dueño (FIX-6)
+FAILED test_rules/rules.spec.js: requestQuota/daily: solo el dueño y solo con un paso válido
+
+  diarys
+FAILED test_rules/rules.spec.js: crear con userId propio pasa; ajeno falla
+    con una entrada de alice
+FAILED test_rules/rules.spec.js: solo el dueño la lee: el diario no se comparte con nadie
+FAILED test_rules/rules.spec.js: el dueño consulta solo sus entradas, pero no barre diarios ajenos
+FAILED test_rules/rules.spec.js: editar manteniendo userId pasa; reasignar el dueño falla
+FAILED test_rules/rules.spec.js: borrar: dueño sí, tercero no
+
+  places_minimal (CRD-103)
+    ✔ lectura pública sin auth: el catálogo mínimo se busca sin sesión
+FAILED test_rules/rules.spec.js: el cliente no crea ni borra lugares del import
+FAILED test_rules/rules.spec.js: los contadores de un mínimo tampoco los mueve el cliente
+FAILED test_rules/rules.spec.js: no se puede tocar ningún otro campo (tier, retired…)
+
+  destinationRequests
+    ✔ crear con uid propio y cupo dentro del tope pasa
+FAILED test_rules/rules.spec.js: crear a nombre de otro falla
+FAILED test_rules/rules.spec.js: auto-aprobarse falla: el estado inicial solo puede ser pending
+FAILED test_rules/rules.spec.js: una petición fuera de RD falla
+FAILED test_rules/rules.spec.js: un tipo inventado falla
+FAILED test_rules/rules.spec.js: sin escribir el cupo en el mismo batch falla
+FAILED test_rules/rules.spec.js: pasado el tope diario, la petición 11 se rechaza
+FAILED test_rules/rules.spec.js: el contador no puede repetirse: solo avanza de uno en uno
+FAILED test_rules/rules.spec.js: fechar el cupo mañana no compra cupo
+    ✔ una petición sellada ayer y sincronizada hoy sigue entrando
+FAILED test_rules/rules.spec.js: la cubeta no retrocede: sellar ayer sobre un cupo de hoy falla
+FAILED test_rules/rules.spec.js: la petición y su cupo tienen que hablar del mismo día
+    con una petición de alice
+FAILED test_rules/rules.spec.js: solo el autor la lee
+FAILED test_rules/rules.spec.js: el autor consulta su cola, pero no barre solicitudes ajenas
+FAILED test_rules/rules.spec.js: nadie la edita ni la borra desde el cliente, ni su autor
+
+  aportes: solo los escribe y los lee el servidor
+FAILED test_rules/rules.spec.js: contributions/c1: nadie lo lee, ni su autor, ni sin sesión
+FAILED test_rules/rules.spec.js: contributions/c1: nadie lo crea, lo cambia ni lo borra, ni su autor
+FAILED test_rules/rules.spec.js: contributionCredits/k1: nadie lo lee, ni su autor, ni sin sesión
+FAILED test_rules/rules.spec.js: contributionCredits/k1: nadie lo crea, lo cambia ni lo borra, ni su autor
+FAILED test_rules/rules.spec.js: contributionRoles/r1: nadie lo lee, ni su autor, ni sin sesión
+FAILED test_rules/rules.spec.js: contributionRoles/r1: nadie lo crea, lo cambia ni lo borra, ni su autor
+FAILED test_rules/rules.spec.js: photoReports/p1: nadie lo lee, ni su autor, ni sin sesión
+FAILED test_rules/rules.spec.js: photoReports/p1: nadie lo crea, lo cambia ni lo borra, ni su autor
+FAILED test_rules/rules.spec.js: users/alice/contributor/profile: nadie lo lee, ni su autor, ni sin sesión
+FAILED test_rules/rules.spec.js: users/alice/contributor/profile: nadie lo crea, lo cambia ni lo borra, ni su autor
+FAILED test_rules/rules.spec.js: users/alice/contributionQuota/2026-12-09: nadie lo lee, ni su autor, ni sin sesión
+FAILED test_rules/rules.spec.js: users/alice/contributionQuota/2026-12-09: nadie lo crea, lo cambia ni lo borra, ni su autor
+FAILED test_rules/rules.spec.js: nadie barre las colecciones de aportes
+FAILED test_rules/rules.spec.js: el cliente no publica en el lugar lo que publica un aporte aceptado
+
+  diary/{userId} - lectura
+    ✔ el dueño lee su propia foto (296ms)
+    ✔ otra cuenta autenticada NO lee la foto ajena (CRD-142)
+    ✔ sin sesión tampoco
+    ✔ otra cuenta NO puede enumerar el álbum ajeno
+    ✔ el dueño sí puede enumerar el suyo
+
+  diary/{userId} - escritura
+    ✔ el dueño sube una imagen (44ms)
+    ✔ nadie escribe en el prefijo de otro
+    ✔ subir algo que no es imagen falla
+    ✔ una imagen por encima de 10 MB falla (369ms)
+    ✔ el dueño borra su foto; un tercero no
+    ✔ el dueño borra TODAS sus fotos, que es lo que necesita el borrado de cuenta (96ms)
+
+  fotos de reseña
+    ✔ el dueño lee y sube su propio staging
+    ✔ nadie más lo lee, ni con sesión ni sin ella
+    ✔ nadie sube al staging de otra persona
+    ✔ lo que no es imagen no entra
+    ✔ el dueño borra el suyo, que es lo que necesita el borrado de cuenta
+    ✔ lo publicado se lee sin cuenta
+    ✔ ningún cliente escribe en lo publicado
+
+  galería del negocio
+    ✔ ningún cliente sube aquí, ni el dueño verificado de ese destino (92ms)
+    ✔ ningún cliente borra una foto, ni el dueño ni un admin
+    ✔ la galería se lee sin cuenta
+
+  fotos del dueño publicadas
+    ✔ ningún cliente las lee, las lista ni las escribe (104ms)
+
+  fotos del dueño para revisión
+    ✔ quien sube crea la suya con un UUID de nombre
+    ✔ nadie sube bajo el uid de otro, ni sin sesión, ni un admin
+    ✔ un nombre que no es un UUID v4 en minúsculas con .jpg no entra (96ms)
+    ✔ una ruta más corta o más honda no entra
+    ✔ solo image/jpeg: otro tipo de imagen o de fichero no entra (46ms)
+    ✔ por debajo de 10 MiB entra; 10 MiB justos no (409ms)
+    ✔ una foto ya subida no se sustituye, ni por quien la subió
+    ✔ ningún cliente la lee ni la lista, ni quien la subió ni un admin (89ms)
+    ✔ ningún cliente la borra, ni quien la subió ni un admin
+
+  fotos de un pedido de dueño
+    ✔ quien pide sube 2.jpg, 7.jpg y 99.jpg en su propio pedido
+    ✔ otra cuenta no sube al pedido ajeno, ni sin sesión, ni un admin
+    ✔ un nombre fuera de 1.jpg a 99.jpg no entra (74ms)
+    ✔ una ruta más corta o más honda no entra
+    ✔ solo image/jpeg: otro tipo de imagen o de fichero no entra (40ms)
+    ✔ por debajo de 10 MB entra; 10 MB justos no (322ms)
+    ✔ una foto ya subida no se sustituye, ni por quien la subió
+    ✔ ningún cliente la lee ni la lista, ni quien la subió ni un admin (89ms)
+    ✔ ningún cliente la borra, ni quien la subió ni un admin
+
+  evidencias de cobros
+    ✔ el recibo lo sube el agente que cobró y nadie más
+    ✔ el recibo lo mira su agente y el admin que confirma
+    ✔ el recibo se lista solo por su agente y por un admin
+    ✔ un recibo ya subido no se sustituye
+    ✔ un recibo no se borra: es dinero
+
+  fuera de los prefijos declarados
+    ✔ todo lo demás está cerrado
+
+
+61 passed (55s)
+243 failed
+
+FAILED test_rules/rules.spec.js: destinations
+       countryless and regionless creates remain denied for ordinary and admin clients:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Context.<anonymous> (rules.spec.js:143:7)
+
+FAILED test_rules/rules.spec.js: destinations
+       el cliente no crea ni borra destinos:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Context.<anonymous> (rules.spec.js:155:5)
+
+FAILED test_rules/rules.spec.js: destinations
+       inflar el rating con un delta "con forma de reseña" ya NO pasa:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Context.<anonymous> (rules.spec.js:165:5)
+
+FAILED test_rules/rules.spec.js: destinations
+       inflar la suma sin tocar el conteo (promedio > 5) no pasa:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Context.<anonymous> (rules.spec.js:172:5)
+
+FAILED test_rules/rules.spec.js: destinations
+       hundir a un competidor bajando la suma no pasa:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Context.<anonymous> (rules.spec.js:178:5)
+
+FAILED test_rules/rules.spec.js: destinations
+       tocar cualquier otro campo falla (sponsorTier, name…):
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Context.<anonymous> (rules.spec.js:185:5)
+
+FAILED test_rules/rules.spec.js: destinations
+       sin auth tampoco:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Context.<anonymous> (rules.spec.js:190:5)
+
+FAILED test_rules/rules.spec.js: publishedAt y publishedAtEstimated no los escribe ningún cliente
+       una cuenta con sesión no escribe publishedAt:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Context.<anonymous> (rules.spec.js:212:7)
+
+FAILED test_rules/rules.spec.js: publishedAt y publishedAtEstimated no los escribe ningún cliente
+       sin sesión no escribe publishedAt:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Context.<anonymous> (rules.spec.js:216:7)
+
+FAILED test_rules/rules.spec.js: publishedAt y publishedAtEstimated no los escribe ningún cliente
+       el dueño de su destino no escribe publishedAt, ni junto a un campo suyo:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Context.<anonymous> (rules.spec.js:221:7)
+
+FAILED test_rules/rules.spec.js: publishedAt y publishedAtEstimated no los escribe ningún cliente
+       una cuenta con sesión no escribe publishedAt con fecha propia:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Context.<anonymous> (rules.spec.js:212:7)
+
+FAILED test_rules/rules.spec.js: publishedAt y publishedAtEstimated no los escribe ningún cliente
+       sin sesión no escribe publishedAt con fecha propia:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Context.<anonymous> (rules.spec.js:216:7)
+
+FAILED test_rules/rules.spec.js: publishedAt y publishedAtEstimated no los escribe ningún cliente
+       el dueño de su destino no escribe publishedAt con fecha propia, ni junto a un campo suyo:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Context.<anonymous> (rules.spec.js:221:7)
+
+FAILED test_rules/rules.spec.js: publishedAt y publishedAtEstimated no los escribe ningún cliente
+       una cuenta con sesión no escribe publishedAtEstimated:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Context.<anonymous> (rules.spec.js:212:7)
+
+FAILED test_rules/rules.spec.js: publishedAt y publishedAtEstimated no los escribe ningún cliente
+       sin sesión no escribe publishedAtEstimated:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Context.<anonymous> (rules.spec.js:216:7)
+
+FAILED test_rules/rules.spec.js: publishedAt y publishedAtEstimated no los escribe ningún cliente
+       el dueño de su destino no escribe publishedAtEstimated, ni junto a un campo suyo:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Context.<anonymous> (rules.spec.js:221:7)
+
+FAILED test_rules/rules.spec.js: publishedAt y publishedAtEstimated no los escribe ningún cliente
+       una cuenta con sesión no escribe publishedAtEstimated en falso:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Context.<anonymous> (rules.spec.js:212:7)
+
+FAILED test_rules/rules.spec.js: publishedAt y publishedAtEstimated no los escribe ningún cliente
+       sin sesión no escribe publishedAtEstimated en falso:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Context.<anonymous> (rules.spec.js:216:7)
+
+FAILED test_rules/rules.spec.js: publishedAt y publishedAtEstimated no los escribe ningún cliente
+       el dueño de su destino no escribe publishedAtEstimated en falso, ni junto a un campo suyo:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Context.<anonymous> (rules.spec.js:221:7)
+
+FAILED test_rules/rules.spec.js: publishedAt y publishedAtEstimated no los escribe ningún cliente
+       un cliente no crea un destino ya estampado como nuevo:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Context.<anonymous> (rules.spec.js:237:5)
+
+FAILED test_rules/rules.spec.js: reviews
+       sin sesión no se puede leer:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:266:5)
+
+FAILED test_rules/rules.spec.js: reviews
+       el cliente no escribe, en ninguna forma
+         crear una reseña propia falla:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Context.<anonymous> (rules.spec.js:291:7)
+
+FAILED test_rules/rules.spec.js: reviews
+       el cliente no escribe, en ninguna forma
+         editar la propia falla, aunque sea solo el texto:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Context.<anonymous> (rules.spec.js:297:7)
+
+FAILED test_rules/rules.spec.js: reviews
+       el cliente no escribe, en ninguna forma
+         borrar la propia falla:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Context.<anonymous> (rules.spec.js:303:7)
+
+FAILED test_rules/rules.spec.js: reviews
+       el cliente no escribe, en ninguna forma
+         votar útil falla: los votos también pasan por el servidor:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Context.<anonymous> (rules.spec.js:307:7)
+
+FAILED test_rules/rules.spec.js: reviews
+       el cliente no escribe, en ninguna forma
+         un dueño verificado tampoco escribe la respuesta a mano:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Context.<anonymous> (rules.spec.js:316:7)
+
+FAILED test_rules/rules.spec.js: reviews
+       el cliente no escribe, en ninguna forma
+         ni un admin: el panel también pasa por el backend:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Context.<anonymous> (rules.spec.js:324:7)
+
+FAILED test_rules/rules.spec.js: reviews
+       el cliente no escribe, en ninguna forma
+         el batch de reseña + contadores tampoco, por ninguno de sus dos lados:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Context.<anonymous> (rules.spec.js:337:7)
+
+FAILED test_rules/rules.spec.js: destinos con dueño verificado
+       el dueño de OTRO destino no toca este:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Context.<anonymous> (rules.spec.js:353:5)
+
+FAILED test_rules/rules.spec.js: destinos con dueño verificado
+       una cuenta sin claim biz no edita nada, aunque tenga sesión:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Context.<anonymous> (rules.spec.js:361:5)
+
+FAILED test_rules/rules.spec.js: destinos con dueño verificado
+       el dueño no se sube el tier ni los entitlements:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Context.<anonymous> (rules.spec.js:373:5)
+
+FAILED test_rules/rules.spec.js: destinos con dueño verificado
+       el dueño no toca los contadores de reseñas de su propio negocio:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Context.<anonymous> (rules.spec.js:383:5)
+
+FAILED test_rules/rules.spec.js: destinos con dueño verificado
+       ni la promoción, ni el nombre, ni dónde está:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Context.<anonymous> (rules.spec.js:393:5)
+
+FAILED test_rules/rules.spec.js: destinos con dueño verificado
+       el dueño no escribe a mano los campos del perfil 6A ni su sello:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Context.<anonymous> (rules.spec.js:456:7)
+
+FAILED test_rules/rules.spec.js: destinos con dueño verificado
+       un destino sin plan no se edita, aunque el claim diga que es suyo:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Context.<anonymous> (rules.spec.js:503:5)
+
+FAILED test_rules/rules.spec.js: destinos con dueño verificado
+       crear o borrar destinos sigue siendo imposible desde el cliente:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Context.<anonymous> (rules.spec.js:512:5)
+
+FAILED test_rules/rules.spec.js: destinos con dueño verificado
+       las fotos las publica la API, no el dueño
+         el dueño no cambia una foto de la galería por otra, ni con la misma cantidad:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Context.<anonymous> (rules.spec.js:418:7)
+
+FAILED test_rules/rules.spec.js: destinos con dueño verificado
+       las fotos las publica la API, no el dueño
+         ni la portada, ni junto a un campo que sí puede tocar:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Context.<anonymous> (rules.spec.js:427:7)
+
+FAILED test_rules/rules.spec.js: destinos con dueño verificado
+       el contenido, no solo el campo
+         un teléfono que no es texto no entra:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Context.<anonymous> (rules.spec.js:468:7)
+
+FAILED test_rules/rules.spec.js: destinos con dueño verificado
+       el contenido, no solo el campo
+         una descripción que es un número, tampoco:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Context.<anonymous> (rules.spec.js:474:7)
+
+FAILED test_rules/rules.spec.js: destinos con dueño verificado
+       el contenido, no solo el campo
+         ni una descripción localizada en un idioma inventado:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Context.<anonymous> (rules.spec.js:480:7)
+
+FAILED test_rules/rules.spec.js: destinos con dueño verificado
+       el contenido, no solo el campo
+         ni un texto sin final:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Context.<anonymous> (rules.spec.js:488:7)
+
+FAILED test_rules/rules.spec.js: destinos con dueño verificado
+       el contenido, no solo el campo
+         los servicios siguen siendo una lista:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Context.<anonymous> (rules.spec.js:496:7)
+
+FAILED test_rules/rules.spec.js: agregados y contenido del negocio
+       los agregados los ve su dueño y el admin, nadie más:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:531:5)
+
+FAILED test_rules/rules.spec.js: agregados y contenido del negocio
+       nadie escribe agregados: los calcula el backend:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Context.<anonymous> (rules.spec.js:536:5)
+
+FAILED test_rules/rules.spec.js: agregados y contenido del negocio
+       los tratos son públicos porque la app los enseña, pero no se editan a mano:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Context.<anonymous> (rules.spec.js:543:5)
+
+FAILED test_rules/rules.spec.js: agregados y contenido del negocio
+       las llegadas con ETA solo las ve el destino al que van:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:553:5)
+
+FAILED test_rules/rules.spec.js: agregados y contenido del negocio
+       nadie escribe llegadas desde el cliente: las crea la API:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Context.<anonymous> (rules.spec.js:563:7)
+
+FAILED test_rules/rules.spec.js: membresías
+       un tercero no la ve:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:587:5)
+
+FAILED test_rules/rules.spec.js: membresías
+       nadie la escribe desde el cliente, ni el dueño ni el admin:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Context.<anonymous> (rules.spec.js:592:5)
+
+FAILED test_rules/rules.spec.js: cobros presenciales
+       ni el agente levanta el recibo desde el cliente:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Context.<anonymous> (rules.spec.js:616:5)
+
+FAILED test_rules/rules.spec.js: cobros presenciales
+       ni una cuenta sin el rol, claro:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Context.<anonymous> (rules.spec.js:620:5)
+
+FAILED test_rules/rules.spec.js: cobros presenciales
+       con un recibo pendiente
+         un admin tampoco lo confirma desde el cliente:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Context.<anonymous> (rules.spec.js:631:7)
+
+FAILED test_rules/rules.spec.js: cobros presenciales
+       con un recibo pendiente
+         el agente ve su propio recibo; otro agente no:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:643:7)
+
+FAILED test_rules/rules.spec.js: cobros presenciales
+       con un recibo pendiente
+         nadie borra un cobro:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Context.<anonymous> (rules.spec.js:648:7)
+
+FAILED test_rules/rules.spec.js: reclamos, visitas y canjes
+       el solicitante ya no lee su reclamo; un tercero tampoco; el admin sí:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:667:5)
+
+FAILED test_rules/rules.spec.js: reclamos, visitas y canjes
+       nadie escribe un reclamo desde un cliente:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Context.<anonymous> (rules.spec.js:676:7)
+
+FAILED test_rules/rules.spec.js: reclamos, visitas y canjes
+       la visita cruda no la lee nadie, ni el negocio visitado ni el admin:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:685:5)
+
+FAILED test_rules/rules.spec.js: reclamos, visitas y canjes
+       los canjes los ve el negocio donde ocurrieron, no otro:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:692:5)
+
+FAILED test_rules/rules.spec.js: reclamos, visitas y canjes
+       un canje no se inventa desde el cliente:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Context.<anonymous> (rules.spec.js:697:5)
+
+FAILED test_rules/rules.spec.js: bitácoras del backend
+       no se leen ni se escriben desde ningún cliente, tampoco el admin:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:715:5)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       ownerships: sin sesión no lee ni escribe:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:913:9)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       ownerships: cuenta sin claims no lee ni escribe:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:913:9)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       ownerships: dueño con biz del destino no lee ni escribe:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:913:9)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       ownerships: admin desde un cliente no lee ni escribe:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:913:9)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       owners: sin sesión no lee ni escribe:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:913:9)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       owners: cuenta sin claims no lee ni escribe:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:913:9)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       owners: dueño con biz del destino no lee ni escribe:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:913:9)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       owners: admin desde un cliente no lee ni escribe:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:913:9)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       ownerInvitations: sin sesión no lee ni escribe:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:913:9)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       ownerInvitations: cuenta sin claims no lee ni escribe:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:913:9)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       ownerInvitations: dueño con biz del destino no lee ni escribe:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:913:9)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       ownerInvitations: admin desde un cliente no lee ni escribe:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:913:9)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       profileEdits: sin sesión no lee ni escribe:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:913:9)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       profileEdits: cuenta sin claims no lee ni escribe:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:913:9)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       profileEdits: dueño con biz del destino no lee ni escribe:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:913:9)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       profileEdits: admin desde un cliente no lee ni escribe:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:913:9)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       monthlyReports: sin sesión no lee ni escribe:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:913:9)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       monthlyReports: cuenta sin claims no lee ni escribe:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:913:9)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       monthlyReports: dueño con biz del destino no lee ni escribe:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:913:9)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       monthlyReports: admin desde un cliente no lee ni escribe:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:913:9)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       users/alice/contactSignals: sin sesión no lee ni escribe:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:913:9)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       users/alice/contactSignals: cuenta sin claims no lee ni escribe:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:913:9)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       users/alice/contactSignals: dueño con biz del destino no lee ni escribe:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:913:9)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       users/alice/contactSignals: admin desde un cliente no lee ni escribe:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:913:9)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       ownerRequestTargets: sin sesión no lee ni escribe:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:913:9)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       ownerRequestTargets: cuenta sin claims no lee ni escribe:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:913:9)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       ownerRequestTargets: dueño con biz del destino no lee ni escribe:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:913:9)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       ownerRequestTargets: admin desde un cliente no lee ni escribe:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:913:9)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       ownerRequestAccounts: sin sesión no lee ni escribe:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:913:9)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       ownerRequestAccounts: cuenta sin claims no lee ni escribe:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:913:9)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       ownerRequestAccounts: dueño con biz del destino no lee ni escribe:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:913:9)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       ownerRequestAccounts: admin desde un cliente no lee ni escribe:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:913:9)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       apiQuota: sin sesión no lee ni escribe:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:913:9)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       apiQuota: cuenta sin claims no lee ni escribe:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:913:9)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       apiQuota: dueño con biz del destino no lee ni escribe:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:913:9)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       apiQuota: admin desde un cliente no lee ni escribe:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:913:9)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       passwordLinks: sin sesión no lee ni escribe:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:913:9)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       passwordLinks: cuenta sin claims no lee ni escribe:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:913:9)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       passwordLinks: dueño con biz del destino no lee ni escribe:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:913:9)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       passwordLinks: admin desde un cliente no lee ni escribe:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:913:9)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       passwordLinkAudits: sin sesión no lee ni escribe:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:913:9)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       passwordLinkAudits: cuenta sin claims no lee ni escribe:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:913:9)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       passwordLinkAudits: dueño con biz del destino no lee ni escribe:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:913:9)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       passwordLinkAudits: admin desde un cliente no lee ni escribe:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:913:9)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       businessMembers: sin sesión no lee ni escribe:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:913:9)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       businessMembers: cuenta sin claims no lee ni escribe:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:913:9)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       businessMembers: dueño con biz del destino no lee ni escribe:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at runNextTicks (node:internal/process/task_queues:65:5)
+      at process.processTimers (node:internal/timers:615:9)
+      at async Context.<anonymous> (rules.spec.js:913:9)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       businessMembers: admin desde un cliente no lee ni escribe:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:913:9)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       businessAudits: sin sesión no lee ni escribe:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:913:9)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       businessAudits: cuenta sin claims no lee ni escribe:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:913:9)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       businessAudits: dueño con biz del destino no lee ni escribe:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:913:9)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       businessAudits: admin desde un cliente no lee ni escribe:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:913:9)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       qrTokens: sin sesión no lee ni escribe:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:913:9)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       qrTokens: cuenta sin claims no lee ni escribe:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:913:9)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       qrTokens: dueño con biz del destino no lee ni escribe:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:913:9)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       qrTokens: admin desde un cliente no lee ni escribe:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:913:9)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       qrHolders: sin sesión no lee ni escribe:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:913:9)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       qrHolders: cuenta sin claims no lee ni escribe:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:913:9)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       qrHolders: dueño con biz del destino no lee ni escribe:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:913:9)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       qrHolders: admin desde un cliente no lee ni escribe:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:913:9)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       destinations/d2/benefitDays: sin sesión no lee ni escribe:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:913:9)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       destinations/d2/benefitDays: cuenta sin claims no lee ni escribe:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:913:9)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       destinations/d2/benefitDays: dueño con biz del destino no lee ni escribe:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:913:9)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       destinations/d2/benefitDays: admin desde un cliente no lee ni escribe:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:913:9)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       destinations/d2/benefitMonths: sin sesión no lee ni escribe:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:913:9)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       destinations/d2/benefitMonths: cuenta sin claims no lee ni escribe:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:913:9)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       destinations/d2/benefitMonths: dueño con biz del destino no lee ni escribe:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:913:9)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       destinations/d2/benefitMonths: admin desde un cliente no lee ni escribe:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:913:9)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       businessPhotos: sin sesión no lee ni escribe:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:913:9)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       businessPhotos: cuenta sin claims no lee ni escribe:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:913:9)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       businessPhotos: dueño con biz del destino no lee ni escribe:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:913:9)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       businessPhotos: admin desde un cliente no lee ni escribe:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:913:9)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       businessPhotoTargets: sin sesión no lee ni escribe:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:913:9)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       businessPhotoTargets: cuenta sin claims no lee ni escribe:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:913:9)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       businessPhotoTargets: dueño con biz del destino no lee ni escribe:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:913:9)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       businessPhotoTargets: admin desde un cliente no lee ni escribe:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:913:9)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       photoReviewBatches: sin sesión no lee ni escribe:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:913:9)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       photoReviewBatches: cuenta sin claims no lee ni escribe:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:913:9)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       photoReviewBatches: dueño con biz del destino no lee ni escribe:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:913:9)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       photoReviewBatches: admin desde un cliente no lee ni escribe:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:913:9)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       accountDeletionLeases: sin sesión no lee ni escribe:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:913:9)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       accountDeletionLeases: cuenta sin claims no lee ni escribe:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:913:9)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       accountDeletionLeases: dueño con biz del destino no lee ni escribe:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:913:9)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       accountDeletionLeases: admin desde un cliente no lee ni escribe:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:913:9)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       accountDeletions: sin sesión no lee ni escribe:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:913:9)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       accountDeletions: cuenta sin claims no lee ni escribe:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:913:9)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       accountDeletions: dueño con biz del destino no lee ni escribe:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:913:9)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       accountDeletions: admin desde un cliente no lee ni escribe:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:913:9)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       problemReports: sin sesión no lee ni escribe:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:913:9)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       problemReports: cuenta sin claims no lee ni escribe:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:913:9)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       problemReports: dueño con biz del destino no lee ni escribe:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:913:9)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       problemReports: admin desde un cliente no lee ni escribe:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:913:9)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       testerFeedback: sin sesión no lee ni escribe:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:913:9)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       testerFeedback: cuenta sin claims no lee ni escribe:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:913:9)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       testerFeedback: dueño con biz del destino no lee ni escribe:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:913:9)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       testerFeedback: admin desde un cliente no lee ni escribe:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:913:9)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       arrivalOwners: sin sesión no lee ni escribe:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:913:9)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       arrivalOwners: cuenta sin claims no lee ni escribe:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:913:9)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       arrivalOwners: dueño con biz del destino no lee ni escribe:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:913:9)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       arrivalOwners: admin desde un cliente no lee ni escribe:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:913:9)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       users/alice/statsReceipts: sin sesión no lee ni escribe:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:913:9)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       users/alice/statsReceipts: cuenta sin claims no lee ni escribe:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:913:9)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       users/alice/statsReceipts: dueño con biz del destino no lee ni escribe:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:913:9)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       users/alice/statsReceipts: admin desde un cliente no lee ni escribe:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:913:9)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       users/alice/visitIdentity: sin sesión no lee ni escribe:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:913:9)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       users/alice/visitIdentity: cuenta sin claims no lee ni escribe:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:913:9)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       users/alice/visitIdentity: dueño con biz del destino no lee ni escribe:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:913:9)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       users/alice/visitIdentity: admin desde un cliente no lee ni escribe:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:913:9)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       users/alice/visitedDestinations: sin sesión no lee ni escribe:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:913:9)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       users/alice/visitedDestinations: cuenta sin claims no lee ni escribe:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:913:9)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       users/alice/visitedDestinations: dueño con biz del destino no lee ni escribe:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:913:9)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       users/alice/visitedDestinations: admin desde un cliente no lee ni escribe:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:913:9)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       users/alice/visitSummary: sin sesión no lee ni escribe:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:913:9)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       users/alice/visitSummary: cuenta sin claims no lee ni escribe:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:913:9)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       users/alice/visitSummary: dueño con biz del destino no lee ni escribe:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:913:9)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       users/alice/visitSummary: admin desde un cliente no lee ni escribe:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:913:9)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       users/alice/activeArrivals: sin sesión no lee ni escribe:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:913:9)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       users/alice/activeArrivals: cuenta sin claims no lee ni escribe:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:913:9)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       users/alice/activeArrivals: dueño con biz del destino no lee ni escribe:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:913:9)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       users/alice/activeArrivals: admin desde un cliente no lee ni escribe:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:913:9)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       users/alice/arrivalLimits: sin sesión no lee ni escribe:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:913:9)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       users/alice/arrivalLimits: cuenta sin claims no lee ni escribe:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:913:9)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       users/alice/arrivalLimits: dueño con biz del destino no lee ni escribe:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:913:9)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       users/alice/arrivalLimits: admin desde un cliente no lee ni escribe:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:913:9)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       contactSignals/current: ni la propia cuenta lo lee:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:925:5)
+
+FAILED test_rules/rules.spec.js: panel de negocios: rutas solo del servidor
+       ownerRequestAccounts/{uid}: ni la propia cuenta lo lee ni lo escribe:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:930:5)
+
+FAILED test_rules/rules.spec.js: trato del negocio: lo que no cambia
+       benefits/current lo lee cualquiera y no lo escribe nadie, ni su dueño:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Context.<anonymous> (rules.spec.js:951:7)
+
+FAILED test_rules/rules.spec.js: trato del negocio: lo que no cambia
+       redemptions: el dueño del destino lee; un miembro sin biz y el dueño de otro no:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:959:5)
+
+FAILED test_rules/rules.spec.js: moderación y suspensiones
+       los reportes no los lee nadie, ni quien reportó:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:981:5)
+
+FAILED test_rules/rules.spec.js: moderación y suspensiones
+       un reporte no se escribe desde el cliente:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Context.<anonymous> (rules.spec.js:988:5)
+
+FAILED test_rules/rules.spec.js: moderación y suspensiones
+       nadie lee por qué se suspendió una cuenta, ni la propia cuenta:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:996:5)
+
+FAILED test_rules/rules.spec.js: estado de la app
+       no lo escribe ningún cliente, tampoco un admin:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Context.<anonymous> (rules.spec.js:1024:5)
+
+FAILED test_rules/rules.spec.js: rutas publicadas
+       una que espera revisión NO la ve nadie más que su autor:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at runNextTicks (node:internal/process/task_queues:65:5)
+      at process.processTimers (node:internal/timers:615:9)
+      at async Context.<anonymous> (rules.spec.js:1068:5)
+
+FAILED test_rules/rules.spec.js: rutas publicadas
+       una rechazada la lee su autor, y nadie más:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:1076:5)
+
+FAILED test_rules/rules.spec.js: rutas publicadas
+       una publicación inexistente no se puede sondear por id:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:1080:5)
+
+FAILED test_rules/rules.spec.js: rutas publicadas
+       pero no listar las que esperan revisión:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:1134:5)
+
+FAILED test_rules/rules.spec.js: rutas publicadas
+       ni barrer la colección entera:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:1140:5)
+
+FAILED test_rules/rules.spec.js: rutas publicadas
+       no la escribe ningún cliente, ni su autor ni un admin:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Context.<anonymous> (rules.spec.js:1145:5)
+
+FAILED test_rules/rules.spec.js: colecciones que nadie declaró
+       una colección nueva no se estrena abierta:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Context.<anonymous> (rules.spec.js:1163:5)
+
+FAILED test_rules/rules.spec.js: routes
+       lectura pública, escritura prohibida:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Context.<anonymous> (rules.spec.js:1171:5)
+
+FAILED test_rules/rules.spec.js: users y subcolecciones
+       el dueño lee/escribe su doc; otros no:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:1179:5)
+
+FAILED test_rules/rules.spec.js: users y subcolecciones
+       activeTrip/current: solo el dueño:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Context.<anonymous> (rules.spec.js:1188:5)
+
+FAILED test_rules/rules.spec.js: users y subcolecciones
+       savedRoutes/{routeId}: solo el dueño:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Context.<anonymous> (rules.spec.js:1198:5)
+
+FAILED test_rules/rules.spec.js: users y subcolecciones
+       stats/summary: solo el dueño (FE-5):
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Context.<anonymous> (rules.spec.js:1207:5)
+
+FAILED test_rules/rules.spec.js: users y subcolecciones
+       timeline/{eventId}: solo el dueño, y es un registro que no se corrige:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:1221:5)
+
+FAILED test_rules/rules.spec.js: users y subcolecciones
+       routeProgress/{routeId}: solo el dueño (FIX-6):
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Context.<anonymous> (rules.spec.js:1237:5)
+
+FAILED test_rules/rules.spec.js: users y subcolecciones
+       requestQuota/daily: solo el dueño y solo con un paso válido:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:1246:5)
+
+FAILED test_rules/rules.spec.js: diarys
+       crear con userId propio pasa; ajeno falla:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Context.<anonymous> (rules.spec.js:1257:5)
+
+FAILED test_rules/rules.spec.js: diarys
+       con una entrada de alice
+         solo el dueño la lee: el diario no se comparte con nadie:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:1269:7)
+
+FAILED test_rules/rules.spec.js: diarys
+       con una entrada de alice
+         el dueño consulta solo sus entradas, pero no barre diarios ajenos:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:1278:7)
+
+FAILED test_rules/rules.spec.js: diarys
+       con una entrada de alice
+         editar manteniendo userId pasa; reasignar el dueño falla:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Context.<anonymous> (rules.spec.js:1283:7)
+
+FAILED test_rules/rules.spec.js: diarys
+       con una entrada de alice
+         borrar: dueño sí, tercero no:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Context.<anonymous> (rules.spec.js:1287:7)
+
+FAILED test_rules/rules.spec.js: places_minimal (CRD-103)
+       el cliente no crea ni borra lugares del import:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Context.<anonymous> (rules.spec.js:1303:5)
+
+FAILED test_rules/rules.spec.js: places_minimal (CRD-103)
+       los contadores de un mínimo tampoco los mueve el cliente:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Context.<anonymous> (rules.spec.js:1313:5)
+
+FAILED test_rules/rules.spec.js: places_minimal (CRD-103)
+       no se puede tocar ningún otro campo (tier, retired…):
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Context.<anonymous> (rules.spec.js:1323:5)
+
+FAILED test_rules/rules.spec.js: destinationRequests
+       crear a nombre de otro falla:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Context.<anonymous> (rules.spec.js:1360:5)
+
+FAILED test_rules/rules.spec.js: destinationRequests
+       auto-aprobarse falla: el estado inicial solo puede ser pending:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Context.<anonymous> (rules.spec.js:1364:5)
+
+FAILED test_rules/rules.spec.js: destinationRequests
+       una petición fuera de RD falla:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Context.<anonymous> (rules.spec.js:1370:5)
+
+FAILED test_rules/rules.spec.js: destinationRequests
+       un tipo inventado falla:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Context.<anonymous> (rules.spec.js:1376:5)
+
+FAILED test_rules/rules.spec.js: destinationRequests
+       sin escribir el cupo en el mismo batch falla:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Context.<anonymous> (rules.spec.js:1380:5)
+
+FAILED test_rules/rules.spec.js: destinationRequests
+       pasado el tope diario, la petición 11 se rechaza:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Context.<anonymous> (rules.spec.js:1392:5)
+
+FAILED test_rules/rules.spec.js: destinationRequests
+       el contador no puede repetirse: solo avanza de uno en uno:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Context.<anonymous> (rules.spec.js:1403:5)
+
+FAILED test_rules/rules.spec.js: destinationRequests
+       fechar el cupo mañana no compra cupo:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Context.<anonymous> (rules.spec.js:1408:5)
+
+FAILED test_rules/rules.spec.js: destinationRequests
+       la cubeta no retrocede: sellar ayer sobre un cupo de hoy falla:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Context.<anonymous> (rules.spec.js:1430:5)
+
+FAILED test_rules/rules.spec.js: destinationRequests
+       la petición y su cupo tienen que hablar del mismo día:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Context.<anonymous> (rules.spec.js:1436:5)
+
+FAILED test_rules/rules.spec.js: destinationRequests
+       con una petición de alice
+         solo el autor la lee:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:1453:7)
+
+FAILED test_rules/rules.spec.js: destinationRequests
+       con una petición de alice
+         el autor consulta su cola, pero no barre solicitudes ajenas:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:1462:7)
+
+FAILED test_rules/rules.spec.js: destinationRequests
+       con una petición de alice
+         nadie la edita ni la borra desde el cliente, ni su autor:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Context.<anonymous> (rules.spec.js:1466:7)
+
+FAILED test_rules/rules.spec.js: aportes: solo los escribe y los lee el servidor
+       contributions/c1: nadie lo lee, ni su autor, ni sin sesión:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:1501:9)
+
+FAILED test_rules/rules.spec.js: aportes: solo los escribe y los lee el servidor
+       contributions/c1: nadie lo crea, lo cambia ni lo borra, ni su autor:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Context.<anonymous> (rules.spec.js:1508:9)
+
+FAILED test_rules/rules.spec.js: aportes: solo los escribe y los lee el servidor
+       contributionCredits/k1: nadie lo lee, ni su autor, ni sin sesión:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:1501:9)
+
+FAILED test_rules/rules.spec.js: aportes: solo los escribe y los lee el servidor
+       contributionCredits/k1: nadie lo crea, lo cambia ni lo borra, ni su autor:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Context.<anonymous> (rules.spec.js:1508:9)
+
+FAILED test_rules/rules.spec.js: aportes: solo los escribe y los lee el servidor
+       contributionRoles/r1: nadie lo lee, ni su autor, ni sin sesión:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:1501:9)
+
+FAILED test_rules/rules.spec.js: aportes: solo los escribe y los lee el servidor
+       contributionRoles/r1: nadie lo crea, lo cambia ni lo borra, ni su autor:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Context.<anonymous> (rules.spec.js:1508:9)
+
+FAILED test_rules/rules.spec.js: aportes: solo los escribe y los lee el servidor
+       photoReports/p1: nadie lo lee, ni su autor, ni sin sesión:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:1501:9)
+
+FAILED test_rules/rules.spec.js: aportes: solo los escribe y los lee el servidor
+       photoReports/p1: nadie lo crea, lo cambia ni lo borra, ni su autor:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Context.<anonymous> (rules.spec.js:1508:9)
+
+FAILED test_rules/rules.spec.js: aportes: solo los escribe y los lee el servidor
+       users/alice/contributor/profile: nadie lo lee, ni su autor, ni sin sesión:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:1501:9)
+
+FAILED test_rules/rules.spec.js: aportes: solo los escribe y los lee el servidor
+       users/alice/contributor/profile: nadie lo crea, lo cambia ni lo borra, ni su autor:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Context.<anonymous> (rules.spec.js:1508:9)
+
+FAILED test_rules/rules.spec.js: aportes: solo los escribe y los lee el servidor
+       users/alice/contributionQuota/2026-12-09: nadie lo lee, ni su autor, ni sin sesión:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:1501:9)
+
+FAILED test_rules/rules.spec.js: aportes: solo los escribe y los lee el servidor
+       users/alice/contributionQuota/2026-12-09: nadie lo crea, lo cambia ni lo borra, ni su autor:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Context.<anonymous> (rules.spec.js:1508:9)
+
+FAILED test_rules/rules.spec.js: aportes: solo los escribe y los lee el servidor
+       nadie barre las colecciones de aportes:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at async Context.<anonymous> (rules.spec.js:1517:7)
+
+FAILED test_rules/rules.spec.js: aportes: solo los escribe y los lee el servidor
+       el cliente no publica en el lugar lo que publica un aporte aceptado:
+     Error: Expected request to fail, but it succeeded.
+      at /home/decruce/.t3/worktrees/ConoceRD/t3-3b40793f-3f23b7e5e7cba87c/app/test_rules/node_modules/@firebase/rules-unit-testing/dist/index.cjs.js:580:31
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Context.<anonymous> (rules.spec.js:1529:7)
+
+
+
+⚠  Script exited unsuccessfully (code 243)
+i  emulators: Shutting down emulators.
+i  firestore: Stopping Firestore Emulator
+i  storage: Stopping Storage Emulator
+i  hub: Stopping emulator hub
+i  logging: Stopping Logging Emulator
+
+Error: Script "cd test_rules && npx mocha rules.spec.js storage.spec.js --timeout 30000" exited with code 243
