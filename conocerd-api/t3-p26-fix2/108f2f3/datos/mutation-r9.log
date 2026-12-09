@@ -1,0 +1,76 @@
+# R9 at 108f2f3, with R9.patch applied
+# $ pnpm exec vitest run src/lib/review-words.test.ts -t 'R9:'
+
+ RUN  v3.2.7 /home/decruce/.t3/worktrees/ConoceRD/t3-1eef9030-54e023e5e7aaa851/api
+
+ ❯ src/lib/review-words.test.ts (9 tests | 2 failed | 7 skipped) 14ms
+   ↓ screenReviewText > deja pasar una reseña normal, con números de precio y horario
+   ↓ screenReviewText > retiene un insulto sin importar tildes ni mayúsculas
+   ↓ screenReviewText > compara por palabra completa: una palabra que contiene otra no cae
+   ↓ screenReviewText > retiene frases de varias palabras
+   ↓ screenReviewText > retiene teléfonos, enlaces y correos como spam
+   × screenReviewText > R9: un rango de precio con su moneda no es un teléfono 11ms
+     → expected { held: true, motivo: 'spam', …(1) } to deeply equal { held: false }
+   × screenReviewText > R9: una frase sin espacio después del punto no es un dominio 1ms
+     → expected { held: true, motivo: 'spam', …(1) } to deeply equal { held: false }
+   ↓ screenReviewText > la lista se puede pasar, para afinarla sin tocar el código que la usa
+   ↓ normalizeText > quita tildes, baja a minúsculas y separa por lo que no es letra
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/review-words.test.ts > screenReviewText > R9: un rango de precio con su moneda no es un teléfono
+AssertionError: expected { held: true, motivo: 'spam', …(1) } to deeply equal { held: false }
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "held": false,[39m
+[31m+   "held": true,[39m
+[31m+   "matched": [[39m
+[31m+     "phone",[39m
+[31m+   ],[39m
+[31m+   "motivo": "spam",[39m
+[2m  }[22m
+
+ ❯ src/lib/review-words.test.ts:42:66
+     40| 
+     41|   it('R9: un rango de precio con su moneda no es un teléfono', () => {
+     42|     expect(screenReviewText('La entrada cuesta 300-1500 pesos')).toEqu…
+       |                                                                  ^
+     43|     expect(screenReviewText('Habitaciones de 900-1200 dolares')).toEqu…
+     44|     expect(screenReviewText('Entre RD$ 300-1500 y US$ 900-1200 la noch…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/lib/review-words.test.ts > screenReviewText > R9: una frase sin espacio después del punto no es un dominio
+AssertionError: expected { held: true, motivo: 'spam', …(1) } to deeply equal { held: false }
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "held": false,[39m
+[31m+   "held": true,[39m
+[31m+   "matched": [[39m
+[31m+     "url",[39m
+[31m+   ],[39m
+[31m+   "motivo": "spam",[39m
+[2m  }[22m
+
+ ❯ src/lib/review-words.test.ts:50:68
+     48| 
+     49|   it('R9: una frase sin espacio después del punto no es un dominio', (…
+     50|     expect(screenReviewText('Lo recomiendo.Me encanto la comida')).toE…
+       |                                                                    ^
+     51|     expect(screenReviewText('Excelente lugar.Do not miss it')).toEqual…
+     52|     expect(screenReviewText('Buen servicio.Comida rica')).toEqual({ he…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 7 skipped (9)
+   Start at  05:51:07
+   Duration  245ms (transform 46ms, setup 14ms, collect 28ms, tests 14ms, environment 0ms, prepare 56ms)
+
