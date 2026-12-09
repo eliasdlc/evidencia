@@ -1,0 +1,103 @@
+# R1 at c7c19fc, with r1-mutacion.patch applied
+# $ pnpm exec vitest run app/paginas.test.ts -t "ABC va a escuadra"
+
+ RUN  v4.1.12 /home/decruce/.t3/worktrees/gimnasios/abc-pagina-afc55e53ed83f858
+
+ ❯ app/paginas.test.ts (9 tests | 1 failed | 8 skipped) 10ms
+     × ABC va a escuadra: nada inclinado, girado ni rayado en diagonal 8ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  app/paginas.test.ts > la identidad de ABC > ABC va a escuadra: nada inclinado, girado ni rayado en diagonal
+AssertionError: identidades/franja/seccion-precio.tsx: ABC no inclina ni gira nada; usa la cinta recta (fr-cinta, fr-zona): expected 'import type { GimnasioFranja } from "…' not to match /skew|rotate-|rotate\[|fr-rayas|fr-inc…/
+
+- Expected:
+/skew|rotate-|rotate\[|fr-rayas|fr-inclina|clip-path|polygon\(/
+
++ Received:
+"import type { GimnasioFranja } from \"@/gimnasios/tipo\";
+import { propsWhatsApp } from \"@/lib/whatsapp\";
+import { Atleta, pesosCortos, retraso } from \"./piezas\";
+
+/**
+ * El precio (la portada \"Mensualidad\" hecha sección, Elias, 8 dic 2026): lo que preguntan en sus
+ * comentarios, la respuesta que el gimnasio dio llenando la pantalla, y una atleta que salta por
+ * encima del número. ABC publica un solo precio, así que hay un solo plan: debajo, lo que entra en
+ * él, cada cosa marcada en el piso como una zona, con la publicación de donde sale.
+ */
+export function SeccionPrecio({ gimnasio }: { gimnasio: GimnasioFranja }) {
+  const { portada } = gimnasio;
+  const [miles, resto] = pesosCortos(portada.mensualidad.precio).split(\",\");
+  return (
+    <section id=\"planes\" aria-labelledby=\"titulo-planes\" className=\"fr-piso oscuro relative isolate overflow-clip pt-20 pb-24 sm:pt-28 lg:pb-32\">
+      <div className=\"mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-14\">
+        <p className=\"font-sans text-sm font-semibold tracking-[0.14em] text-tiza2 uppercase\">Lo que más nos preguntan</p>
+        <ul className=\"mt-3 flex flex-wrap gap-2.5\" data-fr=\"sube\">
+          {portada.preguntas.slice(0, 3).map((pregunta, i) => (
+            <li key={pregunta} className={i === 2 ? \"hidden sm:block\" : \"\"}>
+              <span className=\"block border-l-4 border-[var(--amarillo)] bg-tiza px-3.5 py-2 font-sans text-[0.9375rem] font-semibold text-ink\">{pregunta}</span>
+            </li>
+          ))}
+        </ul>
+
+        {/* La respuesta, con la atleta que salta por encima del número. */}
+        <div className=\"relative mt-10 lg:mt-6\">
+          <h2 id=\"titulo-planes\" className=\"relative\">
+            <span className=\"sr-only\">La mensualidad: </span>
+            <span className=\"fr-voz relative z-20 block text-[2.6rem] text-[var(--amarillo)] lg:text-[4.5rem]\">RD$</span>
+            <span className=\"fr-cifra relative z-0 block text-[42vw] text-tiza lg:text-[min(25rem,31vw)]\">
+              {miles}
+              <span className=\"text-[0.6em] text-tiza2\">,</span>
+              {resto}
+            </span>
+            <span className=\"fr-voz absolute right-[4%] bottom-[-0.3rem] z-30 bg-[var(--amarillo)] px-4 py-1.5 text-[2.4rem] text-ink lg:right-[30%] lg:bottom-[0.6rem] lg:px-6 lg:text-[4.6rem]\">
+              Al mes
+            </span>
+          </h2>
+          <Atleta foto={portada.atletas.rodilla} className=\"absolute right-[0%] bottom-[18%] z-10 h-[120%] w-auto lg:right-[8%] lg:bottom-[-2%] lg:h-[135%]\" style={undefined} />
+        </div>
+        <p className=\"relative z-30 mt-6 font-sans text-[0.9375rem] font-medium text-tiza2\">{portada.mensualidad.fuente}.</p>
+
+        {/* Lo que entra: cada cosa es una zona marcada en el piso, con su fuente debajo. */}
+        <div className=\"relative z-30 mt-16 lg:mt-20\">
+          <h3 className=\"fr-voz text-4xl text-tiza sm:text-5xl\">Qué entra en los {pesosCortos(portada.mensualidad.precio)}</h3>
+          <span aria-hidden=\"true\" className=\"fr-cinta mt-5 h-1.5 w-full\" data-fr=\"cinta\" />
+          <ul className=\"mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4\">
+            {gimnasio.incluye.map((cosa, i) => (
+              <li key={cosa.cosa} className=\"fr-zona flex min-h-36 flex-col justify-between gap-4 p-6\" data-fr=\"sube\" style={retraso(i * 80)}>
+                <span className=\"fr-voz text-3xl leading-[0.95] text-tiza sm:text-[2.1rem]\">{cosa.cosa}</span>
+                <span className=\"font-sans text-sm font-medium text-tiza2\">{cosa.fuente}</span>
+              </li>
+            ))}
+          </ul>
+          <div className=\"mt-10 flex flex-wrap items-center gap-x-6 gap-y-4\">
+            <a {...propsWhatsApp(gimnasio.whatsapp, `Hola, ${gimnasio.saludo}. Quiero inscribirme en la mensualidad de RD$${pesosCortos(portada.mensualidad.precio)}.`, \"Planes\")} className=\"fr-caja fr-boton fr-boton--amarillo -skew-x-6\">
+              Quiero inscribirme
+            </a>
+            <a href=\"#preinscripcion\" className=\"inline-flex min-h-12 items-center font-sans text-base font-bold text-tiza underline decoration-[var(--amarillo)] decoration-2 underline-offset-[6px]\">
+              Lo demás que preguntan
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+"
+
+ ❯ app/paginas.test.ts:64:128
+     62|     for (const archivo of archivos) {
+     63|       const codigo = readFileSync(join(carpeta, archivo), "utf8");
+     64|       expect(codigo, `identidades/franja/${archivo}: ABC no inclina ni…
+       |                                                                                                                                ^
+     65|     }
+     66|     const hoja = readFileSync(join(carpeta, "franja.css"), "utf8");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 8 skipped (9)
+   Start at  12:08:03
+   Duration  816ms (transform 84ms, setup 0ms, import 706ms, tests 10ms, environment 0ms)
+
