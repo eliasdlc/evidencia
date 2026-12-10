@@ -1,0 +1,36 @@
+# R1 at 9abd6cd, with wrangler.jsonc back at 4875136
+# $ pnpm exec vitest run src/hosting-headers.test.ts
+
+ RUN  v5.0.5 /home/decruce/dev/wt/conocerd-dashboard/chore-cloudflare-workers
+
+ ❯ src/hosting-headers.test.ts (5 tests | 1 failed) 21ms
+   ❯ hosting config (5)
+     × keeps the workers-dev environment off conocerd.app 10ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/hosting-headers.test.ts > hosting config > keeps the workers-dev environment off conocerd.app
+AssertionError: expected undefined to be 'conocerd-dashboard' // Object.is equality
+
+- Expected:
+"conocerd-dashboard"
+
++ Received:
+undefined
+
+ ❯ src/hosting-headers.test.ts:57:25
+     55|     const text = readFileSync(join(root, 'wrangler.jsonc'), 'utf8').re…
+     56|     const previa = JSON.parse(text).env?.['workers-dev'] ?? {}
+     57|     expect(previa.name).toBe('conocerd-dashboard')
+       |                         ^
+     58|     expect(previa.routes).toEqual([])
+     59|     expect(previa.route).toBeUndefined()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (5)
+   Start at  22:55:09
+   Duration  506ms (transform 34%, import 32%, tests 26%, worker 7%, environment 1%)
+
