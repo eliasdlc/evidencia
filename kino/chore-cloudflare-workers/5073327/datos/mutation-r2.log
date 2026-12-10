@@ -1,0 +1,77 @@
+# R2 at 5073327, with R2-old-blob-urls.patch applied
+# $ pnpm exec vitest run src/features/uploads/image-storage.test.ts
+
+ RUN  v4.1.3 /home/decruce/dev/wt/kino/chore-cloudflare-workers
+
+(node:642566) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ❯ |node| src/features/uploads/image-storage.test.ts (16 tests | 3 failed) 10ms
+     × reconoce la URL vieja de Vercel Blob con la misma clave 3ms
+     × descarga una imagen vieja de Blob desde R2 sin salir a la red 0ms
+     × borra por URL vieja o nueva e ignora las ajenas 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| src/features/uploads/image-storage.test.ts > imageKeyFromUrl > reconoce la URL vieja de Vercel Blob con la misma clave
+AssertionError: expected null to be 'u/usuario1/foto-uno.webp' // Object.is equality
+
+- Expected:
+"u/usuario1/foto-uno.webp"
+
++ Received:
+null
+
+ ❯ src/features/uploads/image-storage.test.ts:58:91
+     56|   it("reconoce la URL vieja de Vercel Blob con la misma clave", () => {
+     57|     // Las imágenes subidas antes de la mudanza se copiaron a R2 con s…
+     58|     expect(imageKeyFromUrl(`https://abc123.public.blob.vercel-storage.…
+       |                                                                                           ^
+     59|   });
+     60|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |node| src/features/uploads/image-storage.test.ts > R2ImageStorage > descarga una imagen vieja de Blob desde R2 sin salir a la red
+AssertionError: expected undefined to be 5 // Object.is equality
+
+- Expected:
+5
+
++ Received:
+undefined
+
+ ❯ src/features/uploads/image-storage.test.ts:121:34
+    119|     const storage = new R2ImageStorage(bucket, SITE);
+    120|     const got = await storage.download("https://abc.public.blob.vercel…
+    121|     expect(got?.data.byteLength).toBe(5);
+       |                                  ^
+    122|   });
+    123|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |node| src/features/uploads/image-storage.test.ts > R2ImageStorage > borra por URL vieja o nueva e ignora las ajenas
+AssertionError: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ src/features/uploads/image-storage.test.ts:144:26
+    142|       "https://ajena.example/u/user1/c.webp",
+    143|     ]);
+    144|     expect(objects.size).toBe(0);
+       |                          ^
+    145|   });
+    146| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 13 passed (16)
+   Start at  23:22:34
+   Duration  151ms (transform 28ms, setup 0ms, import 61ms, tests 10ms, environment 0ms)
+
