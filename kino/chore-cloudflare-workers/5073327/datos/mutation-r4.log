@@ -1,0 +1,37 @@
+# R4 at 5073327, with R4-worker-sentry.patch applied
+# $ pnpm exec vitest run src/shared/observability/sentry-options.test.ts
+
+ RUN  v4.1.3 /home/decruce/dev/wt/kino/chore-cloudflare-workers
+
+(node:643193) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ❯ |node| src/shared/observability/sentry-options.test.ts (23 tests | 1 failed) 10ms
+     × sin DSN queda inerte 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| src/shared/observability/sentry-options.test.ts > el servidor en un Worker de Cloudflare > sin DSN queda inerte
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ src/shared/observability/sentry-options.test.ts:187:54
+    185|
+    186|   it("sin DSN queda inerte", () => {
+    187|     expect(sentryWorkerOptions({ dsn: "" }).enabled).toBe(false);
+       |                                                      ^
+    188|   });
+    189|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 22 passed (23)
+   Start at  23:22:41
+   Duration  121ms (transform 23ms, setup 0ms, import 32ms, tests 10ms, environment 0ms)
+
