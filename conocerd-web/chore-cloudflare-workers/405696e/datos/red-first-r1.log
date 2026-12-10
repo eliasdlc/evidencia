@@ -1,0 +1,50 @@
+# R1 at 405696e, with package.json, pnpm-lock.yaml, wrangler.jsonc back at 762019b  [agents evidence scrubbed U+00B7 x1 as "."]
+# $ pnpm exec vitest run src/lib/cloudflare-config.test.ts
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Progress: resolved 1, reused 1, downloaded 0, added 1, done
+Packages: +1 (100% reused)
++
+
+dependencies:
++ @vercel/analytics 2.0.1
+
+✓ Lockfile passes supply-chain policies
+. Lockfile is up to date, resolution step is skipped
+
+Done in 2.9s using pnpm v12.24.0
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v4.1.10 /home/decruce/dev/wt/conocerd-web/chore-cloudflare-workers
+
+ ❯ src/lib/cloudflare-config.test.ts (6 tests | 1 failed) 28ms
+     × keeps the workers-dev environment off conocerd.app 8ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/cloudflare-config.test.ts > Cloudflare Workers config on the Free plan > keeps the workers-dev environment off conocerd.app
+AssertionError: expected undefined to be 'conocerd-web' // Object.is equality
+
+- Expected:
+"conocerd-web"
+
++ Received:
+undefined
+
+ ❯ src/lib/cloudflare-config.test.ts:63:25
+     61|     const config = JSON.parse(sinComentarios("wrangler.jsonc"));
+     62|     const previa = config.env?.["workers-dev"] ?? {};
+     63|     expect(previa.name).toBe("conocerd-web");
+       |                         ^
+     64|     expect(previa.routes).toEqual([]);
+     65|     expect(previa.route).toBeUndefined();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 passed (6)
+   Start at  22:54:00
+   Duration  1.06s (transform 129ms, setup 0ms, import 185ms, tests 28ms, environment 0ms)
+
