@@ -1,0 +1,46 @@
+# R2 at 87566b1, with lib/horario.ts, package.json, pnpm-lock.yaml back at f369e44
+# $ pnpm exec vitest run lib/horario.test.ts
+✓ Lockfile passes supply-chain policies (verified 3d ago)
+Lockfile is up to date, resolution step is skipped
+Packages: +3 -287
++-------------------------------------------------------------------------------
+Progress: resolved 3, reused 3, downloaded 0, added 3, done
+
+devDependencies:
+- @opennextjs/cloudflare 1.20.20
+- wrangler 4.172.1
+
+Done in 681ms using pnpm v12.15.0
+
+ RUN  v4.1.12 /home/decruce/dev/wt/gimnasios/chore-cloudflare-workers
+
+ ❯ lib/horario.test.ts (27 tests | 1 failed) 37ms
+     × en los Workers de Cloudflare (DESPLEGADO=1) la hora también es siempre la real 9ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  lib/horario.test.ts > ahoraDelServidor > en los Workers de Cloudflare (DESPLEGADO=1) la hora también es siempre la real
+AssertionError: expected 2026-12-08T22:20:00.000Z to be 2026-11-29T15:00:00.000Z // Object.is equality
+
+- Expected
++ Received
+
+- 2026-11-29T15:00:00.000Z
++ 2026-12-08T22:20:00.000Z
+
+ ❯ lib/horario.test.ts:51:77
+     49|
+     50|   it("en los Workers de Cloudflare (DESPLEGADO=1) la hora también es s…
+     51|     expect(ahoraDelServidor("2026-12-08T18:20", { DESPLEGADO: "1" }, r…
+       |                                                                             ^
+     52|     const config = readFileSync(join(process.cwd(), "wrangler.jsonc"),…
+     53|     expect(config.match(/"DESPLEGADO": "1"/g), "wrangler.jsonc: cada W…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 26 passed (27)
+   Start at  22:43:26
+   Duration  434ms (transform 161ms, setup 0ms, import 192ms, tests 37ms, environment 0ms)
+
