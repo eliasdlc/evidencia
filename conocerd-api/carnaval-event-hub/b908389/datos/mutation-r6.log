@@ -1,0 +1,72 @@
+# R6 at b908389, with R6.patch applied
+# $ pnpm exec vitest run test/events-active.test.ts -t 'un documento de fixture del emulador'
+
+ RUN  v3.2.7 /home/decruce/.t3/worktrees/ConoceRD/t3-079b0b95-ffd0a3c7c8389857/api
+
+ ❯ test/events-active.test.ts (14 tests | 1 failed | 13 skipped) 367ms
+   ↓ ventana del evento > empieza 7 dias antes del inicio, hora de Santo Domingo
+   ↓ ventana del evento > incluye todo el ultimo dia y se cierra a la medianoche local
+   ↓ ventana del evento > con el evento en curso lo devuelve completo
+   ↓ lo que nunca sale > un evento sin publicar, aunque su ventana contenga ahora
+   ↓ lo que nunca sale > sin eventos devuelve event null con 200
+   × lo que nunca sale > un documento de fixture del emulador, aunque este publicado y en su ventana 10ms
+     → expected { id: 'semilla', …(9) } to be null
+   ↓ lo que nunca sale > un documento mal formado se ignora y no rompe la lectura
+   ↓ hub del evento > sale limpio junto a los campos de siempre
+   ↓ hub del evento > un hub que no es un objeto no descarta el evento: sale sin hub
+   ↓ forma de la respuesta > se puede cachear un rato y la lista de puntos puede estar vacia
+   ↓ forma de la respuesta > una ruta que ya no existe sale como null para que la app esconda el boton
+   ↓ forma de la respuesta > una imagen fuera del Storage del proyecto sale como null
+   ↓ forma de la respuesta > un evento sin hub no trae la clave hub, igual que antes
+   ↓ forma de la respuesta > con dos ventanas solapadas gana la que empezo antes
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/events-active.test.ts > lo que nunca sale > un documento de fixture del emulador, aunque este publicado y en su ventana
+AssertionError: expected { id: 'semilla', …(9) } to be null
+
+[32m- Expected:[39m 
+null
+
+[31m+ Received:[39m 
+{
+  "description": "Linea uno.
+Linea dos.",
+  "endDate": "2030-03-12",
+  "id": "semilla",
+  "imageUrl": "https://firebasestorage.googleapis.com/v0/b/demo-conocerd.firebasestorage.app/o/evento.jpg?alt=media",
+  "points": [
+    {
+      "lat": 19.2,
+      "lng": -70.5,
+      "name": "Punto A",
+    },
+    {
+      "lat": 19.3,
+      "lng": -70.4,
+      "name": "Punto B",
+    },
+  ],
+  "routeId": "ruta-1",
+  "startDate": "2030-03-10",
+  "title": "Evento de prueba",
+  "updatedAt": "2030-01-01T00:00:00.000Z",
+  "visibleFrom": "2030-03-03",
+}
+
+ ❯ test/events-active.test.ts:124:64
+    122|   it('un documento de fixture del emulador, aunque este publicado y en…
+    123|     events = [{ id: 'semilla', data: { ...base, fixture: true } }];
+    124|     expect((await ask('2030-03-11T15:00:00.000Z')).body.event).toBeNul…
+       |                                                                ^
+    125|     events = [
+    126|       { id: 'a-semilla', data: { ...base, fixture: true } },
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 13 skipped (14)
+   Start at  01:57:23
+   Duration  7.43s (transform 101ms, setup 10ms, collect 27ms, tests 367ms, environment 0ms, prepare 46ms)
+
