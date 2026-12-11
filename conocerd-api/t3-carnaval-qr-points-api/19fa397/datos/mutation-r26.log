@@ -1,0 +1,159 @@
+# R26 at 19fa397, with R26.patch applied
+# $ mise x node@26.8.1 -- firebase emulators:exec --config ~/.cache/conocerd-api/p17-scratch/firebase.json --only auth,firestore --project demo-conocerd "pnpm exec vitest run test/venue-points.test.ts --testTimeout=60000 --hookTimeout=60000"
+i  emulators: Starting emulators: auth, firestore
+i  emulators: Detected demo project ID "demo-conocerd", emulated services will use a demo configuration and attempts to access non-emulated services for this project will fail.
+⚠  firestore: Cloud Firestore Emulator does not support multiple databases yet.
+⚠  firestore: Did not find a Cloud Firestore rules file specified in a firebase.json config file.
+⚠  firestore: The emulator will default to allowing all reads and writes. Learn more about this option: https://firebase.google.com/docs/emulator-suite/install_and_configure#security_rules_configuration.
+i  firestore: Firestore Emulator logging to firestore-debug.log
+✔  firestore: Firestore Emulator was started in standard edition.
+✔  firestore: Firestore Emulator UI websocket is running on 29150.
+i  Running script: pnpm exec vitest run test/venue-points.test.ts --testTimeout=60000 --hookTimeout=60000
+
+ RUN  v3.2.7 /home/decruce/.t3/worktrees/ConoceRD/t3-854e6872-2af06bd3bb5edf96/api
+
+stdout | test/venue-points.test.ts > puntos con QR que rota contra el emulador > una foto del QR no sirve cuando su paso vence, ni a otra cuenta desde otro sitio
+[point-scan] stale_step B6bcD8BD0DQMwtqSv80P
+
+stdout | test/venue-points.test.ts > puntos con QR que rota contra el emulador > una foto del QR no sirve cuando su paso vence, ni a otra cuenta desde otro sitio
+[point-scan] outside_radius B6bcD8BD0DQMwtqSv80P
+
+stdout | test/venue-points.test.ts > puntos con QR que rota contra el emulador > sin señal: se acepta hasta 24 h del paso firmado, después vence, y el reenvío devuelve lo mismo aun pasadas las 24 h
+[point-scan] expired qGNuR31n8XYGwyB3e5it
+
+stdout | test/venue-points.test.ts > puntos con QR que rota contra el emulador > sin señal: se acepta hasta 24 h del paso firmado, después vence, y el reenvío devuelve lo mismo aun pasadas las 24 h
+[point-scan] expired qGNuR31n8XYGwyB3e5it
+
+stdout | test/venue-points.test.ts > puntos con QR que rota contra el emulador > rotar invalida los códigos viejos pasado el margen; revocar los apaga; reactivar rota otra vez
+[point-scan] retired_version g559AmvnQwgpDLTLkYur
+
+stdout | test/venue-points.test.ts > puntos con QR que rota contra el emulador > rotar invalida los códigos viejos pasado el margen; revocar los apaga; reactivar rota otra vez
+[point-scan] revoked g559AmvnQwgpDLTLkYur
+
+stdout | test/venue-points.test.ts > puntos con QR que rota contra el emulador > rotar invalida los códigos viejos pasado el margen; revocar los apaga; reactivar rota otra vez
+[point-scan] retired_version g559AmvnQwgpDLTLkYur
+
+stdout | test/venue-points.test.ts > puntos con QR que rota contra el emulador > quitar un operador rota el secreto que se llevó, pasado el margen; añadir uno no
+[point-scan] retired_version VKxUdSYrniold2a3VTxU
+
+stdout | test/venue-points.test.ts > puntos con QR que rota contra el emulador > quitar un operador no tira los escaneos guardados antes del cambio; un código firmado después con la versión vieja no vale
+[point-scan] retired_version lZEMXBt0y81jE3LlodLC
+
+stdout | test/venue-points.test.ts > puntos con QR que rota contra el emulador > revocar no tira los escaneos guardados antes de revocar; después la versión vigente ya no vale
+[point-scan] revoked flWOpfCbFYZmIY4jqfQZ
+
+stdout | test/venue-points.test.ts > puntos con QR que rota contra el emulador > la ruta del escaneo exige App Check y correo verificado
+[point-scan] expired hmlGRCZgAIRHcot0UFfs
+
+ ❯ test/venue-points.test.ts (17 tests | 3 failed) 17083ms
+   ✓ puntos con QR que rota contra el emulador > solo el equipo crea un punto, y la respuesta no trae el secreto  2840ms
+   ✓ puntos con QR que rota contra el emulador > el secreto solo llega al operador verificado o al equipo, sin caché y con bitácora 127ms
+   ✓ puntos con QR que rota contra el emulador > acepta el escaneo una vez por persona y punto; el segundo dice ya lo hiciste 71ms
+   ✓ puntos con QR que rota contra el emulador > un escaneo guardado que llega antes de 10 min del paso firmado no es sin señal 46ms
+   × puntos con QR que rota contra el emulador > cada escaneo aceptado o ya hecho deja una línea por scanId; un reintento no deja otra 110ms
+     → expected { result: 'already_done', …(6) } to match object { result: 'already_done', …(2) }
+(4 matching properties omitted from actual)
+   ✓ puntos con QR que rota contra el emulador > dos escaneos simultáneos de la misma persona crean un solo registro  2935ms
+   × puntos con QR que rota contra el emulador > dos escaneos del mismo punto en días distintos de Santo Domingo dejan dos líneas con fechas distintas 56ms
+     → expected { '2027-02-06': true } to deeply equal { '2027-02-06': true, …(1) }
+   ✓ puntos con QR que rota contra el emulador > el mismo scanId enviado dos veces a la vez deja una sola línea: uno nuevo y otro reenviado  9291ms
+   ✓ puntos con QR que rota contra el emulador > una foto del QR no sirve cuando su paso vence, ni a otra cuenta desde otro sitio 181ms
+   × puntos con QR que rota contra el emulador > sin señal: se acepta hasta 24 h del paso firmado, después vence, y el reenvío devuelve lo mismo aun pasadas las 24 h 157ms
+     → expected { result: 'expired' } to deeply equal { result: 'already_done', …(6) }
+   ✓ puntos con QR que rota contra el emulador > rotar invalida los códigos viejos pasado el margen; revocar los apaga; reactivar rota otra vez 268ms
+   ✓ puntos con QR que rota contra el emulador > quitar un operador rota el secreto que se llevó, pasado el margen; añadir uno no 124ms
+   ✓ puntos con QR que rota contra el emulador > quitar un operador no tira los escaneos guardados antes del cambio; un código firmado después con la versión vieja no vale 121ms
+   ✓ puntos con QR que rota contra el emulador > revocar no tira los escaneos guardados antes de revocar; después la versión vigente ya no vale 102ms
+   ✓ puntos con QR que rota contra el emulador > el punto guarda su evento: al crear, al cambiar y al sacarlo; un evento que no existe no entra 135ms
+   ✓ puntos con QR que rota contra el emulador > la ruta del escaneo exige App Check y correo verificado 94ms
+   ✓ puntos con QR que rota contra el emulador > el escaneo gasta su token de App Check: la misma petición reenviada se rechaza 53ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/venue-points.test.ts > puntos con QR que rota contra el emulador > cada escaneo aceptado o ya hecho deja una línea por scanId; un reintento no deja otra
+AssertionError: expected { result: 'already_done', …(6) } to match object { result: 'already_done', …(2) }
+(4 matching properties omitted from actual)
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "replayed": true,[39m
+[31m+   "replayed": false,[39m
+[2m    "result": "already_done",[22m
+[32m-   "scannedAt": 1797009072040,[39m
+[31m+   "scannedAt": 1797009077040,[39m
+[2m  }[22m
+
+ ❯ test/venue-points.test.ts:270:78
+    268|     expect(await scan(traveler, show(later), later, { scanId: second }…
+    269|     const retryAt = later + 5_000;
+    270|     expect(await scan(traveler, show(retryAt), retryAt, { scanId: seco…
+       |                                                                              ^
+    271|       result: 'already_done',
+    272|       scannedAt: later,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  test/venue-points.test.ts > puntos con QR que rota contra el emulador > dos escaneos del mismo punto en días distintos de Santo Domingo dejan dos líneas con fechas distintas
+AssertionError: expected { '2027-02-06': true } to deeply equal { '2027-02-06': true, …(1) }
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[2m    "2027-02-06": true,[22m
+[32m-   "2027-02-07": false,[39m
+[2m  }[22m
+
+ ❯ test/venue-points.test.ts:325:20
+    323|     const lines = (await db.collection('users').doc(traveler.uid).coll…
+    324|     const byDate = Object.fromEntries(lines.map((doc) => [santoDomingo…
+    325|     expect(byDate).toEqual({ '2027-02-06': true, '2027-02-07': false }…
+       |                    ^
+    326|   });
+    327| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  test/venue-points.test.ts > puntos con QR que rota contra el emulador > sin señal: se acepta hasta 24 h del paso firmado, después vence, y el reenvío devuelve lo mismo aun pasadas las 24 h
+AssertionError: expected { result: 'expired' } to deeply equal { result: 'already_done', …(6) }
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "offline": true,[39m
+[32m-   "pointId": "qGNuR31n8XYGwyB3e5it",[39m
+[32m-   "pointName": "Parque Duarte",[39m
+[32m-   "replayed": true,[39m
+[32m-   "result": "already_done",[39m
+[32m-   "scannedAt": 1796904384633,[39m
+[32m-   "stepAt": 1796904360000,[39m
+[31m+   "result": "expired",[39m
+[2m  }[22m
+
+ ❯ test/venue-points.test.ts:398:98
+    396|     const replay = await scan(onTime, show(scannedAt), scannedAt + 30 …
+    397|     expect(replay).toEqual({ ...accepted, replayed: true });
+    398|     expect(await scan(onTime, show(secondAt), secondAt + 30 * HOUR, qu…
+       |                                                                                                  ^
+    399|       result: 'already_done',
+    400|       pointId: id,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 14 passed (17)
+   Start at  13:06:08
+   Duration  17.39s (transform 162ms, setup 8ms, collect 144ms, tests 17.08s, environment 0ms, prepare 40ms)
+
+⚠  Script exited unsuccessfully (code 1)
+i  emulators: Shutting down emulators.
+i  firestore: Stopping Firestore Emulator
+i  auth: Stopping Authentication Emulator
+i  hub: Stopping emulator hub
+i  logging: Stopping Logging Emulator
+
+Error: Script "pnpm exec vitest run test/venue-points.test.ts --testTimeout=60000 --hookTimeout=60000" exited with code 1
