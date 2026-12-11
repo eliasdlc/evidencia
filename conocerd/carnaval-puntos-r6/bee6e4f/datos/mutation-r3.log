@@ -1,0 +1,233 @@
+# R3 at bee6e4f, with R3.patch applied
+# $ pnpm exec vitest run src/puntos/modelo.test.ts src/app/puntos/acciones.test.ts -t "R3:"
+
+ RUN  v4.1.10 /home/decruce/.t3/worktrees/ConoceRD/t3-51a02bb4-d575fe5187af26c3/admin
+
+ ❯ src/puntos/modelo.test.ts (17 tests | 4 failed | 11 skipped) 52ms
+     × manda solo lo que cambió 17ms
+     × la misma lista en otro orden o con mayúsculas no es un cambio 17ms
+     × R6: el mismo evento, o ninguno donde no había, no es un cambio 6ms
+     × R6: cambiar o quitar el evento manda eventId 2ms
+ ❯ src/app/puntos/acciones.test.ts (15 tests | 4 failed | 8 skipped) 64ms
+     × nunca manda destino ni coordenadas: el API no los deja cambiar 12ms
+     × R6: meter un punto ya creado en un evento manda su eventId 4ms
+     × R6: sacar un punto de su evento manda eventId null 2ms
+     × sin cambios no llama al API 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/puntos/modelo.test.ts > R3: armar el cambio de un punto > manda solo lo que cambió
+AssertionError: expected { ok: true, cuerpo: { …(2) } } to deeply equal { ok: true, …(1) }
+
+- Expected
++ Received
+
+  {
+    "cuerpo": {
+      "name": "Parque Central, escenario",
++     "operatorEmails": [
++       "uno@ejemplo.test",
++       "dos@ejemplo.test",
++     ],
+    },
+    "ok": true,
+  }
+
+ ❯ src/puntos/modelo.test.ts:88:109
+     86| describe('R3: armar el cambio de un punto', () => {
+     87|   it('manda solo lo que cambió', () => {
+     88|     expect(armarCambio(punto, { name: 'Parque Central, escenario', ope…
+       |                                                                                                             ^
+     89|       ok: true,
+     90|       cuerpo: { name: 'Parque Central, escenario' },
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+ FAIL  src/puntos/modelo.test.ts > R3: armar el cambio de un punto > la misma lista en otro orden o con mayúsculas no es un cambio
+AssertionError: expected { ok: true, cuerpo: { …(1) } } to deeply equal { ok: false, …(1) }
+
+- Expected
++ Received
+
+  {
+-   "errores": [
+-     "No cambiaste nada",
++   "cuerpo": {
++     "operatorEmails": [
++       "dos@ejemplo.test",
++       "uno@ejemplo.test",
+      ],
+-   "ok": false,
++   },
++   "ok": true,
+  }
+
+ ❯ src/puntos/modelo.test.ts:95:112
+     93|
+     94|   it('la misma lista en otro orden o con mayúsculas no es un cambio', …
+     95|     expect(armarCambio(punto, { name: punto.name, operatorEmails: ['DO…
+       |                                                                                                                ^
+     96|       ok: false,
+     97|       errores: ['No cambiaste nada'],
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+
+ FAIL  src/puntos/modelo.test.ts > R3: armar el cambio de un punto > R6: el mismo evento, o ninguno donde no había, no es un cambio
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ src/puntos/modelo.test.ts:109:128
+    107|
+    108|   it('R6: el mismo evento, o ninguno donde no había, no es un cambio',…
+    109|     expect(armarCambio(punto, { name: punto.name, operatorEmails: punt…
+       |                                                                                                                                ^
+    110|     expect(armarCambio({ ...punto, eventId: null }, { name: punto.name…
+    111|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯
+
+ FAIL  src/puntos/modelo.test.ts > R3: armar el cambio de un punto > R6: cambiar o quitar el evento manda eventId
+AssertionError: expected { ok: true, cuerpo: { …(2) } } to deeply equal { ok: true, cuerpo: { eventId: null } }
+
+- Expected
++ Received
+
+  {
+    "cuerpo": {
+      "eventId": null,
++     "operatorEmails": [
++       "uno@ejemplo.test",
++       "dos@ejemplo.test",
++     ],
+    },
+    "ok": true,
+  }
+
+ ❯ src/puntos/modelo.test.ts:114:105
+    112|
+    113|   it('R6: cambiar o quitar el evento manda eventId', () => {
+    114|     expect(armarCambio(punto, { name: punto.name, operatorEmails: punt…
+       |                                                                                                         ^
+    115|       ok: true,
+    116|       cuerpo: { eventId: null },
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯
+
+ FAIL  src/app/puntos/acciones.test.ts > R3: cambiar un punto > nunca manda destino ni coordenadas: el API no los deja cambiar
+AssertionError: expected { name: 'Otro nombre', …(1) } to deeply equal { name: 'Otro nombre' }
+
+- Expected
++ Received
+
+  {
+    "name": "Otro nombre",
++   "operatorEmails": [
++     "uno@ejemplo.test",
++     "dos@ejemplo.test",
++   ],
+  }
+
+ ❯ src/app/puntos/acciones.test.ts:140:23
+    138|     );
+    139|     const [, , init] = llamarApi.mock.calls[0] as [string, string, { b…
+    140|     expect(init.body).toEqual({ name: 'Otro nombre' });
+       |                       ^
+    141|   });
+    142|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/8]⎯
+
+ FAIL  src/app/puntos/acciones.test.ts > R3: cambiar un punto > R6: meter un punto ya creado en un evento manda su eventId
+AssertionError: expected "vi.fn()" to be called with arguments: [ 'admin-1', …(2) ]
+
+Received:
+
+  1st vi.fn() call:
+
+@@ -2,9 +2,13 @@
+    "admin-1",
+    "/admin/venue-points/AbCdEfGhIjKlMnOpQrSt",
+    {
+      "body": {
+        "eventId": "carnaval-vegano-2027",
++       "operatorEmails": [
++         "uno@ejemplo.test",
++         "dos@ejemplo.test",
++       ],
+      },
+      "method": "PATCH",
+    },
+  ]
+
+
+Number of calls: 1
+
+ ❯ src/app/puntos/acciones.test.ts:151:23
+    149|
+    150|     expect(r).toEqual({ ok: true });
+    151|     expect(llamarApi).toHaveBeenCalledWith('admin-1', `/admin/venue-po…
+       |                       ^
+    152|       method: 'PATCH',
+    153|       body: { eventId: 'carnaval-vegano-2027' },
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/8]⎯
+
+ FAIL  src/app/puntos/acciones.test.ts > R3: cambiar un punto > R6: sacar un punto de su evento manda eventId null
+AssertionError: expected { operatorEmails: [ …(2) ], …(1) } to deeply equal { eventId: null }
+
+- Expected
++ Received
+
+  {
+    "eventId": null,
++   "operatorEmails": [
++     "uno@ejemplo.test",
++     "dos@ejemplo.test",
++   ],
+  }
+
+ ❯ src/app/puntos/acciones.test.ts:164:23
+    162|
+    163|     const [, , init] = llamarApi.mock.calls[0] as [string, string, { b…
+    164|     expect(init.body).toEqual({ eventId: null });
+       |                       ^
+    165|   });
+    166|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/8]⎯
+
+ FAIL  src/app/puntos/acciones.test.ts > R3: cambiar un punto > sin cambios no llama al API
+AssertionError: expected { ok: true } to match object { ok: false, …(1) }
+
+- Expected
++ Received
+
+  {
+-   "errores": [
+-     "No cambiaste nada",
+-   ],
+-   "ok": false,
++   "ok": true,
+  }
+
+ ❯ src/app/puntos/acciones.test.ts:180:15
+    178|     leerPunto.mockResolvedValue(guardado);
+    179|     const r = await guardarPuntoDeQr(ID, null, formulario({ name: 'Par…
+    180|     expect(r).toMatchObject({ ok: false, errores: ['No cambiaste nada'…
+       |               ^
+    181|     expect(llamarApi).not.toHaveBeenCalled();
+    182|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/8]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  8 failed | 5 passed | 19 skipped (32)
+   Start at  12:24:18
+   Duration  1.87s (transform 395ms, setup 0ms, import 1.42s, tests 116ms, environment 0ms)
+
