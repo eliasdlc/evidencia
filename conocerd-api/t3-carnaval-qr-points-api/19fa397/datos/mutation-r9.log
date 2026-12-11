@@ -1,0 +1,62 @@
+# R9 at 19fa397, with R9.patch applied
+# $ pnpm exec vitest run src/lib/venue-points.test.ts
+
+ RUN  v3.2.7 /home/decruce/.t3/worktrees/ConoceRD/t3-854e6872-2af06bd3bb5edf96/api
+
+ ❯ src/lib/venue-points.test.ts (30 tests | 1 failed) 147ms
+   ✓ el código del punto > coincide con los vectores del contrato 8ms
+   ✓ el código del punto > deriva el secreto del punto de QR_SECRET, el id y la versión 1ms
+   ✓ el código del punto > solo lee la forma exacta 1ms
+   ✓ el paso del código > rota cada 30 s: el mismo código dentro del paso, otro en el siguiente 1ms
+   ✓ el paso del código > acepta el paso actual, el anterior y el siguiente, como margen de reloj 3ms
+   ✓ el paso del código > rechaza una captura o foto cuyo paso ya venció 1ms
+   ✓ el paso del código > rechaza un paso del futuro más allá del margen 1ms
+   ✓ las versiones rotadas y la revocación > una versión rotada vale para pasos firmados antes del cambio más 10 min y un paso 1ms
+   ✓ las versiones rotadas y la revocación > una versión que el punto no guarda no vale nunca 0ms
+   ✓ las versiones rotadas y la revocación > revocado, la versión vigente vale solo para pasos de antes de revocar más el margen 1ms
+   ✓ las versiones rotadas y la revocación > reactivar o rotar un punto revocado retira la versión con la hora de la revocación, y guarda a lo sumo 5 1ms
+   ✓ la firma del punto > rechaza el código de un punto enviado como otro 1ms
+   ✓ la firma del punto > rechaza un carácter cambiado, otra versión del secreto, un punto revocado o desconocido 3ms
+   ✓ el escaneo guardado sin señal > la hora firmada es el paso por 30 s 0ms
+   ✓ el escaneo guardado sin señal > no es sin señal a los 9:59 del paso firmado aunque mande scannedAt, y sí a los 10:01 1ms
+   ✓ el escaneo guardado sin señal > se acepta a las 23:59:59 del paso firmado y vence a las 24:00:01 6ms
+   ✓ el escaneo guardado sin señal > las 24 h se cuentan desde la hora firmada, nunca desde scannedAt 2ms
+   ✓ el escaneo guardado sin señal > una hora inventada no hace valer un código de otra hora 1ms
+   ✓ el escaneo guardado sin señal > una hora del escaneo en el futuro se rechaza 1ms
+   × el escaneo guardado sin señal > un reloj del teléfono unos segundos adelantado no tumba un escaneo honesto 18ms
+     → expected 'future_claim' to be 'accepted' // Object.is equality
+   ✓ el escaneo guardado sin señal > lo que sí acepta: una foto del código, 90 min después, con la hora de la foto y GPS de ese momento, sin señal 1ms
+   ✓ la cadena de GPS > pide al menos 2 muestras distintas dentro del radio cerca de la hora del escaneo 1ms
+   ✓ la cadena de GPS > usa el radio de las visitas: 150 m sin tipo, 500 m en una playa 1ms
+   ✓ la cadena de GPS > rechaza una muestra simulada o posterior a la llegada 0ms
+   ✓ la cadena de GPS > no cuenta una muestra débil: sin isMocked, sin precisión o con una precisión mayor que el radio 18ms
+   ✓ la cadena de GPS > pide muestras separadas por al menos 5 s 2ms
+   ✓ el evento del punto > es opcional al crear y acepta el id de un documento de curatedEvents 17ms
+   ✓ el evento del punto > rechaza un id que no puede ser documento: vacío, con barra o demasiado largo 26ms
+   ✓ el evento del punto > al cambiar un punto, null lo saca de su evento 11ms
+   ✓ el evento del punto > un punto guardado antes del campo se lee sin evento 6ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/venue-points.test.ts > el escaneo guardado sin señal > un reloj del teléfono unos segundos adelantado no tumba un escaneo honesto
+AssertionError: expected 'future_claim' to be 'accepted' // Object.is equality
+
+Expected: [32m"accepted"[39m
+Received: [31m"future_claim"[39m
+
+ ❯ src/lib/venue-points.test.ts:246:78
+    244| 
+    245|   it('un reloj del teléfono unos segundos adelantado no tumba un escan…
+    246|     expect(judge(codeAt(T), T, { scannedAt: T + 3_000, samples: chain(…
+       |                                                                              ^
+    247|     expect(judge(codeAt(T), T, { scannedAt: T + 6_000, samples: chain(…
+    248|     expect(judge(codeAt(T), T, { samples: [at(T - 10_000), at(T + 3_00…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 29 passed (30)
+   Start at  12:34:29
+   Duration  1.48s (transform 285ms, setup 29ms, collect 467ms, tests 147ms, environment 0ms, prepare 192ms)
+
