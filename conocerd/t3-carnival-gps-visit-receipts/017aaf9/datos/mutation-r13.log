@@ -1,0 +1,58 @@
+# R13 at 017aaf9, with R13.patch applied
+# $ flutter test --no-pub test/features/navigation/visit_submitter_test.dart
+00:00 +0: loading /home/decruce/.t3/worktrees/ConoceRD/t3-fa28e940-0ddfc0e9fce0c698/app/test/features/navigation/visit_submitter_test.dart
+00:00 +0: requestHash matches the server vectors
+00:00 +1: a 501 challenge sends the visit as today: no integrity, the normal App Check token, no Play Integrity call
+00:00 +2: a 404 challenge sends the visit as today: no integrity, the normal App Check token, no Play Integrity call
+00:00 +3: a nonce sends integrity with the Play Integrity token bound to it and a limited-use App Check token on /visits only
+00:00 +4: challenge_invalid gets a new nonce and a new limited-use token for the same eventId
+00:00 +5: Play Integrity failing never blocks the visit
+00:00 +6: no limited-use token sends no integrity: the normal App Check token is never spent as single-use proof
+00:00 +7: the sample flags go only to a server that has the challenge a 404 challenge (a server without api #109) gets exactly the legacy body, and the queued body keeps its flags
+00:00 +8: the sample flags go only to a server that has the challenge a challenge answered 501 keeps the flags
+00:00 +9: the sample flags go only to a server that has the challenge a challenge answered 429 keeps the flags
+00:00 +10: the sample flags go only to a server that has the challenge a challenge answered 200 keeps the flags
+00:00 +11: integrity never eats the flush budget a Play Integrity call that hangs gives up after 8 s and the visit still goes out
+00:00 +11 -1: integrity never eats the flush budget a Play Integrity call that hangs gives up after 8 s and the visit still goes out [E]
+  Expected: 'pending'
+    Actual: <null>
+     Which: not an <Instance of 'String'>
+  
+  package:matcher                                           expect
+  package:flutter_test/src/widget_tester.dart 473:18        expect
+  test/features/navigation/visit_submitter_test.dart 284:9  main.<fn>.<fn>.<fn>
+  package:fake_async/fake_async.dart 182:47                 FakeAsync.run.<fn>.<fn>
+  dart:async                                                runZoned
+  package:clock/src/default.dart 52:10                      withClock
+  package:fake_async/fake_async.dart 182:15                 FakeAsync.run.<fn>
+  dart:async                                                runZoned
+  package:fake_async/fake_async.dart 181:52                 FakeAsync.run
+  package:fake_async/fake_async.dart 41:41                  fakeAsync
+  test/features/navigation/visit_submitter_test.dart 271:7  main.<fn>.<fn>
+  
+00:00 +11 -1: integrity never eats the flush budget a limited-use token that hangs gives up after 8 s and the visit goes out without integrity
+00:00 +11 -2: integrity never eats the flush budget a limited-use token that hangs gives up after 8 s and the visit goes out without integrity [E]
+  Expected: 'pending'
+    Actual: <null>
+     Which: not an <Instance of 'String'>
+  
+  package:matcher                                           expect
+  package:flutter_test/src/widget_tester.dart 473:18        expect
+  test/features/navigation/visit_submitter_test.dart 306:9  main.<fn>.<fn>.<fn>
+  package:fake_async/fake_async.dart 182:47                 FakeAsync.run.<fn>.<fn>
+  dart:async                                                runZoned
+  package:clock/src/default.dart 52:10                      withClock
+  package:fake_async/fake_async.dart 182:15                 FakeAsync.run.<fn>
+  dart:async                                                runZoned
+  package:fake_async/fake_async.dart 181:52                 FakeAsync.run
+  package:fake_async/fake_async.dart 41:41                  fakeAsync
+  test/features/navigation/visit_submitter_test.dart 293:7  main.<fn>.<fn>
+  
+00:00 +11 -2: 429 too_many_challenges sends the visit without integrity instead of losing it
+00:00 +12 -2: a 429 that is not too_many_challenges keeps the visit queued
+00:00 +13 -2: no network on the challenge keeps the visit for a retry
+00:00 +14 -2: Some tests failed.
+
+Failing tests:
+  /home/decruce/.t3/worktrees/ConoceRD/t3-fa28e940-0ddfc0e9fce0c698/app/test/features/navigation/visit_submitter_test.dart: integrity never eats the flush budget a Play Integrity call that hangs gives up after 8 s and the visit still goes out
+  /home/decruce/.t3/worktrees/ConoceRD/t3-fa28e940-0ddfc0e9fce0c698/app/test/features/navigation/visit_submitter_test.dart: integrity never eats the flush budget a limited-use token that hangs gives up after 8 s and the visit goes out without integrity
