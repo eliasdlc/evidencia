@@ -1,0 +1,70 @@
+# R2 at bee6e4f, with R2.patch applied
+# $ pnpm exec vitest run src/puntos/modelo.test.ts src/app/puntos/acciones.test.ts -t "R2:"
+
+ RUN  v4.1.10 /home/decruce/.t3/worktrees/ConoceRD/t3-51a02bb4-d575fe5187af26c3/admin
+
+ ❯ src/puntos/modelo.test.ts (17 tests | 1 failed | 7 skipped) 34ms
+     × manda eventId solo si se eligió un evento 11ms
+ ❯ src/app/puntos/acciones.test.ts (15 tests | 1 failed | 11 skipped) 63ms
+     × manda el alta a POST /admin/venue-points en nombre del admin y abre el punto creado 54ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/puntos/modelo.test.ts > R2: armar el alta de un punto > manda eventId solo si se eligió un evento
+AssertionError: expected undefined to be 'carnaval-vegano-2027' // Object.is equality
+
+- Expected:
+"carnaval-vegano-2027"
+
++ Received:
+undefined
+
+ ❯ src/puntos/modelo.test.ts:38:38
+     36|   it('manda eventId solo si se eligió un evento', () => {
+     37|     const r = armarAlta(campos({ eventId: 'carnaval-vegano-2027' }), n…
+     38|     expect(r.ok && r.cuerpo.eventId).toBe('carnaval-vegano-2027');
+       |                                      ^
+     39|   });
+     40|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/app/puntos/acciones.test.ts > R2: crear un punto > manda el alta a POST /admin/venue-points en nombre del admin y abre el punto creado
+AssertionError: expected "vi.fn()" to be called with arguments: [ 'admin-1', …(2) ]
+
+Received:
+
+  1st vi.fn() call:
+
+@@ -1,11 +1,10 @@
+  [
+    "admin-1",
+    "/admin/venue-points",
+    {
+      "body": {
+-       "eventId": "carnaval-vegano-2027",
+        "latitude": 19.2221,
+        "longitude": -70.5296,
+        "name": "Tarima",
+        "operatorEmails": [
+          "op@ejemplo.test",
+
+
+Number of calls: 1
+
+ ❯ src/app/puntos/acciones.test.ts:72:23
+     70|     ).rejects.toThrow(`redirect:/puntos/${ID}`);
+     71|
+     72|     expect(llamarApi).toHaveBeenCalledWith('admin-1', '/admin/venue-po…
+       |                       ^
+     73|       method: 'POST',
+     74|       body: {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  2 failed | 12 passed | 18 skipped (32)
+   Start at  12:24:06
+   Duration  1.04s (transform 229ms, setup 0ms, import 862ms, tests 97ms, environment 0ms)
+
