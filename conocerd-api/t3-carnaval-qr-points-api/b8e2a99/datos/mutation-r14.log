@@ -1,0 +1,81 @@
+# R14 at b8e2a99, with R14.patch applied
+# $ pnpm exec vitest run src/lib/venue-points.test.ts
+
+ RUN  v3.2.7 /home/decruce/.t3/worktrees/ConoceRD/t3-854e6872-2af06bd3bb5edf96/api
+
+ ❯ src/lib/venue-points.test.ts (26 tests | 2 failed) 98ms
+   ✓ el código del punto > coincide con los vectores del contrato 7ms
+   ✓ el código del punto > deriva el secreto del punto de QR_SECRET, el id y la versión 2ms
+   ✓ el código del punto > solo lee la forma exacta 3ms
+   ✓ el paso del código > rota cada 30 s: el mismo código dentro del paso, otro en el siguiente 3ms
+   ✓ el paso del código > acepta el paso actual, el anterior y el siguiente, como margen de reloj 4ms
+   ✓ el paso del código > rechaza una captura o foto cuyo paso ya venció 2ms
+   ✓ el paso del código > rechaza un paso del futuro más allá del margen 1ms
+   ✓ la firma del punto > rechaza el código de un punto enviado como otro 1ms
+   ✓ la firma del punto > rechaza un carácter cambiado, otra versión del secreto, un punto revocado o desconocido 2ms
+   × el escaneo guardado sin señal > la hora firmada es el paso por 30 s 26ms
+     → expected 540000 to be 600000 // Object.is equality
+   × el escaneo guardado sin señal > no es sin señal a los 9:59 del paso firmado aunque mande scannedAt, y sí a los 10:01 4ms
+     → expected true to be false // Object.is equality
+   ✓ el escaneo guardado sin señal > se acepta a las 23:59:59 del paso firmado y vence a las 24:00:01 2ms
+   ✓ el escaneo guardado sin señal > las 24 h se cuentan desde la hora firmada, nunca desde scannedAt 2ms
+   ✓ el escaneo guardado sin señal > una hora inventada no hace valer un código de otra hora 1ms
+   ✓ el escaneo guardado sin señal > una hora del escaneo en el futuro se rechaza 1ms
+   ✓ el escaneo guardado sin señal > un reloj del teléfono unos segundos adelantado no tumba un escaneo honesto 2ms
+   ✓ el escaneo guardado sin señal > lo que sí acepta: una foto del código, 90 min después, con la hora de la foto y GPS de ese momento, sin señal 1ms
+   ✓ la cadena de GPS > pide al menos 2 muestras distintas dentro del radio cerca de la hora del escaneo 2ms
+   ✓ la cadena de GPS > usa el radio de las visitas: 150 m sin tipo, 500 m en una playa 1ms
+   ✓ la cadena de GPS > rechaza una muestra simulada o posterior a la llegada 1ms
+   ✓ la cadena de GPS > no cuenta una muestra débil: sin isMocked, sin precisión o con una precisión mayor que el radio 2ms
+   ✓ la cadena de GPS > pide muestras separadas por al menos 5 s 1ms
+   ✓ el evento del punto > es opcional al crear y acepta el id de un documento de curatedEvents 8ms
+   ✓ el evento del punto > rechaza un id que no puede ser documento: vacío, con barra o demasiado largo 5ms
+   ✓ el evento del punto > al cambiar un punto, null lo saca de su evento 3ms
+   ✓ el evento del punto > un punto guardado antes del campo se lee sin evento 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/venue-points.test.ts > el escaneo guardado sin señal > la hora firmada es el paso por 30 s
+AssertionError: expected 540000 to be 600000 // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 600000[39m
+[31m+ 540000[39m
+
+ ❯ src/lib/venue-points.test.ts:158:28
+    156|   it('la hora firmada es el paso por 30 s', () => {
+    157|     expect(S).toBe(stepOf(T) * STEP_MS);
+    158|     expect(LIVE_WINDOW_MS).toBe(10 * MINUTE);
+       |                            ^
+    159|     expect(OFFLINE_WINDOW_MS).toBe(24 * HOUR);
+    160|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/lib/venue-points.test.ts > el escaneo guardado sin señal > no es sin señal a los 9:59 del paso firmado aunque mande scannedAt, y sí a los 10:01
+AssertionError: expected true to be false // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- false[39m
+[31m+ true[39m
+
+ ❯ src/lib/venue-points.test.ts:165:67
+    163|     const queued = { scannedAt: S, samples: chain(S) };
+    164|     expect(judge(codeAt(S), S + 9 * MINUTE + 59_000, queued)).toBe('ac…
+    165|     expect(offlineOf(codeAt(S), S + 9 * MINUTE + 59_000, queued)).toBe…
+       |                                                                   ^
+    166|     expect(judge(codeAt(S), S + 10 * MINUTE + 1_000, queued)).toBe('ac…
+    167|     expect(offlineOf(codeAt(S), S + 10 * MINUTE + 1_000, queued)).toBe…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 24 passed (26)
+   Start at  04:03:02
+   Duration  1.22s (transform 267ms, setup 47ms, collect 485ms, tests 98ms, environment 1ms, prepare 211ms)
+
