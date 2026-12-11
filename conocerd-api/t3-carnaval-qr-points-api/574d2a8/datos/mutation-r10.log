@@ -1,0 +1,58 @@
+# R10 at 574d2a8, with R10.patch applied
+# $ pnpm exec vitest run src/lib/venue-points.test.ts
+
+ RUN  v3.2.7 /home/decruce/.t3/worktrees/ConoceRD/t3-854e6872-2af06bd3bb5edf96/api
+
+ ❯ src/lib/venue-points.test.ts (26 tests | 1 failed) 15ms
+   ✓ el código del punto > coincide con los vectores del contrato 1ms
+   ✓ el código del punto > deriva el secreto del punto de QR_SECRET, el id y la versión 0ms
+   ✓ el código del punto > solo lee la forma exacta 1ms
+   ✓ el paso del código > rota cada 30 s: el mismo código dentro del paso, otro en el siguiente 0ms
+   ✓ el paso del código > acepta el paso actual, el anterior y el siguiente, como margen de reloj 1ms
+   ✓ el paso del código > rechaza una captura o foto cuyo paso ya venció 0ms
+   ✓ el paso del código > rechaza un paso del futuro más allá del margen 0ms
+   ✓ la firma del punto > rechaza el código de un punto enviado como otro 0ms
+   ✓ la firma del punto > rechaza un carácter cambiado, otra versión del secreto, un punto revocado o desconocido 0ms
+   ✓ el escaneo guardado sin señal > la hora firmada es el paso por 30 s 0ms
+   ✓ el escaneo guardado sin señal > no es sin señal a los 9:59 del paso firmado aunque mande scannedAt, y sí a los 10:01 0ms
+   ✓ el escaneo guardado sin señal > se acepta a las 23:59:59 del paso firmado y vence a las 24:00:01 0ms
+   ✓ el escaneo guardado sin señal > las 24 h se cuentan desde la hora firmada, nunca desde scannedAt 0ms
+   ✓ el escaneo guardado sin señal > una hora inventada no hace valer un código de otra hora 0ms
+   ✓ el escaneo guardado sin señal > una hora del escaneo en el futuro se rechaza 0ms
+   ✓ el escaneo guardado sin señal > un reloj del teléfono unos segundos adelantado no tumba un escaneo honesto 0ms
+   ✓ el escaneo guardado sin señal > lo que sí acepta: una foto del código, 90 min después, con la hora de la foto y GPS de ese momento, sin señal 0ms
+   ✓ la cadena de GPS > pide al menos 2 muestras distintas dentro del radio cerca de la hora del escaneo 0ms
+   ✓ la cadena de GPS > usa el radio de las visitas: 150 m sin tipo, 500 m en una playa 0ms
+   ✓ la cadena de GPS > rechaza una muestra simulada o posterior a la llegada 0ms
+   × la cadena de GPS > no cuenta una muestra débil: sin isMocked, sin precisión o con una precisión mayor que el radio 5ms
+     → expected 'accepted' to be 'outside_radius' // Object.is equality
+   ✓ la cadena de GPS > pide muestras separadas por al menos 5 s 0ms
+   ✓ el evento del punto > es opcional al crear y acepta el id de un documento de curatedEvents 2ms
+   ✓ el evento del punto > rechaza un id que no puede ser documento: vacío, con barra o demasiado largo 1ms
+   ✓ el evento del punto > al cambiar un punto, null lo saca de su evento 0ms
+   ✓ el evento del punto > un punto guardado antes del campo se lee sin evento 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/venue-points.test.ts > la cadena de GPS > no cuenta una muestra débil: sin isMocked, sin precisión o con una precisión mayor que el radio
+AssertionError: expected 'accepted' to be 'outside_radius' // Object.is equality
+
+Expected: [32m"outside_radius"[39m
+Received: [31m"accepted"[39m
+
+ ❯ src/lib/venue-points.test.ts:249:67
+    247|     const { isMocked: _mocked, ...noMockFlag } = second;
+    248|     const { accuracy: _accuracy, ...noAccuracy } = second;
+    249|     expect(judge(codeAt(T), T, { samples: [first, noMockFlag] })).toBe…
+       |                                                                   ^
+    250|     expect(judge(codeAt(T), T, { samples: [first, noAccuracy] })).toBe…
+    251|     expect(judge(codeAt(T), T, { samples: [first, { ...second, accurac…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 25 passed (26)
+   Start at  03:02:37
+   Duration  731ms (transform 53ms, setup 11ms, collect 84ms, tests 15ms, environment 0ms, prepare 118ms)
+
