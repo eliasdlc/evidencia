@@ -1,0 +1,153 @@
+
+ RUN  v3.2.7 /home/decruce/.t3/worktrees/ConoceRD/t3-86eacca9-eda6b5fd0e1ef0e5/api
+
+ ❯ test/carnaval-stamp.test.ts (13 tests | 5 failed) 15716ms
+   ✓ carnival stamp and passport against the emulator > an on-time scan pays the visit and earns the stamp  432ms
+   ✓ carnival stamp and passport against the emulator > an offline scan sent 23 h after its step earns the stamp only: no XP, no visitCount 181ms
+   ✓ carnival stamp and passport against the emulator > the same point on the next Santo Domingo day raises the count: 23:59 and 00:01 are two days  505ms
+   × carnival stamp and passport against the emulator > a replayed scanId adds nothing and answers the same visit and what that scan did to the stamp 303ms
+     → expected { result: 'accepted', …(8) } to match object { stamp: { count: 1, level: 1, …(2) } }
+(17 matching properties omitted from actual)
+   × carnival stamp and passport against the emulator > two scans of one point the same day at once count one key and earn once; firstAt survives later scans 7482ms
+     → Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+   × carnival stamp and passport against the emulator > a stamp whose event is gone keeps its stored title in the passport, and a new scan does not write it 632ms
+     → expected [ { …(6) } ] to deeply equal [ { …(6) } ]
+   ✓ carnival stamp and passport against the emulator > levels up at the event thresholds, with newlyEarned then leveledUp 210ms
+   ✓ carnival stamp and passport against the emulator > a point with no eventId answers stamp null; one with no place answers visit null 105ms
+   ✓ carnival stamp and passport against the emulator > a doubtful GPS visit waiting for a QR is resolved by an on-time scan, paid once, and never by an offline one 227ms
+   ✓ carnival stamp and passport against the emulator > GET /me/passport lists paid and stamp-only places and the event stamps 182ms
+   × carnival stamp and passport against the emulator > with the stats authority off, an on-time scan still makes the place paid in the passport 99ms
+     → expected [ { …(6) } ] to deeply equal [ ObjectContaining{…} ]
+   × carnival stamp and passport against the emulator > the passport keeps a paid place paid behind 1000 newer ledger entries 281ms
+     → expected [] to deeply equal [ ObjectContaining{…} ]
+   ✓ carnival stamp and passport against the emulator > GET /me/passport requires a session and shows only the caller 102ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/carnaval-stamp.test.ts > carnival stamp and passport against the emulator > a replayed scanId adds nothing and answers the same visit and what that scan did to the stamp
+AssertionError: expected { result: 'accepted', …(8) } to match object { stamp: { count: 1, level: 1, …(2) } }
+(17 matching properties omitted from actual)
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[2m    "stamp": {[22m
+[2m      "count": 1,[22m
+[2m      "level": 1,[22m
+[2m      "leveledUp": false,[22m
+[32m-     "newlyEarned": true,[39m
+[31m+     "newlyEarned": false,[39m
+[2m    },[22m
+[2m  }[22m
+
+ ❯ test/carnaval-stamp.test.ts:231:20
+    229|     expect(replay).toMatchObject({ result: 'accepted', replayed: true …
+    230|     expect(replay).toMatchObject({ visit: { ...(first as { visit: obje…
+    231|     expect(replay).toMatchObject({ stamp: { count: 1, level: 1, newlyE…
+       |                    ^
+    232|     // A second scan the same day earns nothing, and its replay says s…
+    233|     const otherId = crypto.randomUUID();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  test/carnaval-stamp.test.ts > carnival stamp and passport against the emulator > two scans of one point the same day at once count one key and earn once; firstAt survives later scans
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ test/carnaval-stamp.test.ts:242:3
+    240|   });
+    241| 
+    242|   it('two scans of one point the same day at once count one key and ea…
+       |   ^
+    243|     const traveler = await account();
+    244|     const eventId = await event();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  test/carnaval-stamp.test.ts > carnival stamp and passport against the emulator > a stamp whose event is gone keeps its stored title in the passport, and a new scan does not write it
+AssertionError: expected [ { …(6) } ] to deeply equal [ { …(6) } ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[33m@@ -3,8 +3,8 @@[39m
+[2m      "count": 1,[22m
+[2m      "eventId": "event-mxjb49ed-19",[22m
+[2m      "level": 1,[22m
+[2m      "levelName": "Tallada",[22m
+[2m      "nextAt": 3,[22m
+[32m-     "title": "Fixture Sello Guardado",[39m
+[31m+     "title": "Carnaval de La Vega 2027",[39m
+[2m    },[22m
+[2m  ][22m
+
+ ❯ test/carnaval-stamp.test.ts:267:30
+    265| 
+    266|     const body = (await (await passport(traveler)).json()) as { eventS…
+    267|     expect(body.eventStamps).toEqual([{ eventId, title: 'Fixture Sello…
+       |                              ^
+    268|       nextAt: 3 }]);
+    269|     const nextDay = MORNING + DAY;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  test/carnaval-stamp.test.ts > carnival stamp and passport against the emulator > with the stats authority off, an on-time scan still makes the place paid in the passport
+AssertionError: expected [ { …(6) } ] to deeply equal [ ObjectContaining{…} ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[32m-   ObjectContaining {[39m
+[31m+   {[39m
+[2m      "destinationId": "place-mxjb49ed-37",[22m
+[32m-     "kind": "paid",[39m
+[31m+     "kind": "stamp_only",[39m
+[31m+     "lastAt": "2027-02-08T14:00:00.000Z",[39m
+[31m+     "lat": 19.2222,[39m
+[31m+     "lng": -70.529,[39m
+[31m+     "name": "Fixture Sin Autoridad",[39m
+[2m    },[22m
+[2m  ][22m
+
+ ❯ test/carnaval-stamp.test.ts:377:25
+    375| 
+    376|     const body = (await (await passport(traveler)).json()) as { places…
+    377|     expect(body.places).toEqual([expect.objectContaining({ destination…
+       |                         ^
+    378|   });
+    379| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  test/carnaval-stamp.test.ts > carnival stamp and passport against the emulator > the passport keeps a paid place paid behind 1000 newer ledger entries
+AssertionError: expected [] to deeply equal [ ObjectContaining{…} ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [[39m
+[32m-   ObjectContaining {[39m
+[32m-     "destinationId": "place-mxjb49ed-40",[39m
+[32m-     "kind": "paid",[39m
+[32m-   },[39m
+[32m- ][39m
+[31m+ [][39m
+
+ ❯ test/carnaval-stamp.test.ts:397:25
+    395| 
+    396|     const body = (await (await passport(traveler)).json()) as { places…
+    397|     expect(body.places).toEqual([expect.objectContaining({ destination…
+       |                         ^
+    398|   }, 60_000);
+    399| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 8 passed (13)
+   Start at  14:15:54
+   Duration  20.39s (transform 354ms, setup 10ms, collect 3.99s, tests 15.72s, environment 0ms, prepare 495ms)
+
