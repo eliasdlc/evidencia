@@ -1,0 +1,66 @@
+$ git apply .proof/carnaval-puntos/R5.patch && pnpm exec vitest run src/app/puntos/acciones.test.ts -t "R5:"   # at a146d23, mutated
+diff --git i/src/app/puntos/acciones.ts w/src/app/puntos/acciones.ts
+index 09215cc..3cfcdae 100644
+--- i/src/app/puntos/acciones.ts
++++ w/src/app/puntos/acciones.ts
+@@ -61,9 +61,6 @@ function camposDe(datos: FormData): CamposDePunto {
+  */
+ function mensajeDe(error: unknown): string {
+   if (error instanceof ErrorDeApi) {
+-    if (error.codigo === 'canje_fallido' || error.estado >= 500) {
+-      return 'No se pudo hablar con el API. Recarga la lista antes de reintentar.';
+-    }
+     return MENSAJE_DE_CODIGO[error.codigo] ?? error.message;
+   }
+   return 'No se pudo completar la acción. Recarga la lista antes de reintentar.';
+
+ RUN  v4.1.10 /home/decruce/.t3/worktrees/ConoceRD/t3-199b6cd1-665405c5c37d18ac/admin
+
+ ↓ src/app/puntos/acciones.test.ts > R2: crear un punto > manda el alta a POST /admin/venue-points en nombre del admin y abre el punto creado
+ ↓ src/app/puntos/acciones.test.ts > R2: crear un punto > con destino y sin coordenadas usa las del destino leído al guardar
+ ↓ src/app/puntos/acciones.test.ts > R2: crear un punto > un evento que ya no existe no llega al API
+ ↓ src/app/puntos/acciones.test.ts > R2: crear un punto > un formulario inválido no llega al API y devuelve lo escrito
+ ↓ src/app/puntos/acciones.test.ts > R3: cambiar un punto > quitar un operador manda la lista nueva a PATCH /admin/venue-points/{id}
+ ↓ src/app/puntos/acciones.test.ts > R3: cambiar un punto > nunca manda destino, evento ni coordenadas: el API no los deja cambiar
+ ↓ src/app/puntos/acciones.test.ts > R3: cambiar un punto > sin cambios no llama al API
+ ↓ src/app/puntos/acciones.test.ts > R3: cambiar un punto > un punto que ya no existe no llega al API
+ ✓ src/app/puntos/acciones.test.ts > R5: los errores del API, en palabras > un 422 del alta 10ms
+ ✓ src/app/puntos/acciones.test.ts > R5: los errores del API, en palabras > un 404 del cambio 1ms
+ ✓ src/app/puntos/acciones.test.ts > R5: los errores del API, en palabras > un 403 de una cuenta sin rol admin en el API 0ms
+ × src/app/puntos/acciones.test.ts > R5: los errores del API, en palabras > si el canje del token o la pasarela fallan, manda a recargar la lista antes de reintentar 5ms
+   → expected { ok: false, errores: [ 'x' ], …(1) } to match object { ok: false, …(1) }
+(7 matching properties omitted from actual)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/app/puntos/acciones.test.ts > R5: los errores del API, en palabras > si el canje del token o la pasarela fallan, manda a recargar la lista antes de reintentar
+AssertionError: expected { ok: false, errores: [ 'x' ], …(1) } to match object { ok: false, …(1) }
+(7 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "errores": [
+-     "No se pudo hablar con el API. Recarga la lista antes de reintentar.",
++     "x",
+    ],
+    "ok": false,
+  }
+
+ ❯ src/app/puntos/acciones.test.ts:183:17
+    181|       falla(error);
+    182|       const r = await crearPuntoDeQr(null, formulario({ name: 'Tarima'…
+    183|       expect(r).toMatchObject({ ok: false, errores: ['No se pudo habla…
+       |                 ^
+    184|     }
+    185|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed | 8 skipped (12)
+   Start at  02:56:25
+   Duration  4.92s (transform 74ms, setup 0ms, import 251ms, tests 17ms, environment 0ms)
+
