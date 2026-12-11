@@ -1,0 +1,29 @@
+# R8 at 7bbf645, with R8.patch applied
+# $ pnpm exec vitest run src/features/punto/offline.test.ts
+
+ RUN  v5.0.5 /home/decruce/.t3/worktrees/ConoceRD/t3-025c4e96-4fafb0ef2bf55f2a/dashboard
+
+ ❯ src/features/punto/offline.test.ts (2 tests | 1 failed) 6ms
+   ❯ R8: the point refreshes when signal returns and every 10 min while online (2)
+     × refreshes on online and on each 10 min tick with signal, never on a tick without it 5ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/features/punto/offline.test.ts > R8: the point refreshes when signal returns and every 10 min while online > refreshes on online and on each 10 min tick with signal, never on a tick without it
+AssertionError: expected "vi.fn()" to be called 2 times, but got 1 times
+ ❯ src/features/punto/offline.test.ts:26:21
+     24|     online = true;
+     25|     events.dispatchEvent(new Event('online'));
+     26|     expect(refresh).toHaveBeenCalledTimes(2);
+       |                     ^
+     27|     vi.advanceTimersByTime(REFRESH_EVERY_MS);
+     28|     expect(refresh).toHaveBeenCalledTimes(3);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+   Start at  06:34:34
+   Duration  137ms (transform 79%, import 9%, tests 9%, worker 3%)
+
