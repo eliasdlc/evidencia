@@ -1,0 +1,127 @@
+# R3 at 83990c0, with R3.patch applied
+# $ pnpm exec vitest run src/eventos/hub.test.ts src/eventos/repositorio.test.ts src/app/eventos/acciones.test.ts -t "hub R3:"
+
+ RUN  v4.1.10 /home/decruce/.t3/worktrees/ConoceRD/t3-d3c9b298-fb4fdf3ce9b05b04/admin
+
+ ❯ src/eventos/hub.test.ts (25 tests | 2 failed | 15 skipped) 70ms
+     × lee un GeoJSON Polygon dando la vuelta a [lng, lat] y quitando el punto que cierra el anillo 12ms
+     × descarta filas en blanco salvo la que trae una foto elegida, y lee decimales con coma 3ms
+ ❯ src/app/eventos/acciones.test.ts (9 tests | 1 failed | 7 skipped) 25ms
+     × hub R3: con hub, lo escribe validado: zona pegada, decimales con coma y niveles por defecto 21ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/eventos/hub.test.ts > hub R3: leerZona > lee un GeoJSON Polygon dando la vuelta a [lng, lat] y quitando el punto que cierra el anillo
+AssertionError: expected { Object (ok, puntos) } to deeply equal { Object (ok, puntos) }
+
+- Expected
++ Received
+
+  {
+    "ok": true,
+    "puntos": [
+      {
+-       "lat": 19.1,
+-       "lng": -70.1,
++       "lat": -70.1,
++       "lng": 19.1,
+      },
+      {
+-       "lat": 19.2,
+-       "lng": -70.2,
++       "lat": -70.2,
++       "lng": 19.2,
+      },
+      {
+-       "lat": 19.3,
+-       "lng": -70.1,
++       "lat": -70.1,
++       "lng": 19.3,
+      },
+    ],
+  }
+
+ ❯ src/eventos/hub.test.ts:192:43
+    190|       ],
+    191|     };
+    192|     expect(leerZona(JSON.stringify(geo))).toEqual({ ok: true, puntos: …
+       |                                           ^
+    193|     expect(leerZona(JSON.stringify({ type: 'Feature', geometry: geo, p…
+    194|     expect(leerZona(JSON.stringify({ type: 'FeatureCollection', featur…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  src/eventos/hub.test.ts > hub R3: hubDesdeFormulario > descarta filas en blanco salvo la que trae una foto elegida, y lee decimales con coma
+AssertionError: expected { Object (id, number, ...) } to match object { number: 2, lat: 19.25, lng: -70.5 }
+(6 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "lat": 19.25,
+-   "lng": -70.5,
++   "lat": NaN,
++   "lng": NaN,
+    "number": 2,
+  }
+
+ ❯ src/eventos/hub.test.ts:250:29
+    248|     expect(r.hub.itinerary).toEqual([]);
+    249|     expect(r.hub.characters.map((c) => c.id)).toEqual(['c2']);
+    250|     expect(r.hub.cuevas[0]).toMatchObject({ number: 2, lat: 19.25, lng…
+       |                             ^
+    251|   });
+    252|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  src/app/eventos/acciones.test.ts > R3: guardar desde el formulario > hub R3: con hub, lo escribe validado: zona pegada, decimales con coma y niveles por defecto
+AssertionError: promise resolved "{ ok: false, errores: [ …(2) ], …(1) }" instead of rejecting
+
+- Expected
++ Received
+
+- Error {
+-   "message": "rejected promise",
++ {
++   "errores": [
++     "hub.cuevas.0.lat: Invalid input: expected number, received NaN",
++     "hub.cuevas.0.lng: Invalid input: expected number, received NaN",
++   ],
++   "ok": false,
++   "valores": {
++     "description": "Desfile.",
++     "endDate": "2027-02-28",
++     "id": "carnaval-2027",
++     "imageUrl": null,
++     "points": [
++       {
++         "lat": 19.2209,
++         "lng": -70.5289,
++         "name": "Parque Duarte",
++       },
++     ],
++     "published": false,
++     "routeId": "ruta-carnaval",
++     "startDate": "2027-02-07",
++     "title": "Carnaval de La Vega",
++   },
+  }
+
+ ❯ src/app/eventos/acciones.test.ts:145:87
+    143|       stamp: { title: 'Sello', thresholds: ['1', '3', '5'] },
+    144|     };
+    145|     await expect(crearEvento(null, formulario({ ...base, hub: JSON.str…
+       |                                                                                       ^
+    146|
+    147|     const escrito = bd.datos.get('curatedEvents')?.get('carnaval-2027'…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  2 failed | 1 passed (3)
+      Tests  3 failed | 10 passed | 28 skipped (41)
+   Start at  02:50:22
+   Duration  1.42s (transform 758ms, setup 0ms, import 2.57s, tests 99ms, environment 0ms)
+
