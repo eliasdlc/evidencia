@@ -1,0 +1,21 @@
+# at 856d50f, 2026-12-11T18:09:02-04:00
+$ bash -n bin/deploy
+ok
+$ systemd-analyze --user verify systemd/whatsapp-archivo-tunnel.service
+exit-ignoring-missing-binary-and-envfile: ok
+$ (cd gateway && npx wrangler deploy --dry-run)
+  Global install (`npm install -g cf@latest`) or read-only migration preview (`npx cf migrate --dry-run`).
+Total Upload: 251.02 KiB / gzip: 56.21 KiB
+env.OAUTH_KV (59e58852ffb74ce7b9f348131d8fe580)                         KV Namespace              
+env.ARCHIVO (01a26722-f8ce-7ad2-9d93-c5a861ddab40)                      VPC Service               
+env.ALLOWED_GITHUB_ID ("175052665")                                     Environment Variable      
+env.PUBLIC_URL ("https://whatsapp-archivo-mcp.eliasdlc...")             Environment Variable      
+--dry-run: exiting now.
+$ curl -s -o /dev/null -w '%{http_code}' -X POST https://whatsapp-archivo-mcp.eliasdlc2005.workers.dev/mcp
+401
+$ curl -s https://whatsapp-archivo-mcp.eliasdlc2005.workers.dev/.well-known/oauth-protected-resource/mcp | jq -r .resource
+https://whatsapp-archivo-mcp.eliasdlc2005.workers.dev/mcp
+$ curl -s -X POST https://whatsapp-archivo-mcp.eliasdlc2005.workers.dev/register -d {"redirect_uris":["https://evil.example/cb"]}
+{"error":"invalid_redirect_uri","error_description":"only Claude's OAuth callback is accepted"} 400
+$ ssh agentbox systemctl --user is-active whatsapp-archivo-tunnel.service
+active
