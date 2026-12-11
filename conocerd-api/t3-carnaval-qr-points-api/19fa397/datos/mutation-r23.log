@@ -1,0 +1,62 @@
+# R23 at 19fa397, with R23.patch applied
+# $ pnpm exec vitest run src/lib/venue-points.test.ts
+
+ RUN  v3.2.7 /home/decruce/.t3/worktrees/ConoceRD/t3-854e6872-2af06bd3bb5edf96/api
+
+ ❯ src/lib/venue-points.test.ts (30 tests | 1 failed) 254ms
+   ✓ el código del punto > coincide con los vectores del contrato 10ms
+   ✓ el código del punto > deriva el secreto del punto de QR_SECRET, el id y la versión 4ms
+   ✓ el código del punto > solo lee la forma exacta 3ms
+   ✓ el paso del código > rota cada 30 s: el mismo código dentro del paso, otro en el siguiente 2ms
+   ✓ el paso del código > acepta el paso actual, el anterior y el siguiente, como margen de reloj 4ms
+   ✓ el paso del código > rechaza una captura o foto cuyo paso ya venció 4ms
+   ✓ el paso del código > rechaza un paso del futuro más allá del margen 2ms
+   ✓ las versiones rotadas y la revocación > una versión rotada vale para pasos firmados antes del cambio más 10 min y un paso 4ms
+   ✓ las versiones rotadas y la revocación > una versión que el punto no guarda no vale nunca 2ms
+   ✓ las versiones rotadas y la revocación > revocado, la versión vigente vale solo para pasos de antes de revocar más el margen 3ms
+   ✓ las versiones rotadas y la revocación > reactivar o rotar un punto revocado retira la versión con la hora de la revocación, y guarda a lo sumo 5 3ms
+   ✓ la firma del punto > rechaza el código de un punto enviado como otro 4ms
+   ✓ la firma del punto > rechaza un carácter cambiado, otra versión del secreto, un punto revocado o desconocido 5ms
+   ✓ el escaneo guardado sin señal > la hora firmada es el paso por 30 s 1ms
+   ✓ el escaneo guardado sin señal > no es sin señal a los 9:59 del paso firmado aunque mande scannedAt, y sí a los 10:01 5ms
+   ✓ el escaneo guardado sin señal > se acepta a las 23:59:59 del paso firmado y vence a las 24:00:01 4ms
+   × el escaneo guardado sin señal > las 24 h se cuentan desde la hora firmada, nunca desde scannedAt 83ms
+     → expected 'accepted' to be 'expired' // Object.is equality
+   ✓ el escaneo guardado sin señal > una hora inventada no hace valer un código de otra hora 4ms
+   ✓ el escaneo guardado sin señal > una hora del escaneo en el futuro se rechaza 2ms
+   ✓ el escaneo guardado sin señal > un reloj del teléfono unos segundos adelantado no tumba un escaneo honesto 6ms
+   ✓ el escaneo guardado sin señal > lo que sí acepta: una foto del código, 90 min después, con la hora de la foto y GPS de ese momento, sin señal 4ms
+   ✓ la cadena de GPS > pide al menos 2 muestras distintas dentro del radio cerca de la hora del escaneo 7ms
+   ✓ la cadena de GPS > usa el radio de las visitas: 150 m sin tipo, 500 m en una playa 3ms
+   ✓ la cadena de GPS > rechaza una muestra simulada o posterior a la llegada 3ms
+   ✓ la cadena de GPS > no cuenta una muestra débil: sin isMocked, sin precisión o con una precisión mayor que el radio 5ms
+   ✓ la cadena de GPS > pide muestras separadas por al menos 5 s 3ms
+   ✓ el evento del punto > es opcional al crear y acepta el id de un documento de curatedEvents 26ms
+   ✓ el evento del punto > rechaza un id que no puede ser documento: vacío, con barra o demasiado largo 13ms
+   ✓ el evento del punto > al cambiar un punto, null lo saca de su evento 8ms
+   ✓ el evento del punto > un punto guardado antes del campo se lee sin evento 10ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/venue-points.test.ts > el escaneo guardado sin señal > las 24 h se cuentan desde la hora firmada, nunca desde scannedAt
+AssertionError: expected 'accepted' to be 'expired' // Object.is equality
+
+Expected: [32m"[7mexpir[27med"[39m
+Received: [31m"[7maccept[27med"[39m
+
+ ❯ src/lib/venue-points.test.ts:230:48
+    228|     const received = S + 24 * HOUR + 10_000;
+    229|     expect(received - scannedAt).toBeLessThan(OFFLINE_WINDOW_MS);
+    230|     expect(judge(codeAt(S), received, queued)).toBe('expired');
+       |                                                ^
+    231|     expect(judge(codeAt(S), S + 23 * HOUR, queued)).toBe('accepted');
+    232|     expect(offlineOf(codeAt(S), S + 23 * HOUR, queued)).toBe(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 29 passed (30)
+   Start at  13:00:30
+   Duration  1.43s (transform 209ms, setup 50ms, collect 429ms, tests 254ms, environment 1ms, prepare 242ms)
+
