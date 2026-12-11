@@ -1,0 +1,57 @@
+# R5 at 1021797, with R5.patch applied
+# $ cd gateway && npx vitest run test/gateway.test.ts
+
+ RUN  v5.1.2 /home/decruce/dev/wt/whatsapp-archivo/feat/mcp-duet/gateway
+
+ ❯ test/gateway.test.ts (7 tests | 2 failed) 65ms
+   ❯ /mcp (5)
+     × refuses a grant for another login with 403 8ms
+   ❯ /callback (2)
+     × refuses any other GitHub login with 403 and no grant 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/gateway.test.ts > /mcp > refuses a grant for another login with 403
+AssertionError: expected 200 to be 403 // Object.is equality
+
+- Expected
++ Received
+
+- 403
++ 200
+
+ ❯ test/gateway.test.ts:77:26
+     75|     for (const login of ["someone-else", "", undefined]) {
+     76|       const res = await mcpHandler.fetch(mcpPost("{}"), env, ctx(login…
+     77|       expect(res.status).toBe(403);
+       |                          ^
+     78|     }
+     79|     expect(calls).toHaveLength(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  test/gateway.test.ts > /callback > refuses any other GitHub login with 403 and no grant
+AssertionError: expected 302 to be 403 // Object.is equality
+
+- Expected
++ Received
+
+- 403
++ 302
+
+ ❯ test/gateway.test.ts:120:24
+    118|     const { env, completed } = makeEnv();
+    119|     const res = await authHandler.fetch(new Request("https://gw.exampl…
+    120|     expect(res.status).toBe(403);
+       |                        ^
+    121|     expect(completed).toHaveLength(0);
+    122|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 5 passed (7)
+   Start at  20:48:47
+   Duration  229ms (tests 67%, import 18%, transform 11%, worker 4%)
+
