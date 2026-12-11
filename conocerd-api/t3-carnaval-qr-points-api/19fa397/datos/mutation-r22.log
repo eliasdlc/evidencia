@@ -1,0 +1,85 @@
+# R22 at 19fa397, with R22.patch applied
+# $ mise x node@26.8.1 -- firebase emulators:exec --config ~/.cache/conocerd-api/p17-scratch/firebase.json --only auth,firestore --project demo-conocerd "pnpm exec vitest run test/carnaval-seed-flow.test.ts --testTimeout=60000 --hookTimeout=60000"
+i  emulators: Starting emulators: auth, firestore
+i  emulators: Detected demo project ID "demo-conocerd", emulated services will use a demo configuration and attempts to access non-emulated services for this project will fail.
+⚠  firestore: Cloud Firestore Emulator does not support multiple databases yet.
+⚠  firestore: Did not find a Cloud Firestore rules file specified in a firebase.json config file.
+⚠  firestore: The emulator will default to allowing all reads and writes. Learn more about this option: https://firebase.google.com/docs/emulator-suite/install_and_configure#security_rules_configuration.
+i  firestore: Firestore Emulator logging to firestore-debug.log
+✔  firestore: Firestore Emulator was started in standard edition.
+✔  firestore: Firestore Emulator UI websocket is running on 29150.
+i  Running script: pnpm exec vitest run test/carnaval-seed-flow.test.ts --testTimeout=60000 --hookTimeout=60000
+
+ RUN  v3.2.7 /home/decruce/.t3/worktrees/ConoceRD/t3-854e6872-2af06bd3bb5edf96/api
+
+stdout | test/carnaval-seed-flow.test.ts > flujo sembrado del carnaval contra el emulador > el operador aprovisiona el punto y el viajero escanea: en vivo, vencido, sin señal a las 23 h y 25 h, y otra vez
+[flujo carnaval] operador lista sus puntos: [{"id":"puntoPruebaVega00001","name":"Punto de prueba","eventId":"carnaval-vegano-2027","secretVersion":1}]
+
+stdout | test/carnaval-seed-flow.test.ts > flujo sembrado del carnaval contra el emulador > el operador aprovisiona el punto y el viajero escanea: en vivo, vencido, sin señal a las 23 h y 25 h, y otra vez
+[flujo carnaval] operador aprovisiona: {"status":200,"secretVersion":1,"stepSeconds":30}
+
+stdout | test/carnaval-seed-flow.test.ts > flujo sembrado del carnaval contra el emulador > el operador aprovisiona el punto y el viajero escanea: en vivo, vencido, sin señal a las 23 h y 25 h, y otra vez
+[flujo carnaval] en vivo: {"result":"accepted","pointId":"puntoPruebaVega00001","pointName":"Punto de prueba","scannedAt":1797008406185,"stepAt":1797008400000,"offline":false,"replayed":false}
+
+stdout | test/carnaval-seed-flow.test.ts > flujo sembrado del carnaval contra el emulador > el operador aprovisiona el punto y el viajero escanea: en vivo, vencido, sin señal a las 23 h y 25 h, y otra vez
+[point-scan] stale_step puntoPruebaVega00001
+
+stdout | test/carnaval-seed-flow.test.ts > flujo sembrado del carnaval contra el emulador > el operador aprovisiona el punto y el viajero escanea: en vivo, vencido, sin señal a las 23 h y 25 h, y otra vez
+[flujo carnaval] código vencido en vivo: {"result":"code_changed"}
+
+stdout | test/carnaval-seed-flow.test.ts > flujo sembrado del carnaval contra el emulador > el operador aprovisiona el punto y el viajero escanea: en vivo, vencido, sin señal a las 23 h y 25 h, y otra vez
+[flujo carnaval] sin señal, paso firmado hace 23 h: {"result":"already_done","pointId":"puntoPruebaVega00001","pointName":"Punto de prueba","scannedAt":1796925606177,"stepAt":1796925600000,"offline":true,"replayed":false}
+
+stdout | test/carnaval-seed-flow.test.ts > flujo sembrado del carnaval contra el emulador > el operador aprovisiona el punto y el viajero escanea: en vivo, vencido, sin señal a las 23 h y 25 h, y otra vez
+[flujo carnaval] sin señal, paso firmado hace 25 h: {"result":"already_done","pointId":"puntoPruebaVega00001","pointName":"Punto de prueba","scannedAt":1796918406177,"stepAt":1796918400000,"offline":true,"replayed":false}
+
+ ❯ test/carnaval-seed-flow.test.ts (4 tests | 1 failed) 1755ms
+   ✓ la siembra del carnaval solo corre contra el emulador > se niega sin los dos hosts de emulador 1ms
+   ✓ la siembra del carnaval solo corre contra el emulador > se niega con un host de otra máquina o un proyecto que no es demo-* 0ms
+   ✓ la siembra del carnaval solo corre contra el emulador > acepta el emulador local del proyecto demo 0ms
+   × flujo sembrado del carnaval contra el emulador > el operador aprovisiona el punto y el viajero escanea: en vivo, vencido, sin señal a las 23 h y 25 h, y otra vez 280ms
+     → expected { result: 'already_done', …(6) } to deeply equal { result: 'expired' }
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/carnaval-seed-flow.test.ts > flujo sembrado del carnaval contra el emulador > el operador aprovisiona el punto y el viajero escanea: en vivo, vencido, sin señal a las 23 h y 25 h, y otra vez
+AssertionError: expected { result: 'already_done', …(6) } to deeply equal { result: 'expired' }
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "result": "expired",[39m
+[31m+   "offline": true,[39m
+[31m+   "pointId": "puntoPruebaVega00001",[39m
+[31m+   "pointName": "Punto de prueba",[39m
+[31m+   "replayed": false,[39m
+[31m+   "result": "already_done",[39m
+[31m+   "scannedAt": 1796918406177,[39m
+[31m+   "stepAt": 1796918400000,[39m
+[2m  }[22m
+
+ ❯ test/carnaval-seed-flow.test.ts:178:31
+    176|     const at25 = now - 25 * HOUR;
+    177|     const offline25 = await scan('sin señal, paso firmado hace 25 h', …
+    178|     expect(offline25.outcome).toEqual({ result: 'expired' });
+       |                               ^
+    179| 
+    180|     // El mismo paso otra vez, otro scanId: una vez por persona y punt…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (4)
+   Start at  13:00:00
+   Duration  5.94s (transform 194ms, setup 17ms, collect 3.81s, tests 1.76s, environment 0ms, prepare 165ms)
+
+⚠  Script exited unsuccessfully (code 1)
+i  emulators: Shutting down emulators.
+i  firestore: Stopping Firestore Emulator
+i  auth: Stopping Authentication Emulator
+i  hub: Stopping emulator hub
+i  logging: Stopping Logging Emulator
+
+Error: Script "pnpm exec vitest run test/carnaval-seed-flow.test.ts --testTimeout=60000 --hookTimeout=60000" exited with code 1
