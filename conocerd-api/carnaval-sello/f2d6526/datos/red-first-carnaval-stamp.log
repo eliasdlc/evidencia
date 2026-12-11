@@ -1,0 +1,279 @@
+
+ RUN  v3.2.7 /home/decruce/.t3/worktrees/ConoceRD/t3-86eacca9-eda6b5fd0e1ef0e5/api
+
+ ❯ test/carnaval-stamp.test.ts (8 tests | 8 failed) 3754ms
+   × carnival stamp and passport against the emulator > an on-time scan pays the visit and earns the stamp 371ms
+     → expected { result: 'accepted', …(6) } to match object { …(2) }
+(7 matching properties omitted from actual)
+   × carnival stamp and passport against the emulator > an offline scan sent 23 h after its step earns the stamp only: no XP, no visitCount 180ms
+     → expected { result: 'accepted', …(6) } to match object { …(2) }
+(7 matching properties omitted from actual)
+   × carnival stamp and passport against the emulator > the same point on the next Santo Domingo day raises the count: 23:59 and 00:01 are two days 147ms
+     → expected undefined to match object { count: 1, level: 1 }
+   × carnival stamp and passport against the emulator > a replayed scanId adds nothing and answers the same visit and the current stamp 254ms
+     → expected { result: 'accepted', …(6) } to match object { visit: { unlocked: [] } }
+(7 matching properties omitted from actual)
+   × carnival stamp and passport against the emulator > levels up at the event thresholds, with newlyEarned then leveledUp 201ms
+     → expected undefined to deeply equal { eventId: 'event-mxj8t0az-16', …(7) }
+   × carnival stamp and passport against the emulator > a point with no eventId answers stamp null; one with no place answers visit null 110ms
+     → expected { result: 'accepted', …(6) } to match object { result: 'accepted', …(2) }
+(6 matching properties omitted from actual)
+   × carnival stamp and passport against the emulator > GET /me/passport lists paid and stamp-only places and the event stamps 252ms
+     → Cannot find module '@/app/me/passport/route' imported from '/home/decruce/.t3/worktrees/ConoceRD/t3-86eacca9-eda6b5fd0e1ef0e5/api/test/carnaval-stamp.test.ts'.
+
+- If you rely on tsconfig.json's "paths" to resolve modules, please install "vite-tsconfig-paths" plugin to handle module resolution.
+- Make sure you don't have relative aliases in your Vitest config. Use absolute paths instead. Read more: https://vitest.dev/guide/common-errors
+   × carnival stamp and passport against the emulator > GET /me/passport requires a session and shows only the caller 97ms
+     → Cannot find module '@/app/me/passport/route' imported from '/home/decruce/.t3/worktrees/ConoceRD/t3-86eacca9-eda6b5fd0e1ef0e5/api/test/carnaval-stamp.test.ts'.
+
+- If you rely on tsconfig.json's "paths" to resolve modules, please install "vite-tsconfig-paths" plugin to handle module resolution.
+- Make sure you don't have relative aliases in your Vitest config. Use absolute paths instead. Read more: https://vitest.dev/guide/common-errors
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/event-stamps.test.ts [ src/lib/event-stamps.test.ts ]
+Error: Cannot find module '@/lib/event-stamps' imported from '/home/decruce/.t3/worktrees/ConoceRD/t3-86eacca9-eda6b5fd0e1ef0e5/api/src/lib/event-stamps.test.ts'.
+
+- If you rely on tsconfig.json's "paths" to resolve modules, please install "vite-tsconfig-paths" plugin to handle module resolution.
+- Make sure you don't have relative aliases in your Vitest config. Use absolute paths instead. Read more: https://vitest.dev/guide/common-errors
+ ❯ src/lib/event-stamps.test.ts:3:1
+      1| import { describe, expect, it } from 'vitest';
+      2| 
+      3| import { addStampKey, levelOf, nextAtOf, STAMP_KEYS_CAP, stampConfigOf…
+       | ^
+      4| 
+      5| describe('event stamps', () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/9]⎯
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/carnaval-stamp.test.ts > carnival stamp and passport against the emulator > an on-time scan pays the visit and earns the stamp
+AssertionError: expected { result: 'accepted', …(6) } to match object { …(2) }
+(7 matching properties omitted from actual)
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "stamp": {[39m
+[32m-     "count": 1,[39m
+[32m-     "eventId": "event-mxj8t0az-5",[39m
+[32m-     "level": 1,[39m
+[32m-     "levelName": "Tallada",[39m
+[32m-     "leveledUp": false,[39m
+[32m-     "newlyEarned": true,[39m
+[32m-     "nextAt": 3,[39m
+[32m-     "title": "Carnaval de La Vega 2027",[39m
+[32m-   },[39m
+[32m-   "visit": {[39m
+[32m-     "destinationId": "place-mxj8t0az-4",[39m
+[32m-     "outcome": "paid",[39m
+[32m-     "reason": "visit_paid",[39m
+[32m-     "unlocked": Any<Array>,[39m
+[32m-     "xp": 100,[39m
+[32m-   },[39m
+[31m+   "offline": false,[39m
+[31m+   "pointId": "oSxhhNYrQGlTeFpnTiix",[39m
+[31m+   "pointName": "Fixture Punto",[39m
+[31m+   "replayed": false,[39m
+[31m+   "result": "accepted",[39m
+[31m+   "scannedAt": 1802095210000,[39m
+[31m+   "stepAt": 1802095200000,[39m
+[2m  }[22m
+
+ ❯ test/carnaval-stamp.test.ts:168:20
+    166|     const result = await scan(traveler, show(MORNING), MORNING);
+    167|     expect(result).toMatchObject({ result: 'accepted', pointId: id, of…
+    168|     expect(result).toMatchObject({
+       |                    ^
+    169|       visit: { outcome: 'paid', reason: 'visit_paid', xp: 100, unlocke…
+    170|       stamp: { eventId, title: 'Carnaval de La Vega 2027', count: 1, l…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/9]⎯
+
+ FAIL  test/carnaval-stamp.test.ts > carnival stamp and passport against the emulator > an offline scan sent 23 h after its step earns the stamp only: no XP, no visitCount
+AssertionError: expected { result: 'accepted', …(6) } to match object { …(2) }
+(7 matching properties omitted from actual)
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "stamp": {[39m
+[32m-     "count": 1,[39m
+[32m-     "eventId": "event-mxj8t0az-8",[39m
+[32m-     "level": 1,[39m
+[32m-     "newlyEarned": true,[39m
+[32m-   },[39m
+[32m-   "visit": {[39m
+[32m-     "destinationId": "place-mxj8t0az-7",[39m
+[32m-     "outcome": "stamp",[39m
+[32m-     "reason": "stamp_offline",[39m
+[32m-     "unlocked": [],[39m
+[32m-     "xp": 0,[39m
+[32m-   },[39m
+[31m+   "offline": true,[39m
+[31m+   "pointId": "VzK8IxfW4TIAZbCNizlJ",[39m
+[31m+   "pointName": "Fixture Punto",[39m
+[31m+   "replayed": false,[39m
+[31m+   "result": "accepted",[39m
+[31m+   "scannedAt": 1802095210000,[39m
+[31m+   "stepAt": 1802095200000,[39m
+[2m  }[22m
+
+ ❯ test/carnaval-stamp.test.ts:188:20
+    186|     const result = await scan(traveler, show(MORNING), MORNING, MORNIN…
+    187|     expect(result).toMatchObject({ result: 'accepted', offline: true }…
+    188|     expect(result).toMatchObject({
+       |                    ^
+    189|       visit: { outcome: 'stamp', reason: 'stamp_offline', xp: 0, unloc…
+    190|       stamp: { eventId, count: 1, level: 1, newlyEarned: true },
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/9]⎯
+
+ FAIL  test/carnaval-stamp.test.ts > carnival stamp and passport against the emulator > the same point on the next Santo Domingo day raises the count: 23:59 and 00:01 are two days
+AssertionError: expected undefined to match object { count: 1, level: 1 }
+
+[32m- Expected:[39m 
+{
+  "count": 1,
+  "level": 1,
+}
+
+[31m+ Received:[39m 
+undefined
+
+ ❯ test/carnaval-stamp.test.ts:205:70
+    203|     const pastMidnight = Date.UTC(2027, 1, 9, 4, 0, 40);
+    204| 
+    205|     expect((await scan(traveler, show(lateNight), lateNight)).stamp).t…
+       |                                                                      ^
+    206|     const next = await scan(traveler, show(pastMidnight), pastMidnight…
+    207|     // The visit is the ledger's 24 h duplicate, the stamp still count…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/9]⎯
+
+ FAIL  test/carnaval-stamp.test.ts > carnival stamp and passport against the emulator > a replayed scanId adds nothing and answers the same visit and the current stamp
+AssertionError: expected { result: 'accepted', …(6) } to match object { visit: { unlocked: [] } }
+(7 matching properties omitted from actual)
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "visit": {[39m
+[32m-     "unlocked": [],[39m
+[32m-   },[39m
+[31m+   "offline": false,[39m
+[31m+   "pointId": "cC88VDq7UxjGWqQukOy6",[39m
+[31m+   "pointName": "Fixture Punto",[39m
+[31m+   "replayed": true,[39m
+[31m+   "result": "accepted",[39m
+[31m+   "scannedAt": 1802095210000,[39m
+[31m+   "stepAt": 1802095200000,[39m
+[2m  }[22m
+
+ ❯ test/carnaval-stamp.test.ts:226:20
+    224|     const replay = await scan(traveler, show(MORNING), MORNING, MORNIN…
+    225|     expect(replay).toMatchObject({ result: 'accepted', replayed: true …
+    226|     expect(replay).toMatchObject({ visit: { ...(first as { visit: obje…
+       |                    ^
+    227|     expect(replay).toMatchObject({ stamp: { count: 1, level: 1, newlyE…
+    228|     expect(await xp(traveler)).toBe(100);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/9]⎯
+
+ FAIL  test/carnaval-stamp.test.ts > carnival stamp and passport against the emulator > levels up at the event thresholds, with newlyEarned then leveledUp
+AssertionError: expected undefined to deeply equal { eventId: 'event-mxj8t0az-16', …(7) }
+
+[32m- Expected:[39m 
+{
+  "count": 1,
+  "eventId": "event-mxj8t0az-16",
+  "level": 1,
+  "levelName": "Tallada",
+  "leveledUp": false,
+  "newlyEarned": true,
+  "nextAt": 2,
+  "title": "Fixture Sello",
+}
+
+[31m+ Received:[39m 
+undefined
+
+ ❯ test/carnaval-stamp.test.ts:238:68
+    236|     const b = await point({ destinationId: await place('Fixture B'), e…
+    237| 
+    238|     expect((await scan(traveler, a.show(MORNING), MORNING)).stamp).toE…
+       |                                                                    ^
+    239|       levelName: 'Tallada', nextAt: 2, newlyEarned: true, leveledUp: f…
+    240|     const second = MORNING + HOUR;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/9]⎯
+
+ FAIL  test/carnaval-stamp.test.ts > carnival stamp and passport against the emulator > a point with no eventId answers stamp null; one with no place answers visit null
+AssertionError: expected { result: 'accepted', …(6) } to match object { result: 'accepted', …(2) }
+(6 matching properties omitted from actual)
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[2m    "result": "accepted",[22m
+[32m-   "stamp": null,[39m
+[32m-   "visit": {[39m
+[32m-     "destinationId": "place-mxj8t0az-20",[39m
+[32m-     "outcome": "paid",[39m
+[32m-   },[39m
+[2m  }[22m
+
+ ❯ test/carnaval-stamp.test.ts:253:64
+    251|     const destinationId = await place();
+    252|     const plain = await point({ destinationId });
+    253|     expect(await scan(traveler, plain.show(MORNING), MORNING)).toMatch…
+       |                                                                ^
+    254|       visit: { outcome: 'paid', destinationId } });
+    255|     expect((await db.collection(`users/${traveler.uid}/eventStamps`).g…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/9]⎯
+
+ FAIL  test/carnaval-stamp.test.ts > carnival stamp and passport against the emulator > GET /me/passport lists paid and stamp-only places and the event stamps
+Error: Cannot find module '@/app/me/passport/route' imported from '/home/decruce/.t3/worktrees/ConoceRD/t3-86eacca9-eda6b5fd0e1ef0e5/api/test/carnaval-stamp.test.ts'.
+
+- If you rely on tsconfig.json's "paths" to resolve modules, please install "vite-tsconfig-paths" plugin to handle module resolution.
+- Make sure you don't have relative aliases in your Vitest config. Use absolute paths instead. Read more: https://vitest.dev/guide/common-errors
+ ❯ passport test/carnaval-stamp.test.ts:149:6
+    147|   /** Imported when used, so the scan tests run on their own. */
+    148|   const passport = async (who: Account | null) =>
+    149|     (await import('@/app/me/passport/route')).GET(request('GET', '/me/…
+       |      ^
+    150|   const stampDoc = async (who: Account, eventId: string) => (await db.…
+    151|   const xp = async (who: Account) => (await db.doc(`users/${who.uid}/s…
+ ❯ test/carnaval-stamp.test.ts:277:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/9]⎯
+
+ FAIL  test/carnaval-stamp.test.ts > carnival stamp and passport against the emulator > GET /me/passport requires a session and shows only the caller
+Error: Cannot find module '@/app/me/passport/route' imported from '/home/decruce/.t3/worktrees/ConoceRD/t3-86eacca9-eda6b5fd0e1ef0e5/api/test/carnaval-stamp.test.ts'.
+
+- If you rely on tsconfig.json's "paths" to resolve modules, please install "vite-tsconfig-paths" plugin to handle module resolution.
+- Make sure you don't have relative aliases in your Vitest config. Use absolute paths instead. Read more: https://vitest.dev/guide/common-errors
+ ❯ passport test/carnaval-stamp.test.ts:149:6
+    147|   /** Imported when used, so the scan tests run on their own. */
+    148|   const passport = async (who: Account | null) =>
+    149|     (await import('@/app/me/passport/route')).GET(request('GET', '/me/…
+       |      ^
+    150|   const stampDoc = async (who: Account, eventId: string) => (await db.…
+    151|   const xp = async (who: Account) => (await db.doc(`users/${who.uid}/s…
+ ❯ test/carnaval-stamp.test.ts:294:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/9]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  8 failed (8)
+   Start at  13:11:13
+   Duration  4.98s (transform 293ms, setup 22ms, collect 566ms, tests 3.75s, environment 1ms, prepare 168ms)
+
