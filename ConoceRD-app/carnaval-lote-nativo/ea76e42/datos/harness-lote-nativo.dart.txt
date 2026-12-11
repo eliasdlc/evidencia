@@ -1,0 +1,161 @@
+// SCRATCH for the native proof batch (carnaval-lote-nativo). Not committed:
+// deleted when the batch ends. Runs the real app and executes commands from
+// the host bridge (/tmp/crd-lote/bridge.py) at 10.0.2.2:4522.
+import 'dart:async';
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:conocerd/core/bootstrap/emulators.dart';
+import 'package:conocerd/core/router/app_router.dart';
+import 'package:conocerd/features/events/presentation/curated_event_providers.dart';
+import 'package:conocerd/main.dart' as app;
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:integration_test/integration_test.dart';
+import 'package:mobile_scanner/mobile_scanner.dart';
+
+// Through `adb reverse`, so the harness keeps talking in airplane mode.
+const _host = 'http://127.0.0.1';
+
+Future<Map<String, Object?>> _http(String method, String url, [Object? body]) async {
+  final client = HttpClient();
+  try {
+    final req = await client.openUrl(method, Uri.parse(url));
+    if (body != null) {
+      req.headers.contentType = ContentType.json;
+      req.write(jsonEncode(body));
+    }
+    final res = await req.close();
+    final text = await res.transform(utf8.decoder).join();
+    if (text.startsWith('{')) return jsonDecode(text) as Map<String, Object?>;
+    return {'text': text};
+  } finally {
+    client.close(force: true);
+  }
+}
+
+List<String> _visibleTexts(WidgetTester tester) {
+  final out = <String>[];
+  for (final e in find.byType(RichText, skipOffstage: true).evaluate()) {
+    final w = e.widget as RichText;
+    final t = w.text.toPlainText().trim();
+    if (t.isEmpty || t.codeUnits.every((c) => c > 0xE000)) continue;
+    final box = e.renderObject;
+    var pos = '';
+    if (box is RenderBox && box.hasSize && box.attached) {
+      final o = box.localToGlobal(Offset.zero);
+      pos = '@${o.dx.round()},${o.dy.round()}';
+    }
+    out.add('$t $pos');
+  }
+  return out;
+}
+
+void main() {
+  final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
+  binding.framePolicy = LiveTestWidgetsFlutterBindingFramePolicy.fullyLive;
+
+  testWidgets('lote nativo harness', timeout: Timeout.none, (tester) async {
+    runZonedGuarded(app.main, (e, s) => debugPrint('LOTE zone error: $e'));
+    await tester.pump(const Duration(seconds: 3));
+    ProviderContainer container() => ProviderScope.containerOf(
+      tester.element(find.byWidgetPredicate((w) => w is MaterialApp).first),
+    );
+    var running = true;
+    while (running) {
+      Map<String, Object?> cmd;
+      try {
+        cmd = await _http('GET', '$_host:4522/next');
+      } catch (e) {
+        await tester.pump(const Duration(seconds: 2));
+        continue;
+      }
+      final op = cmd['op'] as String? ?? 'noop';
+      final id = cmd['id'];
+      if (op == 'noop') {
+        await tester.pump(const Duration(milliseconds: 100));
+        continue;
+      }
+      final result = <String, Object?>{'id': id, 'ok': true};
+      try {
+        switch (op) {
+          case 'texts':
+            result['texts'] = _visibleTexts(tester);
+            result['route'] = container()
+                .read(routerProvider)
+                .routerDelegate
+                .currentConfiguration
+                .uri
+                .toString();
+          case 'go':
+            container().read(routerProvider).go(cmd['path']! as String);
+          case 'push':
+            // Not awaited: the pushed route completes only when popped.
+            container().read(routerProvider).push(cmd['path']! as String);
+          case 'back':
+            final r = container().read(routerProvider);
+            if (r.canPop()) r.pop();
+          case 'tap':
+            final text = cmd['text']! as String;
+            final f = (cmd['contains'] == true)
+                ? find.textContaining(text, findRichText: true)
+                : find.text(text, findRichText: true);
+            final n = f.evaluate().length;
+            result['matches'] = n;
+            if (n == 0) throw StateError('no match for "$text"');
+            await tester.tap(f.at((cmd['index'] as int?) ?? 0), warnIfMissed: false);
+          case 'tapIcon':
+            final f = find.byTooltip(cmd['tooltip']! as String);
+            final g = f.evaluate().isNotEmpty ? f : find.bySemanticsLabel(cmd['tooltip']! as String);
+            result['matches'] = g.evaluate().length;
+            await tester.tap(g.at((cmd['index'] as int?) ?? 0), warnIfMissed: false);
+          case 'tapAt':
+            await tester.tapAt(Offset((cmd['x']! as num).toDouble(), (cmd['y']! as num).toDouble()));
+          case 'scroll':
+            final dy = (cmd['dy']! as num).toDouble();
+            final idx = (cmd['index'] as int?) ?? 0;
+            final s = find.byType(Scrollable, skipOffstage: true);
+            result['scrollables'] = s.evaluate().length;
+            await tester.drag(s.at(idx), Offset(0, -dy), warnIfMissed: false);
+          case 'hscroll':
+            final dx = (cmd['dx']! as num).toDouble();
+            final idx = (cmd['index'] as int?) ?? 0;
+            await tester.drag(find.byType(Scrollable, skipOffstage: true).at(idx), Offset(-dx, 0), warnIfMissed: false);
+          case 'signin':
+            await appAuth().signInWithEmailAndPassword(
+              email: cmd['email']! as String,
+              password: cmd['password']! as String,
+            );
+          case 'signout':
+            await appAuth().signOut();
+          case 'invalidateEvent':
+            container().invalidate(curatedEventProvider);
+          case 'scan':
+            // The same callback the real camera calls: MobileScanner.onDetect
+            // of the mounted PointScanScreen, with a freshly signed code.
+            final point = cmd['point'] as String? ?? 'puntoPruebaVega00001';
+            final code = (await _http('GET', '$_host:4521/code?point=$point'))['text']! as String;
+            final scanner = find.byType(MobileScanner);
+            if (scanner.evaluate().isEmpty) throw StateError('no MobileScanner mounted');
+            final w = tester.widget<MobileScanner>(scanner);
+            w.onDetect!(BarcodeCapture(barcodes: [Barcode(rawValue: code, format: BarcodeFormat.qrCode)]));
+            result['code'] = '${code.substring(0, 34)}...';
+          case 'wait':
+            break;
+          case 'stop':
+            running = false;
+          default:
+            throw StateError('unknown op $op');
+        }
+        await tester.pump(Duration(milliseconds: (cmd['settle'] as int?) ?? 600));
+      } catch (e) {
+        result['ok'] = false;
+        result['error'] = '$e';
+      }
+      try {
+        await _http('POST', '$_host:4522/result', result);
+      } catch (_) {}
+    }
+  });
+}
