@@ -1,0 +1,124 @@
+// Scratch overlay for the native proof batch. Emulator only: refuses unless
+// both emulator hosts are local and the project is demo-*.
+// Usage: node overlay.cjs <antes|vivo> [reminderHHMM]
+const { createRequire } = require('node:module');
+const r = createRequire('/home/decruce/.t3/worktrees/ConoceRD/t3-e0d2a41e-9a5ad4052f82b8ee/api/package.json');
+const { initializeApp } = r('firebase-admin/app');
+const { getFirestore, Timestamp } = r('firebase-admin/firestore');
+
+const fs = process.env.FIRESTORE_EMULATOR_HOST || '';
+const au = process.env.FIREBASE_AUTH_EMULATOR_HOST || '';
+const project = process.env.GCLOUD_PROJECT || 'demo-conocerd';
+if (!/^(127\.0\.0\.1|localhost):/.test(fs) || !/^(127\.0\.0\.1|localhost):/.test(au) || !project.startsWith('demo-')) {
+  console.error('refusing: not the local demo emulator');
+  process.exit(1);
+}
+process.env.METADATA_SERVER_DETECTION ??= 'none';
+const db = getFirestore(initializeApp({ projectId: project }));
+
+const mode = process.argv[2] || 'antes';
+const reminderAt = process.argv[3] || null;
+const day = (base, plus) => {
+  const d = new Date(base + 'T12:00:00Z');
+  d.setUTCDate(d.getUTCDate() + plus);
+  return d.toISOString().slice(0, 10);
+};
+const today = new Date(Date.now() - 4 * 3600e3).toISOString().slice(0, 10);
+const start = mode === 'vivo' ? today : day(today, 3);
+const days = [0, 7, 14, 21].map((n) => ({ date: day(start, n), label: 'Dom' }));
+days.push({ date: day(start, 28), label: 'Cierre' });
+
+const cueva = (n, name, lat, lng, opens, closes) => ({ id: `q${n}`, number: n, name, place: `Fixture lugar ${n}`, lat, lng, imageUrl: null, opens, closes });
+const itinerary = [
+  { id: 'a1', date: start, time: '12:00', title: 'Fixture abre cuevas', place: 'Fixture sedes', kind: 'cuevas' },
+  { id: 'a2', date: null, time: '15:00', title: 'Fixture salida de comparsas', place: 'Fixture recorrido', kind: 'parade', highlight: true },
+  { id: 'a3', date: day(start, 7), time: '18:30', title: 'Fixture tarima', place: 'Fixture tarima central', kind: 'stage' },
+  { id: 'a4', date: start, time: '13:00', title: 'Fixture carnavalito', place: 'Fixture parque', kind: 'kids' },
+];
+if (reminderAt) {
+  const [h, m] = reminderAt.split(':').map(Number);
+  const next = `${String(h + Math.floor((m + 1) / 60)).padStart(2, '0')}:${String((m + 1) % 60).padStart(2, '0')}`;
+  itinerary.push({ id: `a5-${reminderAt.replace(':','')}`, date: today, time: reminderAt, title: 'Fixture aviso caliente', place: 'Fixture tarima central', kind: 'stage' });
+  itinerary.push({ id: `a6-${reminderAt.replace(':','')}`, date: today, time: next, title: 'Fixture aviso en frio', place: 'Fixture tarima central', kind: 'stage' });
+}
+
+const hub = {
+  days,
+  itinerary,
+  characters: [
+    { id: 'c1', name: 'Fixture diablo', imageUrl: null },
+    { id: 'c2', name: 'Fixture careta', imageUrl: null },
+    { id: 'c3', name: 'Fixture comparsa', imageUrl: null },
+  ],
+  cuevas: [
+    cueva(1, 'Fixture cueva uno', 19.224, -70.53, '12:00', '20:00'),
+    cueva(2, 'Fixture cueva dos', 19.225, -70.528, '12:00', '20:00'),
+    cueva(3, 'Fixture cueva tres', 19.2232, -70.527, '14:00', '22:00'),
+    cueva(4, 'Fixture cueva cuatro', 19.2215, -70.5295, null, null),
+    cueva(5, 'Fixture cueva cinco', 19.2205, -70.523, '12:00', '20:00'),
+  ],
+  zone: [
+    { lat: 19.226, lng: -70.531 },
+    { lat: 19.2262, lng: -70.5262 },
+    { lat: 19.2208, lng: -70.5258 },
+    { lat: 19.2205, lng: -70.5312 },
+  ],
+  stamp: { title: 'Carnaval de La Vega 2027', thresholds: [1, 3, 5] },
+};
+
+const PLACES = [
+  { id: 'fixtureLugarPagado01', name: 'Fixture museo (pagado)', lat: 19.2222, lng: -70.529, point: 'puntoPruebaVega00001' },
+  { id: 'fixtureLugarSello001', name: 'Fixture plaza (solo sello)', lat: 19.2245, lng: -70.5265, point: 'puntoPruebaVega00002' },
+];
+
+async function main() {
+  const stamp = Timestamp.now();
+  // /events/active never serves `fixture: true`; in this emulator the doc drops the flag
+  // so the app can show it. Every string still says Fixture.
+  await db.collection('curatedEvents').doc('carnaval-vegano-2027').set({
+    fixture: false,
+    published: true,
+    title: 'Carnaval Vegano 2027',
+    description: 'Fixture de prueba del emulador (lote nativo).',
+    imageUrl: null,
+    startDate: start,
+    endDate: day(start, 28),
+    points: [{ name: 'La Vega', lat: 19.2222, lng: -70.529 }],
+    routeId: null,
+    hub,
+    updatedAt: stamp,
+  });
+  for (const p of PLACES) {
+    await db.collection('destinations').doc(p.id).set({
+      name: { es: p.name, en: p.name },
+      description: { es: 'Fixture del emulador.', en: 'Emulator fixture.' },
+      province: 'La Vega',
+      provinceKey: 'la-vega',
+      categories: ['cultura'],
+      placeType: 'museo',
+      services: [],
+      latitude: p.lat,
+      longitude: p.lng,
+      coverImageUrl: '',
+      imageUrls: [],
+      rating: 0,
+      isSponsored: false,
+      tier: 'registrado',
+      tierLevel: 1,
+      popularity: 0,
+      fixture: true,
+    }, { merge: true });
+    const base = (await db.collection('venuePoints').doc('puntoPruebaVega00001').get()).data();
+    await db.collection('venuePoints').doc(p.point).set({
+      ...base,
+      name: `Punto ${p.name}`,
+      latitude: p.lat,
+      longitude: p.lng,
+      destinationId: p.id,
+      eventId: 'carnaval-vegano-2027',
+      updatedAt: stamp,
+    });
+  }
+  console.log(JSON.stringify({ mode, start, end: day(start, 28), today, reminderAt }));
+}
+main().catch((e) => { console.error(e); process.exit(1); });
