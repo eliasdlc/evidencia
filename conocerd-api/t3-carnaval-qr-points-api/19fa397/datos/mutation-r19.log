@@ -1,0 +1,37 @@
+# R19 at 19fa397, with R19.patch applied
+# $ pnpm exec vitest run src/lib/venue-point-service.test.ts
+
+ RUN  v3.2.7 /home/decruce/.t3/worktrees/ConoceRD/t3-854e6872-2af06bd3bb5edf96/api
+
+ ❯ src/lib/venue-point-service.test.ts (2 tests | 1 failed) 52ms
+   ✓ la línea de pointScanEvents > pasa con offline true o false 7ms
+   × la línea de pointScanEvents > no se escribe sin offline booleano 37ms
+     → expected [Function] to throw an error
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/venue-point-service.test.ts > la línea de pointScanEvents > no se escribe sin offline booleano
+AssertionError: expected [Function] to throw an error
+
+[32m- Expected:[39m 
+null
+
+[31m+ Received:[39m 
+undefined
+
+ ❯ src/lib/venue-point-service.test.ts:31:59
+     29|   it('no se escribe sin offline booleano', () => {
+     30|     const { offline: _, ...missing } = RECORD;
+     31|     expect(() => scanEventOf(missing as PointScanRecord)).toThrow(/off…
+       |                                                           ^
+     32|     expect(() => scanEventOf({ ...RECORD, offline: 'false' } as unknow…
+     33|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+   Start at  12:54:57
+   Duration  2.11s (transform 290ms, setup 30ms, collect 1.30s, tests 52ms, environment 1ms, prepare 128ms)
+
