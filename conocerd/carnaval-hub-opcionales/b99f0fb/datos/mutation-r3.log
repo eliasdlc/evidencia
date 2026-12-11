@@ -1,0 +1,102 @@
+
+ RUN  v3.2.7 /home/decruce/.t3/worktrees/ConoceRD/t3-9571d883-3e9308fa3f23940c/api
+
+ ❯ test/curated-events-hub.test.ts (19 tests | 2 failed | 17 skipped) 10ms
+   ↓ hub completo > sale tal cual cuando todo es valido
+   ↓ hub completo > sin hub, o con algo que no es un objeto, no hay hub
+   ↓ valores por defecto > un hub vacio sale con listas vacias y el sello por defecto
+   ↓ valores por defecto > umbrales que no son 3 enteros positivos ascendentes vuelven a [1, 3, 5]
+   ↓ valores por defecto > un titulo de sello vacio o que no es texto vuelve al titulo por defecto
+   ↓ valores por defecto > una actividad sin fecha es de todos los dias, sin highlight es false y sin lugar es vacio
+   ↓ valores por defecto > un tipo de actividad desconocido se pinta como other
+   ↓ elementos invalidos se descartan, el resto sale > dias con fecha imposible o sin etiqueta
+   ↓ elementos invalidos se descartan, el resto sale > actividades con hora mal escrita, sin titulo o con fecha invalida
+   ↓ elementos invalidos se descartan, el resto sale > un personaje sin foto o con foto ajena sale con imageUrl null (la app pinta la careta)
+   × elementos invalidos se descartan, el resto sale > un personaje sin id o sin nombre se descarta 7ms
+     → expected [ 'c2', 'c3', 'c4' ] to deeply equal [ 'c4' ]
+   × elementos invalidos se descartan, el resto sale > una cueva sin foto o con foto ajena sale con imageUrl null; sin coordenadas, sin nombre o con numero invalido se descarta 2ms
+     → expected [ { id: 'sin-foto', …(8) }, …(3) ] to deeply equal [ { id: 'sin-foto', …(8) }, …(1) ]
+   ↓ elementos invalidos se descartan, el resto sale > una cueva sin horario, o con horario a medias o mal escrito, sale con opens y closes null
+   ↓ elementos invalidos se descartan, el resto sale > un id repetido se queda con el primero
+   ↓ elementos invalidos se descartan, el resto sale > una lista que no es una lista sale vacia
+   ↓ zona > con menos de 3 puntos validos queda vacia
+   ↓ zona > descarta los puntos invalidos y se queda con el poligono si quedan 3
+   ↓ limites > cada lista se corta en su limite
+   ↓ limites > el limite cuenta elementos validos: uno roto al principio no le quita sitio a uno bueno
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/curated-events-hub.test.ts > elementos invalidos se descartan, el resto sale > un personaje sin id o sin nombre se descarta
+AssertionError: expected [ 'c2', 'c3', 'c4' ] to deeply equal [ 'c4' ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[31m+   "c2",[39m
+[31m+   "c3",[39m
+[2m    "c4",[22m
+[2m  ][22m
+
+ ❯ test/curated-events-hub.test.ts:146:52
+    144|       ],
+    145|     });
+    146|     expect(hub?.characters.map((item) => item.id)).toEqual(['c4']);
+       |                                                    ^
+    147|   });
+    148| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  test/curated-events-hub.test.ts > elementos invalidos se descartan, el resto sale > una cueva sin foto o con foto ajena sale con imageUrl null; sin coordenadas, sin nombre o con numero invalido se descarta
+AssertionError: expected [ { id: 'sin-foto', …(8) }, …(3) ] to deeply equal [ { id: 'sin-foto', …(8) }, …(1) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[33m@@ -19,6 +19,28 @@[39m
+[2m      "name": "Cueva fixture",[22m
+[2m      "number": 1,[22m
+[2m      "opens": "12:00",[22m
+[2m      "place": "Esquina A",[22m
+[2m    },[22m
+[31m+   {[39m
+[31m+     "closes": "20:00",[39m
+[31m+     "id": "sin-lat",[39m
+[31m+     "imageUrl": "https://firebasestorage.googleapis.com/v0/b/demo-conocerd.firebasestorage.app/o/q1.jpg?alt=media",[39m
+[31m+     "lat": "norte",[39m
+[31m+     "lng": -70.53,[39m
+[31m+     "name": "Cueva fixture",[39m
+[31m+     "number": 1,[39m
+[31m+     "opens": "12:00",[39m
+[31m+     "place": "Esquina A",[39m
+[31m+   },[39m
+[31m+   {[39m
+[31m+     "closes": "20:00",[39m
+[31m+     "id": "sin-nombre",[39m
+[31m+     "imageUrl": "https://firebasestorage.googleapis.com/v0/b/demo-conocerd.firebasestorage.app/o/q1.jpg?alt=media",[39m
+[31m+     "lat": 19.22,[39m
+[31m+     "lng": -70.53,[39m
+[31m+     "name": "",[39m
+[31m+     "number": 1,[39m
+[31m+     "opens": "12:00",[39m
+[31m+     "place": "Esquina A",[39m
+[31m+   },[39m
+[2m  ][22m
+
+ ❯ test/curated-events-hub.test.ts:163:25
+    161|       ],
+    162|     });
+    163|     expect(hub?.cuevas).toEqual([
+       |                         ^
+    164|       { ...ok, id: 'sin-foto', imageUrl: null },
+    165|       { ...ok, id: 'ajena', imageUrl: null },
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 17 skipped (19)
+   Start at  16:54:20
+   Duration  220ms (transform 53ms, setup 9ms, collect 75ms, tests 10ms, environment 0ms, prepare 35ms)
+
