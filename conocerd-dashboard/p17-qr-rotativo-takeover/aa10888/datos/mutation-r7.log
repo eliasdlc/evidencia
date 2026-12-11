@@ -1,0 +1,68 @@
+# R7 at aa10888, with R7.patch applied
+# $ pnpm exec vitest run src/features/punto/provision.test.ts
+
+ RUN  v5.0.5 /home/decruce/.t3/worktrees/ConoceRD/t3-025c4e96-4fafb0ef2bf55f2a/dashboard
+
+ ❯ src/features/punto/provision.test.ts (20 tests | 2 failed) 88ms
+   ❯ after provisioning the point works without signal (12)
+     × R7: a same refresh with a new serverTime takes the offset again, so a phone clock that moved is corrected 15ms
+     × R10: offline first, then signal: the refresh that comes back corrects the offset the phone kept 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/features/punto/provision.test.ts > after provisioning the point works without signal > R7: a same refresh with a new serverTime takes the offset again, so a phone clock that moved is corrected
+AssertionError: expected { …(5) } to match object { …(4) }
+(1 matching property omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "key": CryptoKey {},
+-   "offsetMs": -45000,
++   "offsetMs": 0,
+    "pointId": "PuntoCarnavalVega001",
+    "secretVersion": 1,
+  }
+
+ ❯ src/features/punto/provision.test.ts:147:52
+    145|     expect(result.kind).toBe('same');
+    146|     expect(same.calls.map((call) => call.method)).toEqual(['GET']);
+    147|     expect(result.kind === 'same' && result.point).toMatchObject({ poi…
+       |                                                    ^
+    148|     expect((await store.load())?.offsetMs).toBe(-45_000);
+    149|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/features/punto/provision.test.ts > after provisioning the point works without signal > R10: offline first, then signal: the refresh that comes back corrects the offset the phone kept
+AssertionError: expected { kind: 'same', point: { …(5) } } to match object { kind: 'same', …(1) }
+(4 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "kind": "same",
+    "point": {
+-     "offsetMs": -20000,
++     "offsetMs": 0,
+    },
+  }
+
+ ❯ src/features/punto/provision.test.ts:170:20
+    168|     const back = harness(listed(1, SERVER_TIME + 60_000));
+    169|     const result = await refreshStored(back.client, store, stored, () …
+    170|     expect(result).toMatchObject({ kind: 'same', point: { offsetMs: -2…
+       |                    ^
+    171|     expect((await store.load())?.offsetMs).toBe(-20_000);
+    172|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 18 passed (20)
+   Start at  04:04:17
+   Duration  302ms (tests 69%, import 16%, transform 10%, worker 6%)
+
