@@ -1,0 +1,127 @@
+$ git apply .proof/carnaval-puntos/R2.patch && pnpm exec vitest run src/puntos/modelo.test.ts src/app/puntos/acciones.test.ts -t "R2:"   # at a146d23, mutated
+diff --git i/src/puntos/modelo.ts w/src/puntos/modelo.ts
+index 8f14d26..92fb7d6 100644
+--- i/src/puntos/modelo.ts
++++ w/src/puntos/modelo.ts
+@@ -133,7 +133,6 @@ export function armarAlta(campos: CamposDePunto, destino: DestinoElegible | null
+       ...(destino ? { destinationId: destino.id } : {}),
+       ...(destino && destino.tipo !== '' ? { placeType: destino.tipo.slice(0, 40) } : {}),
+       // Solo si se eligió: sin evento, el cuerpo es el mismo que el API aceptaba antes del carnaval.
+-      ...(eventId !== '' ? { eventId } : {}),
+     },
+   };
+ }
+
+ RUN  v4.1.10 /home/decruce/.t3/worktrees/ConoceRD/t3-199b6cd1-665405c5c37d18ac/admin
+
+ ✓ src/puntos/modelo.test.ts > R2: armar el alta de un punto > arma el cuerpo de POST /admin/venue-points con coordenadas tecleadas y sin evento 81ms
+ × src/puntos/modelo.test.ts > R2: armar el alta de un punto > manda eventId solo si se eligió un evento 74ms
+   → expected undefined to be 'carnaval-vegano-2027' // Object.is equality
+ ✓ src/puntos/modelo.test.ts > R2: armar el alta de un punto > sin coordenadas hereda las del destino y su tipo de lugar 40ms
+ ✓ src/puntos/modelo.test.ts > R2: armar el alta de un punto > las coordenadas tecleadas mandan sobre las del destino y aceptan coma decimal 5ms
+ ✓ src/puntos/modelo.test.ts > R2: armar el alta de un punto > pide coordenadas si no hay destino que las dé 2ms
+ ✓ src/puntos/modelo.test.ts > R2: armar el alta de un punto > rechaza un punto fuera del país, sin nombre o sin operadores 11ms
+ ✓ src/puntos/modelo.test.ts > R2: armar el alta de un punto > nombra al operador cuyo correo no vale 14ms
+ ✓ src/puntos/modelo.test.ts > R2: armar el alta de un punto > no deja pasar más de 10 operadores 13ms
+ ✓ src/puntos/modelo.test.ts > R2: armar el alta de un punto > un destino elegido que ya no está no se manda 7ms
+ ↓ src/puntos/modelo.test.ts > R3: armar el cambio de un punto > manda solo lo que cambió
+ ↓ src/puntos/modelo.test.ts > R3: armar el cambio de un punto > la misma lista en otro orden o con mayúsculas no es un cambio
+ ↓ src/puntos/modelo.test.ts > R3: armar el cambio de un punto > quitar un operador manda la lista nueva entera
+ ↓ src/puntos/modelo.test.ts > R3: armar el cambio de un punto > no deja un punto sin operadores
+ ✓ src/puntos/modelo.test.ts > R2: correos de operadores > normaliza a minúsculas, sin vacíos ni repetidos 2ms
+ ↓ src/puntos/modelo.test.ts > R4: el aviso de rotación > dice qué operadores guardados se quitan, que es lo que rota el secreto
+ × src/app/puntos/acciones.test.ts > R2: crear un punto > manda el alta a POST /admin/venue-points en nombre del admin y abre el punto creado 123ms
+   → expected "vi.fn()" to be called with arguments: [ 'admin-1', …(2) ]
+
+Received:
+
+  1st vi.fn() call:
+
+@@ -1,11 +1,10 @@
+  [
+    "admin-1",
+    "/admin/venue-points",
+    {
+      "body": {
+-       "eventId": "carnaval-vegano-2027",
+        "latitude": 19.2221,
+        "longitude": -70.5296,
+        "name": "Tarima",
+        "operatorEmails": [
+          "op@ejemplo.test",
+
+
+Number of calls: 1
+
+ ✓ src/app/puntos/acciones.test.ts > R2: crear un punto > con destino y sin coordenadas usa las del destino leído al guardar 28ms
+ ✓ src/app/puntos/acciones.test.ts > R2: crear un punto > un evento que ya no existe no llega al API 18ms
+ ✓ src/app/puntos/acciones.test.ts > R2: crear un punto > un formulario inválido no llega al API y devuelve lo escrito 16ms
+ ↓ src/app/puntos/acciones.test.ts > R3: cambiar un punto > quitar un operador manda la lista nueva a PATCH /admin/venue-points/{id}
+ ↓ src/app/puntos/acciones.test.ts > R3: cambiar un punto > nunca manda destino, evento ni coordenadas: el API no los deja cambiar
+ ↓ src/app/puntos/acciones.test.ts > R3: cambiar un punto > sin cambios no llama al API
+ ↓ src/app/puntos/acciones.test.ts > R3: cambiar un punto > un punto que ya no existe no llega al API
+ ↓ src/app/puntos/acciones.test.ts > R5: los errores del API, en palabras > un 422 del alta
+ ↓ src/app/puntos/acciones.test.ts > R5: los errores del API, en palabras > un 404 del cambio
+ ↓ src/app/puntos/acciones.test.ts > R5: los errores del API, en palabras > un 403 de una cuenta sin rol admin en el API
+ ↓ src/app/puntos/acciones.test.ts > R5: los errores del API, en palabras > si el canje del token o la pasarela fallan, manda a recargar la lista antes de reintentar
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/puntos/modelo.test.ts > R2: armar el alta de un punto > manda eventId solo si se eligió un evento
+AssertionError: expected undefined to be 'carnaval-vegano-2027' // Object.is equality
+
+- Expected:
+"carnaval-vegano-2027"
+
++ Received:
+undefined
+
+ ❯ src/puntos/modelo.test.ts:38:38
+     36|   it('manda eventId solo si se eligió un evento', () => {
+     37|     const r = armarAlta(campos({ eventId: 'carnaval-vegano-2027' }), n…
+     38|     expect(r.ok && r.cuerpo.eventId).toBe('carnaval-vegano-2027');
+       |                                      ^
+     39|   });
+     40|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/app/puntos/acciones.test.ts > R2: crear un punto > manda el alta a POST /admin/venue-points en nombre del admin y abre el punto creado
+AssertionError: expected "vi.fn()" to be called with arguments: [ 'admin-1', …(2) ]
+
+Received:
+
+  1st vi.fn() call:
+
+@@ -1,11 +1,10 @@
+  [
+    "admin-1",
+    "/admin/venue-points",
+    {
+      "body": {
+-       "eventId": "carnaval-vegano-2027",
+        "latitude": 19.2221,
+        "longitude": -70.5296,
+        "name": "Tarima",
+        "operatorEmails": [
+          "op@ejemplo.test",
+
+
+Number of calls: 1
+
+ ❯ src/app/puntos/acciones.test.ts:72:23
+     70|     ).rejects.toThrow(`redirect:/puntos/${ID}`);
+     71|
+     72|     expect(llamarApi).toHaveBeenCalledWith('admin-1', '/admin/venue-po…
+       |                       ^
+     73|       method: 'POST',
+     74|       body: {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  2 failed | 12 passed | 13 skipped (27)
+   Start at  02:54:58
+   Duration  11.69s (transform 2.85s, setup 0ms, import 12.23s, tests 469ms, environment 0ms)
+
