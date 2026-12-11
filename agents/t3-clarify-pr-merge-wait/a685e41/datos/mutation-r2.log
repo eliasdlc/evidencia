@@ -1,0 +1,16 @@
+# R2 at a685e41, with R2.patch applied
+# $ python3 -m unittest tests.test_pr.MergeTests.test_the_skills_teach_the_same_hand_back
+F
+======================================================================
+FAIL: test_the_skills_teach_the_same_hand_back (tests.test_pr.MergeTests.test_the_skills_teach_the_same_hand_back)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/decruce/.t3/worktrees/agents/t3-52f15852-13d0c59428ebef4a/tests/test_pr.py", line 200, in test_the_skills_teach_the_same_hand_back
+    self.assertIn("Waiting on you: merge PR #<n>", (root / rel).read_text(), rel)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Waiting on you: merge PR #<n>' not found in '---\nname: full-stop\ndescription: Elias\'s "full stop" mode: the agent leaves the PR merge-ready and unmerged. User-invoked as /full-stop; the mode-keyword hook loads this text when he types the words.\ndisable-model-invocation: true\n---\n\n# Full stop\n\nElias named the mode by typing "full stop". It means: leave everything ready so he only presses the merge button, without thinking, and give him a way to try what you just did. You never merge, even a task PR that meets every criterion, because this mode exists so the last decision stays in his hand.\n\nCall the Skill tool with "development-workflow" first: the merge criteria and the PR body rules live there, and `references/review.md` of that skill owns the cycle below.\n\n## What you do\n\n1. Run the cycle of `references/review.md` (The cycle both modes run): verify, run the review loop, mark the draft ready, watch the PR, fix what the watch brings.\n2. Stop at merge-ready, and read all of this in the same turn as your message:\n\n   | Condition | How it is read |\n   |---|---|\n   | Ready for review | The PR is not a draft (`gh pr view <n> --json isDraft`) |\n   | Every check green on the head | `gh pr checks <n>` and `gh pr view <n> --json headRefOid,mergeStateStatus` show the same SHA and `CLEAN`; a gate reads `pass`, never `skipping` |\n   | Proof done | `agents proof <n>` passes, or in a repo with the proof action its checks pass at the head |\n   | Nothing open | No unanswered comment, no conflict with the base |\n\n3. Put the one-step test in the first lines of the PR body and of your message, before anything else: one of the preview URL of the branch (with the login it needs and the data it points at), the review APK link or its install command, or one command to run. Then one or two lines on what to look at and why. Find it with the CLI; he never asks for it.\n4. Send one message: the PR link, the test, what to look at. If a needs-my-eye row applies (or a full send fell back to this mode), add which row and what in the PR matches it. A release PR is left the same way, and its production deploy, tag or distribution waits for his words as `references/release.md` says.\n\nCall `unwatch_pull_request` when the PR is merge-ready and you hand it back.\n' : full-stop/SKILL.md
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
