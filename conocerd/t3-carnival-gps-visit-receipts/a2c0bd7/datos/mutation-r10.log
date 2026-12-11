@@ -1,0 +1,43 @@
+# R10 at a2c0bd7, with R10.patch applied
+# $ flutter test --no-pub test/features/visits/visit_receipt_sink_test.dart
+00:00 +0: loading /home/decruce/.t3/worktrees/ConoceRD/t3-fa28e940-0ddfc0e9fce0c698/app/test/features/visits/visit_receipt_sink_test.dart
+00:00 +0: a receipt says only what the visit gave a paid visit carries its XP
+00:00 +1: a receipt says only what the visit gave a verified visit with 0 XP counts only for the allowed reasons
+00:00 +1 -1: a receipt says only what the visit gave a verified visit with 0 XP counts only for the allowed reasons [E]
+  Expected: VisitReceiptKind:<VisitReceiptKind.unknown>
+    Actual: VisitReceiptKind:<VisitReceiptKind.counted>
+  
+  package:matcher                                         expect
+  package:flutter_test/src/widget_tester.dart 473:18      expect
+  test/features/visits/visit_receipt_sink_test.dart 92:7  main.<fn>.<fn>
+  
+00:00 +1 -1: a receipt says only what the visit gave a GPS visit that arrived late is stamp only, with no XP
+00:00 +1 -2: a receipt says only what the visit gave a GPS visit that arrived late is stamp only, with no XP [E]
+  Expected: VisitReceiptKind:<VisitReceiptKind.stampOnly>
+    Actual: VisitReceiptKind:<VisitReceiptKind.rejected>
+  {status: rejected, reason: stamp_late, outcome: stamp, payment: null}
+  
+  package:matcher                                          expect
+  package:flutter_test/src/widget_tester.dart 473:18       expect
+  test/features/visits/visit_receipt_sink_test.dart 122:9  main.<fn>.<fn>
+  
+00:00 +1 -2: a receipt says only what the visit gave a rejection keeps its reason; a pending visit its deadline
+00:00 +2 -2: the session queue hands every receipt to the sink a GPS rejection reaches the sink with its reason, flushed with no place screen mounted
+00:00 +3 -2: the session queue hands every receipt to the sink a late GPS visit reaches the sink as stamp only
+00:00 +3 -3: the session queue hands every receipt to the sink a late GPS visit reaches the sink as stamp only [E]
+  Expected: VisitReceiptKind:<VisitReceiptKind.stampOnly>
+    Actual: VisitReceiptKind:<VisitReceiptKind.rejected>
+  
+  package:matcher                                          expect
+  package:flutter_test/src/widget_tester.dart 473:18       expect
+  test/features/visits/visit_receipt_sink_test.dart 235:7  main.<fn>.<fn>
+  
+00:00 +3 -3: the session queue hands every receipt to the sink signing out drops the receipts nobody read
+00:00 +4 -3: the sink keeps at most its capacity, newest last, one per visit
+00:00 +5 -3: the shell keeps the GPS queue alive for the whole session
+00:00 +6 -3: Some tests failed.
+
+Failing tests:
+  /home/decruce/.t3/worktrees/ConoceRD/t3-fa28e940-0ddfc0e9fce0c698/app/test/features/visits/visit_receipt_sink_test.dart: a receipt says only what the visit gave a GPS visit that arrived late is stamp only, with no XP
+  /home/decruce/.t3/worktrees/ConoceRD/t3-fa28e940-0ddfc0e9fce0c698/app/test/features/visits/visit_receipt_sink_test.dart: a receipt says only what the visit gave a verified visit with 0 XP counts only for the allowed reasons
+  /home/decruce/.t3/worktrees/ConoceRD/t3-fa28e940-0ddfc0e9fce0c698/app/test/features/visits/visit_receipt_sink_test.dart: the session queue hands every receipt to the sink a late GPS visit reaches the sink as stamp only
