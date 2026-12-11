@@ -1,0 +1,179 @@
+# R2 at aa0256c, with R2.patch applied
+# $ mise x node@26.8.1 -- firebase emulators:exec --config ~/.cache/conocerd-api/p17-scratch/firebase.json --only auth,firestore --project demo-conocerd "pnpm exec vitest run test/venue-points.test.ts --testTimeout=60000 --hookTimeout=60000"
+i  emulators: Starting emulators: auth, firestore
+i  emulators: Detected demo project ID "demo-conocerd", emulated services will use a demo configuration and attempts to access non-emulated services for this project will fail.
+⚠  firestore: Cloud Firestore Emulator does not support multiple databases yet.
+⚠  firestore: Did not find a Cloud Firestore rules file specified in a firebase.json config file.
+⚠  firestore: The emulator will default to allowing all reads and writes. Learn more about this option: https://firebase.google.com/docs/emulator-suite/install_and_configure#security_rules_configuration.
+i  firestore: Firestore Emulator logging to firestore-debug.log
+✔  firestore: Firestore Emulator was started in standard edition.
+✔  firestore: Firestore Emulator UI websocket is running on 29150.
+i  Running script: pnpm exec vitest run test/venue-points.test.ts --testTimeout=60000 --hookTimeout=60000
+
+ RUN  v3.2.7 /home/decruce/.t3/worktrees/ConoceRD/t3-854e6872-2af06bd3bb5edf96/api
+
+stdout | test/venue-points.test.ts > puntos con QR que rota contra el emulador > una foto del QR no sirve cuando su paso vence, ni a otra cuenta desde otro sitio
+[point-scan] stale_step X2bc9LaETZvGlSuKm3Xr
+
+stdout | test/venue-points.test.ts > puntos con QR que rota contra el emulador > una foto del QR no sirve cuando su paso vence, ni a otra cuenta desde otro sitio
+[point-scan] outside_radius X2bc9LaETZvGlSuKm3Xr
+
+stdout | test/venue-points.test.ts > puntos con QR que rota contra el emulador > sin señal: se acepta hasta 24 h del paso firmado, después vence, y el reenvío devuelve lo mismo aun pasadas las 24 h
+[point-scan] expired e1SHXnTBui1YsbAs4g7L
+
+stdout | test/venue-points.test.ts > puntos con QR que rota contra el emulador > rotar invalida los códigos viejos pasado el margen; revocar los apaga; reactivar rota otra vez
+[point-scan] retired_version kibMaZIfDInWnpYzSuUV
+
+stdout | test/venue-points.test.ts > puntos con QR que rota contra el emulador > rotar invalida los códigos viejos pasado el margen; revocar los apaga; reactivar rota otra vez
+[point-scan] revoked kibMaZIfDInWnpYzSuUV
+
+stdout | test/venue-points.test.ts > puntos con QR que rota contra el emulador > rotar invalida los códigos viejos pasado el margen; revocar los apaga; reactivar rota otra vez
+[point-scan] retired_version kibMaZIfDInWnpYzSuUV
+
+stdout | test/venue-points.test.ts > puntos con QR que rota contra el emulador > quitar un operador rota el secreto que se llevó, pasado el margen; añadir uno no
+[point-scan] retired_version SM2EZZUvwUySCJo4UFXw
+
+stdout | test/venue-points.test.ts > puntos con QR que rota contra el emulador > quitar un operador no tira los escaneos guardados antes del cambio; un código firmado después con la versión vieja no vale
+[point-scan] retired_version gvB4G1X2eZbUlIVA99gI
+
+stdout | test/venue-points.test.ts > puntos con QR que rota contra el emulador > revocar no tira los escaneos guardados antes de revocar; después la versión vigente ya no vale
+[point-scan] revoked EKcUWenBkZewIMsz2m6Y
+
+stdout | test/venue-points.test.ts > puntos con QR que rota contra el emulador > la ruta del escaneo exige App Check y correo verificado
+[point-scan] expired LGNTJCaQ8PErLfLWsORc
+
+ ❯ test/venue-points.test.ts (17 tests | 5 failed) 8466ms
+   ✓ puntos con QR que rota contra el emulador > solo el equipo crea un punto, y la respuesta no trae el secreto  731ms
+   ✓ puntos con QR que rota contra el emulador > el secreto solo llega al operador verificado o al equipo, sin caché y con bitácora 155ms
+   × puntos con QR que rota contra el emulador > acepta el escaneo una vez por persona y punto; el segundo dice ya lo hiciste 114ms
+     → 6 ALREADY_EXISTS: entity already exists: EntityRef[partitionRef=dev~demo-conocerd, path=/users/PuVSsUeu22tLmGdbwkci8WUowbGb/pointScans/mbPeF0Hbx56sV7tf77wB]
+   ✓ puntos con QR que rota contra el emulador > un escaneo guardado que llega antes de 10 min del paso firmado no es sin señal 68ms
+   × puntos con QR que rota contra el emulador > cada escaneo aceptado o ya hecho deja una línea por scanId; un reintento no deja otra 111ms
+     → 6 ALREADY_EXISTS: entity already exists: EntityRef[partitionRef=dev~demo-conocerd, path=/users/oWkRYneP5xvmqPKOQQcG9GIEgk6F/pointScans/HbYvhWsr7GLqHkUQ9B2N]
+   × puntos con QR que rota contra el emulador > dos escaneos simultáneos de la misma persona crean un solo registro 3384ms
+     → 6 ALREADY_EXISTS: entity already exists: EntityRef[partitionRef=dev~demo-conocerd, path=/users/WQeNNSvpDieaYfRwwFtIWtgTK9Pw/pointScans/HWmJ72Zk7Ij4UsuBUzpr]
+   × puntos con QR que rota contra el emulador > dos escaneos del mismo punto en días distintos de Santo Domingo dejan dos líneas con fechas distintas 54ms
+     → 6 ALREADY_EXISTS: entity already exists: EntityRef[partitionRef=dev~demo-conocerd, path=/users/JXevOlab7cOK6ULDihGMn4S7QwN9/pointScans/GBKvwMNMTLRtFqUVmiTh]
+   ✓ puntos con QR que rota contra el emulador > el mismo scanId enviado dos veces a la vez deja una sola línea: uno nuevo y otro reenviado  2674ms
+   ✓ puntos con QR que rota contra el emulador > una foto del QR no sirve cuando su paso vence, ni a otra cuenta desde otro sitio 127ms
+   × puntos con QR que rota contra el emulador > sin señal: se acepta hasta 24 h del paso firmado, después vence, y el reenvío devuelve lo mismo aun pasadas las 24 h 87ms
+     → 6 ALREADY_EXISTS: entity already exists: EntityRef[partitionRef=dev~demo-conocerd, path=/users/n4qXUy5cLx5xBYWjKSpAIEp6cLgU/pointScans/e1SHXnTBui1YsbAs4g7L]
+   ✓ puntos con QR que rota contra el emulador > rotar invalida los códigos viejos pasado el margen; revocar los apaga; reactivar rota otra vez 172ms
+   ✓ puntos con QR que rota contra el emulador > quitar un operador rota el secreto que se llevó, pasado el margen; añadir uno no 72ms
+   ✓ puntos con QR que rota contra el emulador > quitar un operador no tira los escaneos guardados antes del cambio; un código firmado después con la versión vieja no vale 75ms
+   ✓ puntos con QR que rota contra el emulador > revocar no tira los escaneos guardados antes de revocar; después la versión vigente ya no vale 82ms
+   ✓ puntos con QR que rota contra el emulador > el punto guarda su evento: al crear, al cambiar y al sacarlo; un evento que no existe no entra 93ms
+   ✓ puntos con QR que rota contra el emulador > la ruta del escaneo exige App Check y correo verificado 57ms
+   ✓ puntos con QR que rota contra el emulador > el escaneo gasta su token de App Check: la misma petición reenviada se rechaza 50ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/venue-points.test.ts > puntos con QR que rota contra el emulador > acepta el escaneo una vez por persona y punto; el segundo dice ya lo hiciste
+Error: 6 ALREADY_EXISTS: entity already exists: EntityRef[partitionRef=dev~demo-conocerd, path=/users/PuVSsUeu22tLmGdbwkci8WUowbGb/pointScans/mbPeF0Hbx56sV7tf77wB]
+ ❯ callErrorFromStatus node_modules/.pnpm/@grpc+grpc-js@1.14.4/node_modules/@grpc/grpc-js/src/call.ts:84:17
+ ❯ Object.onReceiveStatus node_modules/.pnpm/@grpc+grpc-js@1.14.4/node_modules/@grpc/grpc-js/src/client.ts:360:55
+ ❯ Object.onReceiveStatus node_modules/.pnpm/@grpc+grpc-js@1.14.4/node_modules/@grpc/grpc-js/src/client-interceptors.ts:466:34
+ ❯ Object.onReceiveStatus node_modules/.pnpm/@grpc+grpc-js@1.14.4/node_modules/@grpc/grpc-js/src/client-interceptors.ts:424:48
+ ❯ node_modules/.pnpm/@grpc+grpc-js@1.14.4/node_modules/@grpc/grpc-js/src/resolving-call.ts:170:24
+ ❯ ServiceClientImpl.makeUnaryRequest node_modules/.pnpm/@grpc+grpc-js@1.14.4/node_modules/@grpc/grpc-js/src/client.ts:325:42
+ ❯ ServiceClientImpl.<anonymous> node_modules/.pnpm/@grpc+grpc-js@1.14.4/node_modules/@grpc/grpc-js/src/make-client.ts:189:15
+ ❯ node_modules/.pnpm/@google-cloud+firestore@7.11.6/node_modules/@google-cloud/firestore/build/src/v1/firestore_client.js:242:33
+ ❯ node_modules/.pnpm/google-gax@4.6.1/node_modules/google-gax/src/normalCalls/timeout.ts:54:13
+ ❯ repeat node_modules/.pnpm/google-gax@4.6.1/node_modules/google-gax/src/normalCalls/retries.ts:110:19
+ ❯ node_modules/.pnpm/google-gax@4.6.1/node_modules/google-gax/src/normalCalls/retries.ts:157:7
+ ❯ OngoingCallPromise.call node_modules/.pnpm/google-gax@4.6.1/node_modules/google-gax/src/call.ts:81:23
+ ❯ NormalApiCaller.call node_modules/.pnpm/google-gax@4.6.1/node_modules/google-gax/src/normalCalls/normalApiCaller.ts:43:15
+ ❯ node_modules/.pnpm/google-gax@4.6.1/node_modules/google-gax/src/createApiCall.ts:157:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  test/venue-points.test.ts > puntos con QR que rota contra el emulador > cada escaneo aceptado o ya hecho deja una línea por scanId; un reintento no deja otra
+Error: 6 ALREADY_EXISTS: entity already exists: EntityRef[partitionRef=dev~demo-conocerd, path=/users/oWkRYneP5xvmqPKOQQcG9GIEgk6F/pointScans/HbYvhWsr7GLqHkUQ9B2N]
+ ❯ callErrorFromStatus node_modules/.pnpm/@grpc+grpc-js@1.14.4/node_modules/@grpc/grpc-js/src/call.ts:84:17
+ ❯ Object.onReceiveStatus node_modules/.pnpm/@grpc+grpc-js@1.14.4/node_modules/@grpc/grpc-js/src/client.ts:360:55
+ ❯ Object.onReceiveStatus node_modules/.pnpm/@grpc+grpc-js@1.14.4/node_modules/@grpc/grpc-js/src/client-interceptors.ts:466:34
+ ❯ Object.onReceiveStatus node_modules/.pnpm/@grpc+grpc-js@1.14.4/node_modules/@grpc/grpc-js/src/client-interceptors.ts:424:48
+ ❯ node_modules/.pnpm/@grpc+grpc-js@1.14.4/node_modules/@grpc/grpc-js/src/resolving-call.ts:170:24
+ ❯ ServiceClientImpl.makeUnaryRequest node_modules/.pnpm/@grpc+grpc-js@1.14.4/node_modules/@grpc/grpc-js/src/client.ts:325:42
+ ❯ ServiceClientImpl.<anonymous> node_modules/.pnpm/@grpc+grpc-js@1.14.4/node_modules/@grpc/grpc-js/src/make-client.ts:189:15
+ ❯ node_modules/.pnpm/@google-cloud+firestore@7.11.6/node_modules/@google-cloud/firestore/build/src/v1/firestore_client.js:242:33
+ ❯ node_modules/.pnpm/google-gax@4.6.1/node_modules/google-gax/src/normalCalls/timeout.ts:54:13
+ ❯ repeat node_modules/.pnpm/google-gax@4.6.1/node_modules/google-gax/src/normalCalls/retries.ts:110:19
+ ❯ node_modules/.pnpm/google-gax@4.6.1/node_modules/google-gax/src/normalCalls/retries.ts:157:7
+ ❯ OngoingCallPromise.call node_modules/.pnpm/google-gax@4.6.1/node_modules/google-gax/src/call.ts:81:23
+ ❯ NormalApiCaller.call node_modules/.pnpm/google-gax@4.6.1/node_modules/google-gax/src/normalCalls/normalApiCaller.ts:43:15
+ ❯ node_modules/.pnpm/google-gax@4.6.1/node_modules/google-gax/src/createApiCall.ts:157:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  test/venue-points.test.ts > puntos con QR que rota contra el emulador > dos escaneos simultáneos de la misma persona crean un solo registro
+Error: 6 ALREADY_EXISTS: entity already exists: EntityRef[partitionRef=dev~demo-conocerd, path=/users/WQeNNSvpDieaYfRwwFtIWtgTK9Pw/pointScans/HWmJ72Zk7Ij4UsuBUzpr]
+ ❯ callErrorFromStatus node_modules/.pnpm/@grpc+grpc-js@1.14.4/node_modules/@grpc/grpc-js/src/call.ts:84:17
+ ❯ Object.onReceiveStatus node_modules/.pnpm/@grpc+grpc-js@1.14.4/node_modules/@grpc/grpc-js/src/client.ts:360:55
+ ❯ Object.onReceiveStatus node_modules/.pnpm/@grpc+grpc-js@1.14.4/node_modules/@grpc/grpc-js/src/client-interceptors.ts:466:34
+ ❯ Object.onReceiveStatus node_modules/.pnpm/@grpc+grpc-js@1.14.4/node_modules/@grpc/grpc-js/src/client-interceptors.ts:424:48
+ ❯ node_modules/.pnpm/@grpc+grpc-js@1.14.4/node_modules/@grpc/grpc-js/src/resolving-call.ts:170:24
+ ❯ ServiceClientImpl.makeUnaryRequest node_modules/.pnpm/@grpc+grpc-js@1.14.4/node_modules/@grpc/grpc-js/src/client.ts:325:42
+ ❯ ServiceClientImpl.<anonymous> node_modules/.pnpm/@grpc+grpc-js@1.14.4/node_modules/@grpc/grpc-js/src/make-client.ts:189:15
+ ❯ node_modules/.pnpm/@google-cloud+firestore@7.11.6/node_modules/@google-cloud/firestore/build/src/v1/firestore_client.js:242:33
+ ❯ node_modules/.pnpm/google-gax@4.6.1/node_modules/google-gax/src/normalCalls/timeout.ts:54:13
+ ❯ repeat node_modules/.pnpm/google-gax@4.6.1/node_modules/google-gax/src/normalCalls/retries.ts:110:19
+ ❯ node_modules/.pnpm/google-gax@4.6.1/node_modules/google-gax/src/normalCalls/retries.ts:157:7
+ ❯ OngoingCallPromise.call node_modules/.pnpm/google-gax@4.6.1/node_modules/google-gax/src/call.ts:81:23
+ ❯ NormalApiCaller.call node_modules/.pnpm/google-gax@4.6.1/node_modules/google-gax/src/normalCalls/normalApiCaller.ts:43:15
+ ❯ node_modules/.pnpm/google-gax@4.6.1/node_modules/google-gax/src/createApiCall.ts:157:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  test/venue-points.test.ts > puntos con QR que rota contra el emulador > dos escaneos del mismo punto en días distintos de Santo Domingo dejan dos líneas con fechas distintas
+Error: 6 ALREADY_EXISTS: entity already exists: EntityRef[partitionRef=dev~demo-conocerd, path=/users/JXevOlab7cOK6ULDihGMn4S7QwN9/pointScans/GBKvwMNMTLRtFqUVmiTh]
+ ❯ callErrorFromStatus node_modules/.pnpm/@grpc+grpc-js@1.14.4/node_modules/@grpc/grpc-js/src/call.ts:84:17
+ ❯ Object.onReceiveStatus node_modules/.pnpm/@grpc+grpc-js@1.14.4/node_modules/@grpc/grpc-js/src/client.ts:360:55
+ ❯ Object.onReceiveStatus node_modules/.pnpm/@grpc+grpc-js@1.14.4/node_modules/@grpc/grpc-js/src/client-interceptors.ts:466:34
+ ❯ Object.onReceiveStatus node_modules/.pnpm/@grpc+grpc-js@1.14.4/node_modules/@grpc/grpc-js/src/client-interceptors.ts:424:48
+ ❯ node_modules/.pnpm/@grpc+grpc-js@1.14.4/node_modules/@grpc/grpc-js/src/resolving-call.ts:170:24
+ ❯ ServiceClientImpl.makeUnaryRequest node_modules/.pnpm/@grpc+grpc-js@1.14.4/node_modules/@grpc/grpc-js/src/client.ts:325:42
+ ❯ ServiceClientImpl.<anonymous> node_modules/.pnpm/@grpc+grpc-js@1.14.4/node_modules/@grpc/grpc-js/src/make-client.ts:189:15
+ ❯ node_modules/.pnpm/@google-cloud+firestore@7.11.6/node_modules/@google-cloud/firestore/build/src/v1/firestore_client.js:242:33
+ ❯ node_modules/.pnpm/google-gax@4.6.1/node_modules/google-gax/src/normalCalls/timeout.ts:54:13
+ ❯ repeat node_modules/.pnpm/google-gax@4.6.1/node_modules/google-gax/src/normalCalls/retries.ts:110:19
+ ❯ node_modules/.pnpm/google-gax@4.6.1/node_modules/google-gax/src/normalCalls/retries.ts:157:7
+ ❯ OngoingCallPromise.call node_modules/.pnpm/google-gax@4.6.1/node_modules/google-gax/src/call.ts:81:23
+ ❯ NormalApiCaller.call node_modules/.pnpm/google-gax@4.6.1/node_modules/google-gax/src/normalCalls/normalApiCaller.ts:43:15
+ ❯ node_modules/.pnpm/google-gax@4.6.1/node_modules/google-gax/src/createApiCall.ts:157:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  test/venue-points.test.ts > puntos con QR que rota contra el emulador > sin señal: se acepta hasta 24 h del paso firmado, después vence, y el reenvío devuelve lo mismo aun pasadas las 24 h
+Error: 6 ALREADY_EXISTS: entity already exists: EntityRef[partitionRef=dev~demo-conocerd, path=/users/n4qXUy5cLx5xBYWjKSpAIEp6cLgU/pointScans/e1SHXnTBui1YsbAs4g7L]
+ ❯ callErrorFromStatus node_modules/.pnpm/@grpc+grpc-js@1.14.4/node_modules/@grpc/grpc-js/src/call.ts:84:17
+ ❯ Object.onReceiveStatus node_modules/.pnpm/@grpc+grpc-js@1.14.4/node_modules/@grpc/grpc-js/src/client.ts:360:55
+ ❯ Object.onReceiveStatus node_modules/.pnpm/@grpc+grpc-js@1.14.4/node_modules/@grpc/grpc-js/src/client-interceptors.ts:466:34
+ ❯ Object.onReceiveStatus node_modules/.pnpm/@grpc+grpc-js@1.14.4/node_modules/@grpc/grpc-js/src/client-interceptors.ts:424:48
+ ❯ node_modules/.pnpm/@grpc+grpc-js@1.14.4/node_modules/@grpc/grpc-js/src/resolving-call.ts:170:24
+ ❯ ServiceClientImpl.makeUnaryRequest node_modules/.pnpm/@grpc+grpc-js@1.14.4/node_modules/@grpc/grpc-js/src/client.ts:325:42
+ ❯ ServiceClientImpl.<anonymous> node_modules/.pnpm/@grpc+grpc-js@1.14.4/node_modules/@grpc/grpc-js/src/make-client.ts:189:15
+ ❯ node_modules/.pnpm/@google-cloud+firestore@7.11.6/node_modules/@google-cloud/firestore/build/src/v1/firestore_client.js:242:33
+ ❯ node_modules/.pnpm/google-gax@4.6.1/node_modules/google-gax/src/normalCalls/timeout.ts:54:13
+ ❯ repeat node_modules/.pnpm/google-gax@4.6.1/node_modules/google-gax/src/normalCalls/retries.ts:110:19
+ ❯ node_modules/.pnpm/google-gax@4.6.1/node_modules/google-gax/src/normalCalls/retries.ts:157:7
+ ❯ OngoingCallPromise.call node_modules/.pnpm/google-gax@4.6.1/node_modules/google-gax/src/call.ts:81:23
+ ❯ NormalApiCaller.call node_modules/.pnpm/google-gax@4.6.1/node_modules/google-gax/src/normalCalls/normalApiCaller.ts:43:15
+ ❯ node_modules/.pnpm/google-gax@4.6.1/node_modules/google-gax/src/createApiCall.ts:157:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 12 passed (17)
+   Start at  13:10:03
+   Duration  8.83s (transform 188ms, setup 11ms, collect 178ms, tests 8.47s, environment 0ms, prepare 52ms)
+
+⚠  Script exited unsuccessfully (code 1)
+i  emulators: Shutting down emulators.
+i  firestore: Stopping Firestore Emulator
+i  auth: Stopping Authentication Emulator
+i  hub: Stopping emulator hub
+i  logging: Stopping Logging Emulator
+
+Error: Script "pnpm exec vitest run test/venue-points.test.ts --testTimeout=60000 --hookTimeout=60000" exited with code 1
