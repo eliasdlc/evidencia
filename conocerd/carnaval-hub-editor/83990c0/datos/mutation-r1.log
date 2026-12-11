@@ -1,0 +1,50 @@
+# R1 at 83990c0, with R1.patch applied
+# $ pnpm exec vitest run src/eventos/hub.test.ts -t "hub R1:"
+
+ RUN  v4.1.10 /home/decruce/.t3/worktrees/ConoceRD/t3-d3c9b298-fb4fdf3ce9b05b04/admin
+
+ ❯ src/eventos/hub.test.ts (25 tests | 2 failed | 11 skipped) 19ms
+     × un elemento más que cada tope 3ms
+     × una zona de 1 o 2 puntos 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/eventos/hub.test.ts > hub R1: rechaza lo que el contrato no admite > un elemento más que cada tope
+TypeError: .toMatch() expects to receive a string, but got undefined
+ ❯ src/eventos/hub.test.ts:80:44
+     78|   it('un elemento más que cada tope', () => {
+     79|     const dias = repetir(11, (i) => ({ date: `2027-02-${String(7 + i).…
+     80|     expect(porQueFalla({ days: dias })[0]).toMatch(/^hub\.days:/);
+       |                                            ^
+     81|     expect(porQueFalla({ itinerary: repetir(41, (i) => ({ ...hub.itine…
+     82|     expect(porQueFalla({ characters: repetir(21, (i) => ({ id: `c${i}`…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/eventos/hub.test.ts > hub R1: rechaza lo que el contrato no admite > una zona de 1 o 2 puntos
+AssertionError: expected [] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+- [
+-   "hub.zone: La zona necesita 3 puntos o más, o ninguno",
+- ]
++ []
+
+ ❯ src/eventos/hub.test.ts:92:57
+     90|
+     91|   it('una zona de 1 o 2 puntos', () => {
+     92|     expect(porQueFalla({ zone: hub.zone.slice(0, 2) })).toEqual(['hub.…
+       |                                                         ^
+     93|     expect(porQueFalla({ zone: hub.zone.slice(0, 1) })[0]).toMatch(/^h…
+     94|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 12 passed | 11 skipped (25)
+   Start at  02:47:51
+   Duration  18.23s (transform 10.52s, setup 0ms, import 13.98s, tests 19ms, environment 0ms)
+
