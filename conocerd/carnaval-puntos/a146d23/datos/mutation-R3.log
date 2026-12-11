@@ -1,0 +1,161 @@
+$ git apply .proof/carnaval-puntos/R3.patch && pnpm exec vitest run src/puntos/modelo.test.ts src/app/puntos/acciones.test.ts -t "R3:"   # at a146d23, mutated
+diff --git i/src/puntos/modelo.ts w/src/puntos/modelo.ts
+index 8f14d26..fe56237 100644
+--- i/src/puntos/modelo.ts
++++ w/src/puntos/modelo.ts
+@@ -155,7 +155,7 @@ export function armarCambio(antes: Punto, campos: Pick<CamposDePunto, 'name' | '
+     operatorEmails.length === antes.operatorEmails.length && operatorEmails.every((c) => antes.operatorEmails.includes(c));
+   const cuerpo: CuerpoDeCambio = {
+     ...(name !== antes.name ? { name } : {}),
+-    ...(mismos ? {} : { operatorEmails }),
++    operatorEmails,
+   };
+   if (Object.keys(cuerpo).length === 0) return { ok: false, errores: ['No cambiaste nada'] };
+   return { ok: true, cuerpo };
+
+ RUN  v4.1.10 /home/decruce/.t3/worktrees/ConoceRD/t3-199b6cd1-665405c5c37d18ac/admin
+
+ ↓ src/puntos/modelo.test.ts > R2: armar el alta de un punto > arma el cuerpo de POST /admin/venue-points con coordenadas tecleadas y sin evento
+ ↓ src/puntos/modelo.test.ts > R2: armar el alta de un punto > manda eventId solo si se eligió un evento
+ ↓ src/puntos/modelo.test.ts > R2: armar el alta de un punto > sin coordenadas hereda las del destino y su tipo de lugar
+ ↓ src/puntos/modelo.test.ts > R2: armar el alta de un punto > las coordenadas tecleadas mandan sobre las del destino y aceptan coma decimal
+ ↓ src/puntos/modelo.test.ts > R2: armar el alta de un punto > pide coordenadas si no hay destino que las dé
+ ↓ src/puntos/modelo.test.ts > R2: armar el alta de un punto > rechaza un punto fuera del país, sin nombre o sin operadores
+ ↓ src/puntos/modelo.test.ts > R2: armar el alta de un punto > nombra al operador cuyo correo no vale
+ ↓ src/puntos/modelo.test.ts > R2: armar el alta de un punto > no deja pasar más de 10 operadores
+ ↓ src/puntos/modelo.test.ts > R2: armar el alta de un punto > un destino elegido que ya no está no se manda
+ × src/puntos/modelo.test.ts > R3: armar el cambio de un punto > manda solo lo que cambió 6ms
+   → expected { ok: true, cuerpo: { …(2) } } to deeply equal { ok: true, …(1) }
+ × src/puntos/modelo.test.ts > R3: armar el cambio de un punto > la misma lista en otro orden o con mayúsculas no es un cambio 1ms
+   → expected { ok: true, cuerpo: { …(1) } } to deeply equal { ok: false, …(1) }
+ ✓ src/puntos/modelo.test.ts > R3: armar el cambio de un punto > quitar un operador manda la lista nueva entera 0ms
+ ✓ src/puntos/modelo.test.ts > R3: armar el cambio de un punto > no deja un punto sin operadores 0ms
+ ↓ src/puntos/modelo.test.ts > R2: correos de operadores > normaliza a minúsculas, sin vacíos ni repetidos
+ ↓ src/puntos/modelo.test.ts > R4: el aviso de rotación > dice qué operadores guardados se quitan, que es lo que rota el secreto
+ ↓ src/app/puntos/acciones.test.ts > R2: crear un punto > manda el alta a POST /admin/venue-points en nombre del admin y abre el punto creado
+ ↓ src/app/puntos/acciones.test.ts > R2: crear un punto > con destino y sin coordenadas usa las del destino leído al guardar
+ ↓ src/app/puntos/acciones.test.ts > R2: crear un punto > un evento que ya no existe no llega al API
+ ↓ src/app/puntos/acciones.test.ts > R2: crear un punto > un formulario inválido no llega al API y devuelve lo escrito
+ ✓ src/app/puntos/acciones.test.ts > R3: cambiar un punto > quitar un operador manda la lista nueva a PATCH /admin/venue-points/{id} 26ms
+ × src/app/puntos/acciones.test.ts > R3: cambiar un punto > nunca manda destino, evento ni coordenadas: el API no los deja cambiar 9ms
+   → expected { name: 'Otro nombre', …(1) } to deeply equal { name: 'Otro nombre' }
+ × src/app/puntos/acciones.test.ts > R3: cambiar un punto > sin cambios no llama al API 3ms
+   → expected { ok: true } to match object { ok: false, …(1) }
+ ✓ src/app/puntos/acciones.test.ts > R3: cambiar un punto > un punto que ya no existe no llega al API 1ms
+ ↓ src/app/puntos/acciones.test.ts > R5: los errores del API, en palabras > un 422 del alta
+ ↓ src/app/puntos/acciones.test.ts > R5: los errores del API, en palabras > un 404 del cambio
+ ↓ src/app/puntos/acciones.test.ts > R5: los errores del API, en palabras > un 403 de una cuenta sin rol admin en el API
+ ↓ src/app/puntos/acciones.test.ts > R5: los errores del API, en palabras > si el canje del token o la pasarela fallan, manda a recargar la lista antes de reintentar
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/puntos/modelo.test.ts > R3: armar el cambio de un punto > manda solo lo que cambió
+AssertionError: expected { ok: true, cuerpo: { …(2) } } to deeply equal { ok: true, …(1) }
+
+- Expected
++ Received
+
+  {
+    "cuerpo": {
+      "name": "Parque Central, escenario",
++     "operatorEmails": [
++       "uno@ejemplo.test",
++       "dos@ejemplo.test",
++     ],
+    },
+    "ok": true,
+  }
+
+ ❯ src/puntos/modelo.test.ts:88:109
+     86| describe('R3: armar el cambio de un punto', () => {
+     87|   it('manda solo lo que cambió', () => {
+     88|     expect(armarCambio(punto, { name: 'Parque Central, escenario', ope…
+       |                                                                                                             ^
+     89|       ok: true,
+     90|       cuerpo: { name: 'Parque Central, escenario' },
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  src/puntos/modelo.test.ts > R3: armar el cambio de un punto > la misma lista en otro orden o con mayúsculas no es un cambio
+AssertionError: expected { ok: true, cuerpo: { …(1) } } to deeply equal { ok: false, …(1) }
+
+- Expected
++ Received
+
+  {
+-   "errores": [
+-     "No cambiaste nada",
++   "cuerpo": {
++     "operatorEmails": [
++       "dos@ejemplo.test",
++       "uno@ejemplo.test",
+      ],
+-   "ok": false,
++   },
++   "ok": true,
+  }
+
+ ❯ src/puntos/modelo.test.ts:95:112
+     93|
+     94|   it('la misma lista en otro orden o con mayúsculas no es un cambio', …
+     95|     expect(armarCambio(punto, { name: punto.name, operatorEmails: ['DO…
+       |                                                                                                                ^
+     96|       ok: false,
+     97|       errores: ['No cambiaste nada'],
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  src/app/puntos/acciones.test.ts > R3: cambiar un punto > nunca manda destino, evento ni coordenadas: el API no los deja cambiar
+AssertionError: expected { name: 'Otro nombre', …(1) } to deeply equal { name: 'Otro nombre' }
+
+- Expected
++ Received
+
+  {
+    "name": "Otro nombre",
++   "operatorEmails": [
++     "uno@ejemplo.test",
++     "dos@ejemplo.test",
++   ],
+  }
+
+ ❯ src/app/puntos/acciones.test.ts:140:23
+    138|     );
+    139|     const [, , init] = llamarApi.mock.calls[0] as [string, string, { b…
+    140|     expect(init.body).toEqual({ name: 'Otro nombre' });
+       |                       ^
+    141|   });
+    142|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  src/app/puntos/acciones.test.ts > R3: cambiar un punto > sin cambios no llama al API
+AssertionError: expected { ok: true } to match object { ok: false, …(1) }
+
+- Expected
++ Received
+
+  {
+-   "errores": [
+-     "No cambiaste nada",
+-   ],
+-   "ok": false,
++   "ok": true,
+  }
+
+ ❯ src/app/puntos/acciones.test.ts:146:15
+    144|     leerPunto.mockResolvedValue(guardado);
+    145|     const r = await guardarPuntoDeQr(ID, null, formulario({ name: 'Par…
+    146|     expect(r).toMatchObject({ ok: false, errores: ['No cambiaste nada'…
+       |               ^
+    147|     expect(llamarApi).not.toHaveBeenCalled();
+    148|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  4 failed | 4 passed | 19 skipped (27)
+   Start at  02:55:43
+   Duration  20.93s (transform 868ms, setup 0ms, import 22.15s, tests 50ms, environment 0ms)
+
