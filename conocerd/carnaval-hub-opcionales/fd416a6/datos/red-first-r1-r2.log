@@ -1,0 +1,207 @@
+
+ RUN  v3.2.7 /home/decruce/.t3/worktrees/ConoceRD/t3-9571d883-3e9308fa3f23940c/api
+
+ ❯ test/curated-events-hub.test.ts (19 tests | 4 failed) 20ms
+   ✓ hub completo > sale tal cual cuando todo es valido 4ms
+   ✓ hub completo > sin hub, o con algo que no es un objeto, no hay hub 0ms
+   ✓ valores por defecto > un hub vacio sale con listas vacias y el sello por defecto 1ms
+   ✓ valores por defecto > umbrales que no son 3 enteros positivos ascendentes vuelven a [1, 3, 5] 1ms
+   ✓ valores por defecto > un titulo de sello vacio o que no es texto vuelve al titulo por defecto 0ms
+   ✓ valores por defecto > una actividad sin fecha es de todos los dias, sin highlight es false y sin lugar es vacio 0ms
+   ✓ valores por defecto > un tipo de actividad desconocido se pinta como other 0ms
+   ✓ elementos invalidos se descartan, el resto sale > dias con fecha imposible o sin etiqueta 0ms
+   ✓ elementos invalidos se descartan, el resto sale > actividades con hora mal escrita, sin titulo o con fecha invalida 0ms
+   × elementos invalidos se descartan, el resto sale > un personaje sin foto o con foto ajena sale con imageUrl null (la app pinta la careta) 6ms
+     → expected [ { id: 'c3', name: 'Bien', …(1) } ] to deeply equal [ …(5) ]
+   × elementos invalidos se descartan, el resto sale > un personaje sin id o sin nombre se descarta 1ms
+     → expected [] to deeply equal [ 'c4' ]
+   × elementos invalidos se descartan, el resto sale > una cueva sin foto o con foto ajena sale con imageUrl null; sin coordenadas, sin nombre o con numero invalido se descarta 1ms
+     → expected [ { id: 'ajena', number: 1, …(7) } ] to deeply equal [ { id: 'sin-foto', …(8) }, …(1) ]
+   × elementos invalidos se descartan, el resto sale > una cueva sin horario, o con horario a medias o mal escrito, sale con opens y closes null 1ms
+     → expected [ { id: 'q1', number: 1, …(7) } ] to deeply equal [ { id: 'sin-horas', …(8) }, …(4) ]
+   ✓ elementos invalidos se descartan, el resto sale > un id repetido se queda con el primero 0ms
+   ✓ elementos invalidos se descartan, el resto sale > una lista que no es una lista sale vacia 0ms
+   ✓ zona > con menos de 3 puntos validos queda vacia 0ms
+   ✓ zona > descarta los puntos invalidos y se queda con el poligono si quedan 3 0ms
+   ✓ limites > cada lista se corta en su limite 2ms
+   ✓ limites > el limite cuenta elementos validos: uno roto al principio no le quita sitio a uno bueno 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/curated-events-hub.test.ts > elementos invalidos se descartan, el resto sale > un personaje sin foto o con foto ajena sale con imageUrl null (la app pinta la careta)
+AssertionError: expected [ { id: 'c3', name: 'Bien', …(1) } ] to deeply equal [ …(5) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[2m    {[22m
+[32m-     "id": "c1",[39m
+[32m-     "imageUrl": null,[39m
+[32m-     "name": "Fuera",[39m
+[32m-   },[39m
+[32m-   {[39m
+[32m-     "id": "c2",[39m
+[32m-     "imageUrl": null,[39m
+[32m-     "name": "Sin foto",[39m
+[32m-   },[39m
+[32m-   {[39m
+[2m      "id": "c3",[22m
+[2m      "imageUrl": "https://firebasestorage.googleapis.com/v0/b/demo-conocerd.firebasestorage.app/o/c3.jpg?alt=media",[22m
+[2m      "name": "Bien",[22m
+[32m-   },[39m
+[32m-   {[39m
+[32m-     "id": "c4",[39m
+[32m-     "imageUrl": null,[39m
+[32m-     "name": "Foto null",[39m
+[32m-   },[39m
+[32m-   {[39m
+[32m-     "id": "c5",[39m
+[32m-     "imageUrl": null,[39m
+[32m-     "name": "Foto que no es texto",[39m
+[2m    },[22m
+[2m  ][22m
+
+ ❯ test/curated-events-hub.test.ts:128:29
+    126|       ],
+    127|     });
+    128|     expect(hub?.characters).toEqual([
+       |                             ^
+    129|       { id: 'c1', name: 'Fuera', imageUrl: null },
+    130|       { id: 'c2', name: 'Sin foto', imageUrl: null },
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  test/curated-events-hub.test.ts > elementos invalidos se descartan, el resto sale > un personaje sin id o sin nombre se descarta
+AssertionError: expected [] to deeply equal [ 'c4' ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [[39m
+[32m-   "c4",[39m
+[32m- ][39m
+[31m+ [][39m
+
+ ❯ test/curated-events-hub.test.ts:146:52
+    144|       ],
+    145|     });
+    146|     expect(hub?.characters.map((item) => item.id)).toEqual(['c4']);
+       |                                                    ^
+    147|   });
+    148| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  test/curated-events-hub.test.ts > elementos invalidos se descartan, el resto sale > una cueva sin foto o con foto ajena sale con imageUrl null; sin coordenadas, sin nombre o con numero invalido se descarta
+AssertionError: expected [ { id: 'ajena', number: 1, …(7) } ] to deeply equal [ { id: 'sin-foto', …(8) }, …(1) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[33m@@ -1,19 +1,8 @@[39m
+[2m  [[22m
+[2m    {[22m
+[2m      "closes": "20:00",[22m
+[32m-     "id": "sin-foto",[39m
+[32m-     "imageUrl": null,[39m
+[32m-     "lat": 19.22,[39m
+[32m-     "lng": -70.53,[39m
+[32m-     "name": "Cueva fixture",[39m
+[32m-     "number": 1,[39m
+[32m-     "opens": "12:00",[39m
+[32m-     "place": "Esquina A",[39m
+[32m-   },[39m
+[32m-   {[39m
+[32m-     "closes": "20:00",[39m
+[2m      "id": "ajena",[22m
+[2m      "imageUrl": null,[22m
+[2m      "lat": 19.22,[22m
+[2m      "lng": -70.53,[22m
+[2m      "name": "Cueva fixture",[22m
+
+ ❯ test/curated-events-hub.test.ts:163:25
+    161|       ],
+    162|     });
+    163|     expect(hub?.cuevas).toEqual([
+       |                         ^
+    164|       { ...ok, id: 'sin-foto', imageUrl: null },
+    165|       { ...ok, id: 'ajena', imageUrl: null },
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  test/curated-events-hub.test.ts > elementos invalidos se descartan, el resto sale > una cueva sin horario, o con horario a medias o mal escrito, sale con opens y closes null
+AssertionError: expected [ { id: 'q1', number: 1, …(7) } ] to deeply equal [ { id: 'sin-horas', …(8) }, …(4) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[33m@@ -1,51 +1,7 @@[39m
+[2m  [[22m
+[2m    {[22m
+[32m-     "closes": null,[39m
+[32m-     "id": "sin-horas",[39m
+[32m-     "imageUrl": "https://firebasestorage.googleapis.com/v0/b/demo-conocerd.firebasestorage.app/o/q1.jpg?alt=media",[39m
+[32m-     "lat": 19.22,[39m
+[32m-     "lng": -70.53,[39m
+[32m-     "name": "Cueva fixture",[39m
+[32m-     "number": 1,[39m
+[32m-     "opens": null,[39m
+[32m-     "place": "Esquina A",[39m
+[32m-   },[39m
+[32m-   {[39m
+[32m-     "closes": null,[39m
+[32m-     "id": "nulas",[39m
+[32m-     "imageUrl": "https://firebasestorage.googleapis.com/v0/b/demo-conocerd.firebasestorage.app/o/q1.jpg?alt=media",[39m
+[32m-     "lat": 19.22,[39m
+[32m-     "lng": -70.53,[39m
+[32m-     "name": "Cueva fixture",[39m
+[32m-     "number": 1,[39m
+[32m-     "opens": null,[39m
+[32m-     "place": "Esquina A",[39m
+[32m-   },[39m
+[32m-   {[39m
+[32m-     "closes": null,[39m
+[32m-     "id": "solo-apertura",[39m
+[32m-     "imageUrl": "https://firebasestorage.googleapis.com/v0/b/demo-conocerd.firebasestorage.app/o/q1.jpg?alt=media",[39m
+[32m-     "lat": 19.22,[39m
+[32m-     "lng": -70.53,[39m
+[32m-     "name": "Cueva fixture",[39m
+[32m-     "number": 1,[39m
+[32m-     "opens": null,[39m
+[32m-     "place": "Esquina A",[39m
+[32m-   },[39m
+[32m-   {[39m
+[32m-     "closes": null,[39m
+[32m-     "id": "mal-escrita",[39m
+[32m-     "imageUrl": "https://firebasestorage.googleapis.com/v0/b/demo-conocerd.firebasestorage.app/o/q1.jpg?alt=media",[39m
+[32m-     "lat": 19.22,[39m
+[32m-     "lng": -70.53,[39m
+[32m-     "name": "Cueva fixture",[39m
+[32m-     "number": 1,[39m
+[32m-     "opens": null,[39m
+[32m-     "place": "Esquina A",[39m
+[32m-   },[39m
+[32m-   {[39m
+[2m      "closes": "20:00",[22m
+[2m      "id": "q1",[22m
+[2m      "imageUrl": "https://firebasestorage.googleapis.com/v0/b/demo-conocerd.firebasestorage.app/o/q1.jpg?alt=media",[22m
+[2m      "lat": 19.22,[22m
+[2m      "lng": -70.53,[22m
+
+ ❯ test/curated-events-hub.test.ts:184:25
+    182|     });
+    183|     const sinHorario = (id: string) => ({ ...ok, id, opens: null, clos…
+    184|     expect(hub?.cuevas).toEqual([
+       |                         ^
+    185|       sinHorario('sin-horas'),
+    186|       sinHorario('nulas'),
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 15 passed (19)
+   Start at  16:51:29
+   Duration  265ms (transform 82ms, setup 9ms, collect 118ms, tests 20ms, environment 0ms, prepare 33ms)
+
