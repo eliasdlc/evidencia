@@ -1,0 +1,38 @@
+# R13 at 7bbf645, with R13.patch applied
+# $ pnpm exec vitest run src/hosting-headers.test.ts
+
+ RUN  v5.0.5 /home/decruce/.t3/worktrees/ConoceRD/t3-025c4e96-4fafb0ef2bf55f2a/dashboard
+
+ ❯ src/hosting-headers.test.ts (7 tests | 1 failed) 7ms
+   ❯ hosting config (7)
+     × serves the service worker uncached on both hosts 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/hosting-headers.test.ts > hosting config > serves the service worker uncached on both hosts
+AssertionError: expected undefined to deeply equal { 'Cache-Control': 'no-cache' }
+
+- Expected:
+{
+  "Cache-Control": "no-cache",
+}
+
++ Received:
+undefined
+
+ ❯ src/hosting-headers.test.ts:44:46
+     42|   // The point phone's worker (`/sw.js`, from `src/features/punto/sw.j…
+     43|   it('serves the service worker uncached on both hosts', () => {
+     44|     expect(cloudflareBlocks().get('/sw.js')).toEqual({ 'Cache-Control'…
+       |                                              ^
+     45|     expect(vercelHeaders('/sw.js')).toEqual({ 'Cache-Control': 'no-cac…
+     46|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 passed (7)
+   Start at  06:35:05
+   Duration  194ms (tests 39%, import 32%, worker 15%, transform 13%, environment 1%)
+
