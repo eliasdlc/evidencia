@@ -1,0 +1,99 @@
+# R3 at 19fa397, with R3.patch applied
+# $ pnpm exec vitest run src/lib/venue-points.test.ts
+
+ RUN  v3.2.7 /home/decruce/.t3/worktrees/ConoceRD/t3-854e6872-2af06bd3bb5edf96/api
+
+ ❯ src/lib/venue-points.test.ts (30 tests | 3 failed) 37ms
+   ✓ el código del punto > coincide con los vectores del contrato 2ms
+   ✓ el código del punto > deriva el secreto del punto de QR_SECRET, el id y la versión 0ms
+   ✓ el código del punto > solo lee la forma exacta 1ms
+   ✓ el paso del código > rota cada 30 s: el mismo código dentro del paso, otro en el siguiente 1ms
+   ✓ el paso del código > acepta el paso actual, el anterior y el siguiente, como margen de reloj 2ms
+   ✓ el paso del código > rechaza una captura o foto cuyo paso ya venció 1ms
+   ✓ el paso del código > rechaza un paso del futuro más allá del margen 0ms
+   ✓ las versiones rotadas y la revocación > una versión rotada vale para pasos firmados antes del cambio más 10 min y un paso 1ms
+   ✓ las versiones rotadas y la revocación > una versión que el punto no guarda no vale nunca 0ms
+   ✓ las versiones rotadas y la revocación > revocado, la versión vigente vale solo para pasos de antes de revocar más el margen 0ms
+   ✓ las versiones rotadas y la revocación > reactivar o rotar un punto revocado retira la versión con la hora de la revocación, y guarda a lo sumo 5 0ms
+   ✓ la firma del punto > rechaza el código de un punto enviado como otro 0ms
+   ✓ la firma del punto > rechaza un carácter cambiado, otra versión del secreto, un punto revocado o desconocido 0ms
+   × el escaneo guardado sin señal > la hora firmada es el paso por 30 s 10ms
+     → expected 90000000 to be 86400000 // Object.is equality
+   ✓ el escaneo guardado sin señal > no es sin señal a los 9:59 del paso firmado aunque mande scannedAt, y sí a los 10:01 1ms
+   × el escaneo guardado sin señal > se acepta a las 23:59:59 del paso firmado y vence a las 24:00:01 3ms
+     → expected 'accepted' to be 'expired' // Object.is equality
+   × el escaneo guardado sin señal > las 24 h se cuentan desde la hora firmada, nunca desde scannedAt 1ms
+     → expected 'accepted' to be 'expired' // Object.is equality
+   ✓ el escaneo guardado sin señal > una hora inventada no hace valer un código de otra hora 1ms
+   ✓ el escaneo guardado sin señal > una hora del escaneo en el futuro se rechaza 0ms
+   ✓ el escaneo guardado sin señal > un reloj del teléfono unos segundos adelantado no tumba un escaneo honesto 0ms
+   ✓ el escaneo guardado sin señal > lo que sí acepta: una foto del código, 90 min después, con la hora de la foto y GPS de ese momento, sin señal 0ms
+   ✓ la cadena de GPS > pide al menos 2 muestras distintas dentro del radio cerca de la hora del escaneo 1ms
+   ✓ la cadena de GPS > usa el radio de las visitas: 150 m sin tipo, 500 m en una playa 0ms
+   ✓ la cadena de GPS > rechaza una muestra simulada o posterior a la llegada 0ms
+   ✓ la cadena de GPS > no cuenta una muestra débil: sin isMocked, sin precisión o con una precisión mayor que el radio 1ms
+   ✓ la cadena de GPS > pide muestras separadas por al menos 5 s 0ms
+   ✓ el evento del punto > es opcional al crear y acepta el id de un documento de curatedEvents 3ms
+   ✓ el evento del punto > rechaza un id que no puede ser documento: vacío, con barra o demasiado largo 2ms
+   ✓ el evento del punto > al cambiar un punto, null lo saca de su evento 1ms
+   ✓ el evento del punto > un punto guardado antes del campo se lee sin evento 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/venue-points.test.ts > el escaneo guardado sin señal > la hora firmada es el paso por 30 s
+AssertionError: expected 90000000 to be 86400000 // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 86400000[39m
+[31m+ 90000000[39m
+
+ ❯ src/lib/venue-points.test.ts:202:31
+    200|     expect(S).toBe(stepOf(T) * STEP_MS);
+    201|     expect(LIVE_WINDOW_MS).toBe(10 * MINUTE);
+    202|     expect(OFFLINE_WINDOW_MS).toBe(24 * HOUR);
+       |                               ^
+    203|   });
+    204| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  src/lib/venue-points.test.ts > el escaneo guardado sin señal > se acepta a las 23:59:59 del paso firmado y vence a las 24:00:01
+AssertionError: expected 'accepted' to be 'expired' // Object.is equality
+
+Expected: [32m"[7mexpir[27med"[39m
+Received: [31m"[7maccept[27med"[39m
+
+ ❯ src/lib/venue-points.test.ts:219:61
+    217|     expect(judge(codeAt(S), S + 24 * HOUR - 1_000, queued)).toBe('acce…
+    218|     expect(offlineOf(codeAt(S), S + 24 * HOUR - 1_000, queued)).toBe(t…
+    219|     expect(judge(codeAt(S), S + 24 * HOUR + 1_000, queued)).toBe('expi…
+       |                                                             ^
+    220|     expect(publicResultOf('expired')).toBe('expired');
+    221|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  src/lib/venue-points.test.ts > el escaneo guardado sin señal > las 24 h se cuentan desde la hora firmada, nunca desde scannedAt
+AssertionError: expected 'accepted' to be 'expired' // Object.is equality
+
+Expected: [32m"[7mexpir[27med"[39m
+Received: [31m"[7maccept[27med"[39m
+
+ ❯ src/lib/venue-points.test.ts:230:48
+    228|     const received = S + 24 * HOUR + 10_000;
+    229|     expect(received - scannedAt).toBeLessThan(OFFLINE_WINDOW_MS);
+    230|     expect(judge(codeAt(S), received, queued)).toBe('expired');
+       |                                                ^
+    231|     expect(judge(codeAt(S), S + 23 * HOUR, queued)).toBe('accepted');
+    232|     expect(offlineOf(codeAt(S), S + 23 * HOUR, queued)).toBe(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 27 passed (30)
+   Start at  12:23:41
+   Duration  480ms (transform 105ms, setup 15ms, collect 163ms, tests 37ms, environment 0ms, prepare 75ms)
+
