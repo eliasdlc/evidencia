@@ -1,0 +1,96 @@
+# R4 at 659ada5, with R4.patch applied
+# $ pnpm exec vitest run src/features/punto/provision.test.ts
+
+ RUN  v5.0.5 /home/decruce/.t3/worktrees/ConoceRD/t3-025c4e96-4fafb0ef2bf55f2a/dashboard
+
+ ❯ src/features/punto/provision.test.ts (20 tests | 4 failed) 49ms
+   ❯ after provisioning the point works without signal (12)
+     × keeps the stored secret when the network fails, and still produces the pinned code 5ms
+     × R7: a list without serverTime is outside the contract, so the stored secret and offset keep working 1ms
+     × R10: offline first, then signal: the refresh that comes back corrects the offset the phone kept 1ms
+     × keeps the secret when the list itself fails 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/features/punto/provision.test.ts > after provisioning the point works without signal > keeps the stored secret when the network fails, and still produces the pinned code
+AssertionError: expected undefined to be 1 // Object.is equality
+
+- Expected:
+1
+
++ Received:
+undefined
+
+ ❯ src/features/punto/provision.test.ts:105:33
+    103|     expect(result).toEqual({ kind: 'offline' });
+    104|     const kept = await store.load();
+    105|     expect(kept?.secretVersion).toBe(1);
+       |                                 ^
+    106|     expect(await pointCode(kept!.key, POINT_ID, SERVER_TIME)).toBe('CR…
+    107|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  src/features/punto/provision.test.ts > after provisioning the point works without signal > R7: a list without serverTime is outside the contract, so the stored secret and offset keep working
+AssertionError: expected undefined to be 40000 // Object.is equality
+
+- Expected:
+40000
+
++ Received:
+undefined
+
+ ❯ src/features/punto/provision.test.ts:157:44
+    155|     const bare = harness(json(200, { points: [{ id: POINT_ID, name: 'P…
+    156|     expect(await refreshStored(bare.client, store, stored, () => SERVE…
+    157|     expect((await store.load())?.offsetMs).toBe(40_000);
+       |                                            ^
+    158|   });
+    159|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  src/features/punto/provision.test.ts > after provisioning the point works without signal > R10: offline first, then signal: the refresh that comes back corrects the offset the phone kept
+AssertionError: expected undefined to be +0 // Object.is equality
+
+- Expected:
+0
+
++ Received:
+undefined
+
+ ❯ src/features/punto/provision.test.ts:166:44
+    164|     // No signal: the phone keeps its offset while its clock drifts 20…
+    165|     expect(await refreshStored(harness(new TypeError('Failed to fetch'…
+    166|     expect((await store.load())?.offsetMs).toBe(0);
+       |                                            ^
+    167|     // Signal returns: the list's clock says the server is 20 s behind…
+    168|     const back = harness(listed(1, SERVER_TIME + 60_000));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  src/features/punto/provision.test.ts > after provisioning the point works without signal > keeps the secret when the list itself fails
+AssertionError: expected undefined to be 1 // Object.is equality
+
+- Expected:
+1
+
++ Received:
+undefined
+
+ ❯ src/features/punto/provision.test.ts:189:49
+    187|     const broken = harness(json(500, { error: 'internal', message: 'no…
+    188|     expect(await refreshStored(broken.client, store, stored)).toEqual(…
+    189|     expect((await store.load())?.secretVersion).toBe(1);
+       |                                                 ^
+    190|   });
+    191|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 16 passed (20)
+   Start at  02:29:22
+   Duration  236ms (transform 55%, tests 34%, import 8%, worker 2%)
+
