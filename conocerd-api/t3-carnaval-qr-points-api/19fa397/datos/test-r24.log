@@ -1,0 +1,64 @@
+# R24 at 19fa397
+# $ mise x node@26.8.1 -- firebase emulators:exec --config ~/.cache/conocerd-api/p17-scratch/firebase.json --only auth,firestore --project demo-conocerd "pnpm exec vitest run test/venue-points.test.ts --testTimeout=60000 --hookTimeout=60000"
+i  emulators: Starting emulators: auth, firestore
+i  emulators: Detected demo project ID "demo-conocerd", emulated services will use a demo configuration and attempts to access non-emulated services for this project will fail.
+⚠  firestore: Cloud Firestore Emulator does not support multiple databases yet.
+⚠  firestore: Did not find a Cloud Firestore rules file specified in a firebase.json config file.
+⚠  firestore: The emulator will default to allowing all reads and writes. Learn more about this option: https://firebase.google.com/docs/emulator-suite/install_and_configure#security_rules_configuration.
+i  firestore: Firestore Emulator logging to firestore-debug.log
+✔  firestore: Firestore Emulator was started in standard edition.
+✔  firestore: Firestore Emulator UI websocket is running on 29150.
+i  Running script: pnpm exec vitest run test/venue-points.test.ts --testTimeout=60000 --hookTimeout=60000
+
+ RUN  v3.2.7 /home/decruce/.t3/worktrees/ConoceRD/t3-854e6872-2af06bd3bb5edf96/api
+
+stdout | test/venue-points.test.ts > puntos con QR que rota contra el emulador > cada escaneo aceptado o ya hecho deja una línea por scanId; un reintento no deja otra
+[point-scan] stale_step sVUx7JWVT7Rd0kxyePno
+
+stdout | test/venue-points.test.ts > puntos con QR que rota contra el emulador > una foto del QR no sirve cuando su paso vence, ni a otra cuenta desde otro sitio
+[point-scan] stale_step xqx0RX1rHpdjF63Xmb9v
+
+stdout | test/venue-points.test.ts > puntos con QR que rota contra el emulador > una foto del QR no sirve cuando su paso vence, ni a otra cuenta desde otro sitio
+[point-scan] outside_radius xqx0RX1rHpdjF63Xmb9v
+
+stdout | test/venue-points.test.ts > puntos con QR que rota contra el emulador > sin señal: se acepta hasta 24 h del paso firmado, después vence, y el reenvío devuelve lo mismo aun pasadas las 24 h
+[point-scan] expired z01jDnZzviAm3Ullni1K
+
+stdout | test/venue-points.test.ts > puntos con QR que rota contra el emulador > rotar invalida los códigos viejos pasado el margen; revocar los apaga; reactivar rota otra vez
+[point-scan] retired_version QAJPQwHcmRJUzF40X5Mv
+
+stdout | test/venue-points.test.ts > puntos con QR que rota contra el emulador > rotar invalida los códigos viejos pasado el margen; revocar los apaga; reactivar rota otra vez
+[point-scan] revoked QAJPQwHcmRJUzF40X5Mv
+
+stdout | test/venue-points.test.ts > puntos con QR que rota contra el emulador > rotar invalida los códigos viejos pasado el margen; revocar los apaga; reactivar rota otra vez
+[point-scan] retired_version QAJPQwHcmRJUzF40X5Mv
+
+stdout | test/venue-points.test.ts > puntos con QR que rota contra el emulador > quitar un operador rota el secreto que se llevó, pasado el margen; añadir uno no
+[point-scan] retired_version 40dqkBK4MleLUAsoG44G
+
+stdout | test/venue-points.test.ts > puntos con QR que rota contra el emulador > quitar un operador no tira los escaneos guardados antes del cambio; un código firmado después con la versión vieja no vale
+[point-scan] retired_version uQHStJGUXjehqZxxX40g
+
+stdout | test/venue-points.test.ts > puntos con QR que rota contra el emulador > revocar no tira los escaneos guardados antes de revocar; después la versión vigente ya no vale
+[point-scan] revoked yWwgSnqpBxRGgecLrZkL
+
+stdout | test/venue-points.test.ts > puntos con QR que rota contra el emulador > la ruta del escaneo exige App Check y correo verificado
+[point-scan] expired Ap670OsOOvWzsLZzhNDn
+
+ ✓ test/venue-points.test.ts (17 tests) 37443ms
+   ✓ puntos con QR que rota contra el emulador > solo el equipo crea un punto, y la respuesta no trae el secreto  18948ms
+   ✓ puntos con QR que rota contra el emulador > el secreto solo llega al operador verificado o al equipo, sin caché y con bitácora  511ms
+   ✓ puntos con QR que rota contra el emulador > dos escaneos simultáneos de la misma persona crean un solo registro  3541ms
+   ✓ puntos con QR que rota contra el emulador > el mismo scanId enviado dos veces a la vez deja una sola línea: uno nuevo y otro reenviado  3078ms
+
+ Test Files  1 passed (1)
+      Tests  17 passed (17)
+   Start at  13:01:12
+   Duration  42.18s (transform 1.62s, setup 15ms, collect 4.41s, tests 37.44s, environment 0ms, prepare 164ms)
+
+✔  Script exited successfully (code 0)
+i  emulators: Shutting down emulators.
+i  firestore: Stopping Firestore Emulator
+i  auth: Stopping Authentication Emulator
+i  hub: Stopping emulator hub
+i  logging: Stopping Logging Emulator
