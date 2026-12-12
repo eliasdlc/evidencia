@@ -1,0 +1,93 @@
+# R12 at c0d9fe5, with R12.patch applied
+# $ pnpm exec vitest run src/lib/stats-rebuild.test.ts test/stats-rebuild.test.ts -t "R12 "
+
+ RUN  v3.2.7 /home/decruce/.t3/worktrees/ConoceRD/t3-a8722309-5340c49eae4f1675/api
+
+ ❯ test/stats-rebuild.test.ts (19 tests | 1 failed | 18 skipped) 2101ms
+   ↓ stats rebuild from server records against the emulator > R3 the rebuilt XP and every counter equal what the engine paid for the same records
+   ↓ stats rebuild from server records against the emulator > R3 visits verified while the authority was off are paid by the rebuild exactly as the engine pays them
+   ↓ stats rebuild from server records against the emulator > R1 inflated client counters and a forged stampLevels {} are replaced by the server-derived values, and unknown fields go
+   ↓ stats rebuild from server records against the emulator > R2 a user with no server records ends at zero, and one with no summary and no records gets none
+   ↓ stats rebuild from server records against the emulator > R4 running twice changes nothing: the second run writes no document
+   ↓ stats rebuild from server records against the emulator > R4 a complete write run leaves the run marker; a run over named users does not
+   ↓ stats rebuild from server records against the emulator > R7 a write that requires the client writer closed refuses while appState/statsAuthority is off, and the marker records both readings
+   ↓ stats rebuild from server records against the emulator > R6 a review written before its verified visit is not paid, is set counted:false, and the engine pays it on a rewrite after the visit
+   ↓ stats rebuild from server records against the emulator > R8 the place index gets the replay paid-visit state, so after the flip a revisit inside 7 days of an off-period visit pays 0
+   ↓ stats rebuild from server records against the emulator > R9 every paid still-there yes counts once, also a second yes to the same place 31 days later that overwrote the answer doc
+   ↓ stats rebuild from server records against the emulator > R10 destinations are read with a field mask: the cached catalog holds only the fields the replay reads
+   ↓ stats rebuild from server records against the emulator > R15 a visit that lands while a user is being rebuilt waits for the write and ends in the summary; an unpaid one, in the next run
+   ↓ stats rebuild from server records against the emulator > R11 a window visit and an engine-paid visit to the same place a day after the flip pay once, as a server from the start pays them
+   ↓ stats rebuild from server records against the emulator > R11 a window visit and an engine-paid visit to the same place 8 days later pay the month curve, 250, not 300
+   × stats rebuild from server records against the emulator > R12 a review stored counted before any visit, then deleted after one, pays nothing in the rebuild 1067ms
+     → expected { visitsRecorded: +0, …(11) } to match object { reviewsPaid: +0, reviewsCounted: +0 }
+(10 matching properties omitted from actual)
+   ↓ stats rebuild from server records against the emulator > R13 a full --write run leaves the marker with the doc read at start and at end, and complete only when both were true
+   ↓ stats rebuild from server records against the emulator > R14 the script refuses a --write with --require-closed-writer while the doc is off, and writes once it is on
+   ↓ stats rebuild from server records against the emulator > R16 a repeat yes the same day changes nothing and leaves one receipt
+   ↓ stats rebuild from server records against the emulator > R5 a dry run reports the change and writes nothing
+ ❯ src/lib/stats-rebuild.test.ts (13 tests | 1 failed | 12 skipped) 9ms
+   ↓ stats rebuild replay > R3 a verified visit recorded with the authority off is paid again down the month curve, with the 7 day spacing
+   ↓ stats rebuild replay > R3 a recorded payment wins over the recomputed one, and stamp-only or unverified entries pay nothing
+   ↓ stats rebuild replay > R3 a trip pays only through a receipt that paid, with the ledger visits it claimed
+   ↓ stats rebuild replay > R3 a review pays 40 once per place and only with a verified visit there
+   ↓ stats rebuild replay > R6 a review written before its first verified visit is not paid and is marked to uncount; a paid credit after the visit pays it
+   ↓ stats rebuild replay > R11 window visits and visits the engine paid without knowing them never pay a place more than a server from the start
+   × stats rebuild replay > R12 a paid review credit pays only while its review exists and counts; a delete or a held edit that marked it paid pays nothing 8ms
+     → expected 1 to be +0 // Object.is equality
+   ↓ stats rebuild replay > R8 the replay paid-visit state is returned for the place index where it differs from what is stored
+   ↓ stats rebuild replay > R9 each still-there receipt pays 5; the answer doc counts only when no receipt has its time
+   ↓ stats rebuild replay > R2 no server records is a zero summary, whatever the client wrote
+   ↓ stats rebuild replay > R3 accepted contribution credits and still-there yes answers pay what they paid; Cartógrafo counts new places
+   ↓ stats rebuild target > R5 writes only to the local emulator, or to a named project with --i-understand-this-writes
+   ↓ stats rebuild target > R14 a write outside the emulator always requires the client writer closed; the emulator only with the flag
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/stats-rebuild.test.ts > stats rebuild from server records against the emulator > R12 a review stored counted before any visit, then deleted after one, pays nothing in the rebuild
+AssertionError: expected { visitsRecorded: +0, …(11) } to match object { reviewsPaid: +0, reviewsCounted: +0 }
+(10 matching properties omitted from actual)
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[2m    "reviewsCounted": 0,[22m
+[32m-   "reviewsPaid": 0,[39m
+[31m+   "reviewsPaid": 1,[39m
+[2m  }[22m
+
+ ❯ test/stats-rebuild.test.ts:350:26
+    348|     expect((await db.doc(`${reviews.REVIEW_CREDITS}/${places.bahA!.id}…
+    349|     const result=await rebuild.rebuildUser(await ctx(),uid,{write:true…
+    350|     expect(result.notes).toMatchObject({reviewsPaid:0,reviewsCounted:0…
+       |                          ^
+    351|     expect(result.after.xp).toBe(100+50+50);
+    352|   },30000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/lib/stats-rebuild.test.ts > stats rebuild replay > R12 a paid review credit pays only while its review exists and counts; a delete or a held edit that marked it paid pays nothing
+AssertionError: expected 1 to be +0 // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 0[39m
+[31m+ 1[39m
+
+ ❯ src/lib/stats-rebuild.test.ts:132:39
+    130|     // Written counted before the visit, then deleted after it: the de…
+    131|     const deleted = rebuildSummaryFrom(records({ ...base, reviewCredit…
+    132|     expect(deleted.notes.reviewsPaid).toBe(0);
+       |                                       ^
+    133|     expect(deleted.stats.xp).toBe(100 + 50 + 350);
+    134|     // The same review, its edit held after the visit: withdrawn from …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  2 failed | 30 skipped (32)
+   Start at  06:55:33
+   Duration  20.42s (transform 550ms, setup 11ms, collect 5.63s, tests 2.11s, environment 0ms, prepare 1.01s)
+
