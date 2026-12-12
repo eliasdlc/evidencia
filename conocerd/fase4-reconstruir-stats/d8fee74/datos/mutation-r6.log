@@ -1,0 +1,91 @@
+# R6 at d8fee74, with R6.patch applied
+# $ pnpm exec vitest run src/lib/stats-rebuild.test.ts test/stats-rebuild.test.ts -t "R6 "
+
+ RUN  v3.2.7 /home/decruce/.t3/worktrees/ConoceRD/t3-a8722309-5340c49eae4f1675/api
+
+stderr | test/stats-rebuild.test.ts > stats rebuild from server records against the emulator > R6 a review written before its verified visit is not paid, is set counted:false, and the engine pays it on a rewrite after the visit
+[stats-authority] flags disagree: STATS_AUTHORITY_ENABLED=true but appState/statsAuthority.enabled=false
+
+ ❯ test/stats-rebuild.test.ts (12 tests | 1 failed | 11 skipped) 803ms
+   ↓ stats rebuild from server records against the emulator > R3 the rebuilt XP and every counter equal what the engine paid for the same records
+   ↓ stats rebuild from server records against the emulator > R3 visits verified while the authority was off are paid by the rebuild exactly as the engine pays them
+   ↓ stats rebuild from server records against the emulator > R1 inflated client counters and a forged stampLevels {} are replaced by the server-derived values, and unknown fields go
+   ↓ stats rebuild from server records against the emulator > R2 a user with no server records ends at zero, and one with no summary and no records gets none
+   ↓ stats rebuild from server records against the emulator > R4 running twice changes nothing: the second run writes no document
+   ↓ stats rebuild from server records against the emulator > R4 a complete write run leaves the run marker; a run over named users does not
+   ↓ stats rebuild from server records against the emulator > R7 a write that requires the client writer closed refuses while appState/statsAuthority is off, and the marker records both readings
+   × stats rebuild from server records against the emulator > R6 a review written before its verified visit is not paid, is set counted:false, and the engine pays it on a rewrite after the visit 185ms
+     → expected { …(9) } to match object { Object (reviewsUncounted, notes) }
+(24 matching properties omitted from actual)
+   ↓ stats rebuild from server records against the emulator > R8 the place index gets the replay paid-visit state, so after the flip a revisit inside 7 days of an off-period visit pays 0
+   ↓ stats rebuild from server records against the emulator > R9 every paid still-there yes counts once, also a second yes to the same place 31 days later that overwrote the answer doc
+   ↓ stats rebuild from server records against the emulator > R10 destinations are read with a field mask: the cached catalog holds only the fields the replay reads
+   ↓ stats rebuild from server records against the emulator > R5 a dry run reports the change and writes nothing
+ ❯ src/lib/stats-rebuild.test.ts (10 tests | 1 failed | 9 skipped) 9ms
+   ↓ stats rebuild replay > R3 a verified visit recorded with the authority off is paid again down the month curve, with the 7 day spacing
+   ↓ stats rebuild replay > R3 a recorded payment wins over the recomputed one, and stamp-only or unverified entries pay nothing
+   ↓ stats rebuild replay > R3 a trip pays only through a receipt that paid, with the ledger visits it claimed
+   ↓ stats rebuild replay > R3 a review pays 40 once per place and only with a verified visit there; a deleted paid one keeps its XP, not its count
+   × stats rebuild replay > R6 a review written before its first verified visit is not paid and is marked to uncount; a paid credit after the visit pays it 8ms
+     → expected 1 to be +0 // Object.is equality
+   ↓ stats rebuild replay > R8 the replay paid-visit state is returned for the place index where it differs from what is stored
+   ↓ stats rebuild replay > R9 each still-there receipt pays 5; the answer doc counts only when no receipt has its time
+   ↓ stats rebuild replay > R2 no server records is a zero summary, whatever the client wrote
+   ↓ stats rebuild replay > R3 accepted contribution credits and still-there yes answers pay what they paid; Cartógrafo counts new places
+   ↓ stats rebuild target > R5 writes only to the local emulator, or to a named project with --i-understand-this-writes
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/stats-rebuild.test.ts > stats rebuild from server records against the emulator > R6 a review written before its verified visit is not paid, is set counted:false, and the engine pays it on a rewrite after the visit
+AssertionError: expected { …(9) } to match object { Object (reviewsUncounted, notes) }
+(24 matching properties omitted from actual)
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[2m    "notes": {[22m
+[32m-     "reviewsCounted": 0,[39m
+[32m-     "reviewsPaid": 0,[39m
+[31m+     "reviewsCounted": 1,[39m
+[31m+     "reviewsPaid": 1,[39m
+[2m    },[22m
+[32m-   "reviewsUncounted": 1,[39m
+[31m+   "reviewsUncounted": 0,[39m
+[2m  }[22m
+
+ ❯ test/stats-rebuild.test.ts:217:20
+    215|     await forge(uid);
+    216|     const result=await rebuild.rebuildUser(await ctx(),uid,{write:true…
+    217|     expect(result).toMatchObject({reviewsUncounted:1,notes:{reviewsPai…
+       |                    ^
+    218|     expect(comparable(await summary(uid))).toEqual(comparable(paid));
+    219|     expect((await reviewRef.get()).get('counted')).toBe(false);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/lib/stats-rebuild.test.ts > stats rebuild replay > R6 a review written before its first verified visit is not paid and is marked to uncount; a paid credit after the visit pays it
+AssertionError: expected 1 to be +0 // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 0[39m
+[31m+ 1[39m
+
+ ❯ src/lib/stats-rebuild.test.ts:87:41
+     85|     const before = rebuildSummaryFrom(records({ ...base,
+     86|       reviews: [{ id: 'p1_me', data: { destinationId: 'p1', visible: t…
+     87|     expect(before.stats.reviewsWritten).toBe(0);
+       |                                         ^
+     88|     expect(before.fixes.reviewsToUncount).toEqual(['p1_me']);
+     89|     expect(before.stats.xp).toBe(100 + 50 + 350);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  2 failed | 20 skipped (22)
+   Start at  03:09:29
+   Duration  1.57s (transform 340ms, setup 9ms, collect 495ms, tests 812ms, environment 0ms, prepare 73ms)
+
