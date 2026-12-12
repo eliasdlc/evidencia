@@ -1,0 +1,364 @@
+# R6 at dcd1430, with R6.patch applied
+# $ pnpm exec vitest run test/stamp-engine.test.ts test/carnaval-stamp.test.ts test/visit-confirm.test.ts -t "moment"
+
+ RUN  v3.2.7 /home/decruce/.t3/worktrees/ConoceRD/t3-713d7ebf-8c1a8128acc2399f/api
+
+stderr | test/stamp-engine.test.ts > tiered stamps engine and moment against the emulator > R7 moment is null with the stats authority off, on a visit and on a review
+[stats-authority] flags disagree: STATS_AUTHORITY_ENABLED=true but appState/statsAuthority.enabled=false
+
+ ❯ test/stamp-engine.test.ts (12 tests | 7 failed) 3379ms
+   × tiered stamps engine and moment against the emulator > R2 a province with 2 published places reaches level 3 at its second place, and moment reports fog and stamps 133ms
+     → expected null to deeply equal { xp: { gained: 200, …(2) }, …(4) }
+   × tiered stamps engine and moment against the emulator > R1 level 1 to 3 in one action pays 50 + 100 + 200 once, and replaying the visit pays nothing 83ms
+     → expected undefined to deeply equal [ [ 1, 50 ], [ 2, 100 ], [ 3, 200 ] ]
+   ✓ tiered stamps engine and moment against the emulator > R2 a stamp-only visit moves no stamp, no fog and no XP 87ms
+   × tiered stamps engine and moment against the emulator > R1 a summary the engine never wrote keeps its unlocked stamps as paid level 1: no retro XP, no celebration 94ms
+     → expected undefined to deeply equal [ [ 'provincia-santiago', 1 ], …(1) ]
+   ✓ tiered stamps engine and moment against the emulator > R5 the summary round-trips every new field, and an unrelated visit does not erase stampLevels or destinationsAdded 76ms
+   × tiered stamps engine and moment against the emulator > R7 moment is null with the stats authority off, on a visit and on a review 89ms
+     → Cannot read properties of undefined (reading 'before')
+   × tiered stamps engine and moment against the emulator > R6 a review paid after a verified visit answers its moment 111ms
+     → expected null to match object { xp: { gained: 90, …(2) }, …(2) }
+   × tiered stamps engine and moment against the emulator > R4 day 2 of a curated route earns Fin de semana perfecto only after the applied receipt of day 1, and answers its moment 205ms
+     → expected undefined to deeply equal [ 'primer-viaje' ]
+   ✓ tiered stamps engine and moment against the emulator > R11 one day 1 credits one day 2 of its run: a second day 2 against it, or a day 2 started over 48 h after it, earns no multi-day credit  912ms
+   × tiered stamps engine and moment against the emulator > R12 a place published after the counts were cached still counts in its province: its stamp levels and fog move on the first visit 95ms
+     → expected undefined to deeply equal [ [ 1, 50 ], [ 2, 100 ], [ 3, 200 ] ]
+   ✓ tiered stamps engine and moment against the emulator > R8 GET /health reports both stats authority flags and warns once per instance when they disagree 73ms
+   ✓ tiered stamps engine and moment against the emulator > R8 with the env on and the doc off, a visit warns once per instance and still pays nothing 125ms
+ ❯ test/carnaval-stamp.test.ts (13 tests | 1 failed | 12 skipped) 1133ms
+   × carnival stamp and passport against the emulator > an on-time scan pays the visit and earns the stamp, and answers the moment 306ms
+     → expected { result: 'accepted', …(9) } to match object { moment: { xp: { …(3) }, …(2) } }
+(22 matching properties omitted from actual)
+   ↓ carnival stamp and passport against the emulator > an offline scan sent 23 h after its step earns the stamp only: no XP, no visitCount
+   ↓ carnival stamp and passport against the emulator > the same point on the next Santo Domingo day raises the count: 23:59 and 00:01 are two days
+   ↓ carnival stamp and passport against the emulator > a replayed scanId adds nothing and answers the same visit and what that scan did to the stamp
+   ↓ carnival stamp and passport against the emulator > two scans of one point the same day at once count one key and earn once; firstAt survives later scans
+   ↓ carnival stamp and passport against the emulator > a stamp whose event is gone keeps its stored title in the passport, and a new scan does not write it
+   ↓ carnival stamp and passport against the emulator > levels up at the event thresholds, with newlyEarned then leveledUp
+   ↓ carnival stamp and passport against the emulator > a point with no eventId answers stamp null; one with no place answers visit null
+   ↓ carnival stamp and passport against the emulator > a doubtful GPS visit waiting for a QR is resolved by an on-time scan, paid once, and never by an offline one
+   ↓ carnival stamp and passport against the emulator > GET /me/passport lists paid and stamp-only places and the event stamps
+   ↓ carnival stamp and passport against the emulator > with the stats authority off, an on-time scan still makes the place paid in the passport
+   ↓ carnival stamp and passport against the emulator > the passport keeps a paid place paid behind 1000 newer ledger entries
+   ↓ carnival stamp and passport against the emulator > GET /me/passport requires a session and shows only the caller
+ ❯ test/visit-confirm.test.ts (9 tests | 1 failed | 8 skipped) 803ms
+   × pending visits, nonce and the benefit against the emulators > R8 a mocked visit is pending, pays nothing, and a QR scan of the place verifies it once, with its moment 345ms
+     → expected { status: 'validated', …(4) } to match object { moment: { xp: { …(3) } } }
+(7 matching properties omitted from actual)
+   ↓ pending visits, nonce and the benefit against the emulators > R8 a second pending visit at a place scanned long ago is confirmed by its own later scan
+   ↓ pending visits, nonce and the benefit against the emulators > R16 a scan the server received offline never confirms a pending visit; a live one does
+   ↓ pending visits, nonce and the benefit against the emulators > R8 a user holds at most 20 open pending visits; the next doubtful one is rejected
+   ↓ pending visits, nonce and the benefit against the emulators > R8 a pending visit lapses after 7 days with no penalty, even with a scan
+   ↓ pending visits, nonce and the benefit against the emulators > R19 a resent pending visit answers pending until it lapses, then rejected pending_expired, paying nothing
+   ↓ pending visits, nonce and the benefit against the emulators > R9 the visit nonce works once; a failed or missing integrity proof is pending, not paid
+   ↓ pending visits, nonce and the benefit against the emulators > R9 a user holds at most 10 open nonces, and each request deletes the expired ones
+   ↓ pending visits, nonce and the benefit against the emulators > R10 a benefit is not issued on pending visits, and is once QR scans verify them
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 9 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/carnaval-stamp.test.ts > carnival stamp and passport against the emulator > an on-time scan pays the visit and earns the stamp, and answers the moment
+AssertionError: expected { result: 'accepted', …(9) } to match object { moment: { xp: { …(3) }, …(2) } }
+(22 matching properties omitted from actual)
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "moment": {[39m
+[32m-     "fog": {[39m
+[32m-       "firstInProvince": true,[39m
+[32m-     },[39m
+[32m-     "stamps": ArrayContaining [[39m
+[32m-       ObjectContaining {[39m
+[32m-         "id": "explorador",[39m
+[32m-         "level": 1,[39m
+[32m-         "reward": 50,[39m
+[32m-       },[39m
+[32m-     ],[39m
+[32m-     "xp": {[39m
+[32m-       "after": 100,[39m
+[32m-       "before": 0,[39m
+[32m-       "gained": 100,[39m
+[32m-     },[39m
+[32m-   },[39m
+[31m+   "moment": null,[39m
+[2m  }[22m
+
+ ❯ test/carnaval-stamp.test.ts:182:20
+    180|     // La Vega's levels a first place reaches depends on how many La V…
+    181|     const gained = 100 + paidBy(result);
+    182|     expect(result).toMatchObject({ moment: { xp: { gained, before: 0, …
+       |                    ^
+    183|       stamps: expect.arrayContaining([expect.objectContaining({ id: 'e…
+    184|     expect(await xp(traveler)).toBe(gained);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/9]⎯
+
+ FAIL  test/stamp-engine.test.ts > tiered stamps engine and moment against the emulator > R2 a province with 2 published places reaches level 3 at its second place, and moment reports fog and stamps
+AssertionError: expected null to deeply equal { xp: { gained: 200, …(2) }, …(4) }
+
+[32m- Expected:[39m 
+{
+  "fog": {
+    "after": 0.5,
+    "before": 0,
+    "firstInProvince": true,
+    "provinceKey": "pedernales",
+    "provinceName": "Pedernales",
+    "regionCode": "suroeste",
+  },
+  "level": {
+    "after": 2,
+    "before": 1,
+  },
+  "rank": {
+    "after": "nuevo",
+    "before": "nuevo",
+  },
+  "stamps": [
+    {
+      "count": 1,
+      "id": "explorador",
+      "level": 1,
+      "levelName": "Tallada",
+      "nextAt": 5,
+      "reward": 50,
+      "title": "Explorador",
+    },
+    {
+      "count": 1,
+      "id": "provincia-pedernales",
+      "level": 1,
+      "levelName": "Tallada",
+      "nextAt": 2,
+      "reward": 50,
+      "title": "Pedernales",
+    },
+    {
+      "count": 1,
+      "id": "region-suroeste",
+      "level": 1,
+      "levelName": "Tallada",
+      "nextAt": 2,
+      "reward": 0,
+      "title": "Suroeste",
+    },
+  ],
+  "xp": {
+    "after": 200,
+    "before": 0,
+    "gained": 200,
+  },
+}
+
+[31m+ Received:[39m 
+null
+
+ ❯ test/stamp-engine.test.ts:69:26
+     67|     expect(first).toMatchObject({status:'validated',payment:{xp:100}});
+     68|     // 100 for the visit, Explorador level 1 (50) and Pedernales level…
+     69|     expect(first.moment).toEqual({xp:{gained:200,before:0,after:200},l…
+       |                          ^
+     70|       fog:{provinceKey:'pedernales',provinceName:'Pedernales',regionCo…
+     71|       stamps:[
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/9]⎯
+
+ FAIL  test/stamp-engine.test.ts > tiered stamps engine and moment against the emulator > R1 level 1 to 3 in one action pays 50 + 100 + 200 once, and replaying the visit pays nothing
+AssertionError: expected undefined to deeply equal [ [ 1, 50 ], [ 2, 100 ], [ 3, 200 ] ]
+
+[32m- Expected:[39m 
+[
+  [
+    1,
+    50,
+  ],
+  [
+    2,
+    100,
+  ],
+  [
+    3,
+    200,
+  ],
+]
+
+[31m+ Received:[39m 
+undefined
+
+ ❯ test/stamp-engine.test.ts:87:105
+     85|     const eventId=crypto.randomUUID();
+     86|     const first=await visit(places.independencia!.id,base,eventId);
+     87|     expect(first.moment?.stamps.filter(s=>s.id==='provincia-independen…
+       |                                                                                                         ^
+     88|     expect(first.moment?.xp).toEqual({gained:100+50+350,before:0,after…
+     89|     const replay=await visit(places.independencia!.id,base,eventId);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/9]⎯
+
+ FAIL  test/stamp-engine.test.ts > tiered stamps engine and moment against the emulator > R1 a summary the engine never wrote keeps its unlocked stamps as paid level 1: no retro XP, no celebration
+AssertionError: expected undefined to deeply equal [ [ 'provincia-santiago', 1 ], …(1) ]
+
+[32m- Expected:[39m 
+[
+  [
+    "provincia-santiago",
+    1,
+  ],
+  [
+    "region-cibao-central",
+    1,
+  ],
+]
+
+[31m+ Received:[39m 
+undefined
+
+ ❯ test/stamp-engine.test.ts:110:58
+    108|     const result=await visit(places.otherA!.id,base);
+    109|     // Rutero 6 and Explorador 5 places (level 2) were already reached…
+    110|     expect(result.moment?.stamps.map(s=>[s.id,s.level])).toEqual([['pr…
+       |                                                          ^
+    111|     expect(result.moment?.xp).toEqual({gained:150,before:500,after:650…
+    112|     expect(result.unlocked).toEqual(['provincia-santiago','region-ciba…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/9]⎯
+
+ FAIL  test/stamp-engine.test.ts > tiered stamps engine and moment against the emulator > R7 moment is null with the stats authority off, on a visit and on a review
+TypeError: Cannot read properties of undefined (reading 'before')
+ ❯ momentDraftOf src/lib/game/moment.ts:54:26
+     52| export function momentDraftOf(outcome: GrowthOutcome | undefined, fog:…
+     53|   if (outcome) return null;
+     54|   const before = outcome.before.xp;
+       |                          ^
+     55|   const after = outcome.after.xp;
+     56|   if (after === before && outcome.reached.length === 0 && fog === null…
+ ❯ src/lib/review-service.ts:477:19
+ ❯ Transaction.runTransactionOnce node_modules/.pnpm/@google-cloud+firestore@7.11.6/node_modules/@google-cloud/firestore/build/src/transaction.js:440:28
+ ❯ node_modules/.pnpm/@google-cloud+firestore@7.11.6/node_modules/@google-cloud/firestore/build/src/transaction.js:412:28
+ ❯ Module.writeReview src/lib/review-service.ts:335:15
+ ❯ test/stamp-engine.test.ts:131:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/9]⎯
+
+ FAIL  test/stamp-engine.test.ts > tiered stamps engine and moment against the emulator > R6 a review paid after a verified visit answers its moment
+AssertionError: expected null to match object { xp: { gained: 90, …(2) }, …(2) }
+
+[32m- Expected:[39m 
+{
+  "fog": null,
+  "stamps": [
+    {
+      "id": "primera-resena",
+      "level": 1,
+      "reward": 50,
+    },
+  ],
+  "xp": {
+    "after": 290,
+    "before": 200,
+    "gained": 90,
+  },
+}
+
+[31m+ Received:[39m 
+null
+
+ ❯ test/stamp-engine.test.ts:139:27
+    137|     const before=(await summary()).xp;
+    138|     const review=await reviews.writeReview({uid,displayName:'Fixture',…
+    139|     expect(review.moment).toMatchObject({xp:{gained:90,before,after:be…
+       |                           ^
+    140|       stamps:[{id:'primera-resena',level:1,reward:50}]});
+    141|   },20000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/9]⎯
+
+ FAIL  test/stamp-engine.test.ts > tiered stamps engine and moment against the emulator > R4 day 2 of a curated route earns Fin de semana perfecto only after the applied receipt of day 1, and answers its moment
+AssertionError: expected undefined to deeply equal [ 'primer-viaje' ]
+
+[32m- Expected:[39m 
+[
+  "primer-viaje",
+]
+
+[31m+ Received:[39m 
+undefined
+
+ ❯ test/stamp-engine.test.ts:163:47
+    161|     expect(alone.unlocked).not.toContain('fin-de-semana-perfecto');
+    162|     expect(await summary()).toMatchObject({routesCompleted:1,multiDayT…
+    163|     expect(alone.moment?.stamps.map(s=>s.id)).toEqual(['primer-viaje']…
+       |                                               ^
+    164|     // Day 1, then day 2 of the same route, each through places that p…
+    165|     expect(await tripDay(routeId,base+8*86_400_000,1,['otherA','otherB…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/9]⎯
+
+ FAIL  test/stamp-engine.test.ts > tiered stamps engine and moment against the emulator > R12 a place published after the counts were cached still counts in its province: its stamp levels and fog move on the first visit
+AssertionError: expected undefined to deeply equal [ [ 1, 50 ], [ 2, 100 ], [ 3, 200 ] ]
+
+[32m- Expected:[39m 
+[
+  [
+    1,
+    50,
+  ],
+  [
+    2,
+    100,
+  ],
+  [
+    3,
+    200,
+  ],
+]
+
+[31m+ Received:[39m 
+undefined
+
+ ❯ test/stamp-engine.test.ts:196:100
+    194|     await db.doc(`destinations/${id}`).set({fixture:MARK,name:{es:'Lug…
+    195|     const first=await visit(id,base);
+    196|     expect(first.moment?.stamps.filter(s=>s.id==='provincia-el-seibo')…
+       |                                                                                                    ^
+    197|     expect(first.moment?.fog).toMatchObject({provinceKey:'el-seibo',be…
+    198|     expect(await summary()).toMatchObject({placesByProvince:{'el-seibo…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/9]⎯
+
+ FAIL  test/visit-confirm.test.ts > pending visits, nonce and the benefit against the emulators > R8 a mocked visit is pending, pays nothing, and a QR scan of the place verifies it once, with its moment
+AssertionError: expected { status: 'validated', …(4) } to match object { moment: { xp: { …(3) } } }
+(7 matching properties omitted from actual)
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "moment": {[39m
+[32m-     "xp": {[39m
+[32m-       "after": 150,[39m
+[32m-       "before": 0,[39m
+[32m-       "gained": 150,[39m
+[32m-     },[39m
+[32m-   },[39m
+[31m+   "moment": null,[39m
+[2m  }[22m
+
+ ❯ test/visit-confirm.test.ts:89:23
+     87|     expect(await pending.confirmPendingVisit(uid, body.eventId)).toMat…
+     88|     // 100 for the visit and 50 for Explorador; the confirmation carri…
+     89|     expect(confirmed).toMatchObject({moment: {xp: {gained: 150, before…
+       |                       ^
+     90|     expect(await summary()).toMatchObject({xp: 150, totalVisits: 1, de…
+     91|     expect(await entry('qr_scan-here')).toMatchObject({verified: true,…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/9]⎯
+
+
+ Test Files  3 failed (3)
+      Tests  9 failed | 5 passed | 20 skipped (34)
+   Start at  23:37:28
+   Duration  7.28s (transform 924ms, setup 16ms, collect 1.20s, tests 5.32s, environment 1ms, prepare 201ms)
+
