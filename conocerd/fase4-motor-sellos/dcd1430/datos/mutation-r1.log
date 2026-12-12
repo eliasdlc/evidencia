@@ -1,0 +1,124 @@
+# R1 at dcd1430, with R1.patch applied
+# $ pnpm exec vitest run src/lib/stats-policy.test.ts test/stamp-engine.test.ts -t "R1 "
+
+ RUN  v3.2.7 /home/decruce/.t3/worktrees/ConoceRD/t3-713d7ebf-8c1a8128acc2399f/api
+
+ ❯ test/stamp-engine.test.ts (12 tests | 1 failed | 10 skipped) 2085ms
+   ↓ tiered stamps engine and moment against the emulator > R2 a province with 2 published places reaches level 3 at its second place, and moment reports fog and stamps
+   × tiered stamps engine and moment against the emulator > R1 level 1 to 3 in one action pays 50 + 100 + 200 once, and replaying the visit pays nothing 186ms
+     → expected [ [ 3, 200 ] ] to deeply equal [ [ 1, 50 ], [ 2, 100 ], [ 3, 200 ] ]
+   ↓ tiered stamps engine and moment against the emulator > R2 a stamp-only visit moves no stamp, no fog and no XP
+   ✓ tiered stamps engine and moment against the emulator > R1 a summary the engine never wrote keeps its unlocked stamps as paid level 1: no retro XP, no celebration 166ms
+   ↓ tiered stamps engine and moment against the emulator > R5 the summary round-trips every new field, and an unrelated visit does not erase stampLevels or destinationsAdded
+   ↓ tiered stamps engine and moment against the emulator > R7 moment is null with the stats authority off, on a visit and on a review
+   ↓ tiered stamps engine and moment against the emulator > R6 a review paid after a verified visit answers its moment
+   ↓ tiered stamps engine and moment against the emulator > R4 day 2 of a curated route earns Fin de semana perfecto only after the applied receipt of day 1, and answers its moment
+   ↓ tiered stamps engine and moment against the emulator > R11 one day 1 credits one day 2 of its run: a second day 2 against it, or a day 2 started over 48 h after it, earns no multi-day credit
+   ↓ tiered stamps engine and moment against the emulator > R12 a place published after the counts were cached still counts in its province: its stamp levels and fog move on the first visit
+   ↓ tiered stamps engine and moment against the emulator > R8 GET /health reports both stats authority flags and warns once per instance when they disagree
+   ↓ tiered stamps engine and moment against the emulator > R8 with the env on and the doc off, a visit warns once per instance and still pays nothing
+ ❯ src/lib/stats-policy.test.ts (29 tests | 1 failed | 25 skipped) 51ms
+   × tiered stamps engine > R1 a stamp that goes from level 0 to 3 in one growth pays 50 + 100 + 200 once 38ms
+     → expected [ [ 3, 'De gala', 200 ] ] to deeply equal [ [ 1, 'Tallada', 50 ], …(2) ]
+   ✓ tiered stamps engine > R1 each level pays when its threshold is crossed, and the moment entry says what comes next 3ms
+   ✓ tiered stamps engine > R1 an existing unlockedAchievements key is level 1 already paid: no retro XP, no celebration 2ms
+   ✓ tiered stamps engine > R1 seeding a summary the engine never wrote records every level already reached with no XP 3ms
+   ↓ tiered stamps engine > R2 a province with 2 published places reaches level 3 at its second place
+   ↓ tiered stamps engine > R2 geographic stamps move only with the server geography; a growth without it never moves them
+   ↓ tiered stamps engine > R2 geography follows the fog: distinct places per province, capped at the published places
+   ↓ tiered stamps engine > R3 Cartógrafo reaches level 1 at the 10th accepted new destination
+   ↓ tiered stamps engine > every catalog stamp keeps its level 1 threshold of the old single-level STAMPS
+   ↓ existing app economy > retains current review deletion/recreation awards without revoking stamps
+   ↓ existing app economy > pays 100, 50, 25 then 10 down the curve of a Santo Domingo month and starts it again each month
+   ↓ existing app economy > pays 0 for a visit less than seven days after the last paid one, even across a month
+   ↓ existing app economy > a sponsored place pays 200 instead of the curve, under the same weekly window
+   ↓ existing app economy > a paid visit counts once on every axis and an unpaid one moves nothing
+   ↓ existing app economy > R12 gives no trip award, route, Madrugador, multi-day or km with fewer than two verified visits (CO1-T860)
+   ↓ existing app economy > counts Madrugador from the first verified visit hour in Santo Domingo, not the client start
+   ↓ existing app economy > adds Maratonista km between consecutive verified visits and keeps the ad hoc route exclusion
+   ↓ existing app economy > R12 multi-day credit comes only from a curated route, never from a saved route the client wrote
+   ↓ existing app economy > R4 day 2 of a curated route earns multi-day credit only when it follows a receipt of day 1
+   ↓ existing app economy > R10 a trip that pays no route XP moves no trip counter: route, Madrugador, multi-day and km stay put
+   ↓ existing app economy > R12 a trip pays 150 only when two of its visits paid XP
+   ↓ existing app economy > R12 a visit is paid only when its own payment was over 0 XP; a sponsored 200 counts
+   ↓ existing app economy > manual diary unions have zero base XP and legacy seeding has zero bonus
+   ↓ existing app economy > preserves level 0 -> 1
+   ↓ existing app economy > preserves level 99 -> 1
+   ↓ existing app economy > preserves level 100 -> 2
+   ↓ existing app economy > preserves level 399 -> 2
+   ↓ existing app economy > preserves level 400 -> 3
+   ↓ existing app economy > preserves level 900 -> 4
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/stamp-engine.test.ts > tiered stamps engine and moment against the emulator > R1 level 1 to 3 in one action pays 50 + 100 + 200 once, and replaying the visit pays nothing
+AssertionError: expected [ [ 3, 200 ] ] to deeply equal [ [ 1, 50 ], [ 2, 100 ], [ 3, 200 ] ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[2m    [[22m
+[32m-     1,[39m
+[32m-     50,[39m
+[32m-   ],[39m
+[32m-   [[39m
+[32m-     2,[39m
+[32m-     100,[39m
+[32m-   ],[39m
+[32m-   [[39m
+[2m      3,[22m
+[2m      200,[22m
+[2m    ],[22m
+[2m  ][22m
+
+ ❯ test/stamp-engine.test.ts:87:105
+     85|     const eventId=crypto.randomUUID();
+     86|     const first=await visit(places.independencia!.id,base,eventId);
+     87|     expect(first.moment?.stamps.filter(s=>s.id==='provincia-independen…
+       |                                                                                                         ^
+     88|     expect(first.moment?.xp).toEqual({gained:100+50+350,before:0,after…
+     89|     const replay=await visit(places.independencia!.id,base,eventId);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/lib/stats-policy.test.ts > tiered stamps engine > R1 a stamp that goes from level 0 to 3 in one growth pays 50 + 100 + 200 once
+AssertionError: expected [ [ 3, 'De gala', 200 ] ] to deeply equal [ [ 1, 'Tallada', 50 ], …(2) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[2m    [[22m
+[32m-     1,[39m
+[32m-     "Tallada",[39m
+[32m-     50,[39m
+[32m-   ],[39m
+[32m-   [[39m
+[32m-     2,[39m
+[32m-     "Vestida",[39m
+[32m-     100,[39m
+[32m-   ],[39m
+[32m-   [[39m
+[2m      3,[22m
+[2m      "De gala",[22m
+[2m      200,[22m
+[2m    ],[22m
+[2m  ][22m
+
+ ❯ src/lib/stats-policy.test.ts:15:8
+     13|     const first = applyGrowth(stats(), {routesCompleted: 30}, 123);
+     14|     expect(first.reached.filter(r => r.id === 'rutero').map(r => [r.le…
+     15|       .toEqual([[1, 'Tallada', 50], [2, 'Vestida', 100], [3, 'De gala'…
+       |        ^
+     16|     // Primer Viaje (one level) reaches its level 1 in the same growth.
+     17|     expect(first.stats.xp).toBe(50 + 100 + 200 + 50);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  2 failed | 4 passed | 35 skipped (41)
+   Start at  23:36:12
+   Duration  5.39s (transform 855ms, setup 23ms, collect 1.66s, tests 2.14s, environment 1ms, prepare 1.14s)
+
