@@ -1,0 +1,53 @@
+# R2 at 15ef620, with R2.patch applied
+# $ pnpm exec vitest run src/lib/stats-rebuild.test.ts test/stats-rebuild.test.ts -t "R2 "
+
+ RUN  v3.2.7 /home/decruce/.t3/worktrees/ConoceRD/t3-a8722309-5340c49eae4f1675/api
+
+ ❯ test/stats-rebuild.test.ts (7 tests | 1 failed | 6 skipped) 1004ms
+   ↓ stats rebuild from server records against the emulator > R3 the rebuilt XP and every counter equal what the engine paid for the same records
+   ↓ stats rebuild from server records against the emulator > R3 visits verified while the authority was off are paid by the rebuild exactly as the engine pays them
+   ↓ stats rebuild from server records against the emulator > R1 inflated client counters and a forged stampLevels {} are replaced by the server-derived values, and unknown fields go
+   × stats rebuild from server records against the emulator > R2 a user with no server records ends at zero, and one with no summary and no records gets none 127ms
+     → expected { …(7) } to match object { changed: true, written: true, …(1) }
+(19 matching properties omitted from actual)
+   ↓ stats rebuild from server records against the emulator > R4 running twice changes nothing: the second run writes no document
+   ↓ stats rebuild from server records against the emulator > R4 a complete write run leaves the run marker; a run over named users does not
+   ↓ stats rebuild from server records against the emulator > R5 a dry run reports the change and writes nothing
+ ✓ src/lib/stats-rebuild.test.ts (7 tests | 6 skipped) 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/stats-rebuild.test.ts > stats rebuild from server records against the emulator > R2 a user with no server records ends at zero, and one with no summary and no records gets none
+AssertionError: expected { …(7) } to match object { changed: true, written: true, …(1) }
+(19 matching properties omitted from actual)
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[2m    "after": {[22m
+[2m      "level": 1,[22m
+[2m      "xp": 0,[22m
+[2m    },[22m
+[32m-   "changed": true,[39m
+[32m-   "written": true,[39m
+[31m+   "changed": false,[39m
+[31m+   "written": false,[39m
+[2m  }[22m
+
+ ❯ test/stats-rebuild.test.ts:153:72
+    151|     const forger=fixtureId('empty');const nobody=fixtureId('nobody');
+    152|     await forge(forger);
+    153|     expect(await rebuild.rebuildUser(await ctx(),forger,{write:true}))…
+       |                                                                        ^
+    154|     expect((await summaryRef(forger).get()).data()).toEqual(stats.summ…
+    155|     expect(await rebuild.rebuildUser(await ctx(),nobody,{write:true}))…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 1 passed | 12 skipped (14)
+   Start at  01:29:09
+   Duration  1.73s (transform 339ms, setup 11ms, collect 449ms, tests 1.01s, environment 0ms, prepare 68ms)
+
