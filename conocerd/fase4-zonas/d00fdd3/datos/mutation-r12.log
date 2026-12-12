@@ -1,0 +1,125 @@
+# R12 at d00fdd3, with R12.patch applied
+# $ pnpm exec vitest run test/carnaval-stamp.test.ts test/zones.test.ts -t "R12" --hookTimeout 60000
+
+ RUN  v3.2.7 /home/decruce/.t3/worktrees/ConoceRD/t3-c176dbba-bab4c8a16bf95ab4/api
+
+7:41:05 AM [vite] (ssr) warning: invalid import "../src/app${path}/route". A file extension must be included in the static part of the import. For example: import(`./foo/${bar}.js`).
+  Plugin: vite:dynamic-import-vars
+  File: /home/decruce/.t3/worktrees/ConoceRD/t3-c176dbba-bab4c8a16bf95ab4/api/test/zones.test.ts
+stdout | test/zones.test.ts > discovery zones against Auth and Firestore > R12 POST /visits/confirm: a QR-confirmed visit opens its place zone and claims the pending ones, once
+App Check omitido: emuladores demo
+
+stdout | test/zones.test.ts > discovery zones against Auth and Firestore > R12 POST /visits/confirm: a QR-confirmed visit opens its place zone and claims the pending ones, once
+[app-check] valido /visits/confirm emuladores-demo
+
+ ❯ test/zones.test.ts (23 tests | 1 failed | 22 skipped) 710ms
+   ↓ discovery zones against Auth and Firestore > R3 a trace opens zones as chunks arrive, celebrates them only on the final chunk, and stores no sample
+   ↓ discovery zones against Auth and Firestore > R3 a chunk received more than 24 h after its samples opens nothing; an unknown trip is 404
+   ↓ discovery zones against Auth and Firestore > R4 presence opens the zone already celebrated, returns no moment, and a later visit there does not celebrate it
+   ↓ discovery zones against Auth and Firestore > R5 a verified visit opens its place zone and claims the pending ones with the authority off: a zones-only moment, once
+   ↓ discovery zones against Auth and Firestore > R5 with the authority on, the visit moment carries XP and zones together; zones pay no XP
+   ↓ discovery zones against Auth and Firestore > R10 a place in a cell under 15% land is a zone: its visit opens it and the total counts it
+   ↓ discovery zones against Auth and Firestore > R5 POST /stats/trip-completions claims pending zones while the authority is on
+   ↓ discovery zones against Auth and Firestore > R6 GET /me/passport adds the zones block next to the old fog: names, pending, provinces, ratio
+   ↓ discovery zones against Auth and Firestore > R7 while paused the zone endpoints answer 204 and write nothing; account deletion removes zones, pause and cursors
+   × discovery zones against Auth and Firestore > R12 POST /visits/confirm: a QR-confirmed visit opens its place zone and claims the pending ones, once 302ms
+     → expected { status: 'validated', …(4) } to match object { status: 'validated', …(1) }
+(18 matching properties omitted from actual)
+   ↓ discovery zones against Auth and Firestore > R13 the speed window crosses chunks: a lone fix is judged against the last fix, which the final chunk clears
+   ↓ discovery zones against Auth and Firestore > R13 a sample with a bad clock does not move lastT, so the rest of the trip still opens
+   ↓ discovery zones against Auth and Firestore > R14 a trip started offline sends startedAt: its samples before the first connection count, clamped to 24 h
+   ↓ discovery zones against Auth and Firestore > R15 finished trips do not count toward the five open ones
+   ↓ discovery zones against Auth and Firestore > R16 a resend of the final chunk answers the same moment and claims nothing again; a second final has none
+   ↓ discovery zones against Auth and Firestore > R17 an expired trip that never sent its final chunk retires its pending zones when a new trip starts
+   ↓ discovery zones against Auth and Firestore > R18 the hourly sweep deletes expired cursors, with their last fix, and retires their pending zones
+   ↓ discovery zones against Auth and Firestore > R19 the chain and the races > a trip past expiresAt is 409 trace_trip_closed; a seq gap with the right prevHash is trace_chain_broken
+   ↓ discovery zones against Auth and Firestore > R19 the chain and the races > two concurrent claims celebrate each pending zone once between them
+   ↓ discovery zones against Auth and Firestore > R19 the chain and the races > two concurrent presence reports accept one; presence racing a trace on the same cell writes it once
+   ↓ discovery zones against Auth and Firestore > R8 the integrity gate of visits, in its three modes > off: presence and chunks need no integrity
+   ↓ discovery zones against Auth and Firestore > R8 the integrity gate of visits, in its three modes > app_check: without the proof the request is refused and writes nothing; with it the nonce works once
+   ↓ discovery zones against Auth and Firestore > R8 the integrity gate of visits, in its three modes > play_integrity: the verdict must bind the canonical payload; other fixes under a valid attestation are refused
+ ❯ test/carnaval-stamp.test.ts (13 tests | 1 failed | 11 skipped) 588ms
+   × carnival stamp and passport against the emulator > R12 an on-time scan pays the visit and earns the stamp, and answers the moment with its zone 174ms
+     → expected { result: 'accepted', …(9) } to match object { moment: { zones: { …(2) } } }
+(40 matching properties omitted from actual)
+   ✓ carnival stamp and passport against the emulator > R12 an offline scan sent 23 h after its step earns the stamp only: no XP, no visitCount, no zone 105ms
+   ↓ carnival stamp and passport against the emulator > the same point on the next Santo Domingo day raises the count: 23:59 and 00:01 are two days
+   ↓ carnival stamp and passport against the emulator > a replayed scanId adds nothing and answers the same visit and what that scan did to the stamp
+   ↓ carnival stamp and passport against the emulator > two scans of one point the same day at once count one key and earn once; firstAt survives later scans
+   ↓ carnival stamp and passport against the emulator > a stamp whose event is gone keeps its stored title in the passport, and a new scan does not write it
+   ↓ carnival stamp and passport against the emulator > levels up at the event thresholds, with newlyEarned then leveledUp
+   ↓ carnival stamp and passport against the emulator > a point with no eventId answers stamp null; one with no place answers visit null
+   ↓ carnival stamp and passport against the emulator > a doubtful GPS visit waiting for a QR is resolved by an on-time scan, paid once, and never by an offline one
+   ↓ carnival stamp and passport against the emulator > GET /me/passport lists paid and stamp-only places and the event stamps
+   ↓ carnival stamp and passport against the emulator > with the stats authority off, an on-time scan still makes the place paid in the passport
+   ↓ carnival stamp and passport against the emulator > the passport keeps a paid place paid behind 1000 newer ledger entries
+   ↓ carnival stamp and passport against the emulator > GET /me/passport requires a session and shows only the caller
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/carnaval-stamp.test.ts > carnival stamp and passport against the emulator > R12 an on-time scan pays the visit and earns the stamp, and answers the moment with its zone
+AssertionError: expected { result: 'accepted', …(9) } to match object { moment: { zones: { …(2) } } }
+(40 matching properties omitted from actual)
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[2m    "moment": {[22m
+[32m-     "zones": {[39m
+[32m-       "new": [[39m
+[32m-         "-832,236",[39m
+[32m-       ],[39m
+[32m-       "opened": 1,[39m
+[32m-     },[39m
+[31m+     "zones": null,[39m
+[2m    },[22m
+[2m  }[22m
+
+ ❯ test/carnaval-stamp.test.ts:187:20
+    185|     // A verified QR scan is a verified visit: it opens its place's zo…
+    186|     const zone = cellId(cellAt(SPOT.latitude, SPOT.longitude));
+    187|     expect(result).toMatchObject({ moment: { zones: { new: [zone], ope…
+       |                    ^
+    188|     expect((await db.doc(`users/${traveler.uid}/zones/${zone}`).get())…
+    189|     expect(await xp(traveler)).toBe(gained);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  test/zones.test.ts > discovery zones against Auth and Firestore > R12 POST /visits/confirm: a QR-confirmed visit opens its place zone and claims the pending ones, once
+AssertionError: expected { status: 'validated', …(4) } to match object { status: 'validated', …(1) }
+(18 matching properties omitted from actual)
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[2m    "moment": {[22m
+[32m-     "zones": {[39m
+[32m-       "new": [[39m
+[32m-         "-833,220",[39m
+[32m-         "-834,220",[39m
+[32m-       ],[39m
+[32m-       "opened": 2,[39m
+[32m-     },[39m
+[31m+     "zones": null,[39m
+[2m    },[22m
+[2m    "status": "validated",[22m
+[2m  }[22m
+
+ ❯ test/zones.test.ts:330:20
+    328|       headers: { 'content-type': 'application/json', authorization: `B…
+    329|     const answer = await confirm();
+    330|     expect(answer).toMatchObject({ status: 'validated', moment: { zone…
+       |                    ^
+    331|     expect((await zoneDocs(uid)).get(JARAGUA)).toMatchObject({ via: { …
+    332|     // Asked again, the confirmation claims nothing new.
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  2 failed | 1 passed | 33 skipped (36)
+   Start at  07:41:05
+   Duration  2.11s (transform 343ms, setup 9ms, collect 522ms, tests 1.30s, environment 0ms, prepare 74ms)
+
