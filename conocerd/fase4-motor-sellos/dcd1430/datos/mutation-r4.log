@@ -1,0 +1,41 @@
+# R4 at dcd1430, with R4.patch applied
+# $ pnpm exec vitest run src/lib/stats-policy.test.ts test/stamp-engine.test.ts -t "R4 "
+
+ RUN  v3.2.7 /home/decruce/.t3/worktrees/ConoceRD/t3-713d7ebf-8c1a8128acc2399f/api
+
+ ❯ test/stamp-engine.test.ts (12 tests | 1 failed | 11 skipped) 1204ms
+   ↓ tiered stamps engine and moment against the emulator > R2 a province with 2 published places reaches level 3 at its second place, and moment reports fog and stamps
+   ↓ tiered stamps engine and moment against the emulator > R1 level 1 to 3 in one action pays 50 + 100 + 200 once, and replaying the visit pays nothing
+   ↓ tiered stamps engine and moment against the emulator > R2 a stamp-only visit moves no stamp, no fog and no XP
+   ↓ tiered stamps engine and moment against the emulator > R1 a summary the engine never wrote keeps its unlocked stamps as paid level 1: no retro XP, no celebration
+   ↓ tiered stamps engine and moment against the emulator > R5 the summary round-trips every new field, and an unrelated visit does not erase stampLevels or destinationsAdded
+   ↓ tiered stamps engine and moment against the emulator > R7 moment is null with the stats authority off, on a visit and on a review
+   ↓ tiered stamps engine and moment against the emulator > R6 a review paid after a verified visit answers its moment
+   × tiered stamps engine and moment against the emulator > R4 day 2 of a curated route earns Fin de semana perfecto only after the applied receipt of day 1, and answers its moment 258ms
+     → expected [ 'primer-viaje', …(1) ] to not include 'fin-de-semana-perfecto'
+   ↓ tiered stamps engine and moment against the emulator > R11 one day 1 credits one day 2 of its run: a second day 2 against it, or a day 2 started over 48 h after it, earns no multi-day credit
+   ↓ tiered stamps engine and moment against the emulator > R12 a place published after the counts were cached still counts in its province: its stamp levels and fog move on the first visit
+   ↓ tiered stamps engine and moment against the emulator > R8 GET /health reports both stats authority flags and warns once per instance when they disagree
+   ↓ tiered stamps engine and moment against the emulator > R8 with the env on and the doc off, a visit warns once per instance and still pays nothing
+ ✓ src/lib/stats-policy.test.ts (29 tests | 28 skipped) 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/stamp-engine.test.ts > tiered stamps engine and moment against the emulator > R4 day 2 of a curated route earns Fin de semana perfecto only after the applied receipt of day 1, and answers its moment
+AssertionError: expected [ 'primer-viaje', …(1) ] to not include 'fin-de-semana-perfecto'
+ ❯ test/stamp-engine.test.ts:161:32
+    159|     const alone=await tripDay(routeId,base,2,['otherA','otherB']);
+    160|     expect(alone).toMatchObject({applied:true,payment:{xp:150}});
+    161|     expect(alone.unlocked).not.toContain('fin-de-semana-perfecto');
+       |                                ^
+    162|     expect(await summary()).toMatchObject({routesCompleted:1,multiDayT…
+    163|     expect(alone.moment?.stamps.map(s=>s.id)).toEqual(['primer-viaje']…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 1 passed | 39 skipped (41)
+   Start at  23:36:59
+   Duration  2.40s (transform 527ms, setup 19ms, collect 742ms, tests 1.21s, environment 0ms, prepare 121ms)
+
