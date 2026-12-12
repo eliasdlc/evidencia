@@ -1,0 +1,54 @@
+# R16 at 22aca60, with R16.patch applied
+# $ pnpm exec vitest run src/lib/stats-rebuild.test.ts test/stats-rebuild.test.ts -t "R16 "
+
+ RUN  v3.2.7 /home/decruce/.t3/worktrees/ConoceRD/t3-a8722309-5340c49eae4f1675/api
+
+ ❯ test/stats-rebuild.test.ts (18 tests | 1 failed | 17 skipped) 3470ms
+   ↓ stats rebuild from server records against the emulator > R3 the rebuilt XP and every counter equal what the engine paid for the same records
+   ↓ stats rebuild from server records against the emulator > R3 visits verified while the authority was off are paid by the rebuild exactly as the engine pays them
+   ↓ stats rebuild from server records against the emulator > R1 inflated client counters and a forged stampLevels {} are replaced by the server-derived values, and unknown fields go
+   ↓ stats rebuild from server records against the emulator > R2 a user with no server records ends at zero, and one with no summary and no records gets none
+   ↓ stats rebuild from server records against the emulator > R4 running twice changes nothing: the second run writes no document
+   ↓ stats rebuild from server records against the emulator > R4 a complete write run leaves the run marker; a run over named users does not
+   ↓ stats rebuild from server records against the emulator > R7 a write that requires the client writer closed refuses while appState/statsAuthority is off, and the marker records both readings
+   ↓ stats rebuild from server records against the emulator > R6 a review written before its verified visit is not paid, is set counted:false, and the engine pays it on a rewrite after the visit
+   ↓ stats rebuild from server records against the emulator > R8 the place index gets the replay paid-visit state, so after the flip a revisit inside 7 days of an off-period visit pays 0
+   ↓ stats rebuild from server records against the emulator > R9 every paid still-there yes counts once, also a second yes to the same place 31 days later that overwrote the answer doc
+   ↓ stats rebuild from server records against the emulator > R10 destinations are read with a field mask: the cached catalog holds only the fields the replay reads
+   ↓ stats rebuild from server records against the emulator > R15 a visit that lands while a user is being rebuilt waits for the write and ends in the summary; an unpaid one, in the next run
+   ↓ stats rebuild from server records against the emulator > R11 a window visit and an engine-paid visit to the same place a day after the flip pay once, as a server from the start pays them
+   ↓ stats rebuild from server records against the emulator > R12 a review stored counted before any visit, then deleted after one, pays nothing in the rebuild
+   ↓ stats rebuild from server records against the emulator > R13 a full --write run leaves the marker with the doc read at start and at end, and complete only when both were true
+   ↓ stats rebuild from server records against the emulator > R14 the script refuses a --write with --require-closed-writer while the doc is off, and writes once it is on
+   × stats rebuild from server records against the emulator > R16 a repeat yes the same day changes nothing and leaves one receipt 644ms
+     → 6 ALREADY_EXISTS: entity already exists: EntityRef[partitionRef=dev~demo-conocerd, path=/users/rebuild-repeat-mxk8yuem-4/statsReceipts/still_there_rebuild-azu-mxk8yuem-3_2026-12-12]
+   ↓ stats rebuild from server records against the emulator > R5 a dry run reports the change and writes nothing
+ ↓ src/lib/stats-rebuild.test.ts (13 tests | 13 skipped)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/stats-rebuild.test.ts > stats rebuild from server records against the emulator > R16 a repeat yes the same day changes nothing and leaves one receipt
+Error: 6 ALREADY_EXISTS: entity already exists: EntityRef[partitionRef=dev~demo-conocerd, path=/users/rebuild-repeat-mxk8yuem-4/statsReceipts/still_there_rebuild-azu-mxk8yuem-3_2026-12-12]
+ ❯ callErrorFromStatus node_modules/.pnpm/@grpc+grpc-js@1.14.4/node_modules/@grpc/grpc-js/src/call.ts:84:17
+ ❯ Object.onReceiveStatus node_modules/.pnpm/@grpc+grpc-js@1.14.4/node_modules/@grpc/grpc-js/src/client.ts:360:55
+ ❯ Object.onReceiveStatus node_modules/.pnpm/@grpc+grpc-js@1.14.4/node_modules/@grpc/grpc-js/src/client-interceptors.ts:466:34
+ ❯ Object.onReceiveStatus node_modules/.pnpm/@grpc+grpc-js@1.14.4/node_modules/@grpc/grpc-js/src/client-interceptors.ts:424:48
+ ❯ node_modules/.pnpm/@grpc+grpc-js@1.14.4/node_modules/@grpc/grpc-js/src/resolving-call.ts:170:24
+ ❯ ServiceClientImpl.makeUnaryRequest node_modules/.pnpm/@grpc+grpc-js@1.14.4/node_modules/@grpc/grpc-js/src/client.ts:325:42
+ ❯ ServiceClientImpl.<anonymous> node_modules/.pnpm/@grpc+grpc-js@1.14.4/node_modules/@grpc/grpc-js/src/make-client.ts:189:15
+ ❯ node_modules/.pnpm/@google-cloud+firestore@7.11.6/node_modules/@google-cloud/firestore/build/src/v1/firestore_client.js:242:33
+ ❯ node_modules/.pnpm/google-gax@4.6.1/node_modules/google-gax/src/normalCalls/timeout.ts:54:13
+ ❯ repeat node_modules/.pnpm/google-gax@4.6.1/node_modules/google-gax/src/normalCalls/retries.ts:110:19
+ ❯ node_modules/.pnpm/google-gax@4.6.1/node_modules/google-gax/src/normalCalls/retries.ts:157:7
+ ❯ OngoingCallPromise.call node_modules/.pnpm/google-gax@4.6.1/node_modules/google-gax/src/call.ts:81:23
+ ❯ NormalApiCaller.call node_modules/.pnpm/google-gax@4.6.1/node_modules/google-gax/src/normalCalls/normalApiCaller.ts:43:15
+ ❯ node_modules/.pnpm/google-gax@4.6.1/node_modules/google-gax/src/createApiCall.ts:157:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 skipped (2)
+      Tests  1 failed | 30 skipped (31)
+   Start at  06:03:31
+   Duration  6.42s (transform 1.61s, setup 30ms, collect 2.03s, tests 3.47s, environment 1ms, prepare 393ms)
+
