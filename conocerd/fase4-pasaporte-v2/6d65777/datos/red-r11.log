@@ -1,0 +1,39 @@
+$ git apply .proof/fase4-pasaporte-v2/R11.patch && pnpm exec vitest run src/lib/game/regions.test.ts -t pin each of the 32 provinces
+ src/lib/game/regions.ts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+ RUN  v3.2.7 /home/decruce/.t3/worktrees/ConoceRD/t3-2b177e88-59b6d03602ba5a06/api
+
+ ❯ src/lib/game/regions.test.ts (2 tests | 1 failed | 1 skipped) 6ms
+   × travel regions > pin each of the 32 provinces to exactly one of the 7 regions 5ms
+     → expected [ 'distrito-nacional', …(32) ] to have a length of 32 but got 33
+   ↓ travel regions > resolve destination provinces as the seeds spell them: keys, display names, prefixes and capitals
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/game/regions.test.ts > travel regions > pin each of the 32 provinces to exactly one of the 7 regions
+AssertionError: expected [ 'distrito-nacional', …(32) ] to have a length of 32 but got 33
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 32[39m
+[31m+ 33[39m
+
+ ❯ src/lib/game/regions.test.ts:12:20
+     10|     expect(TRAVEL_REGIONS).toHaveLength(7);
+     11|     const listed = TRAVEL_REGIONS.flatMap((region) => [...region.provi…
+     12|     expect(listed).toHaveLength(32);
+       |                    ^
+     13|     expect(new Set(listed)).toEqual(new Set(countries.DO.provinces.map…
+     14|     for (const { key } of PROVINCES) expect(REGION_OF_PROVINCE.get(key…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 skipped (2)
+   Start at  21:04:40
+   Duration  1.30s (transform 29ms, setup 10ms, collect 19ms, tests 6ms, environment 0ms, prepare 40ms)
+
+exit=1
