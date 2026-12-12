@@ -1,0 +1,179 @@
+# R1 at 48a026f, with R1.patch applied
+# $ pnpm exec vitest run test/zones.test.ts test/zones-digest-vectors.test.ts -t "R1 "
+
+ RUN  v3.2.7 /home/decruce/.t3/worktrees/ConoceRD/t3-3510108c-6fb4c7e9ce869b82/api
+
+11:06:23 AM [vite] (ssr) warning: invalid import "../src/app${path}/route". A file extension must be included in the static part of the import. For example: import(`./foo/${bar}.js`).
+  Plugin: vite:dynamic-import-vars
+  File: /home/decruce/.t3/worktrees/ConoceRD/t3-3510108c-6fb4c7e9ce869b82/api/test/zones.test.ts
+stdout | test/zones.test.ts > discovery zones against Auth and Firestore > R1 an idempotent trip start with clientTripKey > R1 POST /zones/trace/start takes the key and refuses one that is not a lowercase uuid
+App Check omitido: emuladores demo
+
+stdout | test/zones.test.ts > discovery zones against Auth and Firestore > R1 an idempotent trip start with clientTripKey > R1 POST /zones/trace/start takes the key and refuses one that is not a lowercase uuid
+[app-check] valido /zones/trace/start emuladores-demo
+
+stdout | test/zones.test.ts > discovery zones against Auth and Firestore > R1 an idempotent trip start with clientTripKey > R1 POST /zones/trace/start takes the key and refuses one that is not a lowercase uuid
+[app-check] valido /zones/trace/start emuladores-demo
+
+ ❯ test/zones.test.ts (28 tests | 5 failed | 23 skipped) 3783ms
+   ↓ discovery zones against Auth and Firestore > R3 a trace opens zones as chunks arrive, celebrates them only on the final chunk, and stores no sample
+   ↓ discovery zones against Auth and Firestore > R3 a chunk received more than 24 h after its samples opens nothing; an unknown trip is 404
+   ↓ discovery zones against Auth and Firestore > R4 presence opens the zone already celebrated, returns no moment, and a later visit there does not celebrate it
+   ↓ discovery zones against Auth and Firestore > R5 a verified visit opens its place zone and claims the pending ones with the authority off: a zones-only moment, once
+   ↓ discovery zones against Auth and Firestore > R5 with the authority on, the visit moment carries XP and zones together; zones pay no XP
+   ↓ discovery zones against Auth and Firestore > R10 a place in a cell under 15% land is a zone: its visit opens it and the total counts it
+   ↓ discovery zones against Auth and Firestore > R5 POST /stats/trip-completions claims pending zones while the authority is on
+   ↓ discovery zones against Auth and Firestore > R6 GET /me/passport adds the zones block next to the old fog: names, pending, provinces, ratio
+   ↓ discovery zones against Auth and Firestore > R7 while paused the zone endpoints answer 204 and write nothing; account deletion removes zones, pause and cursors
+   ↓ discovery zones against Auth and Firestore > R12 POST /visits/confirm: a QR-confirmed visit opens its place zone and claims the pending ones, once
+   ↓ discovery zones against Auth and Firestore > R13 the speed window crosses chunks: a lone fix is judged against the last fix, which the final chunk clears
+   ↓ discovery zones against Auth and Firestore > R13 a sample with a bad clock does not move lastT, so the rest of the trip still opens
+   ↓ discovery zones against Auth and Firestore > R14 a trip started offline sends startedAt: its samples before the first connection count, clamped to 24 h
+   ↓ discovery zones against Auth and Firestore > R15 finished trips do not count toward the five open ones
+   ↓ discovery zones against Auth and Firestore > R16 a resend of the final chunk answers the same moment and claims nothing again; a second final has none
+   ↓ discovery zones against Auth and Firestore > R17 an expired trip that never sent its final chunk retires its pending zones when a new trip starts
+   ↓ discovery zones against Auth and Firestore > R18 the hourly sweep deletes expired cursors, with their last fix, and retires their pending zones
+   ↓ discovery zones against Auth and Firestore > R19 the chain and the races > a trip past expiresAt is 409 trace_trip_closed; a seq gap with the right prevHash is trace_chain_broken
+   ↓ discovery zones against Auth and Firestore > R19 the chain and the races > two concurrent claims celebrate each pending zone once between them
+   ↓ discovery zones against Auth and Firestore > R19 the chain and the races > two concurrent presence reports accept one; presence racing a trace on the same cell writes it once
+   × discovery zones against Auth and Firestore > R1 an idempotent trip start with clientTripKey > R1 the same uid and key answer the same trip, and its chain works from that answer; without a key each start is a trip 142ms
+     → expected false to be true // Object.is equality
+   × discovery zones against Auth and Firestore > R1 an idempotent trip start with clientTripKey > R1 three starts with one key at once open one trip and answer it three times 3137ms
+     → expected 3 to be 1 // Object.is equality
+   × discovery zones against Auth and Firestore > R1 an idempotent trip start with clientTripKey > R1 a resend is never refused by the open-trip limit; a new key is; an expired keyed trip starts anew 96ms
+     → Termina o deja vencer los viajes abiertos
+   × discovery zones against Auth and Firestore > R1 an idempotent trip start with clientTripKey > R1 POST /zones/trace/start takes the key and refuses one that is not a lowercase uuid 84ms
+     → expected false to be true // Object.is equality
+   × discovery zones against Auth and Firestore > R1 an idempotent trip start with clientTripKey > R1 play_integrity binds the key: a verdict for the keyless digest is refused, and each resend spends its own nonce 33ms
+     → expected { code: 'resolved' } to deeply equal { status: 403, …(2) }
+   ↓ discovery zones against Auth and Firestore > R8 the integrity gate of visits, in its three modes > off: presence and chunks need no integrity
+   ↓ discovery zones against Auth and Firestore > R8 the integrity gate of visits, in its three modes > app_check: without the proof the request is refused and writes nothing; with it the nonce works once
+   ↓ discovery zones against Auth and Firestore > R8 the integrity gate of visits, in its three modes > play_integrity: the verdict must bind the canonical payload; other fixes under a valid attestation are refused
+ ❯ test/zones-digest-vectors.test.ts (4 tests | 1 failed | 3 skipped) 6ms
+   ↓ R21 zone digests match the shared vectors > trace start: the first form without startedAt, the routeId and startedAt form with it
+   × R21 zone digests match the shared vectors > R1 trace start with clientTripKey: the key joins the digest as a fourth field; without it the earlier strings stay 5ms
+     → expected 'efae96b6af6c5464a7420e11a06f521cd0f77…' to be 'd0825f849d459cce928199a1fc43e4e1ef73c…' // Object.is equality
+   ↓ R21 zone digests match the shared vectors > trace chunks: canonical samples, digest, request hash and the chain
+   ↓ R21 zone digests match the shared vectors > presence
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/zones-digest-vectors.test.ts > R21 zone digests match the shared vectors > R1 trace start with clientTripKey: the key joins the digest as a fourth field; without it the earlier strings stay
+AssertionError: expected 'efae96b6af6c5464a7420e11a06f521cd0f77…' to be 'd0825f849d459cce928199a1fc43e4e1ef73c…' // Object.is equality
+
+Expected: [32m"d0825f849d459cce928199a1fc43e4e1ef73caa34c07b5f948f09ad15c9888cb"[39m
+Received: [31m"efae96b6af6c5464a7420e11a06f521cd0f77749f693a134d7ef864b129dd4c1"[39m
+
+ ❯ test/zones-digest-vectors.test.ts:39:91
+     37|       `zones-trace-start|ruta-sur|1797060000000|${keyed[0]!.input.clie…
+     38|     for (const v of keyed) {
+     39|       expect(traceStartDigest(v.input.routeId, v.input.startedAt, v.in…
+       |                                                                                           ^
+     40|       expect(traceStartDigest(v.input.routeId, v.input.startedAt)).not…
+     41|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  test/zones.test.ts > discovery zones against Auth and Firestore > R1 an idempotent trip start with clientTripKey > R1 the same uid and key answer the same trip, and its chain works from that answer; without a key each start is a trip
+AssertionError: expected false to be true // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+ ❯ test/zones.test.ts:524:34
+    522|       const first = (await zones.startTrace(uid, { clientTripKey, rout…
+    523|       const again = (await zones.startTrace(uid, { clientTripKey, rout…
+    524|       expect(same(again, first)).toBe(true);
+       |                                  ^
+    525|       expect(await onlyCursors(uid, first.tripId)).toBe(true);
+    526|       const cursor = (await cursors(uid))[0]!.data();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  test/zones.test.ts > discovery zones against Auth and Firestore > R1 an idempotent trip start with clientTripKey > R1 three starts with one key at once open one trip and answer it three times
+AssertionError: expected 3 to be 1 // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 1[39m
+[31m+ 3[39m
+
+ ❯ test/zones.test.ts:552:67
+    550|       const clientTripKey = crypto.randomUUID();
+    551|       const answers = await Promise.all([0, 1, 2].map(() => zones.star…
+    552|       expect(new Set(answers.map((a) => JSON.stringify(a))).size).toBe…
+       |                                                                   ^
+    553|       expect((await cursors(uid)).length).toBe(1);
+    554|       expect(await onlyCursors(uid, answers[0]!.tripId)).toBe(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  test/zones.test.ts > discovery zones against Auth and Firestore > R1 an idempotent trip start with clientTripKey > R1 a resend is never refused by the open-trip limit; a new key is; an expired keyed trip starts anew
+ApiError: Termina o deja vencer los viajes abiertos
+ ❯ src/lib/zones/service.ts:230:46
+    228|     // A finished trip stays until it expires (a late chunk still land…
+    229|     const open = held.docs.filter((doc) => Number(doc.data().expiresAt…
+    230|     if (open.length >= MAX_OPEN_TRIPS) throw new ApiError(429, 'too_ma…
+       |                                              ^
+    231|     const retire = await retireTrips(tx, db, uid, new Set(expired.map(…
+    232|     consume?.();
+ ❯ Transaction.runTransactionOnce node_modules/.pnpm/@google-cloud+firestore@7.11.6/node_modules/@google-cloud/firestore/build/src/transaction.js:440:28
+ ❯ node_modules/.pnpm/@google-cloud+firestore@7.11.6/node_modules/@google-cloud/firestore/build/src/transaction.js:412:28
+ ❯ test/zones.test.ts:563:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  test/zones.test.ts > discovery zones against Auth and Firestore > R1 an idempotent trip start with clientTripKey > R1 POST /zones/trace/start takes the key and refuses one that is not a lowercase uuid
+AssertionError: expected false to be true // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+ ❯ test/zones.test.ts:582:104
+    580|       const first = await post({ clientTripKey });
+    581|       expect(first.status).toBe(200);
+    582|       expect(same(await (await post({ clientTripKey })).json() as Star…
+       |                                                                                                        ^
+    583|       expect((await post({ clientTripKey: clientTripKey.toUpperCase() …
+    584|       expect((await post({ clientTripKey: 'trip-1' })).status).toBe(42…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  test/zones.test.ts > discovery zones against Auth and Firestore > R1 an idempotent trip start with clientTripKey > R1 play_integrity binds the key: a verdict for the keyless digest is refused, and each resend spends its own nonce
+AssertionError: expected { code: 'resolved' } to deeply equal { status: 403, …(2) }
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "code": "integrity_rejected",[39m
+[32m-   "details": {[39m
+[32m-     "cause": "integrity_failed",[39m
+[32m-   },[39m
+[32m-   "status": 403,[39m
+[31m+   "code": "resolved",[39m
+[2m  }[22m
+
+ ❯ test/zones.test.ts:606:10
+    604|       };
+    605|       expect(await failure(start(traceStartDigest(undefined))))
+    606|         .toEqual({ status: 403, code: 'integrity_rejected', details: {…
+       |          ^
+    607|       expect((await cursors(uid)).length).toBe(0);
+    608|       const first = (await start(traceStartDigest(undefined, undefined…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  6 failed | 26 skipped (32)
+   Start at  11:06:23
+   Duration  4.43s (transform 259ms, setup 9ms, collect 394ms, tests 3.79s, environment 0ms, prepare 65ms)
+
