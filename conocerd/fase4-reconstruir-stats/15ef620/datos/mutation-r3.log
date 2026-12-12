@@ -1,0 +1,47 @@
+# R3 at 15ef620, with R3.patch applied
+# $ pnpm exec vitest run src/lib/stats-rebuild.test.ts test/stats-rebuild.test.ts -t "R3 "
+
+ RUN  v3.2.7 /home/decruce/.t3/worktrees/ConoceRD/t3-a8722309-5340c49eae4f1675/api
+
+stderr | test/stats-rebuild.test.ts > stats rebuild from server records against the emulator > R3 visits verified while the authority was off are paid by the rebuild exactly as the engine pays them
+[stats-authority] flags disagree: STATS_AUTHORITY_ENABLED=true but appState/statsAuthority.enabled=false
+
+ ✓ test/stats-rebuild.test.ts (7 tests | 5 skipped) 1235ms
+   ✓ stats rebuild from server records against the emulator > R3 the rebuilt XP and every counter equal what the engine paid for the same records  441ms
+ ❯ src/lib/stats-rebuild.test.ts (7 tests | 1 failed | 2 skipped) 12ms
+   × stats rebuild replay > R3 a verified visit recorded with the authority off is paid again down the month curve, with the 7 day spacing 8ms
+     → expected 650 to be 625 // Object.is equality
+   ✓ stats rebuild replay > R3 a recorded payment wins over the recomputed one, and stamp-only or unverified entries pay nothing 1ms
+   ✓ stats rebuild replay > R3 a trip pays only through a receipt that paid, with the ledger visits it claimed 1ms
+   ✓ stats rebuild replay > R3 a review pays 40 once per place and only with a verified visit there; a deleted paid one keeps its XP, not its count 1ms
+   ↓ stats rebuild replay > R2 no server records is a zero summary, whatever the client wrote
+   ✓ stats rebuild replay > R3 accepted contribution credits and still-there yes answers pay what they paid; Cartógrafo counts new places 0ms
+   ↓ stats rebuild target > R5 writes only to the local emulator, or to a named project with --i-understand-this-writes
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/stats-rebuild.test.ts > stats rebuild replay > R3 a verified visit recorded with the authority off is paid again down the month curve, with the 7 day spacing
+AssertionError: expected 650 to be 625 // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 625[39m
+[31m+ 650[39m
+
+ ❯ src/lib/stats-rebuild.test.ts:32:22
+     30|     }));
+     31|     // 100, 0 (two days later), 50, 25; Explorador 1 (50); Montañero 1…
+     32|     expect(stats.xp).toBe(100 + 50 + 25 + 50 + 50 + 350);
+       |                      ^
+     33|     expect(stats).toMatchObject({ totalVisits: 3, visitsByCategory: { …
+     34|       placesByProvince: { azua: 1 }, stampLevels: { explorador: 1, mon…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 6 passed | 7 skipped (14)
+   Start at  01:29:17
+   Duration  1.96s (transform 325ms, setup 12ms, collect 460ms, tests 1.25s, environment 0ms, prepare 66ms)
+
