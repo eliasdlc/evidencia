@@ -1,0 +1,61 @@
+# R14 at f878db8, with R14.patch applied
+# $ pnpm exec vitest run test/zones.test.ts -t "R14" --hookTimeout 60000
+
+ RUN  v3.2.7 /home/decruce/.t3/worktrees/ConoceRD/t3-c176dbba-bab4c8a16bf95ab4/api
+
+7:46:29 AM [vite] (ssr) warning: invalid import "../src/app${path}/route". A file extension must be included in the static part of the import. For example: import(`./foo/${bar}.js`).
+  Plugin: vite:dynamic-import-vars
+  File: /home/decruce/.t3/worktrees/ConoceRD/t3-c176dbba-bab4c8a16bf95ab4/api/test/zones.test.ts
+ ❯ test/zones.test.ts (23 tests | 1 failed | 22 skipped) 512ms
+   ↓ discovery zones against Auth and Firestore > R3 a trace opens zones as chunks arrive, celebrates them only on the final chunk, and stores no sample
+   ↓ discovery zones against Auth and Firestore > R3 a chunk received more than 24 h after its samples opens nothing; an unknown trip is 404
+   ↓ discovery zones against Auth and Firestore > R4 presence opens the zone already celebrated, returns no moment, and a later visit there does not celebrate it
+   ↓ discovery zones against Auth and Firestore > R5 a verified visit opens its place zone and claims the pending ones with the authority off: a zones-only moment, once
+   ↓ discovery zones against Auth and Firestore > R5 with the authority on, the visit moment carries XP and zones together; zones pay no XP
+   ↓ discovery zones against Auth and Firestore > R10 a place in a cell under 15% land is a zone: its visit opens it and the total counts it
+   ↓ discovery zones against Auth and Firestore > R5 POST /stats/trip-completions claims pending zones while the authority is on
+   ↓ discovery zones against Auth and Firestore > R6 GET /me/passport adds the zones block next to the old fog: names, pending, provinces, ratio
+   ↓ discovery zones against Auth and Firestore > R7 while paused the zone endpoints answer 204 and write nothing; account deletion removes zones, pause and cursors
+   ↓ discovery zones against Auth and Firestore > R12 POST /visits/confirm: a QR-confirmed visit opens its place zone and claims the pending ones, once
+   ↓ discovery zones against Auth and Firestore > R13 the speed window crosses chunks: a lone fix is judged against the last fix, which the final chunk clears
+   ↓ discovery zones against Auth and Firestore > R13 a sample with a bad clock does not move lastT, so the rest of the trip still opens
+   × discovery zones against Auth and Firestore > R14 a trip started offline sends startedAt: its samples before the first connection count, clamped to 24 h 162ms
+     → expected false to be true // Object.is equality
+   ↓ discovery zones against Auth and Firestore > R15 finished trips do not count toward the five open ones
+   ↓ discovery zones against Auth and Firestore > R16 a resend of the final chunk answers the same moment and claims nothing again; a second final has none
+   ↓ discovery zones against Auth and Firestore > R17 an expired trip that never sent its final chunk retires its pending zones when a new trip starts
+   ↓ discovery zones against Auth and Firestore > R18 the hourly sweep deletes expired cursors, with their last fix, and retires their pending zones
+   ↓ discovery zones against Auth and Firestore > R19 the chain and the races > a trip past expiresAt is 409 trace_trip_closed; a seq gap with the right prevHash is trace_chain_broken
+   ↓ discovery zones against Auth and Firestore > R19 the chain and the races > two concurrent claims celebrate each pending zone once between them
+   ↓ discovery zones against Auth and Firestore > R19 the chain and the races > two concurrent presence reports accept one; presence racing a trace on the same cell writes it once
+   ↓ discovery zones against Auth and Firestore > R8 the integrity gate of visits, in its three modes > off: presence and chunks need no integrity
+   ↓ discovery zones against Auth and Firestore > R8 the integrity gate of visits, in its three modes > app_check: without the proof the request is refused and writes nothing; with it the nonce works once
+   ↓ discovery zones against Auth and Firestore > R8 the integrity gate of visits, in its three modes > play_integrity: the verdict must bind the canonical payload; other fixes under a valid attestation are refused
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/zones.test.ts > discovery zones against Auth and Firestore > R14 a trip started offline sends startedAt: its samples before the first connection count, clamped to 24 h
+AssertionError: expected false to be true // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+ ❯ test/zones.test.ts:375:48
+    373|     const offline = await trip(uid, now, undefined, now - 3 * 60 * MIN…
+    374|     await offline.send(drive(JARAGUA, now - 3 * 60 * MIN), now + MIN);
+    375|     expect((await zoneDocs(uid)).has(JARAGUA)).toBe(true);
+       |                                                ^
+    376|     const old = await trip(uid, now, undefined, now - 48 * 60 * MIN);
+    377|     const cursor = (await db.doc(`users/${uid}/zoneTrips/${old.tripId}…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 22 skipped (23)
+   Start at  07:46:29
+   Duration  951ms (transform 292ms, setup 9ms, collect 299ms, tests 512ms, environment 0ms, prepare 37ms)
+
