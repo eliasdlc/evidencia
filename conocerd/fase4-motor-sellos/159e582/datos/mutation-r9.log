@@ -1,0 +1,62 @@
+# R9 at 159e582, with R9.patch applied
+# $ pnpm exec vitest run src/lib/game/meters.test.ts -t "is the contract table"
+
+ RUN  v3.2.7 /home/decruce/.t3/worktrees/ConoceRD/t3-713d7ebf-8c1a8128acc2399f/api
+
+ ❯ src/lib/game/meters.test.ts (16 tests | 1 failed | 15 skipped) 8ms
+   ↓ level > follows the app formula: floor(sqrt(xp/100))+1, next level at level^2*100
+   × xp table > is the contract table, read from the constants the server pays with 7ms
+     → expected { …(10) } to deeply equal { …(10) }
+   ↓ fog > is distinct verified places over published places, per province, region and country
+   ↓ fog > never counts the home province, and drops a home province that is not one of the 32
+   ↓ fog > never lets visited pass the published total
+   ↓ rank > is Nuevo below level 3 or 3 accepted contributions, with what it still needs
+   ↓ rank > is Confiable at level 3 with 3 accepted, and Curador once named for a province
+   ↓ rank > drops to Nuevo with 3 rejections in 30 days, suspends a Curador, and clears with the window
+   ↓ streak > counts Santo Domingo months: 23:00 on 30 Nov there is still November
+   ↓ streak > bridges one missed month per calendar quarter and leaves the month in progress open
+   ↓ streak > breaks on the second missed month of one quarter, and best keeps the longest
+   ↓ streak > keeps a streak alive when last month was frozen and this one can still count
+   ↓ huella > counts distinct other travelers after the acceptance, and the last 7 days apart
+   ↓ huella > is null at 0, and a revoked credit or one with no acceptance time leaves none
+   ↓ album > lists every stamp, reads the engine levels, falls back to unlocked achievements, and locks empty provinces
+   ↓ album > reads a malformed summary as zeros instead of failing
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/game/meters.test.ts > xp table > is the contract table, read from the constants the server pays with
+AssertionError: expected { …(10) } to deeply equal { …(10) }
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[33m@@ -2,11 +2,11 @@[39m
+[2m    "correction": 20,[22m
+[2m    "newDestination": 100,[22m
+[2m    "photo": 15,[22m
+[2m    "review": 40,[22m
+[2m    "route": {[22m
+[32m-     "paidVisits": 2,[39m
+[31m+     "paidVisits": 3,[39m
+[2m      "xp": 150,[22m
+[2m    },[22m
+[2m    "sponsoredVisit": 200,[22m
+[2m    "stampLevels": [[22m
+[2m      50,[22m
+
+ ❯ src/lib/game/meters.test.ts:28:23
+     26| describe('xp table', () => {
+     27|   it('is the contract table, read from the constants the server pays w…
+     28|     expect(xpTable()).toEqual({ visitCurve: [100, 50, 25, 10], visitSp…
+       |                       ^
+     29|       route: { xp: 150, paidVisits: 2 }, review: 40, photo: 15, correc…
+     30|       stampLevels: [50, 100, 200] });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 15 skipped (16)
+   Start at  22:23:58
+   Duration  488ms (transform 142ms, setup 8ms, collect 344ms, tests 8ms, environment 0ms, prepare 37ms)
+
