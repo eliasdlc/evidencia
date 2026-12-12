@@ -1,0 +1,56 @@
+# R4 at b23ba3e, with R4.patch applied
+# $ pnpm exec vitest run src/lib/curators-rank-emulator.test.ts -t "R4"
+
+ RUN  v3.2.7 /home/decruce/.t3/worktrees/ConoceRD/t3-60944141-7891ff495794c75d/api
+
+stdout | src/lib/curators-rank-emulator.test.ts > curators carry rank and paused > R4 a rank read that fails is logged and reads as rankUnavailable, never as paused
+App Check omitido: emuladores demo
+
+stdout | src/lib/curators-rank-emulator.test.ts > curators carry rank and paused > R4 a rank read that fails is logged and reads as rankUnavailable, never as paused
+[app-check] valido /admin/curators/i9iEEKoJOLG9mLtO22I0SrZtInj7 emuladores-demo
+
+ ❯ src/lib/curators-rank-emulator.test.ts (4 tests | 1 failed | 3 skipped) 836ms
+   ↓ curators carry rank and paused > R2 PUT names a Nuevo ahead (paused), a Confiable as an acting Curador, and GET lists both with the same rank
+   ↓ curators carry rank and paused > R2 three rejections in 30 days pause a named Confiable, and the window clearing resumes it
+   × curators carry rank and paused > R4 a rank read that fails is logged and reads as rankUnavailable, never as paused 159ms
+     → expected { …(6) } to match object { …(5) }
+(2 matching properties omitted from actual)
+   ↓ curators carry rank and paused > R5 naming stops at the limit with 409 (a rename still passes), and the list says truncated past it
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/curators-rank-emulator.test.ts > curators carry rank and paused > R4 a rank read that fails is logged and reads as rankUnavailable, never as paused
+AssertionError: expected { …(6) } to match object { …(5) }
+(2 matching properties omitted from actual)
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "paused": false,[39m
+[31m+   "paused": true,[39m
+[2m    "provinces": [[22m
+[2m      "la-vega",[22m
+[2m    ],[22m
+[32m-   "rank": null,[39m
+[32m-   "rankUnavailable": true,[39m
+[31m+   "rank": "nuevo",[39m
+[2m    "uid": "i9iEEKoJOLG9mLtO22I0SrZtInj7",[22m
+[2m  }[22m
+
+ ❯ src/lib/curators-rank-emulator.test.ts:124:26
+    122|       const reply = await name(broken);
+    123|       expect(reply.status).toBe(200);
+    124|       expect(reply.body).toMatchObject({ uid: broken, provinces: ['la-…
+       |                          ^
+    125|       expect((await name(fine)).body).not.toHaveProperty('rankUnavaila…
+    126| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 skipped (4)
+   Start at  03:26:46
+   Duration  1.63s (transform 445ms, setup 17ms, collect 463ms, tests 836ms, environment 0ms, prepare 109ms)
+
