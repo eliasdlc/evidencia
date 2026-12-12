@@ -1,0 +1,55 @@
+$ git apply .proof/fase4-pasaporte-v2/R5.patch && pnpm exec vitest run test/passport-v2.test.ts -t streak: Santo Domingo months
+ src/lib/game/streak.ts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+ RUN  v3.2.7 /home/decruce/.t3/worktrees/ConoceRD/t3-2b177e88-59b6d03602ba5a06/api
+
+ ❯ test/passport-v2.test.ts (6 tests | 1 failed | 5 skipped) 569ms
+   ↓ passport v2 against Auth and Firestore > fog is distinct verified places over published places; stamp-only visits and the home province never count
+   ↓ passport v2 against Auth and Firestore > rank: Confiable at level 3 with 3 accepted, Curador when named, Nuevo after 3 rejections in 30 days
+   × passport v2 against Auth and Firestore > streak: Santo Domingo months of verified visits and accepted contributions, one freeze per quarter 249ms
+     → expected { months: 1, best: 2, …(3) } to deeply equal { months: 3, best: 3, …(3) }
+   ↓ passport v2 against Auth and Firestore > huella: distinct other travelers verified after the acceptance; self, earlier and stamp-only visits never count
+   ↓ passport v2 against Auth and Firestore > GET /me/passport answers v2 next to the carnival fields, only to its caller
+   ↓ passport v2 against Auth and Firestore > GET /game/xp-table is public, cacheable for an hour, and returns the server constants
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/passport-v2.test.ts > passport v2 against Auth and Firestore > streak: Santo Domingo months of verified visits and accepted contributions, one freeze per quarter
+AssertionError: expected { months: 1, best: 2, …(3) } to deeply equal { months: 3, best: 3, …(3) }
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "best": 3,[39m
+[32m-   "freezeLeftThisQuarter": false,[39m
+[32m-   "frozen": [[39m
+[32m-     "2026-10",[39m
+[32m-   ],[39m
+[32m-   "months": 3,[39m
+[32m-   "thisMonth": false,[39m
+[31m+   "best": 2,[39m
+[31m+   "freezeLeftThisQuarter": true,[39m
+[31m+   "frozen": [],[39m
+[31m+   "months": 1,[39m
+[31m+   "thisMonth": true,[39m
+[2m  }[22m
+
+ ❯ test/passport-v2.test.ts:178:58
+    176|     expect((await visit(uid, b, Date.parse('2026-12-01T03:00:00Z'))).s…
+    177|     const now = sd('2026-12-15');
+    178|     expect((await passport.passportOf(uid, now)).streak).toEqual({ mon…
+       |                                                          ^
+    179|       frozen: ['2026-10'], freezeLeftThisQuarter: false });
+    180| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 skipped (6)
+   Start at  21:03:49
+   Duration  4.00s (transform 211ms, setup 10ms, collect 246ms, tests 569ms, environment 0ms, prepare 40ms)
+
+exit=1
