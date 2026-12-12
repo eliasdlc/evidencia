@@ -1,0 +1,59 @@
+# R20 at f878db8, with R20.patch applied
+# $ pnpm exec vitest run src/lib/zones/geofence.test.ts -t "R20" --hookTimeout 60000
+
+ RUN  v3.2.7 /home/decruce/.t3/worktrees/ConoceRD/t3-c176dbba-bab4c8a16bf95ab4/api
+
+ ❯ src/lib/zones/geofence.test.ts (22 tests | 1 failed | 21 skipped) 6ms
+   ↓ tracedCells: a trace opens the zones its consistent fixes reach > opens the cell a consistent run crosses, at the time of its first qualifying fix
+   ↓ tracedCells: a trace opens the zones its consistent fixes reach > a corner clip that never gets 300 m inside opens nothing (the 300 m bound)
+   ↓ tracedCells: a trace opens the zones its consistent fixes reach > a fix worse than 100 m accuracy never qualifies, and is left out of the windows
+   ↓ tracedCells: a trace opens the zones its consistent fixes reach > speed over a window of 30 s or more above 150 km/h breaks the run
+   ↓ tracedCells: a trace opens the zones its consistent fixes reach > a reported speed above 150 km/h disqualifies its fix
+   ↓ tracedCells: a trace opens the zones its consistent fixes reach > a lone fix, or fixes spanning less than 30 s, prove nothing
+   ↓ tracedCells: a trace opens the zones its consistent fixes reach > timestamps out of order, not after the previous chunk, or outside the trip window open nothing
+   ↓ tracedCells: a trace opens the zones its consistent fixes reach > any mock flag in the chunk opens nothing
+   × tracedCells: a trace opens the zones its consistent fixes reach > R20 one fix that jumps 60 km and back inside a 30 s window opens nothing of its own 6ms
+     → expected [ '-822,227', '-816,224' ] to deeply equal [ '-822,227' ]
+   ↓ R13 traceChunkCells: the speed window crosses the chunk boundary > a lone fix of a new chunk is judged against the previous chunk's last fix
+   ↓ R13 traceChunkCells: the speed window crosses the chunk boundary > a fix too far from the previous chunk's last fix opens nothing, and the anchor itself never opens
+   ↓ R13 traceChunkCells: the speed window crosses the chunk boundary > lastT moves only with samples inside the trip window (a bad clock does not block the trip)
+   ↓ presenceCell: two fixes 15 s apart, 300 m inside, consistent > opens the zone with two good fixes
+   ↓ presenceCell: two fixes 15 s apart, 300 m inside, consistent > refuses too_close_in_time
+   ↓ presenceCell: two fixes 15 s apart, 300 m inside, consistent > refuses low_accuracy
+   ↓ presenceCell: two fixes 15 s apart, 300 m inside, consistent > refuses mock_location
+   ↓ presenceCell: two fixes 15 s apart, 300 m inside, consistent > refuses near_edge
+   ↓ presenceCell: two fixes 15 s apart, 300 m inside, consistent > refuses different_zones
+   ↓ presenceCell: two fixes 15 s apart, 300 m inside, consistent > refuses speed
+   ↓ presenceCell: two fixes 15 s apart, 300 m inside, consistent > refuses sample_order
+   ↓ presenceCell: two fixes 15 s apart, 300 m inside, consistent > refuses stale_fixes
+   ↓ the canonical payload bound into the integrity hash > changes with any field of any sample, and not with how the number was written
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/zones/geofence.test.ts > tracedCells: a trace opens the zones its consistent fixes reach > R20 one fix that jumps 60 km and back inside a 30 s window opens nothing of its own
+AssertionError: expected [ '-822,227', '-816,224' ] to deeply equal [ '-822,227' ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[2m    "-822,227",[22m
+[31m+   "-816,224",[39m
+[2m  ][22m
+
+ ❯ src/lib/zones/geofence.test.ts:79:50
+     77|     const still = Array.from({ length: 61 }, (_, i) => i === 10 ? at(0…
+     78|       : at(0, 0, T0 + i * 1000, { speed: 0 }));
+     79|     expect([...tracedCells(still, open).keys()]).toEqual([cellId(HOME)…
+       |                                                  ^
+     80|     // GPS jitter within the accuracies a second apart is no jump.
+     81|     const jitter = Array.from({ length: 61 }, (_, i) => at((i % 2) * 0…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 21 skipped (22)
+   Start at  07:47:17
+   Duration  246ms (transform 50ms, setup 9ms, collect 102ms, tests 6ms, environment 0ms, prepare 36ms)
+
