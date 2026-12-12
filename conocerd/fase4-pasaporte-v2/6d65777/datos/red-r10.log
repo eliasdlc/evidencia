@@ -1,0 +1,48 @@
+$ git apply .proof/fase4-pasaporte-v2/R10.patch && pnpm exec vitest run src/lib/game/stamp-catalog.test.ts -t holds exactly the contract table
+ src/lib/game/stamp-catalog.ts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+ RUN  v3.2.7 /home/decruce/.t3/worktrees/ConoceRD/t3-2b177e88-59b6d03602ba5a06/api
+
+ ❯ src/lib/game/stamp-catalog.test.ts (3 tests | 1 failed | 2 skipped) 7ms
+   × stamp catalog > holds exactly the contract table: 16 named stamps, 32 provinces and 7 regions 7ms
+     → expected { id: 'rutero', group: 'viaje', …(1) } to deeply equal { id: 'rutero', group: 'viaje', …(1) }
+   ↓ stamp catalog > keeps level 1 at the old single threshold of every existing stamp, so nobody loses one
+   ↓ stamp catalog > caps province thresholds at the published places and locks a province with none
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/game/stamp-catalog.test.ts > stamp catalog > holds exactly the contract table: 16 named stamps, 32 provinces and 7 regions
+AssertionError: expected { id: 'rutero', group: 'viaje', …(1) } to deeply equal { id: 'rutero', group: 'viaje', …(1) }
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[2m    "group": "viaje",[22m
+[2m    "id": "rutero",[22m
+[2m    "thresholds": [[22m
+[2m      5,[22m
+[32m-     15,[39m
+[31m+     10,[39m
+[2m      30,[22m
+[2m    ],[22m
+[2m  }[22m
+
+ ❯ src/lib/game/stamp-catalog.test.ts:34:72
+     32|     for (const [id, row] of Object.entries(CONTRACT)) {
+     33|       const stamp = STAMP_BY_ID.get(id)!;
+     34|       expect({ id, group: stamp.group, thresholds: stamp.thresholds })…
+       |                                                                        ^
+     35|       expect(stamp.rewards).toEqual(row.prize ? [50, 100, 200].slice(0…
+     36|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 skipped (3)
+   Start at  21:04:32
+   Duration  4.26s (transform 57ms, setup 8ms, collect 205ms, tests 7ms, environment 0ms, prepare 43ms)
+
+exit=1
