@@ -1,0 +1,50 @@
+# R3 at d8fee74, with R3.patch applied
+# $ pnpm exec vitest run src/lib/stats-rebuild.test.ts test/stats-rebuild.test.ts -t "R3 "
+
+ RUN  v3.2.7 /home/decruce/.t3/worktrees/ConoceRD/t3-a8722309-5340c49eae4f1675/api
+
+stderr | test/stats-rebuild.test.ts > stats rebuild from server records against the emulator > R3 visits verified while the authority was off are paid by the rebuild exactly as the engine pays them
+[stats-authority] flags disagree: STATS_AUTHORITY_ENABLED=true but appState/statsAuthority.enabled=false
+
+ ✓ test/stats-rebuild.test.ts (12 tests | 10 skipped) 1190ms
+   ✓ stats rebuild from server records against the emulator > R3 the rebuilt XP and every counter equal what the engine paid for the same records  364ms
+ ❯ src/lib/stats-rebuild.test.ts (10 tests | 1 failed | 5 skipped) 12ms
+   × stats rebuild replay > R3 a verified visit recorded with the authority off is paid again down the month curve, with the 7 day spacing 8ms
+     → expected 650 to be 625 // Object.is equality
+   ✓ stats rebuild replay > R3 a recorded payment wins over the recomputed one, and stamp-only or unverified entries pay nothing 1ms
+   ✓ stats rebuild replay > R3 a trip pays only through a receipt that paid, with the ledger visits it claimed 1ms
+   ✓ stats rebuild replay > R3 a review pays 40 once per place and only with a verified visit there; a deleted paid one keeps its XP, not its count 1ms
+   ↓ stats rebuild replay > R6 a review written before its first verified visit is not paid and is marked to uncount; a paid credit after the visit pays it
+   ↓ stats rebuild replay > R8 the replay paid-visit state is returned for the place index where it differs from what is stored
+   ↓ stats rebuild replay > R9 each still-there receipt pays 5; the answer doc counts only when no receipt has its time
+   ↓ stats rebuild replay > R2 no server records is a zero summary, whatever the client wrote
+   ✓ stats rebuild replay > R3 accepted contribution credits and still-there yes answers pay what they paid; Cartógrafo counts new places 0ms
+   ↓ stats rebuild target > R5 writes only to the local emulator, or to a named project with --i-understand-this-writes
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/stats-rebuild.test.ts > stats rebuild replay > R3 a verified visit recorded with the authority off is paid again down the month curve, with the 7 day spacing
+AssertionError: expected 650 to be 625 // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 625[39m
+[31m+ 650[39m
+
+ ❯ src/lib/stats-rebuild.test.ts:32:22
+     30|     }));
+     31|     // 100, 0 (two days later), 50, 25; Explorador 1 (50); Montañero 1…
+     32|     expect(stats.xp).toBe(100 + 50 + 25 + 50 + 50 + 350);
+       |                      ^
+     33|     expect(stats).toMatchObject({ totalVisits: 3, visitsByCategory: { …
+     34|       placesByProvince: { azua: 1 }, stampLevels: { explorador: 1, mon…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 6 passed | 15 skipped (22)
+   Start at  03:09:01
+   Duration  1.99s (transform 325ms, setup 12ms, collect 521ms, tests 1.20s, environment 0ms, prepare 76ms)
+
