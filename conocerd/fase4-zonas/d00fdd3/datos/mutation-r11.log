@@ -1,0 +1,57 @@
+# R11 at d00fdd3, with R11.patch applied
+# $ pnpm exec vitest run src/lib/zones/geofence.test.ts --hookTimeout 60000
+
+ RUN  v3.2.7 /home/decruce/.t3/worktrees/ConoceRD/t3-c176dbba-bab4c8a16bf95ab4/api
+
+ ❯ src/lib/zones/geofence.test.ts (22 tests | 1 failed) 11ms
+   ✓ tracedCells: a trace opens the zones its consistent fixes reach > opens the cell a consistent run crosses, at the time of its first qualifying fix 2ms
+   × tracedCells: a trace opens the zones its consistent fixes reach > a corner clip that never gets 300 m inside opens nothing (the 300 m bound) 4ms
+     → expected 1 to be +0 // Object.is equality
+   ✓ tracedCells: a trace opens the zones its consistent fixes reach > a fix worse than 100 m accuracy never qualifies, and is left out of the windows 0ms
+   ✓ tracedCells: a trace opens the zones its consistent fixes reach > speed over a window of 30 s or more above 150 km/h breaks the run 0ms
+   ✓ tracedCells: a trace opens the zones its consistent fixes reach > a reported speed above 150 km/h disqualifies its fix 0ms
+   ✓ tracedCells: a trace opens the zones its consistent fixes reach > a lone fix, or fixes spanning less than 30 s, prove nothing 0ms
+   ✓ tracedCells: a trace opens the zones its consistent fixes reach > timestamps out of order, not after the previous chunk, or outside the trip window open nothing 0ms
+   ✓ tracedCells: a trace opens the zones its consistent fixes reach > any mock flag in the chunk opens nothing 0ms
+   ✓ tracedCells: a trace opens the zones its consistent fixes reach > R20 one fix that jumps 60 km and back inside a 30 s window opens nothing of its own 1ms
+   ✓ R13 traceChunkCells: the speed window crosses the chunk boundary > a lone fix of a new chunk is judged against the previous chunk's last fix 0ms
+   ✓ R13 traceChunkCells: the speed window crosses the chunk boundary > a fix too far from the previous chunk's last fix opens nothing, and the anchor itself never opens 0ms
+   ✓ R13 traceChunkCells: the speed window crosses the chunk boundary > lastT moves only with samples inside the trip window (a bad clock does not block the trip) 0ms
+   ✓ presenceCell: two fixes 15 s apart, 300 m inside, consistent > opens the zone with two good fixes 0ms
+   ✓ presenceCell: two fixes 15 s apart, 300 m inside, consistent > refuses too_close_in_time 0ms
+   ✓ presenceCell: two fixes 15 s apart, 300 m inside, consistent > refuses low_accuracy 0ms
+   ✓ presenceCell: two fixes 15 s apart, 300 m inside, consistent > refuses mock_location 0ms
+   ✓ presenceCell: two fixes 15 s apart, 300 m inside, consistent > refuses near_edge 0ms
+   ✓ presenceCell: two fixes 15 s apart, 300 m inside, consistent > refuses different_zones 0ms
+   ✓ presenceCell: two fixes 15 s apart, 300 m inside, consistent > refuses speed 0ms
+   ✓ presenceCell: two fixes 15 s apart, 300 m inside, consistent > refuses sample_order 0ms
+   ✓ presenceCell: two fixes 15 s apart, 300 m inside, consistent > refuses stale_fixes 0ms
+   ✓ the canonical payload bound into the integrity hash > changes with any field of any sample, and not with how the number was written 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/zones/geofence.test.ts > tracedCells: a trace opens the zones its consistent fixes reach > a corner clip that never gets 300 m inside opens nothing (the 300 m bound)
+AssertionError: expected 1 to be +0 // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 0[39m
+[31m+ 1[39m
+
+ ❯ src/lib/zones/geofence.test.ts:33:42
+     31|     const edge = APOTHEM_KM - 0.25;
+     32|     const clip = Array.from({ length: 6 }, (_, i) => at(edge, -0.5 + i…
+     33|     expect(tracedCells(clip, open).size).toBe(0);
+       |                                          ^
+     34|     const inside = Array.from({ length: 6 }, (_, i) => at(edge - 0.1, …
+     35|     expect(tracedCells(inside, open).size).toBe(1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 21 passed (22)
+   Start at  07:40:57
+   Duration  226ms (transform 47ms, setup 12ms, collect 66ms, tests 11ms, environment 0ms, prepare 39ms)
+
