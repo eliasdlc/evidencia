@@ -1,0 +1,188 @@
+# R2 at d00fdd3, with R2.patch applied
+# $ pnpm exec vitest run src/lib/zones/zones-land.test.ts -t "zones-land.json" --hookTimeout 60000
+
+ RUN  v3.2.7 /home/decruce/.t3/worktrees/ConoceRD/t3-c176dbba-bab4c8a16bf95ab4/api
+
+ ❯ src/lib/zones/zones-land.test.ts (11 tests | 1 failed | 2 skipped) 76ms
+   ✓ zones-land.json > pins 563 land zones at 6 km, every province with at least one 2ms
+   ✓ zones-land.json > Distrito Nacional, its only cell is a land zone of 18.477 0ms
+   ✓ zones-land.json > Zona Colonial, mostly Santo Domingo province by area is a land zone of 18.4735 0ms
+   ✓ zones-land.json > Santiago de los Caballeros is a land zone of 19.4517 0ms
+   ✓ zones-land.json > Jarabacoa is a land zone of 19.117 0ms
+   ✓ zones-land.json > Parque Nacional Jaragua is a land zone of 17.9072 0ms
+   ✓ zones-land.json > Punta Cana is a land zone of 18.5601 0ms
+   ✓ zones-land.json > the open sea, Haiti and the coastal cell of Pedernales town (under 15% Dominican land) are not land zones 0ms
+   × zones-land.json > the generator reproduces the committed file 72ms
+     → expected { v: 1, radiusM: 6000, …(1) } to deeply equal { v: 1, radiusM: 6000, …(1) }
+   ↓ R10 zoneIndexOf: a cell holding a published place is a zone too > adds a sea cell with a place to the total, named by its places
+   ↓ R10 zoneIndexOf: a cell holding a published place is a zone too > names a land cell by its most common municipio, else by its province
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/zones/zones-land.test.ts > zones-land.json > the generator reproduces the committed file
+AssertionError: expected { v: 1, radiusM: 6000, …(1) } to deeply equal { v: 1, radiusM: 6000, …(1) }
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[33m@@ -91,10 +91,14 @@[39m
+[2m      {[22m
+[2m        "id": "-831,221",[22m
+[2m        "province": "barahona",[22m
+[2m      },[22m
+[2m      {[22m
+[31m+       "id": "-838,222",[39m
+[31m+       "province": "pedernales",[39m
+[31m+     },[39m
+[31m+     {[39m
+[2m        "id": "-837,222",[22m
+[2m        "province": "pedernales",[22m
+[2m      },[22m
+[2m      {[22m
+[2m        "id": "-836,222",[22m
+[33m@@ -195,10 +199,14 @@[39m
+[2m      {[22m
+[2m        "id": "-832,224",[22m
+[2m        "province": "barahona",[22m
+[2m      },[22m
+[2m      {[22m
+[31m+       "id": "-827,224",[39m
+[31m+       "province": "peravia",[39m
+[31m+     },[39m
+[31m+     {[39m
+[2m        "id": "-826,224",[22m
+[2m        "province": "peravia",[22m
+[2m      },[22m
+[2m      {[22m
+[2m        "id": "-825,224",[22m
+[33m@@ -288,10 +296,14 @@[39m
+[2m        "id": "-809,225",[22m
+[2m        "province": "la-altagracia",[22m
+[2m      },[22m
+[2m      {[22m
+[2m        "id": "-808,225",[22m
+[31m+       "province": "la-altagracia",[39m
+[31m+     },[39m
+[31m+     {[39m
+[31m+       "id": "-806,225",[39m
+[2m        "province": "la-altagracia",[22m
+[2m      },[22m
+[2m      {[22m
+[2m        "id": "-840,226",[22m
+[2m        "province": "independencia",[22m
+[33m@@ -367,10 +379,14 @@[39m
+[2m      {[22m
+[2m        "id": "-822,226",[22m
+[2m        "province": "san-cristobal",[22m
+[2m      },[22m
+[2m      {[22m
+[31m+       "id": "-818,226",[39m
+[31m+       "province": "santo-domingo",[39m
+[31m+     },[39m
+[31m+     {[39m
+[2m        "id": "-817,226",[22m
+[2m        "province": "san-pedro-de-macoris",[22m
+[2m      },[22m
+[2m      {[22m
+[2m        "id": "-816,226",[22m
+[33m@@ -405,10 +421,14 @@[39m
+[2m        "province": "la-altagracia",[22m
+[2m      },[22m
+[2m      {[22m
+[2m        "id": "-806,226",[22m
+[2m        "province": "la-altagracia",[22m
+[31m+     },[39m
+[31m+     {[39m
+[31m+       "id": "-842,227",[39m
+[31m+       "province": "independencia",[39m
+[2m      },[22m
+[2m      {[22m
+[2m        "id": "-841,227",[22m
+[2m        "province": "independencia",[22m
+[2m      },[22m
+[33m@@ -549,10 +569,14 @@[39m
+[2m        "province": "la-altagracia",[22m
+[2m      },[22m
+[2m      {[22m
+[2m        "id": "-806,227",[22m
+[2m        "province": "la-altagracia",[22m
+[31m+     },[39m
+[31m+     {[39m
+[31m+       "id": "-843,228",[39m
+[31m+       "province": "independencia",[39m
+[2m      },[22m
+[2m      {[22m
+[2m        "id": "-842,228",[22m
+[2m        "province": "independencia",[22m
+[2m      },[22m
+[33m@@ -1480,11 +1504,19 @@[39m
+[2m        "id": "-820,234",[22m
+[2m        "province": "hato-mayor",[22m
+[2m      },[22m
+[2m      {[22m
+[2m        "id": "-819,234",[22m
+[31m+       "province": "hato-mayor",[39m
+[31m+     },[39m
+[31m+     {[39m
+[31m+       "id": "-818,234",[39m
+[2m        "province": "hato-mayor",[22m
+[31m+     },[39m
+[31m+     {[39m
+[31m+       "id": "-817,234",[39m
+[31m+       "province": "el-seibo",[39m
+[2m      },[22m
+[2m      {[22m
+[2m        "id": "-815,234",[22m
+[2m        "province": "el-seibo",[22m
+[2m      },[22m
+[33m@@ -2091,10 +2123,18 @@[39m
+[2m      {[22m
+[2m        "id": "-829,241",[22m
+[2m        "province": "maria-trinidad-sanchez",[22m
+[2m      },[22m
+[2m      {[22m
+[31m+       "id": "-828,241",[39m
+[31m+       "province": "maria-trinidad-sanchez",[39m
+[31m+     },[39m
+[31m+     {[39m
+[31m+       "id": "-848,242",[39m
+[31m+       "province": "monte-cristi",[39m
+[31m+     },[39m
+[31m+     {[39m
+[2m        "id": "-847,242",[22m
+[2m        "province": "monte-cristi",[22m
+[2m      },[22m
+[2m      {[22m
+[2m        "id": "-846,242",[22m
+[33m@@ -2248,10 +2288,14 @@[39m
+[2m        "id": "-839,244",[22m
+[2m        "province": "puerto-plata",[22m
+[2m      },[22m
+[2m      {[22m
+[2m        "id": "-842,245",[22m
+[31m+       "province": "puerto-plata",[39m
+[31m+     },[39m
+[31m+     {[39m
+[31m+       "id": "-841,245",[39m
+[2m        "province": "puerto-plata",[22m
+[2m      },[22m
+[2m    ],[22m
+[2m    "radiusM": 6000,[22m
+[2m    "v": 1,[22m
+
+ ❯ src/lib/zones/zones-land.test.ts:47:23
+     45|   it('the generator reproduces the committed file', () => {
+     46|     const generated = landZones(decodeProvinces(readFileSync(resolve(p…
+     47|     expect(generated).toEqual(land);
+       |                       ^
+     48|   });
+     49| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 8 passed | 2 skipped (11)
+   Start at  07:39:31
+   Duration  371ms (transform 80ms, setup 16ms, collect 78ms, tests 76ms, environment 0ms, prepare 59ms)
+
