@@ -1,0 +1,67 @@
+# R8 at dcd1430, with R8.patch applied
+# $ pnpm exec vitest run test/stamp-engine.test.ts -t "R8 "
+
+ RUN  v3.2.7 /home/decruce/.t3/worktrees/ConoceRD/t3-713d7ebf-8c1a8128acc2399f/api
+
+ ❯ test/stamp-engine.test.ts (12 tests | 2 failed | 10 skipped) 942ms
+   ↓ tiered stamps engine and moment against the emulator > R2 a province with 2 published places reaches level 3 at its second place, and moment reports fog and stamps
+   ↓ tiered stamps engine and moment against the emulator > R1 level 1 to 3 in one action pays 50 + 100 + 200 once, and replaying the visit pays nothing
+   ↓ tiered stamps engine and moment against the emulator > R2 a stamp-only visit moves no stamp, no fog and no XP
+   ↓ tiered stamps engine and moment against the emulator > R1 a summary the engine never wrote keeps its unlocked stamps as paid level 1: no retro XP, no celebration
+   ↓ tiered stamps engine and moment against the emulator > R5 the summary round-trips every new field, and an unrelated visit does not erase stampLevels or destinationsAdded
+   ↓ tiered stamps engine and moment against the emulator > R7 moment is null with the stats authority off, on a visit and on a review
+   ↓ tiered stamps engine and moment against the emulator > R6 a review paid after a verified visit answers its moment
+   ↓ tiered stamps engine and moment against the emulator > R4 day 2 of a curated route earns Fin de semana perfecto only after the applied receipt of day 1, and answers its moment
+   ↓ tiered stamps engine and moment against the emulator > R11 one day 1 credits one day 2 of its run: a second day 2 against it, or a day 2 started over 48 h after it, earns no multi-day credit
+   ↓ tiered stamps engine and moment against the emulator > R12 a place published after the counts were cached still counts in its province: its stamp levels and fog move on the first visit
+   × tiered stamps engine and moment against the emulator > R8 GET /health reports both stats authority flags and warns once per instance when they disagree 68ms
+     → expected [ …(2) ] to have a length of 1 but got 2
+   × tiered stamps engine and moment against the emulator > R8 with the env on and the doc off, a visit warns once per instance and still pays nothing 84ms
+     → expected [ …(2) ] to have a length of 1 but got 2
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/stamp-engine.test.ts > tiered stamps engine and moment against the emulator > R8 GET /health reports both stats authority flags and warns once per instance when they disagree
+AssertionError: expected [ …(2) ] to have a length of 1 but got 2
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 1[39m
+[31m+ 2[39m
+
+ ❯ test/stamp-engine.test.ts:211:93
+    209|       expect((await read()).statsAuthority).toEqual({env:false,doc:tru…
+    210|       await read();
+    211|       expect(warn.mock.calls.filter(call=>String(call[0]).startsWith('…
+       |                                                                                             ^
+    212|     } finally { warn.mockRestore(); }
+    213|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  test/stamp-engine.test.ts > tiered stamps engine and moment against the emulator > R8 with the env on and the doc off, a visit warns once per instance and still pays nothing
+AssertionError: expected [ …(2) ] to have a length of 1 but got 2
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 1[39m
+[31m+ 2[39m
+
+ ❯ test/stamp-engine.test.ts:222:93
+    220|       expect((await visit(places.otherA!.id,base)).moment).toBeNull();
+    221|       await visit(places.otherB!.id,base);
+    222|       expect(warn.mock.calls.filter(call=>String(call[0]).startsWith('…
+       |                                                                                             ^
+    223|       expect(await summary()).toEqual(emptyStats());
+    224|     } finally { warn.mockRestore(); }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 10 skipped (12)
+   Start at  23:37:52
+   Duration  1.34s (transform 373ms, setup 10ms, collect 222ms, tests 942ms, environment 0ms, prepare 45ms)
+
