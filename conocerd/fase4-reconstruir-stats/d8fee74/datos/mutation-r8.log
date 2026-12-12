@@ -1,0 +1,60 @@
+# R8 at d8fee74, with R8.patch applied
+# $ pnpm exec vitest run src/lib/stats-rebuild.test.ts test/stats-rebuild.test.ts -t "R8 "
+
+ RUN  v3.2.7 /home/decruce/.t3/worktrees/ConoceRD/t3-a8722309-5340c49eae4f1675/api
+
+stderr | test/stats-rebuild.test.ts > stats rebuild from server records against the emulator > R8 the place index gets the replay paid-visit state, so after the flip a revisit inside 7 days of an off-period visit pays 0
+[stats-authority] flags disagree: STATS_AUTHORITY_ENABLED=true but appState/statsAuthority.enabled=false
+
+ ❯ test/stats-rebuild.test.ts (12 tests | 1 failed | 11 skipped) 1067ms
+   ↓ stats rebuild from server records against the emulator > R3 the rebuilt XP and every counter equal what the engine paid for the same records
+   ↓ stats rebuild from server records against the emulator > R3 visits verified while the authority was off are paid by the rebuild exactly as the engine pays them
+   ↓ stats rebuild from server records against the emulator > R1 inflated client counters and a forged stampLevels {} are replaced by the server-derived values, and unknown fields go
+   ↓ stats rebuild from server records against the emulator > R2 a user with no server records ends at zero, and one with no summary and no records gets none
+   ↓ stats rebuild from server records against the emulator > R4 running twice changes nothing: the second run writes no document
+   ↓ stats rebuild from server records against the emulator > R4 a complete write run leaves the run marker; a run over named users does not
+   ↓ stats rebuild from server records against the emulator > R7 a write that requires the client writer closed refuses while appState/statsAuthority is off, and the marker records both readings
+   ↓ stats rebuild from server records against the emulator > R6 a review written before its verified visit is not paid, is set counted:false, and the engine pays it on a rewrite after the visit
+   × stats rebuild from server records against the emulator > R8 the place index gets the replay paid-visit state, so after the flip a revisit inside 7 days of an off-period visit pays 0 194ms
+     → expected { …(4) } to match object { lastPaidAt: 1796911200000, …(2) }
+(4 matching properties omitted from actual)
+   ↓ stats rebuild from server records against the emulator > R9 every paid still-there yes counts once, also a second yes to the same place 31 days later that overwrote the answer doc
+   ↓ stats rebuild from server records against the emulator > R10 destinations are read with a field mask: the cached catalog holds only the fields the replay reads
+   ↓ stats rebuild from server records against the emulator > R5 a dry run reports the change and writes nothing
+ ✓ src/lib/stats-rebuild.test.ts (10 tests | 9 skipped) 6ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/stats-rebuild.test.ts > stats rebuild from server records against the emulator > R8 the place index gets the replay paid-visit state, so after the flip a revisit inside 7 days of an off-period visit pays 0
+AssertionError: expected { …(4) } to match object { lastPaidAt: 1796911200000, …(2) }
+(4 matching properties omitted from actual)
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "lastPaidAt": 1796911200000,[39m
+[32m-   "paidInMonth": 1,[39m
+[32m-   "paidMonth": Any<String>,[39m
+[31m+   "destinationId": "rebuild-bahA-mxk2rez6-1",[39m
+[31m+   "firstValidatedAt": 1796911200000,[39m
+[31m+   "lastValidatedAt": 1796911200000,[39m
+[31m+   "visitCount": 1,[39m
+[2m  }[22m
+
+ ❯ test/stats-rebuild.test.ts:235:39
+    233|     expect((await pair.get()).get('lastPaidAt')).toBeUndefined();
+    234|     expect(await rebuild.rebuildUser(await ctx(),uid,{write:true})).to…
+    235|     expect((await pair.get()).data()).toMatchObject({lastPaidAt:base,p…
+       |                                       ^
+    236|     expect(await visit(uid,'bahA',base+3*DAY)).toMatchObject({status:'…
+    237|     // The engine's own payment keeps the index as the replay would: a…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 1 passed | 20 skipped (22)
+   Start at  03:09:48
+   Duration  2.08s (transform 479ms, setup 17ms, collect 599ms, tests 1.07s, environment 0ms, prepare 102ms)
+
