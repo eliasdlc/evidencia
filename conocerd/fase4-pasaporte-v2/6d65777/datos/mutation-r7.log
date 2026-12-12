@@ -1,0 +1,47 @@
+$ git apply .proof/fase4-pasaporte-v2/R7.patch && pnpm exec vitest run test/passport-v2.test.ts -t huella: distinct other travelers
+ src/lib/game/huella.ts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+ RUN  v3.2.7 /home/decruce/.t3/worktrees/ConoceRD/t3-2b177e88-59b6d03602ba5a06/api
+
+ ❯ test/passport-v2.test.ts (6 tests | 1 failed | 5 skipped) 669ms
+   ↓ passport v2 against Auth and Firestore > fog is distinct verified places over published places; stamp-only visits and the home province never count
+   ↓ passport v2 against Auth and Firestore > rank: Confiable at level 3 with 3 accepted, Curador when named, Nuevo after 3 rejections in 30 days
+   ↓ passport v2 against Auth and Firestore > streak: Santo Domingo months of verified visits and accepted contributions, one freeze per quarter
+   × passport v2 against Auth and Firestore > huella: distinct other travelers verified after the acceptance; self, earlier and stamp-only visits never count 330ms
+     → expected { week: 2, total: 3 } to deeply equal { week: 1, total: 2 }
+   ↓ passport v2 against Auth and Firestore > GET /me/passport answers v2 next to the carnival fields, only to its caller
+   ↓ passport v2 against Auth and Firestore > GET /game/xp-table is public, cacheable for an hour, and returns the server constants
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/passport-v2.test.ts > passport v2 against Auth and Firestore > huella: distinct other travelers verified after the acceptance; self, earlier and stamp-only visits never count
+AssertionError: expected { week: 2, total: 3 } to deeply equal { week: 1, total: 2 }
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "total": 2,[39m
+[32m-   "week": 1,[39m
+[31m+   "total": 3,[39m
+[31m+   "week": 2,[39m
+[2m  }[22m
+
+ ❯ test/passport-v2.test.ts:206:60
+    204|     expect((await visit(stampOnly, helped, now - 3 * DAY, true)).outco…
+    205|     expect((await visit(owner, helped, now - DAY)).status).toBe('valid…
+    206|     expect((await passport.passportOf(owner, now)).huella).toEqual({ w…
+       |                                                            ^
+    207|   });
+    208| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 skipped (6)
+   Start at  21:04:03
+   Duration  6.79s (transform 236ms, setup 14ms, collect 289ms, tests 669ms, environment 0ms, prepare 53ms)
+
+exit=1
