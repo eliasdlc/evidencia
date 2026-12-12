@@ -1,0 +1,65 @@
+# R1 at 9c8ce40, with .proof/fix/pr-watch-missed-wakes.toml, bin/pr.py, bin/proof_gate.py back at 3651ba0
+# $ python3 -m unittest discover -s tests -p test_pr.py -k MergeTests
+.F.FF.F.......
+======================================================================
+FAIL: test_a_pending_proof_is_waited_for_and_a_red_one_is_not (test_pr.MergeTests.test_a_pending_proof_is_waited_for_and_a_red_one_is_not)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/decruce/.t3/worktrees/agents/fix-pr-watch-missed-wak-d5772fdfda037807/tests/test_pr.py", line 243, in test_a_pending_proof_is_waited_for_and_a_red_one_is_not
+    self.assertEqual((code, len(ran)), (0, 1), err)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (1, 0) != (0, 1)
+
+First differing element 0:
+1
+0
+
+- (1, 0)
++ (0, 1) : agents pr: PR policy could not be read, so every gate applies
+agents pr merge: not done: the proof is red:
+proof: eliasdlc/app#7 at aaaaaaa is not proven:
+  - CI_CHECKS: STALE_INPUT proof-body judged another body than the PR's now: the body was edited after it ran; agents pr merge waits for it
+Next: fix the body (gh pr edit 7 --body-file FILE) or the row and push, then agents pr merge 7
+
+
+======================================================================
+FAIL: test_a_rerun_on_a_head_already_green_is_waited_for_here_not_handed_to_a_watch (test_pr.MergeTests.test_a_rerun_on_a_head_already_green_is_waited_for_here_not_handed_to_a_watch)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/decruce/.t3/worktrees/agents/fix-pr-watch-missed-wak-d5772fdfda037807/tests/test_pr.py", line 217, in test_a_rerun_on_a_head_already_green_is_waited_for_here_not_handed_to_a_watch
+    self.assertEqual((code, len(ran)), (0, 1), err)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (1, 0) != (0, 1)
+
+First differing element 0:
+1
+0
+
+- (1, 0)
++ (0, 1) : agents pr: PR policy could not be read, so every gate applies
+agents pr merge: not done: branch-model is still running at aaaaaaa
+Next: wait with a PR watch (watch_pull_request), then agents pr merge 7
+
+
+======================================================================
+FAIL: test_a_wait_past_its_bound_goes_to_a_background_merge_never_to_a_watch (test_pr.MergeTests.test_a_wait_past_its_bound_goes_to_a_background_merge_never_to_a_watch)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/decruce/.t3/worktrees/agents/fix-pr-watch-missed-wak-d5772fdfda037807/tests/test_pr.py", line 227, in test_a_wait_past_its_bound_goes_to_a_background_merge_never_to_a_watch
+    self.assertIn("agents pr merge 7 --wait 30", nxt)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'agents pr merge 7 --wait 30' not found in 'wait with a PR watch (watch_pull_request), then agents pr merge 7\n'
+
+======================================================================
+FAIL: test_each_criterion_refuses_with_one_reason_and_one_next_step (test_pr.MergeTests.test_each_criterion_refuses_with_one_reason_and_one_next_step) (reason='e2e is still running')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/decruce/.t3/worktrees/agents/fix-pr-watch-missed-wak-d5772fdfda037807/tests/test_pr.py", line 204, in test_each_criterion_refuses_with_one_reason_and_one_next_step
+    self.assertIn(step, nxt)
+    ~~~~~~~~~~~~~^^^^^^^^^^^
+AssertionError: 'run_in_background' not found in 'wait with a PR watch (watch_pull_request), then agents pr merge 7\n'
+
+----------------------------------------------------------------------
+Ran 14 tests in 5.357s
+
+FAILED (failures=4)
