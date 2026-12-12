@@ -1,0 +1,91 @@
+# R2 at 34f8c18, with R2.patch applied
+# $ pnpm exec vitest run src/lib/translation/quota.test.ts -t "R2 "
+
+ RUN  v3.2.7 /home/decruce/.t3/worktrees/ConoceRD/t3-3510108c-6fb4c7e9ce869b82/api
+
+ ❯ src/lib/translation/quota.test.ts (15 tests | 1 failed | 14 skipped) 2316ms
+   ↓ translationMonthKey > usa el mes de Santo Domingo (UTC-4), no el de UTC
+   ↓ monthlyCharCap > vale 400000 sin variable, vacía o torcida
+   ↓ monthlyCharCap > respeta un tope pequeño y nunca pasa de 450000
+   ↓ reserveTranslation contra el emulador > T-9: con used = cap - n reserva y deja used == cap
+   ↓ reserveTranslation contra el emulador > T-8: con used = cap - n + 1 no reserva; solo cuenta la petición en el minuto
+   ↓ reserveTranslation contra el emulador > sin documento del mes empieza en cero
+   ↓ reserveTranslation contra el emulador > un used torcido cierra en vez de abrir
+   ↓ reserveTranslation contra el emulador > providerExhausted rechaza aunque quede tope
+   ↓ reserveTranslation contra el emulador > T-19: la petición 31 del minuto es minute_limit y no escribe nada; la 30 pasa
+   ↓ reserveTranslation contra el emulador > la ventana del minuto vence a los 60 s exactos
+   ↓ reserveTranslation contra el emulador > T-20: 19990 + 11 pasa del día; 19989 + 11 cabe justo
+   ↓ reserveTranslation contra el emulador > la ventana del día vence a las 24 h exactas
+   ↓ reserveTranslation contra el emulador > countTranslationRequest solo mueve el minuto
+   ↓ reserveTranslation contra el emulador > T1: reservas simultáneas de cuentas distintas nunca pasan del tope
+   × reserveTranslation contra el emulador > R2 40 cuentas a la vez sobre el mismo mes: ninguna reserva cae por la carrera y se reserva el tope exacto 2315ms
+     → expected [ 'error 10', 'error 10', …(38) ] to deeply equal []
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/translation/quota.test.ts > reserveTranslation contra el emulador > R2 40 cuentas a la vez sobre el mismo mes: ninguna reserva cae por la carrera y se reserva el tope exacto
+AssertionError: expected [ 'error 10', 'error 10', …(38) ] to deeply equal []
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "error 10",[39m
+[31m+   "error 10",[39m
+[31m+   "error 10",[39m
+[31m+   "error 10",[39m
+[31m+   "error 10",[39m
+[31m+   "error 10",[39m
+[31m+   "error 10",[39m
+[31m+   "error 10",[39m
+[31m+   "error 10",[39m
+[31m+   "error 10",[39m
+[31m+   "error 10",[39m
+[31m+   "error 10",[39m
+[31m+   "error 10",[39m
+[31m+   "error 10",[39m
+[31m+   "error 10",[39m
+[31m+   "error 10",[39m
+[31m+   "error 10",[39m
+[31m+   "error 10",[39m
+[31m+   "error 10",[39m
+[31m+   "error 10",[39m
+[31m+   "error 10",[39m
+[31m+   "error 10",[39m
+[31m+   "error 10",[39m
+[31m+   "error 10",[39m
+[31m+   "error 10",[39m
+[31m+   "error 10",[39m
+[31m+   "error 10",[39m
+[31m+   "error 10",[39m
+[31m+   "error 10",[39m
+[31m+   "error 10",[39m
+[31m+   "error 10",[39m
+[31m+   "error 10",[39m
+[31m+   "error 10",[39m
+[31m+   "error 10",[39m
+[31m+   "error 10",[39m
+[31m+   "error 10",[39m
+[31m+   "error 10",[39m
+[31m+   "error 10",[39m
+[31m+   "error 10",[39m
+[31m+   "error 10",[39m
+[31m+ ][39m
+
+ ❯ src/lib/translation/quota.test.ts:169:58
+    167|     const results = await Promise.all(Array.from({ length: 40 }, () =>
+    168|       reserveTranslation(newUid(), 30, 300, now).then((r) => r.status,…
+    169|     expect(results.filter((r) => r.startsWith('error'))).toEqual([]);
+       |                                                          ^
+    170|     expect(results.filter((r) => r === 'reserved')).toHaveLength(10);
+    171|     expect(results.filter((r) => r === 'quota_exhausted')).toHaveLengt…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 14 skipped (15)
+   Start at  11:05:01
+   Duration  2.63s (transform 56ms, setup 7ms, collect 191ms, tests 2.32s, environment 0ms, prepare 36ms)
+
