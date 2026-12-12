@@ -1,0 +1,30 @@
+# R7 at 255ebe1, with R7.patch applied
+# $ python3 -m unittest discover -s tests -p test_progress_bar.py -k ModelTests -k QmlRulesTests
+.F.....
+======================================================================
+FAIL: test_only_thread_links_survive (test_progress_bar.ModelTests.test_only_thread_links_survive)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/decruce/dev/wt/progress-v2/tests/test_progress_bar.py", line 129, in test_only_thread_links_survive
+    self.assertEqual(got[0], [LINK, "", "", "", "", ""])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['t3c[27 chars]1', 'https://example.invalid/x', 't3code://thr[101 chars]=hi'] != ['t3c[27 chars]1', '', '', '', '', '']
+
+First differing element 1:
+'https://example.invalid/x'
+''
+
+- ['t3code://threads/env-1/thread-1',
++ ['t3code://threads/env-1/thread-1', '', '', '', '', '']
+?                                    ++++++++++++++++++++
+
+-  'https://example.invalid/x',
+-  't3code://threads/env/a b',
+-  't3code://threads/env/x;rm -rf ~',
+-  't3code://threads/env/x/../y',
+-  't3code://new?prompt=hi']
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.402s
+
+FAILED (failures=1)
