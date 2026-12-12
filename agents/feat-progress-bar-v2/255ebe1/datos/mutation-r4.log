@@ -1,0 +1,46 @@
+# R4 at 255ebe1, with R4.patch applied
+# $ python3 -m unittest discover -s tests -p test_progress_bar.py -k BarViewTests
+...FF
+======================================================================
+FAIL: test_segments_put_done_first_and_tell_silent_from_slow (test_progress_bar.BarViewTests.test_segments_put_done_first_and_tell_silent_from_slow)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/decruce/dev/wt/progress-v2/tests/test_progress_bar.py", line 57, in test_segments_put_done_first_and_tell_silent_from_slow
+    self.assertEqual(view["runs"][0]["segments"], ["done", "silent", "slow", "running", "you", "todo"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['done', 'running', 'running', 'running', 'you', 'todo'] != ['done', 'silent', 'slow', 'running', 'you', 'todo']
+
+First differing element 1:
+'running'
+'silent'
+
+- ['done', 'running', 'running', 'running', 'you', 'todo']
++ ['done', 'silent', 'slow', 'running', 'you', 'todo']
+
+======================================================================
+FAIL: test_time_left_status_and_the_slices_worth_a_row (test_progress_bar.BarViewTests.test_time_left_status_and_the_slices_worth_a_row)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/decruce/dev/wt/progress-v2/tests/test_progress_bar.py", line 67, in test_time_left_status_and_the_slices_worth_a_row
+    self.assertEqual([(s["title"], s["kind"]) for s in r["slices"]],
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     [("Approve the art", "you"), ("Quiet one", "silent"), ("Build the map", "running"),
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                      ("Fix round", "todo")])
+                      ^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [('Ap[21 chars]), ('Build the map', 'running'), ('Quiet one',[30 chars]do')] != [('Ap[21 chars]), ('Quiet one', 'silent'), ('Build the map', [29 chars]do')]
+
+First differing element 1:
+('Build the map', 'running')
+('Quiet one', 'silent')
+
+  [('Approve the art', 'you'),
++  ('Quiet one', 'silent'),
+   ('Build the map', 'running'),
+-  ('Quiet one', 'running'),
+   ('Fix round', 'todo')]
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.002s
+
+FAILED (failures=2)
