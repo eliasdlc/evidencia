@@ -1,0 +1,60 @@
+# R9 at 5d3cc6e, with R9.patch applied
+# $ pnpm exec vitest run src/lib/zones/zones-rules-emulator.test.ts --hookTimeout 60000
+
+ RUN  v3.2.7 /home/decruce/.t3/worktrees/ConoceRD/t3-c176dbba-bab4c8a16bf95ab4/api
+
+ ❯ src/lib/zones/zones-rules-emulator.test.ts (5 tests | 2 failed) 1262ms
+   ✓ R9 canonical rules: the client never writes zones, the pause or a trace cursor > control: the same client can write what the rules give it (its saved routes) 144ms
+   × R9 canonical rules: the client never writes zones, the pause or a trace cursor > denies writing its own zone (users/alice/savedRoutes/-834,220) 104ms
+     → expected 200 to be 403 // Object.is equality
+   ✓ R9 canonical rules: the client never writes zones, the pause or a trace cursor > denies writing its discovery doc (pause, presence clock) (users/alice/discovery/current) 89ms
+   ✓ R9 canonical rules: the client never writes zones, the pause or a trace cursor > denies writing its trip chain cursor (users/alice/zoneTrips/trip-1) 77ms
+   × R9 canonical rules: the client never writes zones, the pause or a trace cursor > denies reading them too: the app reads zones through GET /me/passport 60ms
+     → expected 200 to be 403 // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/zones/zones-rules-emulator.test.ts > R9 canonical rules: the client never writes zones, the pause or a trace cursor > denies writing its own zone (users/alice/savedRoutes/-834,220)
+AssertionError: expected 200 to be 403 // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 403[39m
+[31m+ 200[39m
+
+ ❯ src/lib/zones/zones-rules-emulator.test.ts:69:41
+     67|     ['its trip chain cursor', `users/alice/${ZONE_TRIPS}/trip-1`],
+     68|   ])('denies writing %s (%s)', async (_what, path) => {
+     69|     expect(await client('alice', path)).toBe(403);
+       |                                         ^
+     70|     expect(await client('alice', path, 'DELETE')).toBe(403);
+     71|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/lib/zones/zones-rules-emulator.test.ts > R9 canonical rules: the client never writes zones, the pause or a trace cursor > denies reading them too: the app reads zones through GET /me/passport
+AssertionError: expected 200 to be 403 // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 403[39m
+[31m+ 200[39m
+
+ ❯ src/lib/zones/zones-rules-emulator.test.ts:74:75
+     72| 
+     73|   it('denies reading them too: the app reads zones through GET /me/pas…
+     74|     expect(await client('alice', `users/alice/${ZONES}/-834,220`, 'GET…
+       |                                                                           ^
+     75|   });
+     76| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 3 passed (5)
+   Start at  05:40:45
+   Duration  1.96s (transform 136ms, setup 14ms, collect 413ms, tests 1.26s, environment 0ms, prepare 69ms)
+
