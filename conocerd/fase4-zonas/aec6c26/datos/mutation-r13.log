@@ -1,0 +1,127 @@
+# R13 at aec6c26, with R13.patch applied
+# $ pnpm exec vitest run src/lib/zones/geofence.test.ts test/zones.test.ts -t "R13" --hookTimeout 60000
+
+ RUN  v3.2.7 /home/decruce/.t3/worktrees/ConoceRD/t3-c176dbba-bab4c8a16bf95ab4/api
+
+7:26:45 AM [vite] (ssr) warning: invalid import "../src/app${path}/route". A file extension must be included in the static part of the import. For example: import(`./foo/${bar}.js`).
+  Plugin: vite:dynamic-import-vars
+  File: /home/decruce/.t3/worktrees/ConoceRD/t3-c176dbba-bab4c8a16bf95ab4/api/test/zones.test.ts
+ ❯ test/zones.test.ts (23 tests | 2 failed | 21 skipped) 491ms
+   ↓ discovery zones against Auth and Firestore > R3 a trace opens zones as chunks arrive, celebrates them only on the final chunk, and stores no sample
+   ↓ discovery zones against Auth and Firestore > R3 a chunk received more than 24 h after its samples opens nothing; an unknown trip is 404
+   ↓ discovery zones against Auth and Firestore > R4 presence opens the zone already celebrated, returns no moment, and a later visit there does not celebrate it
+   ↓ discovery zones against Auth and Firestore > R5 a verified visit opens its place zone and claims the pending ones with the authority off: a zones-only moment, once
+   ↓ discovery zones against Auth and Firestore > R5 with the authority on, the visit moment carries XP and zones together; zones pay no XP
+   ↓ discovery zones against Auth and Firestore > R10 a place in a cell under 15% land is a zone: its visit opens it and the total counts it
+   ↓ discovery zones against Auth and Firestore > R5 POST /stats/trip-completions claims pending zones while the authority is on
+   ↓ discovery zones against Auth and Firestore > R6 GET /me/passport adds the zones block next to the old fog: names, pending, provinces, ratio
+   ↓ discovery zones against Auth and Firestore > R7 while paused the zone endpoints answer 204 and write nothing; account deletion removes zones, pause and cursors
+   ↓ discovery zones against Auth and Firestore > R12 POST /visits/confirm: a QR-confirmed visit opens its place zone and claims the pending ones, once
+   × discovery zones against Auth and Firestore > R13 the speed window crosses chunks: a lone fix is judged against the last fix, which the final chunk clears 155ms
+     → expected undefined to match object { firstAt: 1797071866007, …(1) }
+   × discovery zones against Auth and Firestore > R13 a sample with a bad clock does not move lastT, so the rest of the trip still opens 48ms
+     → expected 1797110806107 to be 1797071326093 // Object.is equality
+   ↓ discovery zones against Auth and Firestore > R14 a trip started offline sends startedAt: its samples before the first connection count, clamped to 24 h
+   ↓ discovery zones against Auth and Firestore > R15 finished trips do not count toward the five open ones
+   ↓ discovery zones against Auth and Firestore > R16 a resend of the final chunk answers the same moment and claims nothing again; a second final has none
+   ↓ discovery zones against Auth and Firestore > R17 an expired trip that never sent its final chunk retires its pending zones when a new trip starts
+   ↓ discovery zones against Auth and Firestore > R18 the hourly sweep deletes expired cursors, with their last fix, and retires their pending zones
+   ↓ discovery zones against Auth and Firestore > R19 the chain and the races > a trip past expiresAt is 409 trace_trip_closed; a seq gap with the right prevHash is trace_chain_broken
+   ↓ discovery zones against Auth and Firestore > R19 the chain and the races > two concurrent claims celebrate each pending zone once between them
+   ↓ discovery zones against Auth and Firestore > R19 the chain and the races > two concurrent presence reports accept one; presence racing a trace on the same cell writes it once
+   ↓ discovery zones against Auth and Firestore > R8 the integrity gate of visits, in its three modes > off: presence and chunks need no integrity
+   ↓ discovery zones against Auth and Firestore > R8 the integrity gate of visits, in its three modes > app_check: without the proof the request is refused and writes nothing; with it the nonce works once
+   ↓ discovery zones against Auth and Firestore > R8 the integrity gate of visits, in its three modes > play_integrity: the verdict must bind the canonical payload; other fixes under a valid attestation are refused
+ ❯ src/lib/zones/geofence.test.ts (22 tests | 1 failed | 19 skipped) 7ms
+   ↓ tracedCells: a trace opens the zones its consistent fixes reach > opens the cell a consistent run crosses, at the time of its first qualifying fix
+   ↓ tracedCells: a trace opens the zones its consistent fixes reach > a corner clip that never gets 300 m inside opens nothing (the 300 m bound)
+   ↓ tracedCells: a trace opens the zones its consistent fixes reach > a fix worse than 100 m accuracy never qualifies, and is left out of the windows
+   ↓ tracedCells: a trace opens the zones its consistent fixes reach > speed over a window of 30 s or more above 150 km/h breaks the run
+   ↓ tracedCells: a trace opens the zones its consistent fixes reach > a reported speed above 150 km/h disqualifies its fix
+   ↓ tracedCells: a trace opens the zones its consistent fixes reach > a lone fix, or fixes spanning less than 30 s, prove nothing
+   ↓ tracedCells: a trace opens the zones its consistent fixes reach > timestamps out of order, not after the previous chunk, or outside the trip window open nothing
+   ↓ tracedCells: a trace opens the zones its consistent fixes reach > any mock flag in the chunk opens nothing
+   ↓ tracedCells: a trace opens the zones its consistent fixes reach > R20 one fix that jumps 60 km and back inside a 30 s window opens nothing of its own
+   ✓ R13 traceChunkCells: the speed window crosses the chunk boundary > a lone fix of a new chunk is judged against the previous chunk's last fix 1ms
+   ✓ R13 traceChunkCells: the speed window crosses the chunk boundary > a fix too far from the previous chunk's last fix opens nothing, and the anchor itself never opens 0ms
+   × R13 traceChunkCells: the speed window crosses the chunk boundary > lastT moves only with samples inside the trip window (a bad clock does not block the trip) 5ms
+     → expected 1797267600000 to be 1797260460000 // Object.is equality
+   ↓ presenceCell: two fixes 15 s apart, 300 m inside, consistent > opens the zone with two good fixes
+   ↓ presenceCell: two fixes 15 s apart, 300 m inside, consistent > refuses too_close_in_time
+   ↓ presenceCell: two fixes 15 s apart, 300 m inside, consistent > refuses low_accuracy
+   ↓ presenceCell: two fixes 15 s apart, 300 m inside, consistent > refuses mock_location
+   ↓ presenceCell: two fixes 15 s apart, 300 m inside, consistent > refuses near_edge
+   ↓ presenceCell: two fixes 15 s apart, 300 m inside, consistent > refuses different_zones
+   ↓ presenceCell: two fixes 15 s apart, 300 m inside, consistent > refuses speed
+   ↓ presenceCell: two fixes 15 s apart, 300 m inside, consistent > refuses sample_order
+   ↓ presenceCell: two fixes 15 s apart, 300 m inside, consistent > refuses stale_fixes
+   ↓ the canonical payload bound into the integrity hash > changes with any field of any sample, and not with how the number was written
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/zones.test.ts > discovery zones against Auth and Firestore > R13 the speed window crosses chunks: a lone fix is judged against the last fix, which the final chunk clears
+AssertionError: expected undefined to match object { firstAt: 1797071866007, …(1) }
+
+[32m- Expected:[39m 
+{
+  "celebratedAt": null,
+  "firstAt": 1797071866007,
+}
+
+[31m+ Received:[39m 
+undefined
+
+ ❯ test/zones.test.ts:346:47
+    344|     // One fix in the next cell ten minutes later (about 60 km/h from …
+    345|     await t.send([fix(OVIEDO, 0, t0 + 11 * MIN)], t0 + 12 * MIN);
+    346|     expect((await zoneDocs(uid)).get(OVIEDO)).toMatchObject({ firstAt:…
+       |                                               ^
+    347|     // One fix 60 km away a minute later is too fast for the last fix …
+    348|     await t.send([fix(SOUTH, 0, t0 + 12 * MIN)], t0 + 13 * MIN);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  test/zones.test.ts > discovery zones against Auth and Firestore > R13 a sample with a bad clock does not move lastT, so the rest of the trip still opens
+AssertionError: expected 1797110806107 to be 1797071326093 // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 1797071326093[39m
+[31m+ 1797110806107[39m
+
+ ❯ test/zones.test.ts:361:86
+    359|     // A fix stamped ten hours ahead of the server: outside the window…
+    360|     await t.send([...drive(JARAGUA, t0 + MIN), fix(JARAGUA, 0, Date.no…
+    361|     expect((await db.doc(`users/${uid}/zoneTrips/${t.tripId}`).get()).…
+       |                                                                                      ^
+    362|     await t.send(drive(OVIEDO, t0 + 11 * MIN), t0 + 15 * MIN);
+    363|     expect((await zoneDocs(uid)).has(OVIEDO)).toBe(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  src/lib/zones/geofence.test.ts > R13 traceChunkCells: the speed window crosses the chunk boundary > lastT moves only with samples inside the trip window (a bad clock does not block the trip)
+AssertionError: expected 1797267600000 to be 1797260460000 // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 1797260460000[39m
+[31m+ 1797267600000[39m
+
+ ❯ src/lib/zones/geofence.test.ts:109:59
+    107|     const run = drive(-1, 60, 7);
+    108|     const future = at(0, 0, open.to + 3_600_000);
+    109|     expect(traceChunkCells([...run, future], open).lastT).toBe(run[6]!…
+       |                                                           ^
+    110|     expect(traceChunkCells([future], open).lastT).toBeNull();
+    111|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  3 failed | 2 passed | 40 skipped (45)
+   Start at  07:26:45
+   Duration  1.07s (transform 260ms, setup 12ms, collect 310ms, tests 498ms, environment 0ms, prepare 73ms)
+
