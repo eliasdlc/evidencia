@@ -1,0 +1,48 @@
+# R4 at 15ef620, with R4.patch applied
+# $ pnpm exec vitest run test/stats-rebuild.test.ts -t "R4 "
+
+ RUN  v3.2.7 /home/decruce/.t3/worktrees/ConoceRD/t3-a8722309-5340c49eae4f1675/api
+
+ ❯ test/stats-rebuild.test.ts (7 tests | 1 failed | 5 skipped) 1105ms
+   ↓ stats rebuild from server records against the emulator > R3 the rebuilt XP and every counter equal what the engine paid for the same records
+   ↓ stats rebuild from server records against the emulator > R3 visits verified while the authority was off are paid by the rebuild exactly as the engine pays them
+   ↓ stats rebuild from server records against the emulator > R1 inflated client counters and a forged stampLevels {} are replaced by the server-derived values, and unknown fields go
+   ↓ stats rebuild from server records against the emulator > R2 a user with no server records ends at zero, and one with no summary and no records gets none
+   × stats rebuild from server records against the emulator > R4 running twice changes nothing: the second run writes no document 401ms
+     → expected { …(7) } to match object { changed: false, written: false }
+(24 matching properties omitted from actual)
+   ✓ stats rebuild from server records against the emulator > R4 a complete write run leaves the run marker; a run over named users does not 53ms
+   ↓ stats rebuild from server records against the emulator > R5 a dry run reports the change and writes nothing
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/stats-rebuild.test.ts > stats rebuild from server records against the emulator > R4 running twice changes nothing: the second run writes no document
+AssertionError: expected { …(7) } to match object { changed: false, written: false }
+(24 matching properties omitted from actual)
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "changed": false,[39m
+[32m-   "written": false,[39m
+[31m+   "changed": true,[39m
+[31m+   "written": true,[39m
+[2m  }[22m
+
+ ❯ test/stats-rebuild.test.ts:164:69
+    162|     expect(await rebuild.rebuildUser(await ctx(),uid,{write:true})).to…
+    163|     const first=await summaryRef(uid).get();
+    164|     expect(await rebuild.rebuildUser(await ctx(),uid,{write:true})).to…
+       |                                                                     ^
+    165|     const second=await summaryRef(uid).get();
+    166|     expect(second.updateTime!.isEqual(first.updateTime!)).toBe(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed | 5 skipped (7)
+   Start at  01:29:26
+   Duration  1.46s (transform 384ms, setup 7ms, collect 215ms, tests 1.10s, environment 0ms, prepare 35ms)
+
