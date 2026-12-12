@@ -1,0 +1,56 @@
+# R5 at c0ba2f3, with R5.patch applied
+# $ pnpm exec vitest run test/stamp-engine.test.ts -t "R5 "
+
+ RUN  v3.2.7 /home/decruce/.t3/worktrees/ConoceRD/t3-713d7ebf-8c1a8128acc2399f/api
+
+ ❯ test/stamp-engine.test.ts (12 tests | 1 failed | 11 skipped) 6571ms
+   ↓ tiered stamps engine and moment against the emulator > R2 a province with 2 published places reaches level 3 at its second place, and moment reports fog and stamps
+   ↓ tiered stamps engine and moment against the emulator > R1 level 1 to 3 in one action pays 50 + 100 + 200 once, and replaying the visit pays nothing
+   ↓ tiered stamps engine and moment against the emulator > R2 a stamp-only visit moves no stamp, no fog and no XP
+   ↓ tiered stamps engine and moment against the emulator > R1 a summary the engine never wrote keeps its unlocked stamps as paid level 1: no retro XP, no celebration
+   × tiered stamps engine and moment against the emulator > R5 the summary round-trips every new field, and an unrelated visit does not erase stampLevels or destinationsAdded 897ms
+     → expected { xp: 1150, totalVisits: 1, …(12) } to match object { destinationsAdded: 12, …(2) }
+(13 matching properties omitted from actual)
+   ↓ tiered stamps engine and moment against the emulator > R7 moment is null with the stats authority off, on a visit and on a review
+   ↓ tiered stamps engine and moment against the emulator > R6 a review paid after a verified visit answers its moment
+   ↓ tiered stamps engine and moment against the emulator > R4 day 2 of a curated route earns Fin de semana perfecto only after the applied receipt of day 1, and answers its moment
+   ↓ tiered stamps engine and moment against the emulator > R11 one day 1 credits one day 2 of its run: a second day 2 against it, or a day 2 started over 48 h after it, earns no multi-day credit
+   ↓ tiered stamps engine and moment against the emulator > R12 a place published after the counts were cached still counts in its province: its stamp levels and fog move on the first visit
+   ↓ tiered stamps engine and moment against the emulator > R8 GET /health reports both stats authority flags and warns once per instance when they disagree
+   ↓ tiered stamps engine and moment against the emulator > R8 with the env on and the doc off, a visit warns once per instance and still pays nothing
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/stamp-engine.test.ts > tiered stamps engine and moment against the emulator > R5 the summary round-trips every new field, and an unrelated visit does not erase stampLevels or destinationsAdded
+AssertionError: expected { xp: 1150, totalVisits: 1, …(12) } to match object { destinationsAdded: 12, …(2) }
+(13 matching properties omitted from actual)
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[33m@@ -1,7 +1,7 @@[39m
+[2m  {[22m
+[32m-   "destinationsAdded": 12,[39m
+[31m+   "destinationsAdded": NaN,[39m
+[2m    "stampLevels": {[22m
+[2m      "cartografo": 1,[22m
+[2m      "provincia-santiago": 1,[22m
+[2m    },[22m
+[2m    "unlockedAchievements": {[22m
+
+ ❯ test/stamp-engine.test.ts:122:29
+    120|     await db.doc(`users/${uid}/stats/summary`).set(full);
+    121|     await visit(places.otherB!.id,base);
+    122|     expect(await summary()).toMatchObject({destinationsAdded:12,stampL…
+       |                             ^
+    123|       unlockedAchievements:{cartografo:7}});
+    124|     expect(stats.summarySchema.parse(full)).toEqual(full);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 11 skipped (12)
+   Start at  23:00:03
+   Duration  11.02s (transform 2.99s, setup 101ms, collect 3.18s, tests 6.57s, environment 1ms, prepare 594ms)
+
