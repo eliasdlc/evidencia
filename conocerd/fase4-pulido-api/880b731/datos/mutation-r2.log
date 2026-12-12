@@ -1,0 +1,82 @@
+# R2 at 880b731, with R2.patch applied
+# $ pnpm exec vitest run src/lib/curators-rank-emulator.test.ts
+
+ RUN  v3.2.7 /home/decruce/.t3/worktrees/ConoceRD/t3-60944141-7891ff495794c75d/api
+
+stdout | src/lib/curators-rank-emulator.test.ts > R2 curators carry rank and paused > PUT names a Nuevo ahead (paused), a Confiable as an acting Curador, and GET lists both with the same rank
+App Check omitido: emuladores demo
+
+stdout | src/lib/curators-rank-emulator.test.ts > R2 curators carry rank and paused > PUT names a Nuevo ahead (paused), a Confiable as an acting Curador, and GET lists both with the same rank
+[app-check] valido /admin/curators/fTVVGN1dGS5RZo0JMumYT1L22oPJ emuladores-demo
+
+stdout | src/lib/curators-rank-emulator.test.ts > R2 curators carry rank and paused > PUT names a Nuevo ahead (paused), a Confiable as an acting Curador, and GET lists both with the same rank
+[app-check] valido /admin/curators/u92Ln0A4OWn0rZ0kJPaTejM4vx4g emuladores-demo
+
+stdout | src/lib/curators-rank-emulator.test.ts > R2 curators carry rank and paused > three rejections in 30 days pause a named Confiable, and the window clearing resumes it
+[app-check] valido /admin/curators/ZprGGJvKgXqXjbULdPhzPgMhyrqM emuladores-demo
+
+ ❯ src/lib/curators-rank-emulator.test.ts (2 tests | 2 failed) 567ms
+   × R2 curators carry rank and paused > PUT names a Nuevo ahead (paused), a Confiable as an acting Curador, and GET lists both with the same rank 128ms
+     → expected { …(6) } to match object { …(3) }
+(3 matching properties omitted from actual)
+   × R2 curators carry rank and paused > three rejections in 30 days pause a named Confiable, and the window clearing resumes it 27ms
+     → expected { …(6) } to match object { rank: 'curador', paused: false }
+(4 matching properties omitted from actual)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/curators-rank-emulator.test.ts > R2 curators carry rank and paused > PUT names a Nuevo ahead (paused), a Confiable as an acting Curador, and GET lists both with the same rank
+AssertionError: expected { …(6) } to match object { …(3) }
+(3 matching properties omitted from actual)
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "paused": false,[39m
+[32m-   "rank": "curador",[39m
+[31m+   "paused": true,[39m
+[31m+   "rank": "nuevo",[39m
+[2m    "uid": "u92Ln0A4OWn0rZ0kJPaTejM4vx4g",[22m
+[2m  }[22m
+
+ ❯ src/lib/curators-rank-emulator.test.ts:82:25
+     80|     expect(ahead.body).toMatchObject({ uid: nuevo, provinces: ['la-veg…
+     81|     const acting = await name(confiable);
+     82|     expect(acting.body).toMatchObject({ uid: confiable, rank: 'curador…
+       |                         ^
+     83| 
+     84|     const listed = await call(list, 'GET', '/admin/curators');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/lib/curators-rank-emulator.test.ts > R2 curators carry rank and paused > three rejections in 30 days pause a named Confiable, and the window clearing resumes it
+AssertionError: expected { …(6) } to match object { rank: 'curador', paused: false }
+(4 matching properties omitted from actual)
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "paused": false,[39m
+[32m-   "rank": "curador",[39m
+[31m+   "paused": true,[39m
+[31m+   "rank": "nuevo",[39m
+[2m  }[22m
+
+ ❯ src/lib/curators-rank-emulator.test.ts:92:36
+     90|   it('three rejections in 30 days pause a named Confiable, and the win…
+     91|     const uid = await traveler(400, 3);
+     92|     expect((await name(uid)).body).toMatchObject({ rank: 'curador', pa…
+       |                                    ^
+     93|     const reject = async (at: number) => {
+     94|       const ref = db.collection('contributions').doc(`cur-${rid()}`);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+   Start at  02:55:44
+   Duration  925ms (transform 216ms, setup 7ms, collect 213ms, tests 567ms, environment 0ms, prepare 41ms)
+
