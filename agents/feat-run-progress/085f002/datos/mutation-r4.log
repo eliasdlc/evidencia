@@ -1,0 +1,54 @@
+# R4 at 085f002, with R4.patch applied
+# $ python3 -m unittest discover -s tests -p test_progress_bar.py
+F...F
+======================================================================
+FAIL: test_order_badges_and_what_is_left_out (test_progress_bar.BarViewTests.test_order_badges_and_what_is_left_out)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/decruce/dev/wt/agents-progress/tests/test_progress_bar.py", line 33, in test_order_badges_and_what_is_left_out
+    self.assertEqual([(r["name"], r["badge"]) for r in view["runs"]],
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     [("Waiting run", "needs you"), ("Silent run", "silent"), ("Live run", ""),
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                      ("Abandoned", "stale")])
+                      ^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [('Abandoned', 'needs you'), ('Waiting run',[53 chars] '')] != [('Waiting run', 'needs you'), ('Silent run'[49 chars]le')]
+
+First differing element 0:
+('Abandoned', 'needs you')
+('Waiting run', 'needs you')
+
+- [('Abandoned', 'needs you'),
+-  ('Waiting run', 'needs you'),
+? ^
+
++ [('Waiting run', 'needs you'),
+? ^
+
+   ('Silent run', 'silent'),
+-  ('Live run', '')]
+?                  ^
+
++  ('Live run', ''),
+?                  ^
+
++  ('Abandoned', 'stale')]
+
+======================================================================
+FAIL: test_markup_from_the_file_is_neutralized (test_progress_bar.ModelTests.test_markup_from_the_file_is_neutralized)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/decruce/dev/wt/agents-progress/tests/test_progress_bar.py", line 81, in test_markup_from_the_file_is_neutralized
+    self.assertEqual(got[0], '&lt;img src="https://example.invalid/t"&gt;')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '<img src="https://example.invalid/t"&gt;' != '&lt;img src="https://example.invalid/t"&gt;'
+- <img src="https://example.invalid/t"&gt;
+? ^
++ &lt;img src="https://example.invalid/t"&gt;
+? ^^^^
+
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.151s
+
+FAILED (failures=2)
