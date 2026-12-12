@@ -1,0 +1,55 @@
+# R1 at c0d9fe5, with R1.patch applied
+# $ pnpm exec vitest run src/lib/stats-rebuild.test.ts test/stats-rebuild.test.ts -t "R1 "
+
+ RUN  v3.2.7 /home/decruce/.t3/worktrees/ConoceRD/t3-a8722309-5340c49eae4f1675/api
+
+ ❯ test/stats-rebuild.test.ts (19 tests | 1 failed | 18 skipped) 3749ms
+   ↓ stats rebuild from server records against the emulator > R3 the rebuilt XP and every counter equal what the engine paid for the same records
+   ↓ stats rebuild from server records against the emulator > R3 visits verified while the authority was off are paid by the rebuild exactly as the engine pays them
+   × stats rebuild from server records against the emulator > R1 inflated client counters and a forged stampLevels {} are replaced by the server-derived values, and unknown fields go 869ms
+     → expected { multiDayTripsCompleted: +0, …(14) } to not have property "cheat"
+   ↓ stats rebuild from server records against the emulator > R2 a user with no server records ends at zero, and one with no summary and no records gets none
+   ↓ stats rebuild from server records against the emulator > R4 running twice changes nothing: the second run writes no document
+   ↓ stats rebuild from server records against the emulator > R4 a complete write run leaves the run marker; a run over named users does not
+   ↓ stats rebuild from server records against the emulator > R7 a write that requires the client writer closed refuses while appState/statsAuthority is off, and the marker records both readings
+   ↓ stats rebuild from server records against the emulator > R6 a review written before its verified visit is not paid, is set counted:false, and the engine pays it on a rewrite after the visit
+   ↓ stats rebuild from server records against the emulator > R8 the place index gets the replay paid-visit state, so after the flip a revisit inside 7 days of an off-period visit pays 0
+   ↓ stats rebuild from server records against the emulator > R9 every paid still-there yes counts once, also a second yes to the same place 31 days later that overwrote the answer doc
+   ↓ stats rebuild from server records against the emulator > R10 destinations are read with a field mask: the cached catalog holds only the fields the replay reads
+   ↓ stats rebuild from server records against the emulator > R15 a visit that lands while a user is being rebuilt waits for the write and ends in the summary; an unpaid one, in the next run
+   ↓ stats rebuild from server records against the emulator > R11 a window visit and an engine-paid visit to the same place a day after the flip pay once, as a server from the start pays them
+   ↓ stats rebuild from server records against the emulator > R11 a window visit and an engine-paid visit to the same place 8 days later pay the month curve, 250, not 300
+   ↓ stats rebuild from server records against the emulator > R12 a review stored counted before any visit, then deleted after one, pays nothing in the rebuild
+   ↓ stats rebuild from server records against the emulator > R13 a full --write run leaves the marker with the doc read at start and at end, and complete only when both were true
+   ↓ stats rebuild from server records against the emulator > R14 the script refuses a --write with --require-closed-writer while the doc is off, and writes once it is on
+   ↓ stats rebuild from server records against the emulator > R16 a repeat yes the same day changes nothing and leaves one receipt
+   ↓ stats rebuild from server records against the emulator > R5 a dry run reports the change and writes nothing
+ ↓ src/lib/stats-rebuild.test.ts (13 tests | 13 skipped)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/stats-rebuild.test.ts > stats rebuild from server records against the emulator > R1 inflated client counters and a forged stampLevels {} are replaced by the server-derived values, and unknown fields go
+AssertionError: expected { multiDayTripsCompleted: +0, …(14) } to not have property "cheat"
+
+[32m- Expected:[39m 
+undefined
+
+[31m+ Received:[39m 
+true
+
+ ❯ test/stats-rebuild.test.ts:144:23
+    142|       .toMatchObject({runId:'run-1',summary:{xp:99_999,stampLevels:{},…
+    143|     const after=(await summaryRef(uid).get()).data()!;
+    144|     expect(after).not.toHaveProperty('cheat');
+       |                       ^
+    145|     expect(comparable(after as UserStats)).toEqual(comparable(paid));
+    146|     expect(after).toMatchObject({routesCompleted:0,reviewsWritten:0,pl…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 skipped (2)
+      Tests  1 failed | 31 skipped (32)
+   Start at  06:52:30
+   Duration  7.24s (transform 1.68s, setup 62ms, collect 2.55s, tests 3.75s, environment 1ms, prepare 340ms)
+
