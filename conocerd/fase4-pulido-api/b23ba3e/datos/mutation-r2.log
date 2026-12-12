@@ -1,0 +1,84 @@
+# R2 at b23ba3e, with R2.patch applied
+# $ pnpm exec vitest run src/lib/curators-rank-emulator.test.ts -t "R2"
+
+ RUN  v3.2.7 /home/decruce/.t3/worktrees/ConoceRD/t3-60944141-7891ff495794c75d/api
+
+stdout | src/lib/curators-rank-emulator.test.ts > curators carry rank and paused > R2 PUT names a Nuevo ahead (paused), a Confiable as an acting Curador, and GET lists both with the same rank
+App Check omitido: emuladores demo
+
+stdout | src/lib/curators-rank-emulator.test.ts > curators carry rank and paused > R2 PUT names a Nuevo ahead (paused), a Confiable as an acting Curador, and GET lists both with the same rank
+[app-check] valido /admin/curators/gapz5adJGT0KA3nvQRROhOzsjR9r emuladores-demo
+
+stdout | src/lib/curators-rank-emulator.test.ts > curators carry rank and paused > R2 PUT names a Nuevo ahead (paused), a Confiable as an acting Curador, and GET lists both with the same rank
+[app-check] valido /admin/curators/R3jSJR6djKVvVFpgsZ3LGk92Xkef emuladores-demo
+
+stdout | src/lib/curators-rank-emulator.test.ts > curators carry rank and paused > R2 three rejections in 30 days pause a named Confiable, and the window clearing resumes it
+[app-check] valido /admin/curators/Jj6xzSPzW5JxHUYFArVME8w8nsFT emuladores-demo
+
+ ❯ src/lib/curators-rank-emulator.test.ts (4 tests | 2 failed | 2 skipped) 472ms
+   × curators carry rank and paused > R2 PUT names a Nuevo ahead (paused), a Confiable as an acting Curador, and GET lists both with the same rank 125ms
+     → expected { …(6) } to match object { …(3) }
+(3 matching properties omitted from actual)
+   × curators carry rank and paused > R2 three rejections in 30 days pause a named Confiable, and the window clearing resumes it 29ms
+     → expected { …(6) } to match object { rank: 'curador', paused: false }
+(4 matching properties omitted from actual)
+   ↓ curators carry rank and paused > R4 a rank read that fails is logged and reads as rankUnavailable, never as paused
+   ↓ curators carry rank and paused > R5 naming stops at the limit with 409 (a rename still passes), and the list says truncated past it
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/curators-rank-emulator.test.ts > curators carry rank and paused > R2 PUT names a Nuevo ahead (paused), a Confiable as an acting Curador, and GET lists both with the same rank
+AssertionError: expected { …(6) } to match object { …(3) }
+(3 matching properties omitted from actual)
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "paused": false,[39m
+[32m-   "rank": "curador",[39m
+[31m+   "paused": true,[39m
+[31m+   "rank": "nuevo",[39m
+[2m    "uid": "R3jSJR6djKVvVFpgsZ3LGk92Xkef",[22m
+[2m  }[22m
+
+ ❯ src/lib/curators-rank-emulator.test.ts:88:25
+     86|     expect(ahead.body).toMatchObject({ uid: nuevo, provinces: ['la-veg…
+     87|     const acting = await name(confiable);
+     88|     expect(acting.body).toMatchObject({ uid: confiable, rank: 'curador…
+       |                         ^
+     89| 
+     90|     const listed = await call(list, 'GET', '/admin/curators');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/lib/curators-rank-emulator.test.ts > curators carry rank and paused > R2 three rejections in 30 days pause a named Confiable, and the window clearing resumes it
+AssertionError: expected { …(6) } to match object { rank: 'curador', paused: false }
+(4 matching properties omitted from actual)
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "paused": false,[39m
+[32m-   "rank": "curador",[39m
+[31m+   "paused": true,[39m
+[31m+   "rank": "nuevo",[39m
+[2m  }[22m
+
+ ❯ src/lib/curators-rank-emulator.test.ts:98:36
+     96|   it('R2 three rejections in 30 days pause a named Confiable, and the …
+     97|     const uid = await traveler(400, 3);
+     98|     expect((await name(uid)).body).toMatchObject({ rank: 'curador', pa…
+       |                                    ^
+     99|     const reject = async (at: number) => {
+    100|       const ref = db.collection('contributions').doc(`cur-${rid()}`);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 2 skipped (4)
+   Start at  03:26:06
+   Duration  939ms (transform 221ms, setup 11ms, collect 237ms, tests 472ms, environment 0ms, prepare 44ms)
+
