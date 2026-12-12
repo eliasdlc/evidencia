@@ -1,0 +1,63 @@
+# R6 at 120c0c3, with R6.patch applied
+# $ pnpm exec vitest run src/lib/aportes-rango-emulator.test.ts -t "R6"
+
+ RUN  v3.2.7 /home/decruce/.t3/worktrees/ConoceRD/t3-f8d2c1a0-ed7651b636879175/api
+
+ ❯ src/lib/aportes-rango-emulator.test.ts (16 tests | 1 failed | 15 skipped) 511ms
+   ↓ aportes y rango contra el emulador > R1 ¿Sigue ahí? > needs a verified ledger visit to that place in the last 24 h: none, stamp-only, old or elsewhere is 403
+   ↓ aportes y rango contra el emulador > R1 ¿Sigue ahí? > "yes" pays 5 at once with a moment, once per 30 days; the same answer again pays nothing, the other is 409
+   ↓ aportes y rango contra el emulador > R1 ¿Sigue ahí? > two "yes" at once pay once
+   ↓ aportes y rango contra el emulador > R1 ¿Sigue ahí? > with the stats authority off it is 503 and writes nothing
+   ↓ aportes y rango contra el emulador > R1 ¿Sigue ahí? > "no" waits as a pending report: 5 when an admin confirms it, nothing when rejected
+   ↓ aportes y rango contra el emulador > R1 ¿Sigue ahí? > two "No" weights from distinct users in 30 days open one review in the Mensajes inbox; a Confiable alone is enough
+   ↓ aportes y rango contra el emulador > R2 rank and curators > only an admin names a curator, for real provinces of a real account; the passport reads it as rank.provinces
+   ↓ aportes y rango contra el emulador > R2 rank and curators > three rejections in 30 days drop a Curador to Nuevo and suspend its decisions
+   ↓ aportes y rango contra el emulador > R3 Confiable priority > pending contributions of Confiable travelers come first in the admin queue, order kept otherwise
+   ↓ aportes y rango contra el emulador > R4 curator decisions > accepts a correction of its province through the admin accept path: pays once, logged as curator
+   ↓ aportes y rango contra el emulador > R4 curator decisions > never its own, never another province, never a photo, never as a plain traveler
+   ↓ aportes y rango contra el emulador > R4 curator decisions > an admin reverses an acceptance once: XP, credit, timeline and the published field come back
+   ↓ aportes y rango contra el emulador > R4 curator decisions > a curator confirms a "No" for 5; reversing a curator rejection puts it back to pending with no XP
+   × aportes y rango contra el emulador > R4 curator decisions > R6 inside the transaction the curator guard reads again its naming, provinces and rejections 148ms
+     → promise resolved "{ contribution: { …(3) }, …(1) }" instead of rejecting
+   ↓ aportes y rango contra el emulador > R4 curator decisions > R7 the curator queue asks for corrections only, so 200 older pending photos never hide one
+   ↓ aportes y rango contra el emulador > R8 the generic submission no longer takes ¿Sigue ahí? > POST /contributions {kind: still_there} is 400 still_there_moved and writes nothing; old docs of that kind still list
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/aportes-rango-emulator.test.ts > aportes y rango contra el emulador > R4 curator decisions > R6 inside the transaction the curator guard reads again its naming, provinces and rejections
+AssertionError: promise resolved "{ contribution: { …(3) }, …(1) }" instead of rejecting
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- Error {[39m
+[32m-   "message": "rejected promise",[39m
+[31m+ {[39m
+[31m+   "contribution": {[39m
+[31m+     "id": "t-f5rma5bmpr",[39m
+[31m+     "kind": "correction",[39m
+[31m+     "status": "accepted",[39m
+[31m+   },[39m
+[31m+   "credit": {[39m
+[31m+     "placeId": "sigue-ci28knrrx2",[39m
+[31m+     "role": null,[39m
+[31m+     "xp": 20,[39m
+[31m+   },[39m
+[2m  }[22m
+
+ ❯ src/lib/aportes-rango-emulator.test.ts:409:34
+    407|       const removed = await seedCorrection(author.uid, place);
+    408|       await db.doc(`curators/${curator.uid}`).delete();
+    409|       await expect(raced(removed)).rejects.toMatchObject({ code: 'not_…
+       |                                  ^
+    410|       await db.doc(`curators/${curator.uid}`).set({ provinces: ['santi…
+    411|       await expect(raced(removed)).rejects.toMatchObject({ code: 'outs…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 15 skipped (16)
+   Start at  00:52:08
+   Duration  877ms (transform 231ms, setup 8ms, collect 221ms, tests 511ms, environment 0ms, prepare 40ms)
+
