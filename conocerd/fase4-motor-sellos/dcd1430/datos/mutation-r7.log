@@ -1,0 +1,63 @@
+# R7 at dcd1430, with R7.patch applied
+# $ pnpm exec vitest run test/stamp-engine.test.ts -t "R7 "
+
+ RUN  v3.2.7 /home/decruce/.t3/worktrees/ConoceRD/t3-713d7ebf-8c1a8128acc2399f/api
+
+stderr | test/stamp-engine.test.ts > tiered stamps engine and moment against the emulator > R7 moment is null with the stats authority off, on a visit and on a review
+[stats-authority] flags disagree: STATS_AUTHORITY_ENABLED=true but appState/statsAuthority.enabled=false
+
+ ❯ test/stamp-engine.test.ts (12 tests | 1 failed | 11 skipped) 864ms
+   ↓ tiered stamps engine and moment against the emulator > R2 a province with 2 published places reaches level 3 at its second place, and moment reports fog and stamps
+   ↓ tiered stamps engine and moment against the emulator > R1 level 1 to 3 in one action pays 50 + 100 + 200 once, and replaying the visit pays nothing
+   ↓ tiered stamps engine and moment against the emulator > R2 a stamp-only visit moves no stamp, no fog and no XP
+   ↓ tiered stamps engine and moment against the emulator > R1 a summary the engine never wrote keeps its unlocked stamps as paid level 1: no retro XP, no celebration
+   ↓ tiered stamps engine and moment against the emulator > R5 the summary round-trips every new field, and an unrelated visit does not erase stampLevels or destinationsAdded
+   × tiered stamps engine and moment against the emulator > R7 moment is null with the stats authority off, on a visit and on a review 67ms
+     → expected { xp: { gained: +0, …(2) }, …(4) } to be null
+   ↓ tiered stamps engine and moment against the emulator > R6 a review paid after a verified visit answers its moment
+   ↓ tiered stamps engine and moment against the emulator > R4 day 2 of a curated route earns Fin de semana perfecto only after the applied receipt of day 1, and answers its moment
+   ↓ tiered stamps engine and moment against the emulator > R11 one day 1 credits one day 2 of its run: a second day 2 against it, or a day 2 started over 48 h after it, earns no multi-day credit
+   ↓ tiered stamps engine and moment against the emulator > R12 a place published after the counts were cached still counts in its province: its stamp levels and fog move on the first visit
+   ↓ tiered stamps engine and moment against the emulator > R8 GET /health reports both stats authority flags and warns once per instance when they disagree
+   ↓ tiered stamps engine and moment against the emulator > R8 with the env on and the doc off, a visit warns once per instance and still pays nothing
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/stamp-engine.test.ts > tiered stamps engine and moment against the emulator > R7 moment is null with the stats authority off, on a visit and on a review
+AssertionError: expected { xp: { gained: +0, …(2) }, …(4) } to be null
+
+[32m- Expected:[39m 
+null
+
+[31m+ Received:[39m 
+{
+  "fog": null,
+  "level": {
+    "after": 1,
+    "before": 1,
+  },
+  "rank": null,
+  "stamps": [],
+  "xp": {
+    "after": 0,
+    "before": 0,
+    "gained": 0,
+  },
+}
+
+ ❯ test/stamp-engine.test.ts:130:58
+    128|   it('R7 moment is null with the stats authority off, on a visit and o…
+    129|     await db.doc('appState/statsAuthority').set({enabled:false});
+    130|     expect((await visit(places.otherA!.id,base)).moment).toBeNull();
+       |                                                          ^
+    131|     const review=await reviews.writeReview({uid,displayName:'Fixture',…
+    132|     expect(review.moment).toBeNull();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 11 skipped (12)
+   Start at  23:37:43
+   Duration  1.29s (transform 413ms, setup 11ms, collect 255ms, tests 864ms, environment 0ms, prepare 45ms)
+
