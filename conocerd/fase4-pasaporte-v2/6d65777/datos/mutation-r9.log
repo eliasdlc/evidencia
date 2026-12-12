@@ -1,0 +1,52 @@
+$ git apply .proof/fase4-pasaporte-v2/R9.patch && pnpm exec vitest run test/passport-v2.test.ts -t GET /game/xp-table is public
+ src/lib/game/xp-table.ts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+ RUN  v3.2.7 /home/decruce/.t3/worktrees/ConoceRD/t3-2b177e88-59b6d03602ba5a06/api
+
+ ❯ test/passport-v2.test.ts (6 tests | 1 failed | 5 skipped) 425ms
+   ↓ passport v2 against Auth and Firestore > fog is distinct verified places over published places; stamp-only visits and the home province never count
+   ↓ passport v2 against Auth and Firestore > rank: Confiable at level 3 with 3 accepted, Curador when named, Nuevo after 3 rejections in 30 days
+   ↓ passport v2 against Auth and Firestore > streak: Santo Domingo months of verified visits and accepted contributions, one freeze per quarter
+   ↓ passport v2 against Auth and Firestore > huella: distinct other travelers verified after the acceptance; self, earlier and stamp-only visits never count
+   ↓ passport v2 against Auth and Firestore > GET /me/passport answers v2 next to the carnival fields, only to its caller
+   × passport v2 against Auth and Firestore > GET /game/xp-table is public, cacheable for an hour, and returns the server constants 81ms
+     → expected { …(10) } to deeply equal { …(10) }
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/passport-v2.test.ts > passport v2 against Auth and Firestore > GET /game/xp-table is public, cacheable for an hour, and returns the server constants
+AssertionError: expected { …(10) } to deeply equal { …(10) }
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[33m@@ -1,9 +1,9 @@[39m
+[2m  {[22m
+[2m    "correction": 20,[22m
+[2m    "newDestination": 100,[22m
+[32m-   "photo": 15,[39m
+[31m+   "photo": 10,[39m
+[2m    "review": 40,[22m
+[2m    "route": {[22m
+[2m      "paidVisits": 2,[22m
+[2m      "xp": 150,[22m
+[2m    },[22m
+
+ ❯ test/passport-v2.test.ts:229:35
+    227|     expect(response.status).toBe(200);
+    228|     expect(response.headers.get('cache-control')).toBe('public, max-ag…
+    229|     expect(await response.json()).toEqual({ visitCurve: [100, 50, 25, …
+       |                                   ^
+    230|       route: { xp: 150, paidVisits: 2 }, review: 40, photo: 15, correc…
+    231|       stampLevels: [50, 100, 200] });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 skipped (6)
+   Start at  21:04:23
+   Duration  2.13s (transform 232ms, setup 9ms, collect 239ms, tests 425ms, environment 0ms, prepare 40ms)
+
+exit=1
