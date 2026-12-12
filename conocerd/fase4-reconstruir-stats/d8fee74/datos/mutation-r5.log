@@ -1,0 +1,88 @@
+# R5 at d8fee74, with R5.patch applied
+# $ pnpm exec vitest run src/lib/stats-rebuild.test.ts test/stats-rebuild.test.ts -t "R5 "
+
+ RUN  v3.2.7 /home/decruce/.t3/worktrees/ConoceRD/t3-a8722309-5340c49eae4f1675/api
+
+ ❯ test/stats-rebuild.test.ts (12 tests | 1 failed | 11 skipped) 821ms
+   ↓ stats rebuild from server records against the emulator > R3 the rebuilt XP and every counter equal what the engine paid for the same records
+   ↓ stats rebuild from server records against the emulator > R3 visits verified while the authority was off are paid by the rebuild exactly as the engine pays them
+   ↓ stats rebuild from server records against the emulator > R1 inflated client counters and a forged stampLevels {} are replaced by the server-derived values, and unknown fields go
+   ↓ stats rebuild from server records against the emulator > R2 a user with no server records ends at zero, and one with no summary and no records gets none
+   ↓ stats rebuild from server records against the emulator > R4 running twice changes nothing: the second run writes no document
+   ↓ stats rebuild from server records against the emulator > R4 a complete write run leaves the run marker; a run over named users does not
+   ↓ stats rebuild from server records against the emulator > R7 a write that requires the client writer closed refuses while appState/statsAuthority is off, and the marker records both readings
+   ↓ stats rebuild from server records against the emulator > R6 a review written before its verified visit is not paid, is set counted:false, and the engine pays it on a rewrite after the visit
+   ↓ stats rebuild from server records against the emulator > R8 the place index gets the replay paid-visit state, so after the flip a revisit inside 7 days of an off-period visit pays 0
+   ↓ stats rebuild from server records against the emulator > R9 every paid still-there yes counts once, also a second yes to the same place 31 days later that overwrote the answer doc
+   ↓ stats rebuild from server records against the emulator > R10 destinations are read with a field mask: the cached catalog holds only the fields the replay reads
+   × stats rebuild from server records against the emulator > R5 a dry run reports the change and writes nothing 242ms
+     → expected { users: 1, changed: +0, …(7) } to match object { users: 1, changed: 1, written: +0 }
+(6 matching properties omitted from actual)
+ ❯ src/lib/stats-rebuild.test.ts (10 tests | 1 failed | 9 skipped) 8ms
+   ↓ stats rebuild replay > R3 a verified visit recorded with the authority off is paid again down the month curve, with the 7 day spacing
+   ↓ stats rebuild replay > R3 a recorded payment wins over the recomputed one, and stamp-only or unverified entries pay nothing
+   ↓ stats rebuild replay > R3 a trip pays only through a receipt that paid, with the ledger visits it claimed
+   ↓ stats rebuild replay > R3 a review pays 40 once per place and only with a verified visit there; a deleted paid one keeps its XP, not its count
+   ↓ stats rebuild replay > R6 a review written before its first verified visit is not paid and is marked to uncount; a paid credit after the visit pays it
+   ↓ stats rebuild replay > R8 the replay paid-visit state is returned for the place index where it differs from what is stored
+   ↓ stats rebuild replay > R9 each still-there receipt pays 5; the answer doc counts only when no receipt has its time
+   ↓ stats rebuild replay > R2 no server records is a zero summary, whatever the client wrote
+   ↓ stats rebuild replay > R3 accepted contribution credits and still-there yes answers pay what they paid; Cartógrafo counts new places
+   × stats rebuild target > R5 writes only to the local emulator, or to a named project with --i-understand-this-writes 7ms
+     → expected { ok: true, …(2) } to match object { ok: false }
+(2 matching properties omitted from actual)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/stats-rebuild.test.ts > stats rebuild from server records against the emulator > R5 a dry run reports the change and writes nothing
+AssertionError: expected { users: 1, changed: +0, …(7) } to match object { users: 1, changed: 1, written: +0 }
+(6 matching properties omitted from actual)
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "changed": 1,[39m
+[31m+   "changed": 0,[39m
+[2m    "users": 1,[22m
+[2m    "written": 0,[22m
+[2m  }[22m
+
+ ❯ test/stats-rebuild.test.ts:276:67
+    274|     const result=await rebuild.rebuildUser(await ctx(),uid,{write:fals…
+    275|     expect(result).toMatchObject({changed:true,written:false,before:{x…
+    276|     expect(await rebuild.rebuildAll(db,{write:false,uids:[uid]})).toMa…
+       |                                                                   ^
+    277|     const after=await summaryRef(uid).get();
+    278|     expect(after.updateTime!.isEqual(before.updateTime!)).toBe(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/lib/stats-rebuild.test.ts > stats rebuild target > R5 writes only to the local emulator, or to a named project with --i-understand-this-writes
+AssertionError: expected { ok: true, …(2) } to match object { ok: false }
+(2 matching properties omitted from actual)
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "ok": false,[39m
+[31m+   "ok": true,[39m
+[2m  }[22m
+
+ ❯ src/lib/stats-rebuild.test.ts:148:94
+    146|     expect(rebuildTarget(real, { write: false, understood: false })).t…
+    147|     expect(rebuildTarget(real, { write: false, project: 'conocerd-dev'…
+    148|     expect(rebuildTarget(real, { write: true, project: 'conocerd-dev',…
+       |                                                                                              ^
+    149|     expect(rebuildTarget(real, { write: true, project: 'other', unders…
+    150|     expect(rebuildTarget(real, { write: true, project: 'conocerd-dev',…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  2 failed | 20 skipped (22)
+   Start at  03:09:20
+   Duration  1.62s (transform 342ms, setup 11ms, collect 502ms, tests 829ms, environment 0ms, prepare 83ms)
+
