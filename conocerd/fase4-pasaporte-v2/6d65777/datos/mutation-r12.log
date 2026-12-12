@@ -1,0 +1,56 @@
+$ git apply .proof/fase4-pasaporte-v2/R12.patch && pnpm exec vitest run src/lib/game/meters.test.ts -t follows the app formula
+ src/lib/game/level.ts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+ RUN  v3.2.7 /home/decruce/.t3/worktrees/ConoceRD/t3-2b177e88-59b6d03602ba5a06/api
+
+ ❯ src/lib/game/meters.test.ts (16 tests | 1 failed | 15 skipped) 10ms
+   × level > follows the app formula: floor(sqrt(xp/100))+1, next level at level^2*100 9ms
+     → expected { level: 1, nextLevelXp: 400 } to deeply equal { level: 1, nextLevelXp: 100 }
+   ↓ xp table > is the contract table, read from the constants the server pays with
+   ↓ fog > is distinct verified places over published places, per province, region and country
+   ↓ fog > never counts the home province, and drops a home province that is not one of the 32
+   ↓ fog > never lets visited pass the published total
+   ↓ rank > is Nuevo below level 3 or 3 accepted contributions, with what it still needs
+   ↓ rank > is Confiable at level 3 with 3 accepted, and Curador once named for a province
+   ↓ rank > drops to Nuevo with 3 rejections in 30 days, suspends a Curador, and clears with the window
+   ↓ streak > counts Santo Domingo months: 23:00 on 30 Nov there is still November
+   ↓ streak > bridges one missed month per calendar quarter and leaves the month in progress open
+   ↓ streak > breaks on the second missed month of one quarter, and best keeps the longest
+   ↓ streak > keeps a streak alive when last month was frozen and this one can still count
+   ↓ huella > counts distinct other travelers after the acceptance, and the last 7 days apart
+   ↓ huella > is null at 0, and a revoked credit or one with no acceptance time leaves none
+   ↓ album > lists every stamp, reads the engine levels, falls back to unlocked achievements, and locks empty provinces
+   ↓ album > reads a malformed summary as zeros instead of failing
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/game/meters.test.ts > level > follows the app formula: floor(sqrt(xp/100))+1, next level at level^2*100
+AssertionError: expected { level: 1, nextLevelXp: 400 } to deeply equal { level: 1, nextLevelXp: 100 }
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[2m    "level": 1,[22m
+[32m-   "nextLevelXp": 100,[39m
+[31m+   "nextLevelXp": 400,[39m
+[2m  }[22m
+
+ ❯ src/lib/game/meters.test.ts:17:24
+     15| describe('level', () => {
+     16|   it('follows the app formula: floor(sqrt(xp/100))+1, next level at le…
+     17|     expect(levelOf(0)).toEqual({ level: 1, nextLevelXp: 100 });
+       |                        ^
+     18|     expect(levelOf(99)).toEqual({ level: 1, nextLevelXp: 100 });
+     19|     expect(levelOf(100)).toEqual({ level: 2, nextLevelXp: 400 });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 15 skipped (16)
+   Start at  21:04:52
+   Duration  825ms (transform 236ms, setup 10ms, collect 597ms, tests 10ms, environment 0ms, prepare 66ms)
+
+exit=1
