@@ -1,0 +1,62 @@
+# R1 at d00fdd3, with R1.patch applied
+# $ pnpm exec vitest run src/lib/zones/grid.test.ts --hookTimeout 60000
+
+ RUN  v3.2.7 /home/decruce/.t3/worktrees/ConoceRD/t3-c176dbba-bab4c8a16bf95ab4/api
+
+ ❯ src/lib/zones/grid.test.ts (5 tests | 3 failed) 69ms
+   ✓ zone grid, port of the app HexGrid > keeps the zone radius in one constant: 6 km 1ms
+   × zone grid, port of the app HexGrid > matches the Dart cell and center of 30 points at 3 km 60ms
+     → expected { at: [ 18.4861, -69.9312 ], …(2) } to deeply equal { at: [ 18.4861, -69.9312 ], …(2) }
+   × zone grid, port of the app HexGrid > matches the Dart cell and center of 30 points at 6 km 3ms
+     → expected { at: [ 18.4861, -69.9312 ], …(2) } to deeply equal { at: [ 18.4861, -69.9312 ], …(2) }
+   ✓ zone grid, port of the app HexGrid > round-trips the cell id 1ms
+   × zone grid, port of the app HexGrid > measures the depth inside a cell: about the apothem at the center, near 0 at an edge 2ms
+     → expected 81.0222006633694 to be close to 96.15, received difference is 15.127799336630602, but expected 0.05
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/zones/grid.test.ts > zone grid, port of the app HexGrid > matches the Dart cell and center of 30 points at 3 km
+ FAIL  src/lib/zones/grid.test.ts > zone grid, port of the app HexGrid > matches the Dart cell and center of 30 points at 6 km
+AssertionError: expected { at: [ 18.4861, -69.9312 ], …(2) } to deeply equal { at: [ 18.4861, -69.9312 ], …(2) }
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[2m    "at": [[22m
+[2m      18.4861,[22m
+[2m      -69.9312,[22m
+[2m    ],[22m
+[32m-   "q": -1644,[39m
+[31m+   "q": -1648,[39m
+[2m    "r": 454,[22m
+[2m  }[22m
+
+ ❯ src/lib/zones/grid.test.ts:21:62
+     19|       for (const p of points) {
+     20|         const cell = cellAt(p.lat, p.lng, Number(radius));
+     21|         expect({ at: [p.lat, p.lng], q: cell.q, r: cell.r }).toEqual({…
+       |                                                              ^
+     22|         const c = center(cell, Number(radius));
+     23|         expect(c.lat).toBeCloseTo(p.centerLat, 9);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  src/lib/zones/grid.test.ts > zone grid, port of the app HexGrid > measures the depth inside a cell: about the apothem at the center, near 0 at an edge
+AssertionError: expected 81.0222006633694 to be close to 96.15, received difference is 15.127799336630602, but expected 0.05
+ ❯ src/lib/zones/grid.test.ts:44:25
+     42|     const east = depthInsideM(c.lat, c.lng + 5.1 / (111.32 * Math.cos(…
+     43|     expect(cellId(east.cell)).toBe('-822,227');
+     44|     expect(east.depthM).toBeCloseTo(96.15, 1);
+       |                         ^
+     45|   });
+     46| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 2 passed (5)
+   Start at  07:38:27
+   Duration  1.13s (transform 57ms, setup 18ms, collect 46ms, tests 69ms, environment 0ms, prepare 100ms)
+
