@@ -1,0 +1,25 @@
+# R2 at 9c8ce40, with .proof/fix/pr-watch-missed-wakes.toml, bin/pr.py, bin/proof_gate.py back at 3651ba0
+# $ python3 -m unittest discover -s tests -p test_proof_ci.py -k HookTests
+FF..
+======================================================================
+FAIL: test_a_check_that_judged_another_body_or_base_blocks (test_proof_ci.HookTests.test_a_check_that_judged_another_body_or_base_blocks)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/decruce/.t3/worktrees/agents/fix-pr-watch-missed-wak-d5772fdfda037807/tests/test_proof_ci.py", line 620, in test_a_check_that_judged_another_body_or_base_blocks
+    self.assertIn("the body was edited after it ran; agents pr merge waits for it", edited.stderr)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'the body was edited after it ran; agents pr merge waits for it' not found in "proof: eliasdlc/x#12 at c1c1c1c is not proven:\n  - CI_CHECKS: STALE_INPUT proof-body judged another body than the PR's now: the body was edited after it ran; wait with a PR watch (watch_pull_request), not a loop\n"
+
+======================================================================
+FAIL: test_the_checks_decide_where_the_head_has_proof_rows (test_proof_ci.HookTests.test_the_checks_decide_where_the_head_has_proof_rows)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/decruce/.t3/worktrees/agents/fix-pr-watch-missed-wak-d5772fdfda037807/tests/test_proof_ci.py", line 593, in test_the_checks_decide_where_the_head_has_proof_rows
+    self.assertRegex(pending.stderr, r"proof-rows is in_progress at \w{7}: agents pr merge waits for it")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Regex didn't match: 'proof-rows is in_progress at \\w{7}: agents pr merge waits for it' not found in 'proof: eliasdlc/x#12 at c1c1c1c is not proven:\n  - CI_CHECKS: proof-rows is in_progress at c1c1c1c: wait with a PR watch (watch_pull_request), not a loop\n'
+
+----------------------------------------------------------------------
+Ran 4 tests in 1.439s
+
+FAILED (failures=2)
