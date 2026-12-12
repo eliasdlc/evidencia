@@ -1,0 +1,41 @@
+# R5 at e823a65, with R5.patch applied
+# $ pnpm exec vitest run src/lib/aportes-rango-rules-emulator.test.ts
+
+ RUN  v3.2.7 /home/decruce/.t3/worktrees/ConoceRD/t3-f8d2c1a0-ed7651b636879175/api
+
+ ❯ src/lib/aportes-rango-rules-emulator.test.ts (6 tests | 1 failed) 1151ms
+   ✓ R5 reglas canónicas: el cliente no escribe lo del servidor > control: the same client can write what the rules give it (its saved routes) 87ms
+   ✓ R5 reglas canónicas: el cliente no escribe lo del servidor > denies its own curator naming (curators/alice) 47ms
+   × R5 reglas canónicas: el cliente no escribe lo del servidor > denies its own ¿Sigue ahí? answer (users/alice/savedRoutes/lugar-1) 97ms
+     → expected 200 to be 403 // Object.is equality
+   ✓ R5 reglas canónicas: el cliente no escribe lo del servidor > denies the place tally (stillThereTallies/lugar-1) 61ms
+   ✓ R5 reglas canónicas: el cliente no escribe lo del servidor > denies a "No" report (contributions/no-de-alice) 69ms
+   ✓ R5 reglas canónicas: el cliente no escribe lo del servidor > denies the review it opens (problemReports/sigue-ahi_lugar-1_2026-12-11) 80ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/aportes-rango-rules-emulator.test.ts > R5 reglas canónicas: el cliente no escribe lo del servidor > denies its own ¿Sigue ahí? answer (users/alice/savedRoutes/lugar-1)
+AssertionError: expected 200 to be 403 // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 403[39m
+[31m+ 200[39m
+
+ ❯ src/lib/aportes-rango-rules-emulator.test.ts:81:46
+     79|     ['the review it opens', `${PROBLEM_REPORTS}/sigue-ahi_lugar-1_2026…
+     80|   ])('denies %s (%s)', async (_what, path) => {
+     81|     expect(await clientWrite('alice', path)).toBe(403);
+       |                                              ^
+     82|   });
+     83| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 passed (6)
+   Start at  00:31:59
+   Duration  1.81s (transform 195ms, setup 9ms, collect 453ms, tests 1.15s, environment 0ms, prepare 38ms)
+
