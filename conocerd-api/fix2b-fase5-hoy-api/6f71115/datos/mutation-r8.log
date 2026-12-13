@@ -1,0 +1,84 @@
+# R8 at 6f71115, with R8.patch applied
+# $ ./node_modules/.bin/vitest run test/today-route.test.ts src/lib/today/feed.test.ts -t "R8:"
+
+ RUN  v3.2.7 /home/decruce/.t3/worktrees/ConoceRD/t3-23e7ad1e-8f51d0ee0007cbeb/api
+
+ ❯ test/today-route.test.ts (3 tests | 1 failed) 301ms
+   ✓ R8: GET /today?date= solo de 7 días antes a 366 después de hoy > los dos bordes se leen 283ms
+   × R8: GET /today?date= solo de 7 días antes a 366 después de hoy > un día más allá de cada borde da 422 invalid_date y no lee nada 14ms
+     → expected [ 200, undefined ] to deeply equal [ 422, 'invalid_date' ]
+   ✓ R8: GET /today?date= solo de 7 días antes a 366 después de hoy > sin date es hoy en Santo Domingo 2ms
+ ❯ src/lib/today/feed.test.ts (21 tests | 1 failed | 20 skipped) 15ms
+   ↓ R1: weekendOf > de lunes a viernes da el sábado y el domingo que vienen
+   ↓ R1: weekendOf > el sábado y el domingo dan el fin de semana en curso
+   ↓ R1: weekendOf > cruza el mes y el año
+   ↓ R1: seasonCovers > un rango normal, ambos extremos incluidos
+   ↓ R1: seasonCovers > un rango que cruza el fin de año
+   ↓ R1: eventos > en curso o a LEAD_DAYS de empezar; ni antes ni después
+   ↓ R1: eventos > sin publicar, mal formado o fixture no sale; el fixture sí en el emulador demo
+   ↓ R1: eventos > la forma de la tarjeta: instantes de Santo Domingo, lugar, hub y la imagen solo del bucket
+   ↓ R1: eventos > extras rotos no tumban el evento
+   ↓ R1: feriados > el de hoy y los del fin de semana que viene; ni el de ayer ni uno a mitad de semana
+   ↓ R1: feriados > el id manda: un documento cuyo date no es su id no sale
+   ↓ R1: feriados > lleva su clase, el día del que se movió y la provincia si es local
+   ↓ R6: puente > un feriado el viernes de antes o el lunes de después del fin de semana sale; el jueves y el martes no
+   ↓ R6: puente > el sábado y el domingo siguen viendo el lunes; el viernes ya pasó
+   ↓ R6: puente > el lunes feriado de hoy sale, y el del lunes que viene todavía no
+   ↓ R1: temporadas > las que cubren hoy, la que termina antes primero, incluida la que cruza el año
+   ↓ R1: orden y tope > en curso, feriados, por venir por su inicio, temporadas; como mucho 8
+   ↓ R1: orden y tope > el fin de semana real de febrero de 2027 (fixture)
+   ↓ R1: orden y tope > un día que no existe lanza
+   ↓ daysLeft > una temporada que termina el 29 de febrero cuenta el 29 si el año siguiente es bisiesto
+   × R8: la ventana de ?date= > de 7 días antes a 366 después de hoy, ambos incluidos 12ms
+     → expected true to be false // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/today-route.test.ts > R8: GET /today?date= solo de 7 días antes a 366 después de hoy > un día más allá de cada borde da 422 invalid_date y no lee nada
+AssertionError: expected [ 200, undefined ] to deeply equal [ 422, 'invalid_date' ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[32m-   422,[39m
+[32m-   "invalid_date",[39m
+[31m+   200,[39m
+[31m+   undefined,[39m
+[2m  ][22m
+
+ ❯ test/today-route.test.ts:37:48
+     35|     const before = await ask('?date=2026-12-04');
+     36|     const after = await ask('?date=2027-12-14');
+     37|     expect([before.status, before.body.error]).toEqual([422, 'invalid_…
+       |                                                ^
+     38|     expect([after.status, after.body.error]).toEqual([422, 'invalid_da…
+     39|     expect(loadToday).not.toHaveBeenCalled();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/lib/today/feed.test.ts > R8: la ventana de ?date= > de 7 días antes a 366 después de hoy, ambos incluidos
+AssertionError: expected true to be false // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- false[39m
+[31m+ true[39m
+
+ ❯ src/lib/today/feed.test.ts:288:60
+    286|   it('de 7 días antes a 366 después de hoy, ambos incluidos', () => {
+    287|     expect(isDateParamInRange('2026-12-05', '2026-12-12')).toBe(true);
+    288|     expect(isDateParamInRange('2026-12-04', '2026-12-12')).toBe(false);
+       |                                                            ^
+    289|     expect(isDateParamInRange('2027-12-13', '2026-12-12')).toBe(true);
+    290|     expect(isDateParamInRange('2027-12-14', '2026-12-12')).toBe(false);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  2 failed | 2 passed | 20 skipped (24)
+   Start at  22:43:12
+   Duration  1.36s (transform 238ms, setup 25ms, collect 226ms, tests 315ms, environment 1ms, prepare 279ms)
+
