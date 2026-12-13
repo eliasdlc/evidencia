@@ -1,0 +1,96 @@
+# R7 at 8e26e49, with R7.patch applied
+# $ pnpm exec vitest run src/features/negocio/recompensa/model.test.ts src/features/negocio/recompensa/RecompensaPage.test.tsx -t "R7:"
+
+ RUN  v5.0.5 /home/decruce/.t3/worktrees/ConoceRD/t3-0641dfd2-a3b97ab505c2bd06/dashboard
+
+ ❯ src/features/negocio/recompensa/model.test.ts (34 tests | 2 failed | 30 skipped) 8ms
+   ❯ R7: a rejected proposal with no values (4)
+     × keeps the rejection and its reason when benefit is null 5ms
+     × keeps it too when the stored values are v1 1ms
+ ❯ src/features/negocio/recompensa/RecompensaPage.test.tsx (39 tests | 2 failed | 36 skipped) 200ms
+   ❯ R7: a rejected proposal with no values (3)
+     × shows the rejection with its reason and an empty form to send a new one 78ms
+     × the manager reads the rejection and gets no form 54ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/features/negocio/recompensa/RecompensaPage.test.tsx > R7: a rejected proposal with no values > shows the rejection with its reason and an empty form to send a new one
+AssertionError: expected 'RecompensaComedor de pruebaTu premio …' to contain 'No aprobada'
+
+Expected: "No aprobada"
+Received: "RecompensaComedor de pruebaTu premio hoySin premioTodavía no tienes un premio.Canjes de hoyHoy todavía no ha canjeado nadie.Mira que el código sea el de la pantalla del cliente.Proponer un premioEl equipo de ConoceRD lo revisa antes de que salga en la app. Siempre es algo que das, nunca un descuento en la cuenta.Qué dasPostreBebidaPlatoOtra cosaNombre, en español0 de 60Nombre, en inglés (opcional)Lo ve el viajero que usa la app en inglés. Si lo dejas vacío, ve el español.Consumo mínimo (RD$)De RD$100 a RD$20000. Tu personal lo confirma en la cuenta.Cupo del mesCuántos das al mes, de 1 a 500.Tope por díaSin topePoner un topeVisitas para ganarloPrimera visita. De 1 a 10.Enviar propuesta"
+
+ ❯ src/features/negocio/recompensa/RecompensaPage.test.tsx:420:20
+    418|     mocked.request.mockResolvedValue(noReward(rejected));
+    419|     await mount();
+    420|     expect(text()).toContain('No aprobada');
+       |                    ^
+    421|     expect(text()).toContain('No la aprobamos el 12 de diciembre de 20…
+    422|     expect(host?.querySelector('blockquote')?.textContent).toBe(reason…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  src/features/negocio/recompensa/RecompensaPage.test.tsx > R7: a rejected proposal with no values > the manager reads the rejection and gets no form
+AssertionError: expected undefined to be 'Actualiza tu premio: ahora lleva cons…' // Object.is equality
+
+- Expected:
+"Actualiza tu premio: ahora lleva consumo mínimo y cupo del mes"
+
++ Received:
+undefined
+
+ ❯ src/features/negocio/recompensa/RecompensaPage.test.tsx:447:60
+    445|     mocked.request.mockResolvedValue(noReward(rejected));
+    446|     await mount();
+    447|     expect(host?.querySelector('blockquote')?.textContent).toBe(reason…
+       |                                                            ^
+    448|     expect(host?.querySelector('form')).toBeNull();
+    449|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  src/features/negocio/recompensa/model.test.ts > R7: a rejected proposal with no values > keeps the rejection and its reason when benefit is null
+AssertionError: expected null to deeply equal { status: 'rejected', …(4) }
+
+- Expected:
+{
+  "benefit": null,
+  "decidedAt": "2026-12-12T12:00:00.000Z",
+  "reason": "Actualiza tu premio: ahora lleva consumo mínimo y cupo del mes",
+  "status": "rejected",
+  "submittedAt": "2026-11-20T12:00:00.000Z",
+}
+
++ Received:
+null
+
+ ❯ src/features/negocio/recompensa/model.test.ts:273:28
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  src/features/negocio/recompensa/model.test.ts > R7: a rejected proposal with no values > keeps it too when the stored values are v1
+AssertionError: expected undefined to be null
+
+- Expected:
+null
+
++ Received:
+undefined
+
+ ❯ src/features/negocio/recompensa/model.test.ts:278:145
+    276|   it('keeps it too when the stored values are v1', () => {
+    277|     const v1 = { active: true, kind: 'discount', title: { es: 'Descuen…
+    278|     expect(readRewardView({ eligible: false, reward: null, state: off,…
+       |                                                                                                                                                 ^
+    279|   });
+    280|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  4 failed | 3 passed | 66 skipped (73)
+   Start at  01:32:25
+   Duration  489ms (tests 45%, environment 30%, import 13%, transform 10%, worker 2%)
+
