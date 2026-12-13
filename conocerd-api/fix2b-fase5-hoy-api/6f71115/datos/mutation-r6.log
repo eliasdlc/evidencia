@@ -1,0 +1,106 @@
+# R6 at 6f71115, with R6.patch applied
+# $ ./node_modules/.bin/vitest run src/lib/today/feed.test.ts -t "R6:"
+
+ RUN  v3.2.7 /home/decruce/.t3/worktrees/ConoceRD/t3-23e7ad1e-8f51d0ee0007cbeb/api
+
+ ❯ src/lib/today/feed.test.ts (21 tests | 3 failed | 18 skipped) 12ms
+   ↓ R1: weekendOf > de lunes a viernes da el sábado y el domingo que vienen
+   ↓ R1: weekendOf > el sábado y el domingo dan el fin de semana en curso
+   ↓ R1: weekendOf > cruza el mes y el año
+   ↓ R1: seasonCovers > un rango normal, ambos extremos incluidos
+   ↓ R1: seasonCovers > un rango que cruza el fin de año
+   ↓ R1: eventos > en curso o a LEAD_DAYS de empezar; ni antes ni después
+   ↓ R1: eventos > sin publicar, mal formado o fixture no sale; el fixture sí en el emulador demo
+   ↓ R1: eventos > la forma de la tarjeta: instantes de Santo Domingo, lugar, hub y la imagen solo del bucket
+   ↓ R1: eventos > extras rotos no tumban el evento
+   ↓ R1: feriados > el de hoy y los del fin de semana que viene; ni el de ayer ni uno a mitad de semana
+   ↓ R1: feriados > el id manda: un documento cuyo date no es su id no sale
+   ↓ R1: feriados > lleva su clase, el día del que se movió y la provincia si es local
+   × R6: puente > un feriado el viernes de antes o el lunes de después del fin de semana sale; el jueves y el martes no 9ms
+     → expected [] to deeply equal [ 'holiday:2030-03-08', …(1) ]
+   × R6: puente > el sábado y el domingo siguen viendo el lunes; el viernes ya pasó 1ms
+     → expected [] to deeply equal [ 'holiday:2030-03-11' ]
+   × R6: puente > el lunes feriado de hoy sale, y el del lunes que viene todavía no 1ms
+     → expected [ '2030-03-11', '2030-03-16', …(1) ] to deeply equal [ '2030-03-11', '2030-03-15', …(3) ]
+   ↓ R1: temporadas > las que cubren hoy, la que termina antes primero, incluida la que cruza el año
+   ↓ R1: orden y tope > en curso, feriados, por venir por su inicio, temporadas; como mucho 8
+   ↓ R1: orden y tope > el fin de semana real de febrero de 2027 (fixture)
+   ↓ R1: orden y tope > un día que no existe lanza
+   ↓ daysLeft > una temporada que termina el 29 de febrero cuenta el 29 si el año siguiente es bisiesto
+   ↓ R8: la ventana de ?date= > de 7 días antes a 366 después de hoy, ambos incluidos
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/today/feed.test.ts > R6: puente > un feriado el viernes de antes o el lunes de después del fin de semana sale; el jueves y el martes no
+AssertionError: expected [] to deeply equal [ 'holiday:2030-03-08', …(1) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [[39m
+[32m-   "holiday:2030-03-08",[39m
+[32m-   "holiday:2030-03-11",[39m
+[32m- ][39m
+[31m+ [][39m
+
+ ❯ src/lib/today/feed.test.ts:190:45
+    188|   it('un feriado el viernes de antes o el lunes de después del fin de …
+    189|     // Miércoles 6 de marzo de 2030: fin de semana 9 y 10, puente vier…
+    190|     expect(ids({ holidays }, '2030-03-06')).toEqual(['holiday:2030-03-…
+       |                                             ^
+    191|     expect(holidayIdsFor('2030-03-06')).toEqual(['2030-03-06', '2030-0…
+    192|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  src/lib/today/feed.test.ts > R6: puente > el sábado y el domingo siguen viendo el lunes; el viernes ya pasó
+AssertionError: expected [] to deeply equal [ 'holiday:2030-03-11' ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [[39m
+[32m-   "holiday:2030-03-11",[39m
+[32m- ][39m
+[31m+ [][39m
+
+ ❯ src/lib/today/feed.test.ts:195:45
+    193| 
+    194|   it('el sábado y el domingo siguen viendo el lunes; el viernes ya pas…
+    195|     expect(ids({ holidays }, '2030-03-09')).toEqual(['holiday:2030-03-…
+       |                                             ^
+    196|     expect(ids({ holidays }, '2030-03-10')).toEqual(['holiday:2030-03-…
+    197|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  src/lib/today/feed.test.ts > R6: puente > el lunes feriado de hoy sale, y el del lunes que viene todavía no
+AssertionError: expected [ '2030-03-11', '2030-03-16', …(1) ] to deeply equal [ '2030-03-11', '2030-03-15', …(3) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[2m    "2030-03-11",[22m
+[32m-   "2030-03-15",[39m
+[2m    "2030-03-16",[22m
+[2m    "2030-03-17",[22m
+[32m-   "2030-03-18",[39m
+[2m  ][22m
+
+ ❯ src/lib/today/feed.test.ts:201:41
+    199|   it('el lunes feriado de hoy sale, y el del lunes que viene todavía n…
+    200|     expect(ids({ holidays }, '2030-03-11')).toEqual(['holiday:2030-03-…
+    201|     expect(holidayIdsFor('2030-03-11')).toEqual(['2030-03-11', '2030-0…
+       |                                         ^
+    202|   });
+    203| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 18 skipped (21)
+   Start at  22:42:54
+   Duration  302ms (transform 76ms, setup 11ms, collect 119ms, tests 12ms, environment 0ms, prepare 46ms)
+
