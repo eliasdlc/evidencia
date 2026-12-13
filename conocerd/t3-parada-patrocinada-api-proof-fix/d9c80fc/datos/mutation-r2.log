@@ -1,0 +1,63 @@
+# R2 at d9c80fc, with R2.patch applied
+# $ ./node_modules/.bin/vitest run src/lib/sponsored/stop-emulator.test.ts -t "R2:"
+
+ RUN  v3.2.7 /home/decruce/.t3/worktrees/ConoceRD/t3-70bc14a8-f60410e7dac62aaa/api
+
+ ❯ src/lib/sponsored/stop-emulator.test.ts (8 tests | 2 failed | 5 skipped) 3285ms
+   × sponsored stop against the demo emulator (fixture) > R2: first call writes the day and counts once; the same place again is allowed without a second count 63ms
+     → expected 2 to be 1 // Object.is equality
+   ↓ sponsored stop against the demo emulator (fixture) > R3: a different sponsored place the same day is refused and counts nothing
+   ↓ sponsored stop against the demo emulator (fixture) > R3: simultaneous first calls for two places let exactly one win
+   ↓ sponsored stop against the demo emulator (fixture) > R4: refuses a place that is not sponsored or does not exist, writing nothing
+   ↓ sponsored stop against the demo emulator (fixture) > R4: refuses a date that is not today or tomorrow in Santo Domingo
+   × sponsored stop against the demo emulator (fixture) > R2: simultaneous first calls for the same place count once 3030ms
+     → expected 2 to be 1 // Object.is equality
+   ✓ sponsored stop against the demo emulator (fixture) > R2: counts a stop shown on the last night of a month in the month of the route day 43ms
+   ↓ sponsored stop against the demo emulator (fixture) > R4: refuses a place that stopped being sponsored, even after it was shown that day
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/sponsored/stop-emulator.test.ts > sponsored stop against the demo emulator (fixture) > R2: first call writes the day and counts once; the same place again is allowed without a second count
+AssertionError: expected 2 to be 1 // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 1[39m
+[31m+ 2[39m
+
+ ❯ src/lib/sponsored/stop-emulator.test.ts:48:43
+     46| 
+     47|       expect(await recordSponsoredStop(uid, { destinationId: sponsored…
+     48|       expect(await stopShown(sponsoredA)).toBe(1);
+       |                                           ^
+     49|     } finally {
+     50|       await db().recursiveDelete(db().doc(`users/${uid}`));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/lib/sponsored/stop-emulator.test.ts > sponsored stop against the demo emulator (fixture) > R2: simultaneous first calls for the same place count once
+AssertionError: expected 2 to be 1 // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 1[39m
+[31m+ 2[39m
+
+ ❯ src/lib/sponsored/stop-emulator.test.ts:113:61
+    111|       ]);
+    112|       expect(results).toEqual([{ allowed: true }, { allowed: true }]);
+    113|       expect(((await stopShown(sponsoredA)) ?? 0) - before).toBe(1);
+       |                                                             ^
+    114|     } finally {
+    115|       await db().recursiveDelete(db().doc(`users/${uid}`));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 1 passed | 5 skipped (8)
+   Start at  21:49:48
+   Duration  3.81s (transform 71ms, setup 8ms, collect 389ms, tests 3.28s, environment 0ms, prepare 38ms)
+
