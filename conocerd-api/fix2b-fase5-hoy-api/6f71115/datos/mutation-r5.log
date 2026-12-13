@@ -1,0 +1,80 @@
+# R5 at 6f71115, with R5.patch applied
+# $ ./node_modules/.bin/vitest run test/events-active.test.ts -t "R5:"
+
+ RUN  v3.2.7 /home/decruce/.t3/worktrees/ConoceRD/t3-23e7ad1e-8f51d0ee0007cbeb/api
+
+ ❯ test/events-active.test.ts (17 tests | 2 failed | 14 skipped) 112ms
+   ↓ ventana del evento > empieza 7 dias antes del inicio, hora de Santo Domingo
+   ↓ ventana del evento > incluye todo el ultimo dia y se cierra a la medianoche local
+   ↓ ventana del evento > con el evento en curso lo devuelve completo
+   ↓ lo que nunca sale > un evento sin publicar, aunque su ventana contenga ahora
+   ↓ lo que nunca sale > sin eventos devuelve event null con 200
+   ↓ lo que nunca sale > un documento de fixture del emulador, aunque este publicado y en su ventana
+   ↓ lo que nunca sale > un documento mal formado se ignora y no rompe la lectura
+   ↓ hub del evento > sale limpio junto a los campos de siempre
+   ↓ hub del evento > un hub que no es un objeto no descarta el evento: sale sin hub
+   ↓ forma de la respuesta > se puede cachear un rato y la lista de puntos puede estar vacia
+   ↓ forma de la respuesta > una ruta que ya no existe sale como null para que la app esconda el boton
+   ↓ forma de la respuesta > una imagen fuera del Storage del proyecto sale como null
+   ↓ forma de la respuesta > un evento sin hub no trae la clave hub, igual que antes
+   ↓ forma de la respuesta > con dos ventanas solapadas gana la que empezo antes
+   × R5: un evento propuesto por un viajero nunca sale aqui > no reemplaza al curado aunque empiece antes dentro de la ventana 16ms
+     → expected 'usuario-p1' to be 'e1' // Object.is equality
+   ✓ R5: un evento propuesto por un viajero nunca sale aqui > no reemplaza al unico curado 1ms
+   × R5: un evento propuesto por un viajero nunca sale aqui > con solo propuestas no hay evento, tambien si el panel no escribio source 2ms
+     → expected { id: 'usuario-p1', …(9) } to be null
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/events-active.test.ts > R5: un evento propuesto por un viajero nunca sale aqui > no reemplaza al curado aunque empiece antes dentro de la ventana
+AssertionError: expected 'usuario-p1' to be 'e1' // Object.is equality
+
+Expected: [32m"[7me[27m1"[39m
+Received: [31m"[7musuario-p[27m1"[39m
+
+ ❯ test/events-active.test.ts:239:68
+    237|       { id: 'e1', data: base },
+    238|     ];
+    239|     expect((await ask('2030-03-08T15:00:00.000Z')).body.event?.id).toB…
+       |                                                                    ^
+    240|   });
+    241| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  test/events-active.test.ts > R5: un evento propuesto por un viajero nunca sale aqui > con solo propuestas no hay evento, tambien si el panel no escribio source
+AssertionError: expected { id: 'usuario-p1', …(9) } to be null
+
+[32m- Expected:[39m 
+null
+
+[31m+ Received:[39m 
+{
+  "description": "",
+  "endDate": "2030-03-09",
+  "id": "usuario-p1",
+  "imageUrl": null,
+  "points": [],
+  "routeId": null,
+  "startDate": "2030-03-09",
+  "title": "Fiesta patronal (fixture)",
+  "updatedAt": null,
+  "visibleFrom": "2030-03-02",
+}
+
+ ❯ test/events-active.test.ts:249:64
+    247|   it('con solo propuestas no hay evento, tambien si el panel no escrib…
+    248|     events = [{ id: 'usuario-p1', data: submission }];
+    249|     expect((await ask('2030-03-08T15:00:00.000Z')).body.event).toBeNul…
+       |                                                                ^
+    250|     const { source: _source, ...withoutSource } = submission;
+    251|     events = [{ id: 'usuario-p1', data: withoutSource }];
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 1 passed | 14 skipped (17)
+   Start at  22:42:48
+   Duration  1.59s (transform 73ms, setup 7ms, collect 28ms, tests 112ms, environment 0ms, prepare 36ms)
+
