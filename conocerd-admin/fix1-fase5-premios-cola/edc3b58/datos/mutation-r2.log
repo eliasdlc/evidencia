@@ -1,0 +1,211 @@
+# R2 at edc3b58, with R2.patch applied
+# $ CONOCERD_API_PATH=../api firebase emulators:exec --only auth,firestore --project demo-conocerd --config .proof/feat/fase5-premios-cola/firebase.json "pnpm exec vitest run src/recompensas/modelo.test.ts src/app/destinos/recompensas/revision.test.ts src/recompensas/aprobacion-emulador.test.ts -t 'R2:'"
+i  emulators: Starting emulators: auth, firestore
+i  emulators: Detected demo project ID "demo-conocerd", emulated services will use a demo configuration and attempts to access non-emulated services for this project will fail.
+⚠  emulators: It seems that you are running multiple instances of the emulator suite for project demo-conocerd. This may result in unexpected behavior.
+⚠  firestore: Cloud Firestore Emulator does not support multiple databases yet.
+⚠  firestore: Did not find a Cloud Firestore rules file specified in a firebase.json config file.
+⚠  firestore: The emulator will default to allowing all reads and writes. Learn more about this option: https://firebase.google.com/docs/emulator-suite/install_and_configure#security_rules_configuration.
+i  firestore: Firestore Emulator logging to firestore-debug.log
+✔  firestore: Firestore Emulator was started in standard edition.
+✔  firestore: Firestore Emulator UI websocket is running on 9150.
+i  Running script: pnpm exec vitest run src/recompensas/modelo.test.ts src/app/destinos/recompensas/revision.test.ts src/recompensas/aprobacion-emulador.test.ts -t 'R2:'
+
+ RUN  v4.1.10 /home/decruce/.t3/worktrees/ConoceRD/t3-bcf03a40-c8fed00bc1827ac8/admin
+
+ ❯ src/recompensas/modelo.test.ts (36 tests | 5 failed | 29 skipped) 34ms
+     × una cola con una propuesta v1 y una v2 se lee entera 23ms
+     × un v1 torcido se lee como formato anterior 2ms
+     × un objeto vacío se lee como formato anterior 1ms
+     × un v1 con título en blanco se lee como formato anterior 1ms
+     × un v1 entero se lee como formato anterior 2ms
+ ❯ src/app/destinos/recompensas/revision.test.ts (7 tests | 2 failed | 4 skipped) 44ms
+     × v1 guardada: dice Formato anterior, con el motivo de la migración y sin ningún botón de decisión 14ms
+     × la lista la etiqueta al lado de una v2 pendiente 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/recompensas/modelo.test.ts > R2: un premio de antes no tumba la cola > una cola con una propuesta v1 y una v2 se lee entera
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/recompensas/modelo.test.ts:127:26
+    125|       ],
+    126|     });
+    127|     expect(cola.success).toBe(true);
+       |                          ^
+    128|     const [anterior, nueva] = cola.data!.items;
+    129|     expect(anterior!.benefit).toEqual({ version: 1, titulo: '10 % en l…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  src/recompensas/modelo.test.ts > R2: un premio de antes no tumba la cola > un v1 torcido se lee como formato anterior
+ FAIL  src/recompensas/modelo.test.ts > R2: un premio de antes no tumba la cola > un objeto vacío se lee como formato anterior
+ FAIL  src/recompensas/modelo.test.ts > R2: un premio de antes no tumba la cola > un v1 con título en blanco se lee como formato anterior
+ FAIL  src/recompensas/modelo.test.ts > R2: un premio de antes no tumba la cola > un v1 entero se lee como formato anterior
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/recompensas/modelo.test.ts:144:26
+    142|   ])('%s se lee como formato anterior', (_caso, benefit, titulo) => {
+    143|     const cola = colaDe(benefit);
+    144|     expect(cola.success).toBe(true);
+       |                          ^
+    145|     expect(cola.data!.items[0]!.benefit).toEqual({ version: 1, titulo …
+    146|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  src/app/destinos/recompensas/revision.test.ts > R2: una propuesta de antes en la pantalla > v1 guardada: dice Formato anterior, con el motivo de la migración y sin ningún botón de decisión
+ZodError: [
+  {
+    "code": "custom",
+    "message": "Invalid option: expected one of \"dessert\"|\"drink\"|\"dish\"|\"other\"",
+    "path": [
+      "items",
+      0,
+      "benefit",
+      "kind"
+    ]
+  },
+  {
+    "code": "custom",
+    "message": "Invalid input: expected number, received undefined",
+    "path": [
+      "items",
+      0,
+      "benefit",
+      "minSpend"
+    ]
+  },
+  {
+    "code": "custom",
+    "message": "Invalid input: expected number, received undefined",
+    "path": [
+      "items",
+      0,
+      "benefit",
+      "monthlyQuota"
+    ]
+  },
+  {
+    "code": "custom",
+    "message": "Invalid input: expected \"one\"",
+    "path": [
+      "items",
+      0,
+      "benefit",
+      "perCode"
+    ]
+  },
+  {
+    "code": "custom",
+    "message": "Invalid input: expected 1",
+    "path": [
+      "items",
+      0,
+      "benefit",
+      "maxPerCode"
+    ]
+  }
+]
+ ❯ propuesta src/app/destinos/recompensas/revision.test.ts:43:21
+     41| /** La propuesta pasa por `colaSchema`, como llega a la pantalla. */
+     42| function propuesta(benefit: unknown, current: unknown, destinationId =…
+     43|   return colaSchema.parse({
+       |                     ^
+     44|     items: [{ destinationId, destinationName: 'Comedor', status: 'pend…
+     45|   }).items[0]!;
+ ❯ html src/app/destinos/recompensas/revision.test.ts:49:73
+ ❯ src/app/destinos/recompensas/revision.test.ts:91:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  src/app/destinos/recompensas/revision.test.ts > R2: una propuesta de antes en la pantalla > la lista la etiqueta al lado de una v2 pendiente
+ZodError: [
+  {
+    "code": "custom",
+    "message": "Invalid option: expected one of \"dessert\"|\"drink\"|\"dish\"|\"other\"",
+    "path": [
+      "items",
+      0,
+      "benefit",
+      "kind"
+    ]
+  },
+  {
+    "code": "custom",
+    "message": "Invalid input: expected number, received undefined",
+    "path": [
+      "items",
+      0,
+      "benefit",
+      "minSpend"
+    ]
+  },
+  {
+    "code": "custom",
+    "message": "Invalid input: expected number, received undefined",
+    "path": [
+      "items",
+      0,
+      "benefit",
+      "monthlyQuota"
+    ]
+  },
+  {
+    "code": "custom",
+    "message": "Invalid input: expected \"one\"",
+    "path": [
+      "items",
+      0,
+      "benefit",
+      "perCode"
+    ]
+  },
+  {
+    "code": "custom",
+    "message": "Invalid input: expected 1",
+    "path": [
+      "items",
+      0,
+      "benefit",
+      "maxPerCode"
+    ]
+  }
+]
+ ❯ propuesta src/app/destinos/recompensas/revision.test.ts:43:21
+     41| /** La propuesta pasa por `colaSchema`, como llega a la pantalla. */
+     42| function propuesta(benefit: unknown, current: unknown, destinationId =…
+     43|   return colaSchema.parse({
+       |                     ^
+     44|     items: [{ destinationId, destinationName: 'Comedor', status: 'pend…
+     45|   }).items[0]!;
+ ❯ src/app/destinos/recompensas/revision.test.ts:101:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+
+ Test Files  2 failed | 1 passed (3)
+      Tests  7 failed | 4 passed | 35 skipped (46)
+   Start at  01:23:04
+   Duration  4.48s (transform 438ms, setup 0ms, import 1.34s, tests 3.66s, environment 0ms)
+
+⚠  Script exited unsuccessfully (code 1)
+i  emulators: Shutting down emulators.
+i  firestore: Stopping Firestore Emulator
+i  auth: Stopping Authentication Emulator
+i  hub: Stopping emulator hub
+i  logging: Stopping Logging Emulator
+
+Error: Script "pnpm exec vitest run src/recompensas/modelo.test.ts src/app/destinos/recompensas/revision.test.ts src/recompensas/aprobacion-emulador.test.ts -t 'R2:'" exited with code 1
