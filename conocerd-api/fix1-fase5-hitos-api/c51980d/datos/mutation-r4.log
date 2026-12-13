@@ -1,0 +1,41 @@
+# R4 at c51980d, with R4.patch applied
+# $ pnpm exec vitest run test/rewards-milestones-rules.test.ts -t "R4:"
+
+ RUN  v3.2.7 /home/decruce/.t3/worktrees/ConoceRD/t3-09940019-fc25da82e54f6559/api
+
+ ❯ test/rewards-milestones-rules.test.ts (6 tests | 1 failed) 271ms
+   ✓ R4: milestones, the canonical rules keep wins and the funding config server-only > control: the same client reads and writes what the rules give it (its user doc and its saved routes) 38ms
+   × R4: milestones, the canonical rules keep wins and the funding config server-only > the traveler can neither read, create, change nor delete its own milestone wins 11ms
+     → expected 200 to be 403 // Object.is equality
+   ✓ R4: milestones, the canonical rules keep wins and the funding config server-only > a traveler can neither read nor write rewardConfig 18ms
+   ✓ R4: milestones, the canonical rules keep wins and the funding config server-only > a business owner can neither read nor write rewardConfig 18ms
+   ✓ R4: milestones, the canonical rules keep wins and the funding config server-only > a team admin token used from a client can neither read nor write rewardConfig 18ms
+   ✓ R4: milestones, the canonical rules keep wins and the funding config server-only > another account cannot read a win either 6ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/rewards-milestones-rules.test.ts > R4: milestones, the canonical rules keep wins and the funding config server-only > the traveler can neither read, create, change nor delete its own milestone wins
+AssertionError: expected 200 to be 403 // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 403[39m
+[31m+ 200[39m
+
+ ❯ test/rewards-milestones-rules.test.ts:103:47
+    101| 
+    102|   it('the traveler can neither read, create, change nor delete its own…
+    103|     expect(await client('GET', 'alice', WIN)).toBe(403);
+       |                                               ^
+    104|     expect(await client('PATCH', 'alice', WIN)).toBe(403);
+    105|     expect(await client('DELETE', 'alice', WIN)).toBe(403);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 passed (6)
+   Start at  09:17:52
+   Duration  988ms (transform 281ms, setup 7ms, collect 573ms, tests 271ms, environment 0ms, prepare 36ms)
+
