@@ -1,0 +1,33 @@
+Editorial MCP cold start, agentbox (i5-6500, 4 cores, mechanical disk), 13 Dec 2026.
+What is timed: spawn `sh scripts/mcp-arranque.sh editorial` until the reply to `initialize`;
+the reply to `tools/list` follows within 0.03 s in every run (both columns equal to 2 decimals below).
+Cold = `sync; echo 3 | sudo tee /proc/sys/vm/drop_caches` right before each run.
+The disk was busy with other sessions during every run: iostat showed sda at 58 to 98 % util, load average 4 to 8.
+Tool names: 15 before, 15 after, same list. Full initialize + tools/list replies: byte identical (50 797 bytes, sha256 in lista-identica.txt).
+
+== BEFORE: 07d925b (pnpm -s mcp:editorial -> tsx), seconds to initialize
+cold, series 1 (same worktree, before any edit): 40.13  96.59  59.61  36.05  34.65   median 40.13
+cold, series 2 (clean worktree at 07d925b):       66.70  46.43  24.09  43.40  27.00   median 43.40
+cold + scrapling starting at the same time:       48.38  75.88  61.39  77.15  65.69   median 65.69  (4 of 5 past the 60 s client limit)
+warm (caches full):                               4.6 to 5.6
+
+== AFTER: f3652ec, seconds to initialize
+cold, final code, 5 runs:                          12.55   2.01  26.52   2.35  20.29   median 12.55
+cold + scrapling, final code, 5 runs:               8.14   4.47   5.51   7.56  26.83   median 7.56
+warm, 5 runs:                                       0.23   0.25   0.23   0.23   0.23
+
+Same code path, earlier builds of this branch (before the size+mtime shortcut and before the script stopped spawning git),
+kept so the spread is not hidden:
+cold:                  2.21  33.72  16.86  43.17   6.67
+cold + scrapling:     19.32  53.48  10.14  11.41   9.22     and     26.23   7.97  19.03  41.83  43.37
+Pooled with the final runs: cold 18 runs, 11 under 15 s, median 9.7, worst 43.2 (before: worst 96.6).
+cold + scrapling 15 runs, median 11.4, worst 53.5, none past 60 s (before: 4 of 5 past 60 s).
+
+Other starts, cold, after:
+new worktree (no local copy, new file dates; hashes checked):  8.94  24.48   3.28
+first start on the machine (no shared cache; esbuild builds):  19.04  17.35   7.09
+
+Not met: the goal "under 15 s cold" holds for the median of the final series (12.6 s) and for 11 of 18 pooled runs,
+not for every run: the tail (20 to 43 s) appears when other sessions saturate the disk while node itself is still
+paging in its own 100 MB binary (a 25 s gap between execve of node and its first file read was seen with scrapling
+running; nothing of this repo is on the path then).
