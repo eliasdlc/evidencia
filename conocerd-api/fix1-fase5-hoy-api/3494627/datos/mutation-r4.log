@@ -1,0 +1,50 @@
+# R4 at 3494627, with R4.patch applied
+# $ ./node_modules/.bin/vitest run src/lib/today/today-emulator.test.ts -t "R4:"
+
+ RUN  v3.2.7 /home/decruce/.t3/worktrees/ConoceRD/t3-14dc6084-02e37e56ecaef19f/api
+
+stdout | src/lib/today/today-emulator.test.ts > Hoy y propuestas de evento contra el emulador > R4: GET /today?date=2027-02-26 da el fin de semana sembrado
+[hoy 2027-02-26] {"date":"2027-02-26","weekend":["2027-02-27","2027-02-28"],"items":[{"id":"2027-02-27","kind":"holiday","title":"Día de la Independencia","date":"2027-02-27","holidayKind":"nacional","movedFrom":null,"provinceKey":null},{"id":"carnaval-vegano-2027","kind":"event","title":"Carnaval Vegano 2027","subtitle":"Fixture de prueba del emulador.","startsAt":"2027-02-07T04:00:00.000Z","endsAt":"2027-03-01T03:59:59.999Z","live":true,"place":"La Vega","provinceKey":"la-vega","imageUrl":null,"eventId":"carnaval-vegano-2027","hasHub":true,"routeId":null},{"id":"carnaval-febrero","kind":"season","title":"Carnaval","subtitle":"Todos los domingos de febrero","from":"02-01","to":"02-28","provinceKeys":["la-vega","santiago","santo-domingo","distrito-nacional","puerto-plata","monsenor-nouel"],"imageUrl":null},{"id":"ballenas-samana","kind":"season","title":"Ballenas en Samaná","subtitle":"Las jorobadas llegan a la bahía","from":"01-15","to":"03-31","provinceKeys":["samana"],"imageUrl":null}]}
+
+ ❯ src/lib/today/today-emulator.test.ts (7 tests | 1 failed | 5 skipped) 4251ms
+   × Hoy y propuestas de evento contra el emulador > R4: GET /today?date=2027-02-26 da el fin de semana sembrado 399ms
+     → expected [ 'holiday:2027-02-27', …(3) ] to deeply equal [ 'event:carnaval-vegano-2027', …(3) ]
+   ✓ Hoy y propuestas de evento contra el emulador > R4: el lunes siguiente ya no hay feriado ni carnaval; quedan las ballenas 119ms
+   ↓ Hoy y propuestas de evento contra el emulador > una fecha que no existe da 422
+   ↓ Hoy y propuestas de evento contra el emulador > R2: escribe la propuesta en pending con la forma del contrato
+   ↓ Hoy y propuestas de evento contra el emulador > R2: 3 por persona y día; la cuarta da 429 y no escribe
+   ↓ Hoy y propuestas de evento contra el emulador > R2: cinco envíos a la vez dejan exactamente tres
+   ↓ Hoy y propuestas de evento contra el emulador > R2: rechaza sin App Check, sin correo verificado, con cuerpo inválido o fecha pasada
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/today/today-emulator.test.ts > Hoy y propuestas de evento contra el emulador > R4: GET /today?date=2027-02-26 da el fin de semana sembrado
+AssertionError: expected [ 'holiday:2027-02-27', …(3) ] to deeply equal [ 'event:carnaval-vegano-2027', …(3) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[32m-   "event:carnaval-vegano-2027",[39m
+[2m    "holiday:2027-02-27",[22m
+[31m+   "event:carnaval-vegano-2027",[39m
+[2m    "season:carnaval-febrero",[22m
+[2m    "season:ballenas-samana",[22m
+[2m  ][22m
+
+ ❯ src/lib/today/today-emulator.test.ts:61:95
+     59|     expect(body.date).toBe('2027-02-26');
+     60|     expect(body.weekend).toEqual(['2027-02-27', '2027-02-28']);
+     61|     expect(body.items.map((item: { kind: string; id: string }) => `${i…
+       |                                                                                               ^
+     62|       'event:carnaval-vegano-2027',
+     63|       'holiday:2027-02-27',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed | 5 skipped (7)
+   Start at  22:19:59
+   Duration  5.46s (transform 802ms, setup 69ms, collect 325ms, tests 4.25s, environment 0ms, prepare 144ms)
+
