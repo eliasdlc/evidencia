@@ -1,0 +1,84 @@
+# R1 at 23eb999, with R1.patch applied
+# $ flutter test --no-pub test/features/weather/api_weather_repository_test.dart
+00:00 +0: loading /home/decruce/.t3/worktrees/ConoceRD/t3-1e45a0d5-98ed90ee506653bc/app/test/features/weather/api_weather_repository_test.dart
+00:00 +0: posts the date and the points and reads the hours
+00:00 +0 -1: posts the date and the points and reads the hours [E]
+  Expected: null
+    Actual: []
+  
+  package:matcher                                              expect
+  package:flutter_test/src/widget_tester.dart 473:18           expect
+  test/features/weather/api_weather_repository_test.dart 87:5  main.<fn>
+  
+00:00 +0 -1: the same day and points within an hour come from the cache
+00:00 +0 -2: the same day and points within an hour come from the cache [E]
+  Expected: <1>
+    Actual: <2>
+  
+  package:matcher                                               expect
+  package:flutter_test/src/widget_tester.dart 473:18            expect
+  test/features/weather/api_weather_repository_test.dart 104:5  main.<fn>
+  
+00:00 +0 -2: fails to no weather, never an error a server error
+weather: boom
+00:00 +1 -2: fails to no weather, never an error the route not deployed yet (404)
+weather: http-404
+00:00 +2 -2: fails to no weather, never an error offline
+weather: offline
+00:00 +3 -2: fails to no weather, never an error signed out
+weather: unauthenticated
+00:00 +4 -2: fails to no weather, never an error an answer that is not one
+00:00 +5 -2: fails to no weather, never an error no points asks nothing
+00:00 +6 -2: R1: the nulls of the server R1: updatedAt null (no cell has data) keeps the answer
+00:00 +6 -3: R1: the nulls of the server R1: updatedAt null (no cell has data) keeps the answer [E]
+  Expected: not null
+    Actual: <null>
+  
+  package:matcher                                               expect
+  package:flutter_test/src/widget_tester.dart 473:18            expect
+  test/features/weather/api_weather_repository_test.dart 166:7  main.<fn>.<fn>
+  
+00:00 +6 -3: R1: the nulls of the server R1: a point far from every cell is a point without a forecast
+00:00 +6 -4: R1: the nulls of the server R1: a point far from every cell is a point without a forecast [E]
+  Null check operator used on a null value
+  test/features/weather/api_weather_repository_test.dart 181:25  main.<fn>.<fn>
+  
+00:00 +6 -4: R1: the nulls of the server R1: eveningBefore null stays null, never an empty forecast
+00:00 +6 -5: R1: the nulls of the server R1: eveningBefore null stays null, never an empty forecast [E]
+  Expected: null
+    Actual: []
+  
+  package:matcher                                               expect
+  package:flutter_test/src/widget_tester.dart 473:18            expect
+  test/features/weather/api_weather_repository_test.dart 205:7  main.<fn>.<fn>
+  
+00:00 +6 -5: R1: the nulls of the server R1: a point far from every cell does not hide its neighbors
+00:00 +6 -6: R1: the nulls of the server R1: a point far from every cell does not hide its neighbors [E]
+  Null check operator used on a null value
+  test/features/weather/api_weather_repository_test.dart 223:22  main.<fn>.<fn>
+  
+00:00 +6 -6: R1: without a session R1: nothing is asked and the real repository is never opened
+00:00 +6 -7: R1: without a session R1: nothing is asked and the real repository is never opened [E]
+  Bad state: opened without a session
+  test/features/weather/api_weather_repository_test.dart 238:13             main.<fn>.<fn>.<fn>
+  package:conocerd/features/weather/data/api_weather_repository.dart 92:28  SessionWeatherRepository.rainFor
+  test/features/weather/api_weather_repository_test.dart 242:27             main.<fn>.<fn>
+  
+00:00 +6 -7: R1: without a session R1: a sign-in after the first question is seen, and it opens once
+00:00 +6 -8: R1: without a session R1: a sign-in after the first question is seen, and it opens once [E]
+  Expected: null
+    Actual: <Instance of 'WeatherReport'>
+  
+  package:matcher                                               expect
+  package:flutter_test/src/widget_tester.dart 473:18            expect
+  test/features/weather/api_weather_repository_test.dart 262:9  main.<fn>.<fn>
+  
+00:00 +6 -8: never more than 25 points
+00:00 +7 -8: Some tests failed.
+
+Failing tests:
+  /home/decruce/.t3/worktrees/ConoceRD/t3-1e45a0d5-98ed90ee506653bc/app/test/features/weather/api_weather_repository_test.dart: R1: the nulls of the server R1: a point far from every cell does not hide its neighbors
+  /home/decruce/.t3/worktrees/ConoceRD/t3-1e45a0d5-98ed90ee506653bc/app/test/features/weather/api_weather_repository_test.dart: R1: the nulls of the server R1: a point far from every cell is a point without a forecast
+  /home/decruce/.t3/worktrees/ConoceRD/t3-1e45a0d5-98ed90ee506653bc/app/test/features/weather/api_weather_repository_test.dart: R1: the nulls of the server R1: eveningBefore null stays null, never an empty forecast
+  /home/decruce/.t3/worktrees/ConoceRD/t3-1e45a0d5-98ed90ee506653bc/app/test/features/weather/api_weather_repository_test.dart: R1: the nulls of the server R1: updatedAt null (no cell has data) keeps the answer
+  ... and 4 more
