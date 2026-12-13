@@ -1,0 +1,119 @@
+# R3 at edc3b58, with R3.patch applied
+# $ CONOCERD_API_PATH=../api firebase emulators:exec --only auth,firestore --project demo-conocerd --config .proof/feat/fase5-premios-cola/firebase.json "pnpm exec vitest run src/recompensas/aprobacion-emulador.test.ts src/app/destinos/recompensas/acciones.test.ts -t 'R3:'"
+i  emulators: Starting emulators: auth, firestore
+i  emulators: Detected demo project ID "demo-conocerd", emulated services will use a demo configuration and attempts to access non-emulated services for this project will fail.
+⚠  emulators: It seems that you are running multiple instances of the emulator suite for project demo-conocerd. This may result in unexpected behavior.
+⚠  firestore: Cloud Firestore Emulator does not support multiple databases yet.
+⚠  firestore: Did not find a Cloud Firestore rules file specified in a firebase.json config file.
+⚠  firestore: The emulator will default to allowing all reads and writes. Learn more about this option: https://firebase.google.com/docs/emulator-suite/install_and_configure#security_rules_configuration.
+i  firestore: Firestore Emulator logging to firestore-debug.log
+✔  firestore: Firestore Emulator was started in standard edition.
+✔  firestore: Firestore Emulator UI websocket is running on 9150.
+i  Running script: pnpm exec vitest run src/recompensas/aprobacion-emulador.test.ts src/app/destinos/recompensas/acciones.test.ts -t 'R3:'
+
+ RUN  v4.1.10 /home/decruce/.t3/worktrees/ConoceRD/t3-bcf03a40-c8fed00bc1827ac8/admin
+
+ ❯ src/app/destinos/recompensas/acciones.test.ts (14 tests | 1 failed | 13 skipped) 16ms
+     × R3: aprobar manda solo decision y submittedAt, sin campos del premio 14ms
+ ❯ src/recompensas/aprobacion-emulador.test.ts (3 tests | 2 failed | 1 skipped) 4442ms
+     × R3: aprobar escribe benefits/current como la API lo lee de vuelta: un premio activo 852ms
+     × R3: la propuesta siguiente trae como vigente lo aprobado, con su updatedAt en ISO 100ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/recompensas/aprobacion-emulador.test.ts > la cola de recompensas contra la API de verdad y el emulador > R3: aprobar escribe benefits/current como la API lo lee de vuelta: un premio activo
+AssertionError: expected { ok: false, …(1) } to match object { ok: true, …(1) }
+(1 matching property omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "mensaje": "Recompensa aprobada.",
+-   "ok": true,
++   "ok": false,
+  }
+
+ ❯ src/recompensas/aprobacion-emulador.test.ts:203:23
+    201|
+    202|     const resultado = await decidirPropuesta({ destinoId: negocio, dec…
+    203|     expect(resultado).toMatchObject({ ok: true, mensaje: 'Recompensa a…
+       |                       ^
+    204|
+    205|     const crudo = (await vigente().get()).data();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  src/recompensas/aprobacion-emulador.test.ts > la cola de recompensas contra la API de verdad y el emulador > R3: la propuesta siguiente trae como vigente lo aprobado, con su updatedAt en ISO
+AssertionError: expected null to deeply equal { active: true, kind: 'dish', …(9) }
+
+- Expected:
+{
+  "active": true,
+  "dailyMax": 5,
+  "kind": "dish",
+  "maxPerCode": 1,
+  "minSpend": 500,
+  "monthlyQuota": 40,
+  "offline": "wait",
+  "perCode": "one",
+  "title": {
+    "en": "House yaniqueque (fixture)",
+    "es": "Yaniqueque de la casa (fixture)",
+  },
+  "updatedAt": "2026-12-13T05:23:39.219Z",
+  "visitsRequired": 1,
+}
+
++ Received:
+null
+
+ ❯ src/recompensas/aprobacion-emulador.test.ts:235:31
+    233|     const guardado = (await vigente().get()).data()!;
+    234|     expect(propuesta.benefit).toMatchObject({ version: 2, minSpend: 80…
+    235|     expect(propuesta.current).toEqual({ ...GUARDADO, updatedAt: (guard…
+       |                               ^
+    236|   }, 120_000);
+    237| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  src/app/destinos/recompensas/acciones.test.ts > decidir una propuesta > R3: aprobar manda solo decision y submittedAt, sin campos del premio
+AssertionError: expected [ 'benefit', 'decision', …(4) ] to deeply equal [ 'decision', 'submittedAt' ]
+
+- Expected
++ Received
+
+  [
++   "benefit",
+    "decision",
++   "destinoId",
++   "enviadaEl",
++   "minSpend",
+    "submittedAt",
+  ]
+
+ ❯ src/app/destinos/recompensas/acciones.test.ts:70:67
+     68|     llamarApi.mockResolvedValue({ proposal: {}, notified: true });
+     69|     await decidirPropuesta({ destinoId: 'd1', decision: 'approve', env…
+     70|     expect(Object.keys(llamarApi.mock.calls[0]?.[2].body).sort()).toEq…
+       |                                                                   ^
+     71|   });
+     72|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  3 failed | 14 skipped (17)
+   Start at  01:23:35
+   Duration  5.27s (transform 236ms, setup 0ms, import 1.22s, tests 4.46s, environment 0ms)
+
+⚠  Script exited unsuccessfully (code 1)
+i  emulators: Shutting down emulators.
+i  firestore: Stopping Firestore Emulator
+i  auth: Stopping Authentication Emulator
+i  hub: Stopping emulator hub
+i  logging: Stopping Logging Emulator
+
+Error: Script "pnpm exec vitest run src/recompensas/aprobacion-emulador.test.ts src/app/destinos/recompensas/acciones.test.ts -t 'R3:'" exited with code 1
