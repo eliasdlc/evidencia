@@ -1,0 +1,55 @@
+# R3 at b094550, with R3.patch applied
+# $ pnpm exec vitest run src/features/negocio/recompensa/model.test.ts src/features/negocio/recompensa/RecompensaPage.test.tsx -t "R3:"
+
+ RUN  v5.0.5 /home/decruce/.t3/worktrees/ConoceRD/t3-0641dfd2-a3b97ab505c2bd06/dashboard
+
+ ❯ src/features/negocio/recompensa/model.test.ts (35 tests | 1 failed | 34 skipped) 6ms
+   ❯ R3: usedPercent (1)
+     × is the share of the quota, never above 100 and never empty once used 5ms
+ ❯ src/features/negocio/recompensa/RecompensaPage.test.tsx (41 tests | 1 failed | 35 skipped) 386ms
+   ❯ R3: the month bar and "Canjes de hoy" (6)
+     × draws the quota used, with the new-customer share 94ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/features/negocio/recompensa/RecompensaPage.test.tsx > R3: the month bar and "Canjes de hoy" > draws the quota used, with the new-customer share
+AssertionError: expected '2%' to be '30%' // Object.is equality
+
+Expected: "30%"
+Received: "2%"
+
+ ❯ src/features/negocio/recompensa/RecompensaPage.test.tsx:334:73
+    332|     expect(bar?.getAttribute('aria-valuenow')).toBe('12');
+    333|     expect(bar?.getAttribute('aria-valuemax')).toBe('40');
+    334|     expect((bar?.firstElementChild as HTMLElement | null)?.style.width…
+       |                                                                         ^
+    335|     expect(text()).toContain('Clientes nuevos: 9 de 12.');
+    336|     expect(text()).toContain('2 canjes fueron por logros.');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/features/negocio/recompensa/model.test.ts > R3: usedPercent > is the share of the quota, never above 100 and never empty once used
+AssertionError: expected 2 to be 30 // Object.is equality
+
+- Expected
++ Received
+
+- 30
++ 2
+
+ ❯ src/features/negocio/recompensa/model.test.ts:136:33
+    134| describe('R3: usedPercent', () => {
+    135|   it('is the share of the quota, never above 100 and never empty once …
+    136|     expect(usedPercent(12, 40)).toBe(30);
+       |                                 ^
+    137|     expect(usedPercent(40, 40)).toBe(100);
+    138|     expect(usedPercent(45, 40)).toBe(100);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  2 failed | 5 passed | 69 skipped (76)
+   Start at  09:24:35
+   Duration  638ms (tests 65%, environment 21%, import 9%, transform 3%, worker 1%)
+
