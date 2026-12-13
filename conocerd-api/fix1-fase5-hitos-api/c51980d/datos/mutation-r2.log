@@ -1,0 +1,111 @@
+# R2 at c51980d, with R2.patch applied
+# $ pnpm exec vitest run test/rewards-milestones.test.ts -t "R2:"
+
+ RUN  v3.2.7 /home/decruce/.t3/worktrees/ConoceRD/t3-09940019-fc25da82e54f6559/api
+
+ ❯ test/rewards-milestones.test.ts (23 tests | 2 failed | 19 skipped) 4218ms
+   ↓ R1: milestones, counting and wins against the emulator > a province with 5 or more published places: 4 verified is no win, the 5th creates provincia-peravia@3 once
+   ↓ R1: milestones, counting and wins against the emulator > a province with 3 published places completes at 3, not at 2
+   ↓ R1: milestones, counting and wins against the emulator > cartografo: 10 accepted new destinations win ["cartografo@1"], one fewer does not
+   ↓ R1: milestones, counting and wins against the emulator > cartografo: 25 accepted new destinations win ["cartografo@1","cartografo@2"], one fewer does not
+   ↓ R1: milestones, counting and wins against the emulator > cartografo: 50 accepted new destinations win ["cartografo@1","cartografo@2","cartografo@3"], one fewer does not
+   ↓ R1: milestones, counting and wins against the emulator > critico-local@3: 50 reviews of places never visited win nothing (the authority is off, so a review needs no visit)
+   ↓ R1: milestones, counting and wins against the emulator > critico-local@3: 50 live reviews of verified places, read from reviews and never from stats/summary
+   ↓ R1: milestones, counting and wins against the emulator > cartografo: a new destination credit revoked on the owner claim does not count
+   ↓ R1: milestones, counting and wins against the emulator > two reads at once create one win
+   ↓ R1: milestones, counting and wins against the emulator > GET /me/rewards answers the caller only, and 401 without a session
+   ✓ R2: milestones, the funding source and the business opt-in against the emulator > none gives recognition; partner reads as none and logs once  336ms
+   × R2: milestones, the funding source and the business opt-in against the emulator > switching to business_opt_in makes a 30 day old win redeemable and a 100 day old one expired 113ms
+     → expected { …(2) } to deeply equal { …(2) }
+   × R2: milestones, the funding source and the business opt-in against the emulator > PUT /business/{id}/reward/milestones: owner only, share 1..monthlyQuota, stored while the source is none 1127ms
+     → expected 200 to be 422 // Object.is equality
+   ✓ R2: milestones, the funding source and the business opt-in against the emulator > opting out always succeeds and stores monthlyShare 0: with the reward off, a share in the body, a share over the quota  726ms
+   ↓ R3: milestones, the milestone target of redeem against the emulator > a Cartógrafo win redeems at any opted-in business: its item, no visits needed, the win marked, once ever
+   ↓ R3: milestones, the milestone target of redeem against the emulator > milestone_not_redeemable and nothing written: source none, no opt-in, an expired win, a win not held, an unknown milestone
+   ↓ R3: milestones, the milestone target of redeem against the emulator > province scope: a province win is refused in another province and redeems in its own
+   ↓ R3: milestones, the milestone target of redeem against the emulator > monthlyShare exhausted is not_available quota while the business reward still redeems; a milestone counts in monthlyQuota
+   ↓ R3: milestones, the milestone target of redeem against the emulator > one redemption per win under two concurrent redeems at two businesses
+   ↓ R3: milestones, the milestone target of redeem against the emulator > shares the one-per-business-per-day lock with the business reward, and a paused business gives neither
+   ↓ R3: milestones, the milestone target of redeem against the emulator > the live window of the milestone target is the 90 s of the reward: 70 and 90 s old redeem, 90.001 s old is expired and writes nothing
+   ↓ R3: milestones, the milestone target of redeem against the emulator > two travelers racing for the last monthlyShare slot: exactly one wins
+   ↓ R5: milestones on the reward card of GET /rewards/{id} against the emulator > GET /rewards/{id} lists the caller wins this business gives now: empty under none, scope and opt-in under business_opt_in
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/rewards-milestones.test.ts > R2: milestones, the funding source and the business opt-in against the emulator > switching to business_opt_in makes a 30 day old win redeemable and a 100 day old one expired
+AssertionError: expected { …(2) } to deeply equal { …(2) }
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[33m@@ -1,10 +1,10 @@[39m
+[2m  {[22m
+[2m    "fundingSource": "business_opt_in",[22m
+[2m    "milestones": [[22m
+[2m      {[22m
+[32m-       "expiresAt": "2027-05-14T16:00:00.000Z",[39m
+[31m+       "expiresAt": "2027-08-12T16:00:00.000Z",[39m
+[2m        "id": "provincia-peravia@3",[22m
+[2m        "level": 3,[22m
+[2m        "redeemedAt": null,[22m
+[2m        "stampId": "provincia-peravia",[22m
+[2m        "status": "redeemable",[22m
+[33m@@ -14,17 +14,19 @@[39m
+[2m          "scope": "province",[22m
+[2m        },[22m
+[2m        "wonAt": "2027-02-13T16:00:00.000Z",[22m
+[2m      },[22m
+[2m      {[22m
+[32m-       "expiresAt": "2027-03-05T16:00:00.000Z",[39m
+[31m+       "expiresAt": "2027-06-03T16:00:00.000Z",[39m
+[2m        "id": "cartografo@1",[22m
+[2m        "level": 1,[22m
+[2m        "redeemedAt": null,[22m
+[2m        "stampId": "cartografo",[22m
+[32m-       "status": "expired",[39m
+[31m+       "status": "redeemable",[39m
+[2m        "title": "Cartógrafo: 10 lugares nuevos",[22m
+[32m-       "where": null,[39m
+[31m+       "where": {[39m
+[31m+         "scope": "any",[39m
+[31m+       },[39m
+[2m        "wonAt": "2026-12-05T16:00:00.000Z",[22m
+[2m      },[22m
+[2m    ],[22m
+[2m  }[22m
+
+ ❯ test/rewards-milestones.test.ts:298:45
+    296| 
+    297|     await funding({ fundingSource: 'business_opt_in', expiresDays: 90 …
+    298|     expect(await wins.myRewards(uid, at())).toEqual({
+       |                                             ^
+    299|       fundingSource: 'business_opt_in',
+    300|       milestones: [
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  test/rewards-milestones.test.ts > R2: milestones, the funding source and the business opt-in against the emulator > PUT /business/{id}/reward/milestones: owner only, share 1..monthlyQuota, stored while the source is none
+AssertionError: expected 200 to be 422 // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 422[39m
+[31m+ 200[39m
+
+ ❯ test/rewards-milestones.test.ts:355:25
+    353|     expect((await put(owner, { optIn: true, monthlyShare: 40 })).statu…
+    354|     const over = await put(owner, { optIn: true, monthlyShare: 41 });
+    355|     expect(over.status).toBe(422);
+       |                         ^
+    356|     expect(await over.json()).toMatchObject({ error: 'share_over_quota…
+    357|     for (const body of [{ optIn: true, monthlyShare: 0 }, { optIn: tru…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 2 passed | 19 skipped (23)
+   Start at  09:17:01
+   Duration  9.07s (transform 2.15s, setup 51ms, collect 3.69s, tests 4.22s, environment 0ms, prepare 442ms)
+
