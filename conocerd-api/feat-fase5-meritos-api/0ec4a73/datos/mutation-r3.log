@@ -1,0 +1,52 @@
+# R3 at 0ec4a73, with R3.patch applied
+# $ firebase emulators:exec --only auth,firestore --project demo-conocerd "pnpm exec vitest run src/lib/merits/active-emulator.test.ts"
+i  emulators: Starting emulators: auth, firestore
+i  emulators: Detected demo project ID "demo-conocerd", emulated services will use a demo configuration and attempts to access non-emulated services for this project will fail.
+⚠  emulators: It seems that you are running multiple instances of the emulator suite for project demo-conocerd. This may result in unexpected behavior.
+⚠  firestore: Cloud Firestore Emulator does not support multiple databases yet.
+⚠  firestore: Did not find a Cloud Firestore rules file specified in a firebase.json config file.
+⚠  firestore: The emulator will default to allowing all reads and writes. Learn more about this option: https://firebase.google.com/docs/emulator-suite/install_and_configure#security_rules_configuration.
+i  firestore: Firestore Emulator logging to firestore-debug.log
+✔  firestore: Firestore Emulator was started in standard edition.
+✔  firestore: Firestore Emulator UI websocket is running on 9151.
+i  Running script: pnpm exec vitest run src/lib/merits/active-emulator.test.ts
+
+ RUN  v3.2.7 /home/decruce/.t3/worktrees/ConoceRD/t3-3d2a346a-f5ea48b83425e4de/api
+
+ ❯ src/lib/merits/active-emulator.test.ts (6 tests | 1 failed) 1597ms
+   ✓ GET /merits/active (emulador) > el que vence hoy sale y el que venció ayer no 103ms
+   ✓ GET /merits/active (emulador) > al día siguiente el que vencía hoy desaparece 46ms
+   ✓ GET /merits/active (emulador) > el día cambia a la medianoche de Santo Domingo, no de UTC 110ms
+   ✓ GET /merits/active (emulador) > un documento mal formado se salta y la respuesta sigue 148ms
+   × GET /merits/active (emulador) > un mérito de un lugar oculto o que no existe no sale 116ms
+     → expected [ 'fase5-merito-sin-vencer', …(2) ] to not include 'fase5-merito-huerfano'
+   ✓ GET /merits/active (emulador) > la ruta responde 200, con una hora de caché y asOf del día local 135ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/merits/active-emulator.test.ts > GET /merits/active (emulador) > un mérito de un lugar oculto o que no existe no sale
+AssertionError: expected [ 'fase5-merito-sin-vencer', …(2) ] to not include 'fase5-merito-huerfano'
+ ❯ src/lib/merits/active-emulator.test.ts:99:31
+     97|     const { merits } = await readActiveMerits(db, NOW);
+     98|     expect(idsOf(merits)).not.toContain('fase5-merito-oculto');
+     99|     expect(idsOf(merits)).not.toContain('fase5-merito-huerfano');
+       |                               ^
+    100|     expect(merits['fase5-oculto']).toBeUndefined();
+    101|     expect(merits['fase5-no-existe']).toBeUndefined();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 passed (6)
+   Start at  20:49:10
+   Duration  3.10s (transform 201ms, setup 26ms, collect 942ms, tests 1.60s, environment 0ms, prepare 136ms)
+
+⚠  Script exited unsuccessfully (code 1)
+i  emulators: Shutting down emulators.
+i  firestore: Stopping Firestore Emulator
+i  auth: Stopping Authentication Emulator
+i  hub: Stopping emulator hub
+i  logging: Stopping Logging Emulator
+
+Error: Script "pnpm exec vitest run src/lib/merits/active-emulator.test.ts" exited with code 1
