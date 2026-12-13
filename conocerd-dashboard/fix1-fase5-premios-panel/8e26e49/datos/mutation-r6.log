@@ -1,0 +1,69 @@
+# R6 at 8e26e49, with R6.patch applied
+# $ pnpm exec vitest run src/features/negocio/recompensa/model.test.ts src/features/negocio/recompensa/RecompensaPage.test.tsx src/features/negocio/recompensa/PuertaAviso.test.tsx -t "R6:"
+
+ RUN  v5.0.5 /home/decruce/.t3/worktrees/ConoceRD/t3-0641dfd2-a3b97ab505c2bd06/dashboard
+
+ ❯ src/features/negocio/recompensa/model.test.ts (34 tests | 2 failed | 31 skipped) 7ms
+   ❯ R6: the door role's status (3)
+     × collapses both pauses to paused and leaves the rest alone 4ms
+     × says Pausado, and never why 1ms
+ ❯ src/features/negocio/recompensa/PuertaAviso.test.tsx (7 tests | 1 failed | 4 skipped) 40ms
+   ❯ R6: the door role's paused in the notice (3)
+     × says only Pausado also for an answer that still names the pause, figures and all 8ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/features/negocio/recompensa/PuertaAviso.test.tsx > R6: the door role's paused in the notice > says only Pausado also for an answer that still names the pause, figures and all
+AssertionError: expected 'Flan de la casaPausado automáticamente' to be 'Flan de la casaPausado' // Object.is equality
+
+Expected: "Flan de la casaPausado"
+Received: "Flan de la casaPausado automáticamente"
+
+ ❯ src/features/negocio/recompensa/PuertaAviso.test.tsx:108:24
+    106|       mocked.request.mockResolvedValue(doorView(paused, { state: { sta…
+    107|       await mount({ door: false, qr: true });
+    108|       expect(status()).toBe('Flan de la casaPausado');
+       |                        ^
+    109|       expect(text()).not.toContain('Clientes nuevos');
+    110|       expect(host?.querySelector('button')).toBeNull();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  src/features/negocio/recompensa/model.test.ts > R6: the door role's status > collapses both pauses to paused and leaves the rest alone
+AssertionError: expected 'paused_auto' to be 'paused' // Object.is equality
+
+Expected: "paused"
+Received: "paused_auto"
+
+ ❯ src/features/negocio/recompensa/model.test.ts:252:39
+    250|
+    251|   it('collapses both pauses to paused and leaves the rest alone', () =…
+    252|     expect(doorStatus('paused_auto')).toBe('paused');
+       |                                       ^
+    253|     expect(doorStatus('paused_owner')).toBe('paused');
+    254|     expect(doorStatus('paused')).toBe('paused');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  src/features/negocio/recompensa/model.test.ts > R6: the door role's status > says Pausado, and never why
+AssertionError: expected 'Pausado automáticamente' to be 'Pausado' // Object.is equality
+
+Expected: "Pausado"
+Received: "Pausado automáticamente"
+
+ ❯ src/features/negocio/recompensa/model.test.ts:262:57
+    260|   it('says Pausado, and never why', () => {
+    261|     expect(STATUS_TAG.paused.label).toBe('Pausado');
+    262|     expect(STATUS_TAG[doorStatus('paused_auto')].label).toBe('Pausado'…
+       |                                                         ^
+    263|     expect(STATUS_TAG[doorStatus('paused_owner')].label).toBe('Pausado…
+    264|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  2 failed | 1 passed (3)
+      Tests  3 failed | 4 passed | 73 skipped (80)
+   Start at  01:32:06
+   Duration  366ms (environment 48%, tests 25%, import 20%, transform 6%, worker 2%)
+
