@@ -1,0 +1,66 @@
+# R3 at 6f71115, with R3.patch applied
+# $ ./node_modules/.bin/vitest run src/lib/today/submissions.test.ts -t "R3:"
+
+ RUN  v3.2.7 /home/decruce/.t3/worktrees/ConoceRD/t3-23e7ad1e-8f51d0ee0007cbeb/api
+
+ ❯ src/lib/today/submissions.test.ts (17 tests | 2 failed | 12 skipped) 9ms
+   ↓ submissionBodySchema > acepta el formulario completo y el mínimo
+   ↓ submissionBodySchema > rechaza título corto
+   ↓ submissionBodySchema > rechaza título largo
+   ↓ submissionBodySchema > rechaza título en dos líneas
+   ↓ submissionBodySchema > rechaza descripción larga
+   ↓ submissionBodySchema > rechaza fecha que no existe
+   ↓ submissionBodySchema > rechaza hora imposible
+   ↓ submissionBodySchema > rechaza lugar corto
+   ↓ submissionBodySchema > rechaza provincia inventada
+   ↓ submissionBodySchema > rechaza url sin https
+   ↓ submissionBodySchema > rechaza url javascript
+   ↓ submissionBodySchema > no deja pasar campos que el cliente no manda
+   × approveSubmission > R3: crea un curatedEvents publicado de un día, sin hub, con id usuario-<propuesta> como el panel 5ms
+     → expected 'sub-1' to be 'usuario-sub-1' // Object.is equality
+   × approveSubmission > R3: el evento aprobado sale en /today como tarjeta genérica y /events/active lo ignora 1ms
+     → expected 'sub-1' to be 'usuario-sub-1' // Object.is equality
+   ✓ approveSubmission > R3: solo una propuesta pendiente se decide 1ms
+   ✓ R3: rejectSubmission > guarda el motivo y no crea evento 0ms
+   ✓ R3: rejectSubmission > pide un motivo 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/today/submissions.test.ts > approveSubmission > R3: crea un curatedEvents publicado de un día, sin hub, con id usuario-<propuesta> como el panel
+AssertionError: expected 'sub-1' to be 'usuario-sub-1' // Object.is equality
+
+Expected: [32m"[7musuario-[27msub-1"[39m
+Received: [31m"sub-1"[39m
+
+ ❯ src/lib/today/submissions.test.ts:59:21
+     57|   it('R3: crea un curatedEvents publicado de un día, sin hub, con id u…
+     58|     const { eventId, event, submission } = approveSubmission('sub-1', …
+     59|     expect(eventId).toBe('usuario-sub-1');
+       |                     ^
+     60|     expect(eventDocSchema.safeParse(event).success).toBe(true);
+     61|     expect(event).toMatchObject({
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/lib/today/submissions.test.ts > approveSubmission > R3: el evento aprobado sale en /today como tarjeta genérica y /events/active lo ignora
+AssertionError: expected 'sub-1' to be 'usuario-sub-1' // Object.is equality
+
+Expected: [32m"[7musuario-[27msub-1"[39m
+Received: [31m"sub-1"[39m
+
+ ❯ src/lib/today/submissions.test.ts:97:22
+     95|       startsAt: '2030-03-12T22:00:00.000Z',
+     96|     });
+     97|     expect(item?.id).toBe('usuario-sub-1');
+       |                      ^
+     98|     expect(pickActiveEvent([{ id: eventId, data: event }], new Date('2…
+     99|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 3 passed | 12 skipped (17)
+   Start at  22:42:29
+   Duration  7.23s (transform 62ms, setup 7ms, collect 101ms, tests 9ms, environment 0ms, prepare 38ms)
+
