@@ -1,0 +1,54 @@
+# R3 at f3652ec, with R3.patch applied
+# $ pnpm exec vitest run mcp/catalogo.test.ts
+
+ RUN  v4.1.10 /home/decruce/.t3/worktrees/admin/fix-mcp-editorial-arran-10c01d2d1d264a24
+
+ ❯ mcp/catalogo.test.ts (5 tests | 5 failed) 28ms
+     × anuncia lo mismo que las herramientas conectadas (real false, publicar false, ruta false) 12ms
+     × anuncia lo mismo que las herramientas conectadas (real true, publicar false, ruta true) 4ms
+     × anuncia lo mismo que las herramientas conectadas (real true, publicar true, ruta true) 3ms
+     × anuncia lo mismo que las herramientas conectadas (real true, publicar true, ruta false) 4ms
+     × si una herramienta se ejecuta antes de la conexión, dice que se está preparando y no toca nada 5ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  mcp/catalogo.test.ts > catalogo de herramientas sin conexión > anuncia lo mismo que las herramientas conectadas (real false, publicar false, ruta false)
+ FAIL  mcp/catalogo.test.ts > catalogo de herramientas sin conexión > anuncia lo mismo que las herramientas conectadas (real true, publicar false, ruta true)
+ FAIL  mcp/catalogo.test.ts > catalogo de herramientas sin conexión > anuncia lo mismo que las herramientas conectadas (real true, publicar true, ruta true)
+ FAIL  mcp/catalogo.test.ts > catalogo de herramientas sin conexión > anuncia lo mismo que las herramientas conectadas (real true, publicar true, ruta false)
+AssertionError: expected 14 to be 15 // Object.is equality
+
+- Expected
++ Received
+
+- 15
++ 14
+
+ ❯ mcp/catalogo.test.ts:28:26
+     26|     it(`anuncia lo mismo que las herramientas conectadas (real ${real}…
+     27|       const sin = crearCatalogo({ real, publicarPorConsejo: publicar, …
+     28|       expect(sin.length).toBe(15);
+       |                          ^
+     29|       expect(anuncio(sin)).toEqual(anuncio(conectadas(real, publicar, …
+     30|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  mcp/catalogo.test.ts > catalogo de herramientas sin conexión > si una herramienta se ejecuta antes de la conexión, dice que se está preparando y no toca nada
+TypeError: Cannot read properties of undefined (reading 'ejecutar')
+ ❯ mcp/catalogo.test.ts:37:38
+     35|     const entradas = { cola: { pestana: 'listos' }, equilibrio: {}, le…
+     36|     for (const [nombre, entrada] of Object.entries(entradas)) {
+     37|       const r = await sin.get(nombre)!.ejecutar(entrada);
+       |                                      ^
+     38|       expect(r.ok).toBe(false);
+     39|       if (!r.ok) expect(r.error).toContain('todavía se está preparando…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed (5)
+   Start at  11:46:26
+   Duration  603ms (transform 220ms, setup 0ms, import 414ms, tests 28ms, environment 0ms)
+
