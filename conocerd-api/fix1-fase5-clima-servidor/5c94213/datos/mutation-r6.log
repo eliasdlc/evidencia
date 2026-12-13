@@ -1,0 +1,151 @@
+# R6 at 5c94213, with R6.patch applied
+# $ pnpm exec vitest run test/weather/points-route.test.ts -t "R6"
+
+ RUN  v3.2.7 /home/decruce/.t3/worktrees/ConoceRD/t3-23be5a44-5f78e9fc6e73acc9/api
+
+ ❯ test/weather/points-route.test.ts (18 tests | 7 failed | 11 skipped) 119ms
+   ↓ POST /weather/points > answers the contract shape with local hours, levels and the evening before
+   ↓ POST /weather/points > gives empty hours beyond the forecast and a null eveningBefore without a snapshot
+   ↓ POST /weather/points > gives a point over 40 km from every cell a null cellId, no hours, a null eveningBefore and no reads
+   ↓ POST /weather/points > keeps the far point null beside a near one, and a null updatedAt while the cell has no data
+   × POST /weather/points > R6: a second call within 10 minutes reads nothing from Firestore, and the first one after them reads again 85ms
+     → expected [ [ …(2) ], [ …(2) ], [ …(2) ] ] to have a length of 1 but got 3
+   × POST /weather/points > R6: another day of the same cell reads only its snapshot 8ms
+     → expected [ [ …(2) ], [ …(2) ] ] to deeply equal [ [ …(2) ], …(1) ]
+   × POST /weather/points > R6: a date outside yesterday..today+3 in Santo Domingo (two days ago) answers empty lists and reads nothing 6ms
+     → expected { attribution: { …(2) }, …(2) } to deeply equal { attribution: { …(2) }, …(2) }
+   × POST /weather/points > R6: a date outside yesterday..today+3 in Santo Domingo (four days ahead) answers empty lists and reads nothing 4ms
+     → expected { attribution: { …(2) }, …(2) } to deeply equal { attribution: { …(2) }, …(2) }
+   × POST /weather/points > R6: a date outside yesterday..today+3 in Santo Domingo (years ahead) answers empty lists and reads nothing 5ms
+     → expected { attribution: { …(2) }, …(2) } to deeply equal { attribution: { …(2) }, …(2) }
+   × POST /weather/points > R6: a date outside yesterday..today+3 in Santo Domingo (years ago) answers empty lists and reads nothing 6ms
+     → expected { attribution: { …(2) }, …(2) } to deeply equal { attribution: { …(2) }, …(2) }
+   × POST /weather/points > R6: the days answered are counted in Santo Domingo, not in UTC 4ms
+     → expected [ [ …(2) ] ] to deeply equal []
+   ↓ POST /weather/points > rejects no points with 422
+   ↓ POST /weather/points > rejects 26 points with 422
+   ↓ POST /weather/points > rejects a date that does not exist with 422
+   ↓ POST /weather/points > rejects a date in another format with 422
+   ↓ POST /weather/points > rejects a latitude out of range with 422
+   ↓ POST /weather/points > rejects a point without id with 422
+   ↓ POST /weather/points > accepts 25 points
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/weather/points-route.test.ts > POST /weather/points > R6: a second call within 10 minutes reads nothing from Firestore, and the first one after them reads again
+AssertionError: expected [ [ …(2) ], [ …(2) ], [ …(2) ] ] to have a length of 1 but got 3
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 1[39m
+[31m+ 3[39m
+
+ ❯ test/weather/points-route.test.ts:172:19
+    170|     const second = await post({ date: '2027-02-27', points: [JARABACOA…
+    171|     const neighbor = await post({ date: '2027-02-27', points: [{ id: '…
+    172|     expect(reads).toHaveLength(1);
+       |                   ^
+    173|     expect(second.json).toEqual(first.json);
+    174|     expect(neighbor.json.points[0]).toEqual({ id: 'dest-2', cellId: CE…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  test/weather/points-route.test.ts > POST /weather/points > R6: another day of the same cell reads only its snapshot
+AssertionError: expected [ [ …(2) ], [ …(2) ] ] to deeply equal [ [ …(2) ], …(1) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[33m@@ -2,8 +2,9 @@[39m
+[2m    [[22m
+[2m      "weatherCells/c-18.95--70.65",[22m
+[2m      "weatherCells/c-18.95--70.65/evening/2027-02-27",[22m
+[2m    ],[22m
+[2m    [[22m
+[31m+     "weatherCells/c-18.95--70.65",[39m
+[2m      "weatherCells/c-18.95--70.65/evening/2027-02-28",[22m
+[2m    ],[22m
+[2m  ][22m
+
+ ❯ test/weather/points-route.test.ts:192:19
+    190|     await post({ date: '2027-02-27', points: [JARABACOA] });
+    191|     await post({ date: '2027-02-28', points: [JARABACOA] });
+    192|     expect(reads).toEqual([
+       |                   ^
+    193|       [`weatherCells/${CELL}`, `weatherCells/${CELL}/evening/2027-02-2…
+    194|       [`weatherCells/${CELL}/evening/2027-02-28`],
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  test/weather/points-route.test.ts > POST /weather/points > R6: a date outside yesterday..today+3 in Santo Domingo (two days ago) answers empty lists and reads nothing
+ FAIL  test/weather/points-route.test.ts > POST /weather/points > R6: a date outside yesterday..today+3 in Santo Domingo (four days ahead) answers empty lists and reads nothing
+ FAIL  test/weather/points-route.test.ts > POST /weather/points > R6: a date outside yesterday..today+3 in Santo Domingo (years ahead) answers empty lists and reads nothing
+ FAIL  test/weather/points-route.test.ts > POST /weather/points > R6: a date outside yesterday..today+3 in Santo Domingo (years ago) answers empty lists and reads nothing
+AssertionError: expected { attribution: { …(2) }, …(2) } to deeply equal { attribution: { …(2) }, …(2) }
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[33m@@ -4,18 +4,18 @@[39m
+[2m      "url": "https://api.met.no/",[22m
+[2m    },[22m
+[2m    "points": [[22m
+[2m      {[22m
+[2m        "cellId": "c-18.95--70.65",[22m
+[32m-       "eveningBefore": null,[39m
+[31m+       "eveningBefore": [],[39m
+[2m        "hours": [],[22m
+[2m        "id": "dest-1",[22m
+[2m      },[22m
+[2m      {[22m
+[2m        "cellId": null,[22m
+[2m        "eveningBefore": null,[22m
+[2m        "hours": [],[22m
+[2m        "id": "mar",[22m
+[2m      },[22m
+[2m    ],[22m
+[32m-   "updatedAt": null,[39m
+[31m+   "updatedAt": "2027-02-26T23:00:00.000Z",[39m
+[2m  }[22m
+
+ ❯ test/weather/points-route.test.ts:208:18
+    206|     const { status, json } = await post({ date, points: [JARABACOA, { …
+    207|     expect(status).toBe(200);
+    208|     expect(json).toEqual({
+       |                  ^
+    209|       attribution: { text: 'Pronóstico: MET Norway', url: 'https://api…
+    210|       updatedAt: null,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  test/weather/points-route.test.ts > POST /weather/points > R6: the days answered are counted in Santo Domingo, not in UTC
+AssertionError: expected [ [ …(2) ] ] to deeply equal []
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   [[39m
+[31m+     "weatherCells/c-18.95--70.65",[39m
+[31m+     "weatherCells/c-18.95--70.65/evening/2027-03-02",[39m
+[31m+   ],[39m
+[31m+ ][39m
+
+ ❯ test/weather/points-route.test.ts:223:19
+    221|     vi.setSystemTime(new Date('2027-02-27T03:30:00Z'));
+    222|     await post({ date: '2027-03-02', points: [JARABACOA] }); // today+…
+    223|     expect(reads).toEqual([]);
+       |                   ^
+    224|     await post({ date: '2027-02-25', points: [JARABACOA] }); // yester…
+    225|     await post({ date: '2027-03-01', points: [JARABACOA] }); // today+…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  7 failed | 11 skipped (18)
+   Start at  23:21:20
+   Duration  6.42s (transform 81ms, setup 11ms, collect 62ms, tests 119ms, environment 0ms, prepare 5.61s)
+
