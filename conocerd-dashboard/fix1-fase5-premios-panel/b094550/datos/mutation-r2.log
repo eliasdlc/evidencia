@@ -1,0 +1,42 @@
+# R2 at b094550, with R2.patch applied
+# $ pnpm exec vitest run src/features/negocio/recompensa/model.test.ts src/features/negocio/recompensa/RecompensaPage.test.tsx -t "R2:"
+
+ RUN  v5.0.5 /home/decruce/.t3/worktrees/ConoceRD/t3-0641dfd2-a3b97ab505c2bd06/dashboard
+
+ ❯ src/features/negocio/recompensa/RecompensaPage.test.tsx (41 tests | 1 failed | 29 skipped) 769ms
+   ❯ R2: the status card, one page test per status (12)
+     × paused_auto: says why with both numbers, and Reanudar posts the resume 69ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/features/negocio/recompensa/RecompensaPage.test.tsx > R2: the status card, one page test per status > paused_auto: says why with both numbers, and Reanudar posts the resume
+AssertionError: expected [ { …(3) } ] to deeply equal [ { …(3) } ]
+
+- Expected
++ Received
+
+  [
+    {
+      "body": undefined,
+      "method": "POST",
+-     "path": "/business/biz-1/reward/resume",
++     "path": "/business/biz-1/reward/pause",
+    },
+  ]
+
+ ❯ src/features/negocio/recompensa/RecompensaPage.test.tsx:170:21
+    168|     expect(button('Pausar')).toBeUndefined();
+    169|     await click(button('Reanudar'));
+    170|     expect(posts()).toEqual([{ path: '/business/biz-1/reward/resume', …
+       |                     ^
+    171|     expect(calls().filter((call) => call.method === 'GET')).toHaveLeng…
+    172|     expect(text()).not.toContain('No pudimos hacer el cambio');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 14 passed | 61 skipped (76)
+   Start at  09:23:26
+   Duration  1.05s (tests 76%, environment 15%, import 7%, transform 2%, worker 1%)
+
