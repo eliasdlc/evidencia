@@ -1,0 +1,65 @@
+# R4 at edc3b58, with R4.patch applied
+# $ pnpm exec vitest run src/recompensas/modelo.test.ts src/app/destinos/recompensas/revision.test.ts -t "R4:"
+
+ RUN  v4.1.10 /home/decruce/.t3/worktrees/ConoceRD/t3-bcf03a40-c8fed00bc1827ac8/admin
+
+ ❯ src/recompensas/modelo.test.ts (36 tests | 1 failed | 35 skipped) 8ms
+     × muestran tipo, consumo mínimo, cupo, tope y visita 7ms
+ ❯ src/app/destinos/recompensas/revision.test.ts (7 tests | 2 failed | 3 skipped) 31ms
+     × muestra consumo mínimo, cupo del mes y la visita, y deja aprobar o rechazar 23ms
+     × resalta el consumo mínimo cuando cambia respecto a la vigente 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/recompensas/modelo.test.ts > R4: las filas del detalle > muestran tipo, consumo mínimo, cupo, tope y visita
+TypeError: Cannot read properties of undefined (reading 'valor')
+ ❯ src/recompensas/modelo.test.ts:160:34
+    158|     expect(fila('Tipo').valor(b)).toBe('Postre');
+    159|     expect(fila('Tipo').valor({ ...b, kind: 'dish' })).toBe('Plato');
+    160|     expect(fila('Consumo mínimo').valor(b)).toBe('RD$1,500');
+       |                                  ^
+    161|     expect(fila('Cupo del mes').valor(b)).toBe('40 al mes');
+    162|     expect(fila('Tope diario').valor(b)).toBe('5 al día');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  src/app/destinos/recompensas/revision.test.ts > R4: la revisión de una propuesta v2 > muestra consumo mínimo, cupo del mes y la visita, y deja aprobar o rechazar
+AssertionError: expected '<div class="border-b border-linea px-…' to contain 'RD$500'
+
+Expected: "RD$500"
+Received: "<div class="border-b border-linea px-5 py-3 max-lg:px-4"><h2 class="text-[18px] font-semibold">Comedor</h2><p class="text-[13px] text-tinta-baja">Propuesta enviada el 17 nov, 6:00 a. m.</p></div><section class="border-b border-linea-suave px-5 py-3 max-lg:px-4"><h3 class="mb-1.5 text-[13px] uppercase tracking-[0.12em] text-tinta-minima">Vigente y propuesta</h3><table class="w-full max-w-2xl border-collapse text-left"><thead><tr class="text-[13px] text-tinta-baja"><th class="py-1 pr-3 font-normal" scope="col"><span class="sr-only">Campo</span></th><th class="py-1 pr-3 font-normal" scope="col">Vigente</th><th class="py-1 font-normal" scope="col">Propuesta</th></tr></thead><tbody><tr class="border-t border-linea-suave align-top"><th scope="row" class="py-1.5 pr-3 font-normal text-tinta-baja">Tipo</th><td class="py-1.5 pr-3 text-tinta-media">Sin recompensa</td><td class="py-1.5 text-tinta-media ">Postre</td></tr><tr class="border-t border-linea-suave align-top"><th scope="row" class="py-1.5 pr-3 font-normal text-tinta-baja">Título</th><td class="py-1.5 pr-3 text-tinta-media">Sin recompensa</td><td class="py-1.5 text-tinta-media ">Postre de la casa</td></tr><tr class="border-t border-linea-suave align-top"><th scope="row" class="py-1.5 pr-3 font-normal text-tinta-baja">Tope diario</th><td class="py-1.5 pr-3 text-tinta-media">Sin recompensa</td><td class="py-1.5 text-tinta-media ">Sin tope</td></tr><tr class="border-t border-linea-suave align-top"><th scope="row" class="py-1.5 pr-3 font-normal text-tinta-baja">Se gana en</th><td class="py-1.5 pr-3 text-tinta-media">Sin recompensa</td><td class="py-1.5 text-tinta-media ">Primera visita</td></tr><tr class="border-t border-linea-suave align-top"><th scope="row" class="py-1.5 pr-3 font-normal text-tinta-baja">Activa</th><td class="py-1.5 pr-3 text-tinta-media">Sin recompensa</td><td class="py-1.5 text-tinta-media ">Sí</td></tr></tbody></table><p class="mt-2 text-[13px] text-tinta-baja">Este negocio todavía no tiene recompensa vigente.</p></section><div class="sticky bottom-0 z-10 flex flex-wrap items-center gap-3 border-t border-linea bg-superficie px-5 py-2 max-lg:px-4"><button type="button" class="flex min-h-[44px] items-center border border-acento bg-acento px-3 font-semibold text-sobre-acento disabled:opacity-60 max-lg:flex-1 max-lg:justify-center">Aprobar</button><button type="button" class="flex min-h-[44px] items-center border border-linea px-3 text-tinta-media hover:border-tinta-baja max-lg:flex-1 max-lg:justify-center">Rechazar</button></div>"
+
+ ❯ src/app/destinos/recompensas/revision.test.ts:60:21
+     58|   it('muestra consumo mínimo, cupo del mes y la visita, y deja aprobar…
+     59|     const marcado = html(v2);
+     60|     expect(marcado).toContain('RD$500');
+       |                     ^
+     61|     expect(marcado).toContain('40 al mes');
+     62|     expect(marcado).toContain('Primera visita');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  src/app/destinos/recompensas/revision.test.ts > R4: la revisión de una propuesta v2 > resalta el consumo mínimo cuando cambia respecto a la vigente
+AssertionError: expected '' to contain 'font-semibold'
+
+- Expected
++ Received
+
+- font-semibold
+
+ ❯ src/app/destinos/recompensas/revision.test.ts:69:87
+     67|
+     68|   it('resalta el consumo mínimo cuando cambia respecto a la vigente', …
+     69|     expect(celdaPropuesta(html({ ...v2, minSpend: 800 }, vigente), 'Co…
+       |                                                                                       ^
+     70|     expect(celdaPropuesta(html(v2, vigente), 'Consumo mínimo')).not.to…
+     71|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  3 failed | 2 passed | 38 skipped (43)
+   Start at  01:23:48
+   Duration  372ms (transform 193ms, setup 0ms, import 372ms, tests 39ms, environment 0ms)
+
