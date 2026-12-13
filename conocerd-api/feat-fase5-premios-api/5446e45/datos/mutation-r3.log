@@ -1,0 +1,119 @@
+# R3 at 5446e45, with R3.patch applied
+# $ pnpm exec vitest run test/rewards-schema.test.ts test/rewards-business.test.ts test/rewards-rules.test.ts -t "R3:"
+
+ RUN  v3.2.7 /home/decruce/.t3/worktrees/ConoceRD/t3-cb0b7fc3-5e458237f387b928/api
+
+stdout | test/rewards-business.test.ts > R3: rewards, the business screen and auto-pause against the emulator > the routes: GET for members, POST pause and resume for the owner, others refused
+App Check omitido: emuladores demo
+
+stdout | test/rewards-business.test.ts > R3: rewards, the business screen and auto-pause against the emulator > the routes: GET for members, POST pause and resume for the owner, others refused
+[app-check] valido /business/premio-neg-fd7f9807/reward emuladores-demo
+
+stdout | test/rewards-business.test.ts > R3: rewards, the business screen and auto-pause against the emulator > the routes: GET for members, POST pause and resume for the owner, others refused
+[app-check] valido /business/premio-neg-fd7f9807/reward emuladores-demo
+
+stdout | test/rewards-business.test.ts > R3: rewards, the business screen and auto-pause against the emulator > the routes: GET for members, POST pause and resume for the owner, others refused
+[app-check] valido /business/premio-neg-fd7f9807/reward/pause emuladores-demo
+
+stdout | test/rewards-business.test.ts > R3: rewards, the business screen and auto-pause against the emulator > the routes: GET for members, POST pause and resume for the owner, others refused
+[app-check] valido /business/premio-neg-fd7f9807/reward/pause emuladores-demo
+
+stdout | test/rewards-business.test.ts > R3: rewards, the business screen and auto-pause against the emulator > the routes: GET for members, POST pause and resume for the owner, others refused
+[app-check] valido /business/premio-neg-fd7f9807/reward/resume emuladores-demo
+
+stdout | test/rewards-business.test.ts > R3: rewards, the business screen and auto-pause against the emulator > proposals v2: the owner proposes minimum spend and quota; a v1 body is 422
+[app-check] valido /business/premio-neg-321ee805/benefit/proposal emuladores-demo
+
+stdout | test/rewards-business.test.ts > R3: rewards, the business screen and auto-pause against the emulator > proposals v2: the owner proposes minimum spend and quota; a v1 body is 422
+[app-check] valido /business/premio-neg-321ee805/benefit/proposal emuladores-demo
+
+ ❯ test/rewards-business.test.ts (8 tests | 1 failed) 1260ms
+   ✓ R3: rewards, the business screen and auto-pause against the emulator > 11 to 5 pauses itself once, with an audit line; owner sees the metric, door only the status, traveler only "paused" 229ms
+   × R3: rewards, the business screen and auto-pause against the emulator > 7 to 0 does not pause (sample under 8); 10 to 6 does not (not below half) 58ms
+     → expected { status: 'paused_auto', …(2) } to deeply equal { status: 'active', …(2) }
+   ✓ R3: rewards, the business screen and auto-pause against the emulator > grace: a reward approved 20 days ago does not pause on 11 to 5 72ms
+   ✓ R3: rewards, the business screen and auto-pause against the emulator > resume restarts the 28 day grace; after it the drop pauses again 215ms
+   ✓ R3: rewards, the business screen and auto-pause against the emulator > the owner pauses at will and resumes; the door may not pause; a no-op writes nothing 137ms
+   ✓ R3: rewards, the business screen and auto-pause against the emulator > owner sees the month (used, quota, new customers, by title) and today; quota_exhausted is computed 113ms
+   ✓ R3: rewards, the business screen and auto-pause against the emulator > the routes: GET for members, POST pause and resume for the owner, others refused 124ms
+   ✓ R3: rewards, the business screen and auto-pause against the emulator > proposals v2: the owner proposes minimum spend and quota; a v1 body is 422 54ms
+ ✓ test/rewards-rules.test.ts (4 tests) 116ms
+ ❯ test/rewards-schema.test.ts (21 tests | 1 failed | 18 skipped) 7ms
+   ↓ R1: schema v2 > fills the defaults: one item per redemption and the first visit wins
+   ↓ R1: schema v2 > minSpend takes 100..20000 and refuses the rest
+   ↓ R1: schema v2 > monthlyQuota takes 1..500 and refuses the rest
+   ↓ R1: schema v2 > dailyMax takes 1..200 and refuses the rest
+   ↓ R1: schema v2 > visitsRequired takes 1..10 and refuses the rest
+   ↓ R1: schema v2 > dailyMax null is no daily cap; minSpend and monthlyQuota are required
+   ↓ R1: schema v2 > dish is a kind, discount no longer is (in kind only, never a bill discount)
+   ↓ R1: schema v2 > perCode and maxPerCode are literals: per_person or 2 items is 422
+   ↓ R1: schema v2 > a v1 document (no minSpend) reads as absent; a v2 one reads whole
+   ↓ R2: redeem body > is strict: no scannedAt (online only), no unknown target
+   ↓ R2: code tail and clock > is 4 characters without 0, O, 1 or I, and the same scanId gives the same code
+   ↓ R2: code tail and clock > the day and month roll at Santo Domingo midnight (04:00 UTC)
+   × R3: auto-pause rule > 11 to 5 pauses; 7 to 0 does not (sample); 10 to 6 does not (ratio); 10 to 5 does not (exactly half) 6ms
+     → expected true to be false // Object.is equality
+   ✓ R3: auto-pause rule > grace: under 28 days since activation or resume never pauses; a failed count never pauses 0ms
+   ✓ R3: auto-pause rule > the windows are the 28 Santo Domingo days before today and the 28 before those 0ms
+   ↓ R1: migration guard > requires --project equal to the configured project
+   ↓ R1: migration guard > a demo project only through a local emulator; a real project never through an emulator host
+   ↓ R1: migration guard > prints destination, before and action
+   ↓ R4: the 8A traveler-QR door flow is retired > POST /qr/issue answers 410 moved_to_point_qr
+   ↓ R4: the 8A traveler-QR door flow is retired > POST /qr/check answers 410 moved_to_point_qr
+   ↓ R4: the 8A traveler-QR door flow is retired > POST /qr/redeem answers 410 moved_to_point_qr
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/rewards-business.test.ts > R3: rewards, the business screen and auto-pause against the emulator > 7 to 0 does not pause (sample under 8); 10 to 6 does not (not below half)
+AssertionError: expected { status: 'paused_auto', …(2) } to deeply equal { status: 'active', …(2) }
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[33m@@ -3,8 +3,8 @@[39m
+[2m      "current": 0,[22m
+[2m      "minSample": 8,[22m
+[2m      "previous": 7,[22m
+[2m      "windowDays": 28,[22m
+[2m    },[22m
+[32m-   "pausedAt": null,[39m
+[32m-   "status": "active",[39m
+[31m+   "pausedAt": "2027-03-15T16:00:00.000Z",[39m
+[31m+   "status": "paused_auto",[39m
+[2m  }[22m
+
+ ❯ test/rewards-business.test.ts:139:55
+    137|       const team = await business();
+    138|       await customers(team.id, previous, current);
+    139|       expect((await read(team.owner, team.id)).state).toEqual({
+       |                                                       ^
+    140|         status: 'active', pausedAt: null, metric: { current, previous,…
+    141|       });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  test/rewards-schema.test.ts > R3: auto-pause rule > 11 to 5 pauses; 7 to 0 does not (sample); 10 to 6 does not (ratio); 10 to 5 does not (exactly half)
+AssertionError: expected true to be false // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- false[39m
+[31m+ true[39m
+
+ ❯ test/rewards-schema.test.ts:105:79
+    103|   it('11 to 5 pauses; 7 to 0 does not (sample); 10 to 6 does not (rati…
+    104|     expect(shouldAutoPause({ metric: metric(11, 5), activeSince: long,…
+    105|     expect(shouldAutoPause({ metric: metric(7, 0), activeSince: long, …
+       |                                                                               ^
+    106|     expect(shouldAutoPause({ metric: metric(10, 6), activeSince: long,…
+    107|     expect(shouldAutoPause({ metric: metric(10, 5), activeSince: long,…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed | 1 passed (3)
+      Tests  2 failed | 13 passed | 18 skipped (33)
+   Start at  23:05:09
+   Duration  2.74s (transform 344ms, setup 11ms, collect 979ms, tests 1.38s, environment 0ms, prepare 105ms)
+
