@@ -1,0 +1,44 @@
+# R10 at b094550, with R10.patch applied
+# $ pnpm exec vitest run src/layout/nav.test.ts src/features/negocio/recompensa/RecompensaPage.test.tsx -t "R10:"
+
+ RUN  v5.0.5 /home/decruce/.t3/worktrees/ConoceRD/t3-0641dfd2-a3b97ab505c2bd06/dashboard
+
+ ❯ src/layout/nav.test.ts (14 tests | 1 failed | 13 skipped) 9ms
+   ❯ the phone bar destinations (6)
+     × R10: the orb is "Canjes" with the redeem icon and opens Canjes de hoy on Recompensa, keeping the business 7ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/layout/nav.test.ts > the phone bar destinations > R10: the orb is "Canjes" with the redeem icon and opens Canjes de hoy on Recompensa, keeping the business
+AssertionError: expected { to: '/puerta', …(4) } to match object { label: 'Canjes', …(3) }
+(2 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "hash": "hoy-canjes",
+-   "icon": "redeem",
+-   "label": "Canjes",
+-   "to": "/recompensa",
++   "icon": "qr_code_2",
++   "label": "Escanear",
++   "to": "/puerta",
+  }
+
+ ❯ src/layout/nav.test.ts:29:17
+     27|   it('R10: the orb is "Canjes" with the redeem icon and opens Canjes d…
+     28|     const orb = navFor(business('owner')).find((item) => item.orb);
+     29|     expect(orb).toMatchObject({ label: 'Canjes', icon: 'redeem', to: '…
+       |                 ^
+     30|     expect(CANJES_DE_HOY).toBe('hoy-canjes');
+     31|     expect(hrefOf(orb!, (to) => `${to}?negocio=biz-1`)).toBe('/recompe…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 1 passed | 53 skipped (55)
+   Start at  09:26:47
+   Duration  406ms (tests 40%, environment 32%, import 22%, transform 5%, worker 1%)
+
