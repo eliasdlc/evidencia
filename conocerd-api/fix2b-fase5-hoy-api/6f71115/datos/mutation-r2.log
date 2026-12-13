@@ -1,0 +1,69 @@
+# R2 at 6f71115, with R2.patch applied
+# $ ./node_modules/.bin/vitest run src/lib/today/today-emulator.test.ts -t "R2:"
+
+ RUN  v3.2.7 /home/decruce/.t3/worktrees/ConoceRD/t3-23e7ad1e-8f51d0ee0007cbeb/api
+
+stdout | src/lib/today/today-emulator.test.ts > Hoy y propuestas de evento contra el emulador > R2: escribe la propuesta en pending con la forma del contrato
+[propuesta] {"uid":"hoy-fixture-274da064","title":"Fiesta patronal (fixture)","description":"Procesión y música.","date":"2026-12-23","time":"18:00","place":"Parque central","provinceKey":"la-vega","url":null,"status":"pending","reason":null,"decidedAt":null,"decidedBy":null,"eventId":null,"submittedDay":"2026-12-12","createdAt":"<serverTimestamp>"}
+
+stdout | src/lib/today/today-emulator.test.ts > Hoy y propuestas de evento contra el emulador > R2: cinco envíos a la vez dejan exactamente tres
+[propuestas a la vez] [201,201,201,201,201]
+
+ ❯ src/lib/today/today-emulator.test.ts (8 tests | 2 failed | 4 skipped) 4212ms
+   ↓ Hoy y propuestas de evento contra el emulador > R4: GET /today?date=2027-02-26 da el fin de semana sembrado
+   ↓ Hoy y propuestas de evento contra el emulador > R4: el lunes siguiente ya no hay feriado ni carnaval; quedan las ballenas
+   ↓ Hoy y propuestas de evento contra el emulador > R7: con 60 eventos publicados ya pasados, uno en curso cuyo id ordena último sale en /today y /events/active
+   ↓ Hoy y propuestas de evento contra el emulador > una fecha que no existe da 422
+   ✓ Hoy y propuestas de evento contra el emulador > R2: escribe la propuesta en pending con la forma del contrato 58ms
+   × Hoy y propuestas de evento contra el emulador > R2: 3 por persona y día; la cuarta da 429 y no escribe 102ms
+     → expected 201 to be 429 // Object.is equality
+   × Hoy y propuestas de evento contra el emulador > R2: cinco envíos a la vez dejan exactamente tres 3235ms
+     → expected [ 201, 201, 201, 201, 201 ] to have a length of 3 but got 5
+   ✓ Hoy y propuestas de evento contra el emulador > R2: rechaza sin App Check, sin correo verificado, con cuerpo inválido o fecha pasada 21ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/today/today-emulator.test.ts > Hoy y propuestas de evento contra el emulador > R2: 3 por persona y día; la cuarta da 429 y no escribe
+AssertionError: expected 201 to be 429 // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 429[39m
+[31m+ 201[39m
+
+ ❯ src/lib/today/today-emulator.test.ts:219:27
+    217|     for (let i = 0; i < 3; i++) expect((await post(token, { ...form, t…
+    218|     const fourth = await post(token, form);
+    219|     expect(fourth.status).toBe(429);
+       |                           ^
+    220|     expect(await fourth.json()).toMatchObject({ error: 'submission_lim…
+    221|     expect((await submissionsOf(uid)).size).toBe(3);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/lib/today/today-emulator.test.ts > Hoy y propuestas de evento contra el emulador > R2: cinco envíos a la vez dejan exactamente tres
+AssertionError: expected [ 201, 201, 201, 201, 201 ] to have a length of 3 but got 5
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 3[39m
+[31m+ 5[39m
+
+ ❯ src/lib/today/today-emulator.test.ts:232:47
+    230|     const statuses = (await Promise.all(Array.from({ length: 5 }, () =…
+    231|     console.log(`[propuestas a la vez] ${JSON.stringify(statuses.sort(…
+    232|     expect(statuses.filter((s) => s === 201)).toHaveLength(3);
+       |                                               ^
+    233|     expect(statuses.filter((s) => s === 429)).toHaveLength(2);
+    234|     expect((await submissionsOf(uid)).size).toBe(3);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 2 passed | 4 skipped (8)
+   Start at  22:42:14
+   Duration  4.53s (transform 153ms, setup 14ms, collect 68ms, tests 4.21s, environment 0ms, prepare 46ms)
+
