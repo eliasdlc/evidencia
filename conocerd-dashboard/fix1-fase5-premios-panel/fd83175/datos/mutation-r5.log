@@ -1,0 +1,50 @@
+# R5 at fd83175, with R5.patch applied
+# $ pnpm exec vitest run src/features/negocio/recompensa/model.test.ts src/features/negocio/recompensa/RecompensaPage.test.tsx src/features/puerta/answers.test.ts -t "R5:"
+
+ RUN  v5.0.5 /home/decruce/.t3/worktrees/ConoceRD/t3-0641dfd2-a3b97ab505c2bd06/dashboard
+
+ ❯ src/features/negocio/recompensa/model.test.ts (35 tests | 1 failed | 26 skipped) 9ms
+   ❯ R5: readRewardView reads the API shapes of api #140 (9)
+     × dailyMax is nullable and never missing, offline is wait, and only visitsRequired has a default 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/features/negocio/recompensa/model.test.ts > R5: readRewardView reads the API shapes of api #140 > dailyMax is nullable and never missing, offline is wait, and only visitsRequired has a default
+AssertionError: expected { active: true, kind: 'dish', …(9) } to be null
+
+- Expected:
+null
+
++ Received:
+{
+  "active": true,
+  "dailyMax": null,
+  "kind": "dish",
+  "maxPerCode": 1,
+  "minSpend": 500,
+  "monthlyQuota": 40,
+  "offline": "wait",
+  "perCode": "one",
+  "title": {
+    "es": "Entrada",
+  },
+  "updatedAt": "2027-01-01T00:00:00.000Z",
+  "visitsRequired": 1,
+}
+
+ ❯ src/features/negocio/recompensa/model.test.ts:215:99
+    213|   it('dailyMax is nullable and never missing, offline is wait, and onl…
+    214|     const { dailyMax: _dailyMax, ...noDaily } = reward;
+    215|     expect(readRewardView({ eligible: true, reward: noDaily, state: ac…
+       |                                                                                                   ^
+    216|     expect(readRewardView({ eligible: true, reward: { ...reward, offli…
+    217|     const { visitsRequired: _visits, ...noVisits } = reward;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 11 passed | 114 skipped (126)
+   Start at  01:43:41
+   Duration  507ms (tests 33%, environment 28%, transform 22%, import 14%, worker 2%)
+
