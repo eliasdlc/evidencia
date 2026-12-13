@@ -1,0 +1,53 @@
+# R1 at 0ec4a73, with R1.patch applied
+# $ pnpm exec vitest run src/lib/merits/schema.test.ts
+
+ RUN  v3.2.7 /home/decruce/.t3/worktrees/ConoceRD/t3-3d2a346a-f5ea48b83425e4de/api
+
+ ❯ src/lib/merits/schema.test.ts (18 tests | 1 failed) 34ms
+   ✓ isActiveMerit > sin vencimiento siempre está activo 3ms
+   × isActiveMerit > el día en que vence todavía está activo 16ms
+     → expected false to be true // Object.is equality
+   ✓ isActiveMerit > vencido ayer ya no está activo 1ms
+   ✓ isActiveMerit > vence mañana: activo 0ms
+   ✓ meritDocSchema > acepta el documento del contrato, con o sin vencimiento 5ms
+   ✓ meritDocSchema > rechaza kind fuera de la lista 1ms
+   ✓ meritDocSchema > rechaza título corto 0ms
+   ✓ meritDocSchema > rechaza título largo 1ms
+   ✓ meritDocSchema > rechaza emisor corto 1ms
+   ✓ meritDocSchema > rechaza fuente http 1ms
+   ✓ meritDocSchema > rechaza fuente que no es URL 0ms
+   ✓ meritDocSchema > rechaza día que no existe 1ms
+   ✓ meritDocSchema > rechaza día con hora 1ms
+   ✓ meritDocSchema > rechaza vence antes de otorgarse 0ms
+   ✓ meritDocSchema > rechaza glifo fuera de la lista 0ms
+   ✓ meritDocSchema > rechaza createdAt que no es instante 0ms
+   ✓ meritDocSchema > rechaza sin createdBy 0ms
+   ✓ meritDocSchema > expiresAt ausente no es lo mismo que null 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/merits/schema.test.ts > isActiveMerit > el día en que vence todavía está activo
+AssertionError: expected false to be true // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+ ❯ src/lib/merits/schema.test.ts:26:63
+     24| 
+     25|   it('el día en que vence todavía está activo', () => {
+     26|     expect(isActiveMerit({ expiresAt: '2026-12-12' }, today)).toBe(tru…
+       |                                                               ^
+     27|   });
+     28| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 17 passed (18)
+   Start at  20:48:02
+   Duration  605ms (transform 96ms, setup 27ms, collect 178ms, tests 34ms, environment 0ms, prepare 93ms)
+
