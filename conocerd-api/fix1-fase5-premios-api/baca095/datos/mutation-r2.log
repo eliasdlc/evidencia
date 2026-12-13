@@ -1,0 +1,286 @@
+# R2 at baca095, with R2.patch applied
+# $ pnpm exec vitest run test/rewards-schema.test.ts test/rewards-redeem.test.ts -t "R2:"
+
+ RUN  v3.2.7 /home/decruce/.t3/worktrees/ConoceRD/t3-08201579-de19943b77044813/api
+
+stdout | test/rewards-redeem.test.ts > R2: rewards, redeem with the point QR against the emulator > a code 4 steps old is expired, a forged one code_changed, and neither writes
+[rewards] expired 0149b090c4e6498190b3
+
+stdout | test/rewards-redeem.test.ts > R2: rewards, redeem with the point QR against the emulator > a code 4 steps old is expired, a forged one code_changed, and neither writes
+[rewards] code_changed 0149b090c4e6498190b3
+
+stdout | test/rewards-redeem.test.ts > R2: rewards, redeem with the point QR against the emulator > a code 4 steps old is expired, a forged one code_changed, and neither writes
+[rewards] not_here 0149b090c4e6498190b3
+
+stdout | test/rewards-redeem.test.ts > R2: rewards, redeem with the point QR against the emulator > the live window is 90 s from the start of the code step, on the server clock: 10, 40, 70 and 90 s old redeem; 90.001, 100 and 130 s old are expired
+[rewards] code_changed 19935c91af92493e9f0e
+
+stdout | test/rewards-redeem.test.ts > R2: rewards, redeem with the point QR against the emulator > the live window is 90 s from the start of the code step, on the server clock: 10, 40, 70 and 90 s old redeem; 90.001, 100 and 130 s old are expired
+[rewards] code_changed 19935c91af92493e9f0e
+
+stdout | test/rewards-redeem.test.ts > R2: rewards, redeem with the point QR against the emulator > the live window is 90 s from the start of the code step, on the server clock: 10, 40, 70 and 90 s old redeem; 90.001, 100 and 130 s old are expired
+[rewards] expired 19935c91af92493e9f0e
+
+stdout | test/rewards-redeem.test.ts > R2: rewards, redeem with the point QR against the emulator > the live window is 90 s from the start of the code step, on the server clock: 10, 40, 70 and 90 s old redeem; 90.001, 100 and 130 s old are expired
+[rewards] expired 19935c91af92493e9f0e
+
+stdout | test/rewards-redeem.test.ts > R2: rewards, redeem with the point QR against the emulator > the live window is 90 s from the start of the code step, on the server clock: 10, 40, 70 and 90 s old redeem; 90.001, 100 and 130 s old are expired
+[rewards] expired 19935c91af92493e9f0e
+
+stdout | test/rewards-redeem.test.ts > R2: rewards, redeem with the point QR against the emulator > a forged code, or the code of another business, is code_changed at every age, never expired
+[rewards] code_changed c0fd5e762eef42e38372
+
+stdout | test/rewards-redeem.test.ts > R2: rewards, redeem with the point QR against the emulator > a forged code, or the code of another business, is code_changed at every age, never expired
+[rewards] code_changed c0fd5e762eef42e38372
+
+stdout | test/rewards-redeem.test.ts > R2: rewards, redeem with the point QR against the emulator > a forged code, or the code of another business, is code_changed at every age, never expired
+[rewards] code_changed c0fd5e762eef42e38372
+
+stdout | test/rewards-redeem.test.ts > R2: rewards, redeem with the point QR against the emulator > a forged code, or the code of another business, is code_changed at every age, never expired
+[rewards] code_changed c0fd5e762eef42e38372
+
+stdout | test/rewards-redeem.test.ts > R2: rewards, redeem with the point QR against the emulator > a forged code, or the code of another business, is code_changed at every age, never expired
+[rewards] code_changed c0fd5e762eef42e38372
+
+stdout | test/rewards-redeem.test.ts > R2: rewards, redeem with the point QR against the emulator > a point of another business, a point with no business, or a revoked point is code_changed
+[rewards] code_changed 0a7356052a8342cabe26
+
+ ❯ test/rewards-redeem.test.ts (20 tests | 7 failed) 8860ms
+   ✓ R2: rewards, redeem with the point QR against the emulator > a live code redeems: the redemption has the contract keys and no uid, the counters and the holder move 193ms
+   ✓ R2: rewards, redeem with the point QR against the emulator > a returning customer (first visit before today) is not counted as new 73ms
+   ✓ R2: rewards, redeem with the point QR against the emulator > a code 4 steps old is expired, a forged one code_changed, and neither writes 50ms
+   × R2: rewards, redeem with the point QR against the emulator > the live window is 90 s from the start of the code step, on the server clock: 10, 40, 70 and 90 s old redeem; 90.001, 100 and 130 s old are expired 220ms
+     → expected { '10000': 'redeemed', …(6) } to deeply equal { '10000': 'redeemed', …(6) }
+   ✓ R2: rewards, redeem with the point QR against the emulator > a forged code, or the code of another business, is code_changed at every age, never expired 97ms
+   ✓ R2: rewards, redeem with the point QR against the emulator > a point of another business, a point with no business, or a revoked point is code_changed 40ms
+   × R2: rewards, redeem with the point QR against the emulator > quota: at N-1 the last unit redeems, at N it is not_available quota and nothing is written 100ms
+     → expected { result: 'redeemed', …(2) } to match object { result: 'not_available', …(1) }
+(10 matching properties omitted from actual)
+   ✓ R2: rewards, redeem with the point QR against the emulator > dailyMax: the day fills, the next traveler is not_available daily 94ms
+   ✓ R2: rewards, redeem with the point QR against the emulator > same day, a second scanId is already_redeemed_today; the same scanId replays and writes nothing 139ms
+   × R2: rewards, redeem with the point QR against the emulator > a redemption whose response was lost is shown again: already_redeemed_today and GET carry the caller own redemption of today, with the original showUntil 103ms
+     → expected { unavailable: null, visits: +0, …(3) } to deeply equal { …(5) }
+   × R2: rewards, redeem with the point QR against the emulator > redeemed today but the holder points to no redemption of today here: the redemption is null 72ms
+     → {"lastRedemptionId":"ukJuhRVXwuAmjHFBZgKj"}: expected { unavailable: null, visits: +0, …(3) } to deeply equal { …(5) }
+   × R2: rewards, redeem with the point QR against the emulator > two concurrent redeems for the last unit: exactly one wins 3012ms
+     → expected [ 'redeemed', 'redeemed' ] to deeply equal [ 'not_available', 'redeemed' ]
+   ✓ R2: rewards, redeem with the point QR against the emulator > the same tap sent twice at once writes one redemption  3471ms
+   × R2: rewards, redeem with the point QR against the emulator > month and day roll at Santo Domingo midnight 108ms
+     → expected { unavailable: 'daily', …(3) } to match object { result: 'not_available', …(1) }
+(2 matching properties omitted from actual)
+   ✓ R2: rewards, redeem with the point QR against the emulator > own business is refused: the owner, a door member and an owner whose token lags 71ms
+   ✓ R2: rewards, redeem with the point QR against the emulator > visits pending, paused, an off reward and the milestone target write nothing 173ms
+   ✓ R2: rewards, redeem with the point QR against the emulator > a plan without the QR, or a v1 reward, is not_available 83ms
+   ✓ R2: rewards, redeem with the point QR against the emulator > seeded flow with the stats authority on > the traveler scans the point (the visit) and redeems with the same code 114ms
+   ✓ R2: rewards, redeem with the point QR against the emulator > seeded flow with the stats authority off > the traveler scans the point (the visit) and redeems with the same code 128ms
+   × R2: rewards, redeem with the point QR against the emulator > the routes: App Check consumed, email verified, strict body, GET by id 144ms
+     → expected { …(6) } to match object { reward: { minSpend: 500 }, …(2) }
+(6 matching properties omitted from actual)
+ ✓ test/rewards-schema.test.ts (21 tests | 18 skipped) 8ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/rewards-redeem.test.ts > R2: rewards, redeem with the point QR against the emulator > the live window is 90 s from the start of the code step, on the server clock: 10, 40, 70 and 90 s old redeem; 90.001, 100 and 130 s old are expired
+AssertionError: expected { '10000': 'redeemed', …(6) } to deeply equal { '10000': 'redeemed', …(6) }
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[2m    "10000": "redeemed",[22m
+[2m    "100000": "expired",[22m
+[2m    "130000": "expired",[22m
+[2m    "40000": "redeemed",[22m
+[32m-   "70000": "redeemed",[39m
+[32m-   "90000": "redeemed",[39m
+[31m+   "70000": "code_changed",[39m
+[31m+   "90000": "code_changed",[39m
+[2m    "90001": "expired",[22m
+[2m  }[22m
+
+ ❯ test/rewards-redeem.test.ts:213:21
+    211|       answers[age] = (await redeem(await traveler_(biz), code, signedA…
+    212|     }
+    213|     expect(answers).toEqual({
+       |                     ^
+    214|       10_000: 'redeemed', 40_000: 'redeemed', 70_000: 'redeemed', 90_0…
+    215|       90_001: 'expired', 100_000: 'expired', 130_000: 'expired',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  test/rewards-redeem.test.ts > R2: rewards, redeem with the point QR against the emulator > quota: at N-1 the last unit redeems, at N it is not_available quota and nothing is written
+AssertionError: expected { result: 'redeemed', …(2) } to match object { result: 'not_available', …(1) }
+(10 matching properties omitted from actual)
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "result": "not_available",[39m
+[32m-   "unavailable": "quota",[39m
+[31m+   "result": "redeemed",[39m
+[2m  }[22m
+
+ ❯ test/rewards-redeem.test.ts:261:52
+    259|     expect(await redeem(await traveler_(biz), biz.code(NOW), NOW)).toM…
+    260|     const late = await traveler_(biz);
+    261|     expect(await redeem(late, biz.code(NOW), NOW)).toMatchObject({ res…
+       |                                                    ^
+    262|     expect((await monthOf(biz.id, '2027-03')).get('units')).toBe(3);
+    263|     expect((await db.collection('qrHolders').doc(`${biz.id}__${late.ui…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  test/rewards-redeem.test.ts > R2: rewards, redeem with the point QR against the emulator > a redemption whose response was lost is shown again: already_redeemed_today and GET carry the caller own redemption of today, with the original showUntil
+AssertionError: expected { unavailable: null, visits: +0, …(3) } to deeply equal { …(5) }
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "redemption": {[39m
+[32m-     "at": "2027-03-15T16:00:00.000Z",[39m
+[32m-     "code": "D752",[39m
+[32m-     "destinationName": "Café de prueba",[39m
+[32m-     "id": "bpJZNK5ZKZ03LfIOh51d",[39m
+[32m-     "kind": "reward",[39m
+[32m-     "minSpend": 500,[39m
+[32m-     "showUntil": "2027-03-15T16:10:00.000Z",[39m
+[32m-     "title": {[39m
+[32m-       "en": "House dessert",[39m
+[32m-       "es": "Postre de la casa",[39m
+[32m-     },[39m
+[32m-   },[39m
+[31m+   "redemption": null,[39m
+[2m    "required": 1,[22m
+[2m    "result": "already_redeemed_today",[22m
+[2m    "unavailable": null,[22m
+[2m    "visits": 0,[22m
+[2m  }[22m
+
+ ❯ test/rewards-redeem.test.ts:308:57
+    306|     // Before and after `showUntil` the answer is the same stored rede…
+    307|     for (const later of [NOW + 5 * 60_000, NOW + 20 * 60_000]) {
+    308|       expect(await redeem(who, biz.code(later), later)).toEqual({
+       |                                                         ^
+    309|         result: 'already_redeemed_today', redemption: first.redemption…
+    310|       });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  test/rewards-redeem.test.ts > R2: rewards, redeem with the point QR against the emulator > redeemed today but the holder points to no redemption of today here: the redemption is null
+AssertionError: {"lastRedemptionId":"ukJuhRVXwuAmjHFBZgKj"}: expected { unavailable: null, visits: +0, …(3) } to deeply equal { …(5) }
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "redemption": null,[39m
+[31m+   "redemption": {[39m
+[31m+     "at": "2027-03-14T16:00:00.000Z",[39m
+[31m+     "code": "K7Q2",[39m
+[31m+     "destinationName": "Café de prueba",[39m
+[31m+     "id": "ukJuhRVXwuAmjHFBZgKj",[39m
+[31m+     "kind": "reward",[39m
+[31m+     "minSpend": 500,[39m
+[31m+     "showUntil": "2027-03-14T16:10:00.000Z",[39m
+[31m+     "title": {[39m
+[31m+       "en": "House dessert",[39m
+[31m+       "es": "Postre de la casa",[39m
+[31m+     },[39m
+[31m+   },[39m
+[2m    "required": 1,[22m
+[2m    "result": "already_redeemed_today",[22m
+[2m    "unavailable": null,[22m
+[2m    "visits": 0,[22m
+[2m  }[22m
+
+ ❯ test/rewards-redeem.test.ts:355:77
+    353|       const who = await traveler_(biz, 5);
+    354|       await holderOf(who).set({ lastRedeemedDay: '2027-03-15', visitsA…
+    355|       expect(await redeem(who, biz.code(NOW), NOW), JSON.stringify(fie…
+       |                                                                             ^
+    356|         result: 'already_redeemed_today', redemption: null, unavailabl…
+    357|       });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  test/rewards-redeem.test.ts > R2: rewards, redeem with the point QR against the emulator > two concurrent redeems for the last unit: exactly one wins
+AssertionError: expected [ 'redeemed', 'redeemed' ] to deeply equal [ 'not_available', 'redeemed' ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[32m-   "not_available",[39m
+[31m+   "redeemed",[39m
+[2m    "redeemed",[22m
+[2m  ][22m
+
+ ❯ test/rewards-redeem.test.ts:368:49
+    366|     const [a, b] = await Promise.all([traveler_(biz), traveler_(biz)]);
+    367|     const results = await Promise.all([redeem(a, biz.code(NOW), NOW), …
+    368|     expect(results.map((r) => r.result).sort()).toEqual(['not_availabl…
+       |                                                 ^
+    369|     expect(results.find((r) => r.result === 'not_available')).toMatchO…
+    370|     expect((await monthOf(biz.id, '2027-03')).get('units')).toBe(1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+ FAIL  test/rewards-redeem.test.ts > R2: rewards, redeem with the point QR against the emulator > month and day roll at Santo Domingo midnight
+AssertionError: expected { unavailable: 'daily', …(3) } to match object { result: 'not_available', …(1) }
+(2 matching properties omitted from actual)
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[2m    "result": "not_available",[22m
+[32m-   "unavailable": "quota",[39m
+[31m+   "unavailable": "daily",[39m
+[2m  }[22m
+
+ ❯ test/rewards-redeem.test.ts:394:8
+    392|     expect(first).toMatchObject({ result: 'redeemed' });
+    393|     expect(await redeem(b, biz.code(beforeMidnight + 15_000), beforeMi…
+    394|       .toMatchObject({ result: 'not_available', unavailable: 'quota' }…
+       |        ^
+    395|     expect(await redeem(b, biz.code(afterMidnight), afterMidnight)).to…
+    396| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+
+ FAIL  test/rewards-redeem.test.ts > R2: rewards, redeem with the point QR against the emulator > the routes: App Check consumed, email verified, strict body, GET by id
+AssertionError: expected { …(6) } to match object { reward: { minSpend: 500 }, …(2) }
+(6 matching properties omitted from actual)
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "redemption": {[39m
+[32m-     "code": StringMatching /^[A-HJ-NP-Z2-9]{4}$/,[39m
+[32m-   },[39m
+[31m+   "redemption": null,[39m
+[2m    "reward": {[22m
+[2m      "minSpend": 500,[22m
+[2m    },[22m
+[2m    "unavailable": "redeemed_today",[22m
+[2m  }[22m
+
+ ❯ test/rewards-redeem.test.ts:525:31
+    523|       { params: Promise.resolve({ id: biz.id }) },
+    524|     );
+    525|     expect(await read.json()).toMatchObject({
+       |                               ^
+    526|       reward: { minSpend: 500 }, unavailable: 'redeemed_today', redemp…
+    527|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  7 failed | 16 passed | 18 skipped (41)
+   Start at  01:26:07
+   Duration  10.02s (transform 441ms, setup 10ms, collect 846ms, tests 8.87s, environment 0ms, prepare 82ms)
+
