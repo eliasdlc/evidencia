@@ -1,0 +1,186 @@
+# R1 at edc3b58, with R1.patch applied
+# $ pnpm exec vitest run src/recompensas/modelo.test.ts src/app/destinos/recompensas/acciones.test.ts -t "R1:"
+
+ RUN  v4.1.10 /home/decruce/.t3/worktrees/ConoceRD/t3-bcf03a40-c8fed00bc1827ac8/admin
+
+ ❯ src/recompensas/modelo.test.ts (36 tests | 9 failed | 8 skipped) 109ms
+     × lee una propuesta con visitsRequired 1 y la deja aprobable 39ms
+     × acepta plato y los bordes de cada número 5ms
+     × rechaza offline = "give" nombrando el campo, no lo muestra como formato anterior 6ms
+     × cada regla de campo es la del espejo de la API, la misma para los dos 4ms
+     × un campo que la API añada no tumba la cola, a diferencia del esquema estricto de allá 3ms
+     × lee la vigente con su updatedAt en ISO, como la entrega readBenefit 6ms
+     × una vigente v2 sin updatedAt falla nombrando el campo 6ms
+     × una vigente v2 updatedAt que no es ISO falla nombrando el campo 3ms
+     × una vigente v2 fuera de rango falla nombrando el campo 3ms
+ ❯ src/app/destinos/recompensas/acciones.test.ts (14 tests | 1 failed | 13 skipped) 35ms
+     × R1: lee la forma v2 del contrato 30ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/recompensas/modelo.test.ts > R1: el premio v2 con las reglas de la API > lee una propuesta con visitsRequired 1 y la deja aprobable
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/recompensas/modelo.test.ts:40:26
+     38|   it('lee una propuesta con visitsRequired 1 y la deja aprobable', () …
+     39|     const cola = colaDe(v2);
+     40|     expect(cola.success).toBe(true);
+       |                          ^
+     41|     const leido = cola.data!.items[0]!.benefit;
+     42|     expect(leido).toEqual({ ...v2, version: 2 });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/10]⎯
+
+ FAIL  src/recompensas/modelo.test.ts > R1: el premio v2 con las reglas de la API > acepta plato y los bordes de cada número
+AssertionError: {"kind":"dish"}: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/recompensas/modelo.test.ts:54:76
+     52|       { title: { es: 'x'.repeat(60) } },
+     53|     ]) {
+     54|       expect(colaDe({ ...v2, ...cambio }).success, JSON.stringify(camb…
+       |                                                                            ^
+     55|     }
+     56|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/10]⎯
+
+ FAIL  src/recompensas/modelo.test.ts > R1: el premio v2 con las reglas de la API > rechaza offline = "give" nombrando el campo, no lo muestra como formato anterior
+AssertionError: expected 'items.0.benefit.visitsRequired' to contain 'items.0.benefit.offline'
+
+Expected: "items.0.benefit.offline"
+Received: "items.0.benefit.visitsRequired"
+
+ ❯ src/recompensas/modelo.test.ts:81:71
+     79|     const cola = colaDe({ ...v2, [campo]: valor });
+     80|     expect(cola.success).toBe(false);
+     81|     expect(cola.error!.issues.map((i) => i.path.join('.')).join(' ')).…
+       |                                                                       ^
+     82|   });
+     83|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/10]⎯
+
+ FAIL  src/recompensas/modelo.test.ts > R1: el premio v2 con las reglas de la API > cada regla de campo es la del espejo de la API, la misma para los dos
+AssertionError: {}: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/recompensas/modelo.test.ts:87:83
+     85|     for (const cambio of [{}, { visitsRequired: 1 }, { visitsRequired:…
+     86|       const premio = { ...v2, ...cambio };
+     87|       expect(beneficioV2Schema.safeParse(premio).success, JSON.stringi…
+       |                                                                                   ^
+     88|     }
+     89|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/10]⎯
+
+ FAIL  src/recompensas/modelo.test.ts > R1: el premio v2 con las reglas de la API > un campo que la API añada no tumba la cola, a diferencia del esquema estricto de allá
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/recompensas/modelo.test.ts:93:49
+     91|   it('un campo que la API añada no tumba la cola, a diferencia del esq…
+     92|     expect(benefitBodySchema.safeParse({ ...v2, nuevo: 1 }).success).t…
+     93|     expect(colaDe({ ...v2, nuevo: 1 }).success).toBe(true);
+       |                                                 ^
+     94|   });
+     95|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/10]⎯
+
+ FAIL  src/recompensas/modelo.test.ts > R1: el premio v2 con las reglas de la API > lee la vigente con su updatedAt en ISO, como la entrega readBenefit
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/recompensas/modelo.test.ts:98:26
+     96|   it('lee la vigente con su updatedAt en ISO, como la entrega readBene…
+     97|     const cola = colaDe(v2, { ...v2, minSpend: 300, updatedAt: '2026-1…
+     98|     expect(cola.success).toBe(true);
+       |                          ^
+     99|     expect(cola.data!.items[0]!.current).toEqual({ ...v2, minSpend: 30…
+    100|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/10]⎯
+
+ FAIL  src/recompensas/modelo.test.ts > R1: el premio v2 con las reglas de la API > una vigente v2 sin updatedAt falla nombrando el campo
+ FAIL  src/recompensas/modelo.test.ts > R1: el premio v2 con las reglas de la API > una vigente v2 updatedAt que no es ISO falla nombrando el campo
+ FAIL  src/recompensas/modelo.test.ts > R1: el premio v2 con las reglas de la API > una vigente v2 fuera de rango falla nombrando el campo
+AssertionError: expected [ 'items', +0, 'benefit' ] to deeply equal [ 'items', +0, 'current' ]
+
+- Expected
++ Received
+
+  [
+    "items",
+    0,
+-   "current",
++   "benefit",
+  ]
+
+ ❯ src/recompensas/modelo.test.ts:107:55
+    105|       const cola = colaDe(v2, current);
+    106|       expect(cola.success).toBe(false);
+    107|       expect(cola.error!.issues[0]!.path.slice(0, 3)).toEqual(['items'…
+       |                                                       ^
+    108|     },
+    109|   );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/10]⎯
+
+ FAIL  src/app/destinos/recompensas/acciones.test.ts > la cola de recompensas > R1: lee la forma v2 del contrato
+ZodError: [
+  {
+    "code": "custom",
+    "message": "Too small: expected number to be >=2",
+    "path": [
+      "items",
+      0,
+      "benefit",
+      "visitsRequired"
+    ]
+  }
+]
+ ❯ Module.colaDeRecompensas src/recompensas/servicio.ts:23:21
+     21|
+     22| export async function colaDeRecompensas(uid: string): Promise<ColaDeRe…
+     23|   return colaSchema.parse(await llamarApi<unknown>(uid, RUTA));
+       |                     ^
+     24| }
+     25|
+ ❯ src/app/destinos/recompensas/acciones.test.ts:44:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/10]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  10 failed | 19 passed | 21 skipped (50)
+   Start at  01:22:19
+   Duration  1.49s (transform 860ms, setup 0ms, import 1.74s, tests 143ms, environment 0ms)
+
