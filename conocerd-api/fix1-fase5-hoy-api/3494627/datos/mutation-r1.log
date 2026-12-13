@@ -1,0 +1,77 @@
+# R1 at 3494627, with R1.patch applied
+# $ ./node_modules/.bin/vitest run src/lib/today/feed.test.ts -t "R1:"
+
+ RUN  v3.2.7 /home/decruce/.t3/worktrees/ConoceRD/t3-14dc6084-02e37e56ecaef19f/api
+
+ ❯ src/lib/today/feed.test.ts (19 tests | 2 failed | 3 skipped) 204ms
+   ✓ R1: weekendOf > de lunes a viernes da el sábado y el domingo que vienen 10ms
+   ✓ R1: weekendOf > el sábado y el domingo dan el fin de semana en curso 1ms
+   ✓ R1: weekendOf > cruza el mes y el año 1ms
+   ✓ R1: seasonCovers > un rango normal, ambos extremos incluidos 1ms
+   × R1: seasonCovers > un rango que cruza el fin de año 38ms
+     → expected false to be true // Object.is equality
+   ✓ R1: eventos > en curso o a LEAD_DAYS de empezar; ni antes ni después 69ms
+   ✓ R1: eventos > sin publicar, mal formado o fixture no sale; el fixture sí en el emulador demo 11ms
+   ✓ R1: eventos > la forma de la tarjeta: instantes de Santo Domingo, lugar, hub y la imagen solo del bucket 9ms
+   ✓ R1: eventos > extras rotos no tumban el evento 11ms
+   ✓ R1: feriados > el de hoy y los del fin de semana que viene; ni el de ayer ni uno a mitad de semana 6ms
+   ✓ R1: feriados > el id manda: un documento cuyo date no es su id no sale 2ms
+   ✓ R1: feriados > lleva su clase, el día del que se movió y la provincia si es local 1ms
+   ↓ R6: puente > un feriado el viernes de antes o el lunes de después del fin de semana sale; el jueves y el martes no
+   ↓ R6: puente > el sábado y el domingo siguen viendo el lunes; el viernes ya pasó
+   ↓ R6: puente > el lunes feriado de hoy sale, y el del lunes que viene todavía no
+   × R1: temporadas > las que cubren hoy, la que termina antes primero, incluida la que cruza el año 17ms
+     → expected [] to deeply equal [ 'season:navidad', 'season:invierno' ]
+   ✓ R1: orden y tope > en curso, feriados, por venir por su inicio, temporadas; como mucho 8 10ms
+   ✓ R1: orden y tope > el fin de semana real de febrero de 2027 (fixture) 3ms
+   ✓ R1: orden y tope > un día que no existe lanza 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/today/feed.test.ts > R1: seasonCovers > un rango que cruza el fin de año
+AssertionError: expected false to be true // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+ ❯ src/lib/today/feed.test.ts:61:58
+     59|   });
+     60|   it('un rango que cruza el fin de año', () => {
+     61|     expect(seasonCovers('12-01', '01-31', '2030-12-01')).toBe(true);
+       |                                                          ^
+     62|     expect(seasonCovers('12-01', '01-31', '2030-12-31')).toBe(true);
+     63|     expect(seasonCovers('12-01', '01-31', '2031-01-01')).toBe(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/lib/today/feed.test.ts > R1: temporadas > las que cubren hoy, la que termina antes primero, incluida la que cruza el año
+AssertionError: expected [] to deeply equal [ 'season:navidad', 'season:invierno' ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [[39m
+[32m-   "season:navidad",[39m
+[32m-   "season:invierno",[39m
+[32m- ][39m
+[31m+ [][39m
+
+ ❯ src/lib/today/feed.test.ts:205:44
+    203|       { id: 'fecha-rota', data: season('02-30', '03-10') },
+    204|     ];
+    205|     expect(ids({ seasons }, '2030-12-20')).toEqual(['season:navidad', …
+       |                                            ^
+    206|     expect(ids({ seasons }, '2031-01-10')).toEqual(['season:navidad', …
+    207|     expect(ids({ seasons }, '2031-02-10')).toEqual(['season:invierno']…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 14 passed | 3 skipped (19)
+   Start at  22:18:57
+   Duration  2.07s (transform 506ms, setup 51ms, collect 993ms, tests 204ms, environment 0ms, prepare 285ms)
+
