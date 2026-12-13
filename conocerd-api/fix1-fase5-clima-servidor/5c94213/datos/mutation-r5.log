@@ -1,0 +1,47 @@
+# R5 at 5c94213, with R5.patch applied
+# $ pnpm exec vitest run test/cron-worker.test.ts
+
+ RUN  v3.2.7 /home/decruce/.t3/worktrees/ConoceRD/t3-23be5a44-5f78e9fc6e73acc9/api
+
+ ❯ test/cron-worker.test.ts (5 tests | 1 failed) 8ms
+   × cron worker > declara en wrangler exactamente los crons de jobs.ts 5ms
+     → expected [ '0 * * * *', '0 */6 1-6 * *', …(4) ] to deeply equal [ '0 * * * *', '0 */6 1-6 * *', …(5) ]
+   ✓ cron worker > apunta cada cron a una ruta que existe 0ms
+   ✓ cron worker > vercel.json ya no declara crons, para que no corran dos veces 0ms
+   ✓ cron worker > llama a la ruta del cron con el secreto como Bearer 2ms
+   ✓ cron worker > falla si la API no responde 2xx o el cron no tiene ruta 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/cron-worker.test.ts > cron worker > declara en wrangler exactamente los crons de jobs.ts
+AssertionError: expected [ '0 * * * *', '0 */6 1-6 * *', …(4) ] to deeply equal [ '0 * * * *', '0 */6 1-6 * *', …(5) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[2m    "0 * * * *",[22m
+[2m    "0 */6 1-6 * *",[22m
+[32m-   "10 * * * *",[39m
+[2m    "15 * * * *",[22m
+[2m    "30 * * * *",[22m
+[2m    "45 * * * *",[22m
+[2m    "50 * * * *",[22m
+[2m  ][22m
+
+ ❯ test/cron-worker.test.ts:19:41
+     17| describe('cron worker', () => {
+     18|   it('declara en wrangler exactamente los crons de jobs.ts', () => {
+     19|     expect([...wranglerCrons()].sort()).toEqual(Object.keys(CRON_JOBS)…
+       |                                         ^
+     20|   });
+     21| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (5)
+   Start at  23:21:10
+   Duration  3.65s (transform 36ms, setup 10ms, collect 74ms, tests 8ms, environment 0ms, prepare 43ms)
+
