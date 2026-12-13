@@ -1,0 +1,236 @@
+# R1 at 09cdc79, with R1.patch applied
+# $ pnpm exec vitest run test/rewards-milestones.test.ts -t "R1:"
+
+ RUN  v3.2.7 /home/decruce/.t3/worktrees/ConoceRD/t3-0f6a3a75-0ea3aab9d5ea200e/api
+
+ ❯ test/rewards-milestones.test.ts (17 tests | 8 failed | 9 skipped) 6746ms
+   × R1: milestones, counting and wins against the emulator > a province with 5 or more published places: 4 verified is no win, the 5th creates provincia-peravia@3 once 591ms
+     → expected { fundingSource: 'none', …(1) } to deeply equal { fundingSource: 'none', …(1) }
+   × R1: milestones, counting and wins against the emulator > a province with 3 published places completes at 3, not at 2 500ms
+     → expected [] to match object [ { …(3) } ]
+   × R1: milestones, counting and wins against the emulator > cartografo: 10 accepted new destinations win ["cartografo@1"], one fewer does not 460ms
+     → expected [] to deeply equal [ 'cartografo@1' ]
+   × R1: milestones, counting and wins against the emulator > cartografo: 25 accepted new destinations win ["cartografo@1","cartografo@2"], one fewer does not 309ms
+     → expected [] to deeply equal [ 'cartografo@1' ]
+   × R1: milestones, counting and wins against the emulator > cartografo: 50 accepted new destinations win ["cartografo@1","cartografo@2","cartografo@3"], one fewer does not 584ms
+     → expected [ 'cartografo@1' ] to deeply equal [ 'cartografo@1', 'cartografo@2' ]
+   × R1: milestones, counting and wins against the emulator > critico-local@3: 50 live reviews read from reviews, never from stats/summary 515ms
+     → expected [] to match object [ { id: 'critico-local@3', …(3) } ]
+   × R1: milestones, counting and wins against the emulator > two reads at once create one win 253ms
+     → expected [] to deeply equal [ 'cartografo@1' ]
+   × R1: milestones, counting and wins against the emulator > GET /me/rewards answers the caller only, and 401 without a session 316ms
+     → expected { fundingSource: 'none', …(1) } to match object { fundingSource: 'none', …(1) }
+   ↓ R2: milestones, the funding source and the business opt-in against the emulator > none gives recognition; partner reads as none and logs once
+   ↓ R2: milestones, the funding source and the business opt-in against the emulator > switching to business_opt_in makes a 30 day old win redeemable and a 100 day old one expired
+   ↓ R2: milestones, the funding source and the business opt-in against the emulator > PUT /business/{id}/reward/milestones: owner only, share 1..monthlyQuota, stored while the source is none
+   ↓ R3: milestones, the milestone target of redeem against the emulator > a Cartógrafo win redeems at any opted-in business: its item, no visits needed, the win marked, once ever
+   ↓ R3: milestones, the milestone target of redeem against the emulator > milestone_not_redeemable and nothing written: source none, no opt-in, an expired win, a win not held, an unknown milestone
+   ↓ R3: milestones, the milestone target of redeem against the emulator > province scope: a province win is refused in another province and redeems in its own
+   ↓ R3: milestones, the milestone target of redeem against the emulator > monthlyShare exhausted is not_available quota while the business reward still redeems; a milestone counts in monthlyQuota
+   ↓ R3: milestones, the milestone target of redeem against the emulator > one redemption per win under two concurrent redeems at two businesses
+   ↓ R3: milestones, the milestone target of redeem against the emulator > shares the one-per-business-per-day lock with the business reward, and a paused business gives neither
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/rewards-milestones.test.ts > R1: milestones, counting and wins against the emulator > a province with 5 or more published places: 4 verified is no win, the 5th creates provincia-peravia@3 once
+AssertionError: expected { fundingSource: 'none', …(1) } to deeply equal { fundingSource: 'none', …(1) }
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[2m    "fundingSource": "none",[22m
+[32m-   "milestones": [[39m
+[32m-     {[39m
+[32m-       "expiresAt": null,[39m
+[32m-       "id": "provincia-peravia@3",[39m
+[32m-       "level": 3,[39m
+[32m-       "redeemedAt": null,[39m
+[32m-       "stampId": "provincia-peravia",[39m
+[32m-       "status": "recognition",[39m
+[32m-       "title": "Provincia completa: Peravia",[39m
+[32m-       "where": null,[39m
+[32m-       "wonAt": "2027-03-15T16:00:00.000Z",[39m
+[32m-     },[39m
+[32m-   ],[39m
+[31m+   "milestones": [],[39m
+[2m  }[22m
+
+ ❯ test/rewards-milestones.test.ts:154:19
+    152|     await visit(uid, PERAVIA.slice(4, 5));
+    153|     const first = await wins.myRewards(uid, at());
+    154|     expect(first).toEqual({
+       |                   ^
+    155|       fundingSource: 'none',
+    156|       milestones: [{
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+ FAIL  test/rewards-milestones.test.ts > R1: milestones, counting and wins against the emulator > a province with 3 published places completes at 3, not at 2
+AssertionError: expected [] to match object [ { …(3) } ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [[39m
+[32m-   {[39m
+[32m-     "id": "provincia-san-jose-de-ocoa@3",[39m
+[32m-     "status": "recognition",[39m
+[32m-     "title": "Provincia completa: San José de Ocoa",[39m
+[32m-   },[39m
+[32m- ][39m
+[31m+ [][39m
+
+ ❯ test/rewards-milestones.test.ts:176:58
+    174|     expect(idsOf(await wins.myRewards(uid, at()))).toEqual([]);
+    175|     await visit(uid, OCOA.slice(2));
+    176|     expect((await wins.myRewards(uid, at())).milestones).toMatchObject…
+       |                                                          ^
+    177|       { id: 'provincia-san-jose-de-ocoa@3', title: 'Provincia completa…
+    178|     ]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+
+ FAIL  test/rewards-milestones.test.ts > R1: milestones, counting and wins against the emulator > cartografo: 10 accepted new destinations win ["cartografo@1"], one fewer does not
+AssertionError: expected [] to deeply equal [ 'cartografo@1' ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [[39m
+[32m-   "cartografo@1",[39m
+[32m- ][39m
+[31m+ [][39m
+
+ ❯ test/rewards-milestones.test.ts:193:25
+    191|     await credits(uid, 1);
+    192|     const view = await wins.myRewards(uid, at());
+    193|     expect(idsOf(view)).toEqual(expected);
+       |                         ^
+    194|     expect(view.milestones.find((milestone) => milestone.id === expect…
+    195|       stampId: 'cartografo', level: expected.length, title: `Cartógraf…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯
+
+ FAIL  test/rewards-milestones.test.ts > R1: milestones, counting and wins against the emulator > cartografo: 25 accepted new destinations win ["cartografo@1","cartografo@2"], one fewer does not
+AssertionError: expected [] to deeply equal [ 'cartografo@1' ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [[39m
+[32m-   "cartografo@1",[39m
+[32m- ][39m
+[31m+ [][39m
+
+ ❯ test/rewards-milestones.test.ts:190:52
+    188|     // Accepted photos are credits too, and are not new destinations.
+    189|     await credits(uid, 5, 'photo');
+    190|     expect(idsOf(await wins.myRewards(uid, at()))).toEqual(expected.sl…
+       |                                                    ^
+    191|     await credits(uid, 1);
+    192|     const view = await wins.myRewards(uid, at());
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯
+
+ FAIL  test/rewards-milestones.test.ts > R1: milestones, counting and wins against the emulator > cartografo: 50 accepted new destinations win ["cartografo@1","cartografo@2","cartografo@3"], one fewer does not
+AssertionError: expected [ 'cartografo@1' ] to deeply equal [ 'cartografo@1', 'cartografo@2' ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[2m    "cartografo@1",[22m
+[32m-   "cartografo@2",[39m
+[2m  ][22m
+
+ ❯ test/rewards-milestones.test.ts:190:52
+    188|     // Accepted photos are credits too, and are not new destinations.
+    189|     await credits(uid, 5, 'photo');
+    190|     expect(idsOf(await wins.myRewards(uid, at()))).toEqual(expected.sl…
+       |                                                    ^
+    191|     await credits(uid, 1);
+    192|     const view = await wins.myRewards(uid, at());
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/8]⎯
+
+ FAIL  test/rewards-milestones.test.ts > R1: milestones, counting and wins against the emulator > critico-local@3: 50 live reviews read from reviews, never from stats/summary
+AssertionError: expected [] to match object [ { id: 'critico-local@3', …(3) } ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [[39m
+[32m-   {[39m
+[32m-     "id": "critico-local@3",[39m
+[32m-     "level": 3,[39m
+[32m-     "stampId": "critico-local",[39m
+[32m-     "title": "Reseñas: 50 publicadas",[39m
+[32m-   },[39m
+[32m- ][39m
+[31m+ [][39m
+
+ ❯ test/rewards-milestones.test.ts:208:58
+    206|     expect(idsOf(await wins.myRewards(uid, at()))).toEqual([]);
+    207|     await reviews(uid, 1);
+    208|     expect((await wins.myRewards(uid, at())).milestones).toMatchObject…
+       |                                                          ^
+    209|       { id: 'critico-local@3', stampId: 'critico-local', level: 3, tit…
+    210|     ]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/8]⎯
+
+ FAIL  test/rewards-milestones.test.ts > R1: milestones, counting and wins against the emulator > two reads at once create one win
+AssertionError: expected [] to deeply equal [ 'cartografo@1' ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [[39m
+[32m-   "cartografo@1",[39m
+[32m- ][39m
+[31m+ [][39m
+
+ ❯ test/rewards-milestones.test.ts:217:22
+    215|     await credits(uid, 10);
+    216|     const [a, b] = await Promise.all([wins.myRewards(uid, at()), wins.…
+    217|     expect(idsOf(a)).toEqual(['cartografo@1']);
+       |                      ^
+    218|     expect(b).toEqual(a);
+    219|     expect((await db.collection('users').doc(uid).collection('mileston…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/8]⎯
+
+ FAIL  test/rewards-milestones.test.ts > R1: milestones, counting and wins against the emulator > GET /me/rewards answers the caller only, and 401 without a session
+AssertionError: expected { fundingSource: 'none', …(1) } to match object { fundingSource: 'none', …(1) }
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[2m    "fundingSource": "none",[22m
+[32m-   "milestones": [[39m
+[32m-     {[39m
+[32m-       "id": "cartografo@1",[39m
+[32m-       "status": "recognition",[39m
+[32m-     },[39m
+[32m-   ],[39m
+[31m+   "milestones": [],[39m
+[2m  }[22m
+
+ ❯ test/rewards-milestones.test.ts:227:29
+    225|     const ok = await rewardsRoute.GET(new NextRequest('http://localhos…
+    226|     expect(ok.status).toBe(200);
+    227|     expect(await ok.json()).toMatchObject({ fundingSource: 'none', mil…
+       |                             ^
+    228|     expect((await rewardsRoute.GET(new NextRequest('http://localhost/m…
+    229|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/8]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  8 failed | 9 skipped (17)
+   Start at  01:04:01
+   Duration  10.55s (transform 2.57s, setup 52ms, collect 3.03s, tests 6.75s, environment 0ms, prepare 117ms)
+
