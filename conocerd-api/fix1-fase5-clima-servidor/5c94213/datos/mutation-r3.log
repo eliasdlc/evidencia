@@ -1,0 +1,72 @@
+# R3 at 5c94213, with R3.patch applied
+# $ firebase emulators:exec --only auth,firestore --project demo-conocerd "pnpm exec vitest run test/weather/cron-emulator.test.ts"
+i  emulators: Starting emulators: auth, firestore
+i  emulators: Detected demo project ID "demo-conocerd", emulated services will use a demo configuration and attempts to access non-emulated services for this project will fail.
+⚠  firestore: Cloud Firestore Emulator does not support multiple databases yet.
+⚠  firestore: Did not find a Cloud Firestore rules file specified in a firebase.json config file.
+⚠  firestore: The emulator will default to allowing all reads and writes. Learn more about this option: https://firebase.google.com/docs/emulator-suite/install_and_configure#security_rules_configuration.
+i  firestore: Firestore Emulator logging to firestore-debug.log
+✔  firestore: Firestore Emulator was started in standard edition.
+✔  firestore: Firestore Emulator UI websocket is running on 9150.
+i  Running script: pnpm exec vitest run test/weather/cron-emulator.test.ts
+
+ RUN  v3.2.7 /home/decruce/.t3/worktrees/ConoceRD/t3-23be5a44-5f78e9fc6e73acc9/api
+
+ ❯ test/weather/cron-emulator.test.ts (11 tests | 1 failed) 4147ms
+   × weather cron against the emulator > writes each cell and the evening snapshot, then deletes snapshots older than 3 days 122ms
+     → expected { cells: 2, fetched: 2, …(7) } to deeply equal { cells: 2, fetched: 2, …(7) }
+   ✓ weather cron against the emulator > does not ask MET again before Expires, nor take a second snapshot the same evening 58ms
+   ✓ weather cron against the emulator > revalidates an expired cell with If-Modified-Since and keeps its hours on a 304 28ms
+   ✓ weather cron against the emulator > R7: a MET that never answers ends the run at its budget, with a summary and those cells failed  1606ms
+   ✓ weather cron against the emulator > R7: the cells are taken stalest first, a never fetched one before any 125ms
+   ✓ weather cron against the emulator > R7: the cells a cut run did not reach open the next run 122ms
+   ✓ weather cron against the emulator > stops taking cells after a 429 from MET and says so in the summary 78ms
+   ✓ weather cron against the emulator > stops taking cells after a 403 from MET and says so in the summary 69ms
+   ✓ weather cron against the emulator > goes through every cell when MET fails without throttling 64ms
+   ✓ weather cron against the emulator > keeps the hours of a cell through a 200 without hours, and takes the snapshot on a later run 44ms
+   ✓ weather cron against the emulator > the route refuses a call without the cron secret 20ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/weather/cron-emulator.test.ts > weather cron against the emulator > writes each cell and the evening snapshot, then deletes snapshots older than 3 days
+AssertionError: expected { cells: 2, fetched: 2, …(7) } to deeply equal { cells: 2, fetched: 2, …(7) }
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[33m@@ -1,9 +1,9 @@[39m
+[2m  {[22m
+[2m    "cells": 2,[22m
+[2m    "complete": true,[22m
+[32m-   "deleted": 1,[39m
+[31m+   "deleted": 0,[39m
+[2m    "failed": 0,[22m
+[2m    "fetched": 2,[22m
+[2m    "notModified": 0,[22m
+[2m    "skipped": 0,[22m
+[2m    "snapshots": 2,[22m
+
+ ❯ test/weather/cron-emulator.test.ts:94:20
+     92|     const fetcher = vi.fn<Fetcher>(async () => recordedAnswer());
+     93|     const result = await cron.runWeatherCron({ db, fetcher, cells: CEL…
+     94|     expect(result).toEqual({
+       |                    ^
+     95|       cells: 2,
+     96|       fetched: 2,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 10 passed (11)
+   Start at  23:20:52
+   Duration  4.37s (transform 121ms, setup 10ms, collect 58ms, tests 4.15s, environment 0ms, prepare 40ms)
+
+⚠  Script exited unsuccessfully (code 1)
+i  emulators: Shutting down emulators.
+i  firestore: Stopping Firestore Emulator
+i  auth: Stopping Authentication Emulator
+i  hub: Stopping emulator hub
+i  logging: Stopping Logging Emulator
+
+Error: Script "pnpm exec vitest run test/weather/cron-emulator.test.ts" exited with code 1
