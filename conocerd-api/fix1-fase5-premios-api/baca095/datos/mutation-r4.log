@@ -1,0 +1,56 @@
+# R4 at baca095, with R4.patch applied
+# $ pnpm exec vitest run test/rewards-schema.test.ts -t "R4:"
+
+ RUN  v3.2.7 /home/decruce/.t3/worktrees/ConoceRD/t3-08201579-de19943b77044813/api
+
+ ❯ test/rewards-schema.test.ts (21 tests | 1 failed | 18 skipped) 17ms
+   ↓ R1: schema v2 > fills the defaults: one item per redemption and the first visit wins
+   ↓ R1: schema v2 > minSpend takes 100..20000 and refuses the rest
+   ↓ R1: schema v2 > monthlyQuota takes 1..500 and refuses the rest
+   ↓ R1: schema v2 > dailyMax takes 1..200 and refuses the rest
+   ↓ R1: schema v2 > visitsRequired takes 1..10 and refuses the rest
+   ↓ R1: schema v2 > dailyMax null is no daily cap; minSpend and monthlyQuota are required
+   ↓ R1: schema v2 > dish is a kind, discount no longer is (in kind only, never a bill discount)
+   ↓ R1: schema v2 > perCode and maxPerCode are literals: per_person or 2 items is 422
+   ↓ R1: schema v2 > a v1 document (no minSpend) reads as absent; a v2 one reads whole
+   ↓ R2: redeem body > is strict: no scannedAt (online only), no unknown target
+   ↓ R2: code tail and clock > is 4 characters without 0, O, 1 or I, and the same scanId gives the same code
+   ↓ R2: code tail and clock > the day and month roll at Santo Domingo midnight (04:00 UTC)
+   ↓ R3: auto-pause rule > 11 to 5 pauses; 7 to 0 does not (sample); 10 to 6 does not (ratio); 10 to 5 does not (exactly half)
+   ↓ R3: auto-pause rule > grace: under 28 days since activation or resume never pauses; a failed count never pauses
+   ↓ R3: auto-pause rule > the windows are the 28 Santo Domingo days before today and the 28 before those
+   ↓ R1: migration guard > requires --project equal to the configured project
+   ↓ R1: migration guard > a demo project only through a local emulator; a real project never through an emulator host
+   ↓ R1: migration guard > prints destination, before and action
+   × R4: the 8A traveler-QR door flow is retired > POST /qr/issue answers 410 moved_to_point_qr 9ms
+     → expected 404 to be 410 // Object.is equality
+   ✓ R4: the 8A traveler-QR door flow is retired > POST /qr/check answers 410 moved_to_point_qr 4ms
+   ✓ R4: the 8A traveler-QR door flow is retired > POST /qr/redeem answers 410 moved_to_point_qr 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/rewards-schema.test.ts > R4: the 8A traveler-QR door flow is retired > POST /qr/issue answers 410 moved_to_point_qr
+AssertionError: expected 404 to be 410 // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 410[39m
+[31m+ 404[39m
+
+ ❯ test/rewards-schema.test.ts:158:29
+    156|   it.each(Object.keys(routes) as (keyof typeof routes)[])('POST /qr/%s…
+    157|     const response = await (await routes[name]()).POST();
+    158|     expect(response.status).toBe(410);
+       |                             ^
+    159|     expect(await response.json()).toEqual({ error: 'moved_to_point_qr'…
+    160|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed | 18 skipped (21)
+   Start at  01:26:38
+   Duration  839ms (transform 334ms, setup 10ms, collect 659ms, tests 17ms, environment 0ms, prepare 45ms)
+
