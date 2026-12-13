@@ -1,0 +1,65 @@
+# R3 at d9c80fc, with R3.patch applied
+# $ ./node_modules/.bin/vitest run src/lib/sponsored/stop-emulator.test.ts -t "R3:"
+
+ RUN  v3.2.7 /home/decruce/.t3/worktrees/ConoceRD/t3-70bc14a8-f60410e7dac62aaa/api
+
+ ❯ src/lib/sponsored/stop-emulator.test.ts (8 tests | 2 failed | 6 skipped) 2680ms
+   ↓ sponsored stop against the demo emulator (fixture) > R2: first call writes the day and counts once; the same place again is allowed without a second count
+   × sponsored stop against the demo emulator (fixture) > R3: a different sponsored place the same day is refused and counts nothing 43ms
+     → expected { allowed: true } to deeply equal { allowed: false }
+   × sponsored stop against the demo emulator (fixture) > R3: simultaneous first calls for two places let exactly one win 2558ms
+     → expected [ Array(2) ] to have a length of 1 but got 2
+   ↓ sponsored stop against the demo emulator (fixture) > R4: refuses a place that is not sponsored or does not exist, writing nothing
+   ↓ sponsored stop against the demo emulator (fixture) > R4: refuses a date that is not today or tomorrow in Santo Domingo
+   ↓ sponsored stop against the demo emulator (fixture) > R2: simultaneous first calls for the same place count once
+   ↓ sponsored stop against the demo emulator (fixture) > R2: counts a stop shown on the last night of a month in the month of the route day
+   ↓ sponsored stop against the demo emulator (fixture) > R4: refuses a place that stopped being sponsored, even after it was shown that day
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/sponsored/stop-emulator.test.ts > sponsored stop against the demo emulator (fixture) > R3: a different sponsored place the same day is refused and counts nothing
+AssertionError: expected { allowed: true } to deeply equal { allowed: false }
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "allowed": false,[39m
+[31m+   "allowed": true,[39m
+[2m  }[22m
+
+ ❯ src/lib/sponsored/stop-emulator.test.ts:59:88
+     57|       await recordSponsoredStop(uid, { destinationId: sponsoredA, date…
+     58|       const before = await stopShown(sponsoredB);
+     59|       expect(await recordSponsoredStop(uid, { destinationId: sponsored…
+       |                                                                                        ^
+     60|       expect(await stopShown(sponsoredB)).toBe(before);
+     61|       const day = (await db().doc(`users/${uid}/${SPONSORED_STOP_DAYS}…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/lib/sponsored/stop-emulator.test.ts > sponsored stop against the demo emulator (fixture) > R3: simultaneous first calls for two places let exactly one win
+AssertionError: expected [ Array(2) ] to have a length of 1 but got 2
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 1[39m
+[31m+ 2[39m
+
+ ❯ src/lib/sponsored/stop-emulator.test.ts:76:48
+     74|         recordSponsoredStop(uid, { destinationId: sponsoredB, date }, …
+     75|       ]);
+     76|       expect(results.filter((r) => r.allowed)).toHaveLength(1);
+       |                                                ^
+     77|       const after = [(await stopShown(sponsoredA)) ?? 0, (await stopSh…
+     78|       expect(after[0] - before[0] + after[1] - before[1]).toBe(1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 6 skipped (8)
+   Start at  21:50:01
+   Duration  3.17s (transform 61ms, setup 7ms, collect 227ms, tests 2.68s, environment 0ms, prepare 36ms)
+
