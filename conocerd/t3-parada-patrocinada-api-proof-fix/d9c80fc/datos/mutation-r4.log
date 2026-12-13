@@ -1,0 +1,70 @@
+# R4 at d9c80fc, with R4.patch applied
+# $ ./node_modules/.bin/vitest run src/lib/sponsored/stop-emulator.test.ts src/lib/sponsored/stop.test.ts -t "R4:"
+
+ RUN  v3.2.7 /home/decruce/.t3/worktrees/ConoceRD/t3-70bc14a8-f60410e7dac62aaa/api
+
+ ❯ src/lib/sponsored/stop-emulator.test.ts (8 tests | 2 failed | 5 skipped) 2635ms
+   ↓ sponsored stop against the demo emulator (fixture) > R2: first call writes the day and counts once; the same place again is allowed without a second count
+   ↓ sponsored stop against the demo emulator (fixture) > R3: a different sponsored place the same day is refused and counts nothing
+   ↓ sponsored stop against the demo emulator (fixture) > R3: simultaneous first calls for two places let exactly one win
+   × sponsored stop against the demo emulator (fixture) > R4: refuses a place that is not sponsored or does not exist, writing nothing 562ms
+     → promise resolved "{ allowed: true }" instead of rejecting
+   ✓ sponsored stop against the demo emulator (fixture) > R4: refuses a date that is not today or tomorrow in Santo Domingo 3ms
+   ↓ sponsored stop against the demo emulator (fixture) > R2: simultaneous first calls for the same place count once
+   ↓ sponsored stop against the demo emulator (fixture) > R2: counts a stop shown on the last night of a month in the month of the route day
+   × sponsored stop against the demo emulator (fixture) > R4: refuses a place that stopped being sponsored, even after it was shown that day 517ms
+     → promise resolved "{ allowed: true }" instead of rejecting
+ ✓ src/lib/sponsored/stop.test.ts (4 tests | 2 skipped) 15ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/sponsored/stop-emulator.test.ts > sponsored stop against the demo emulator (fixture) > R4: refuses a place that is not sponsored or does not exist, writing nothing
+AssertionError: promise resolved "{ allowed: true }" instead of rejecting
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- Error {[39m
+[32m-   "message": "rejected promise",[39m
+[31m+ {[39m
+[31m+   "allowed": true,[39m
+[2m  }[22m
+
+ ❯ src/lib/sponsored/stop-emulator.test.ts:87:81
+     85|     const uid = `fixture-traveler-${randomUUID()}`;
+     86|     try {
+     87|       await expect(recordSponsoredStop(uid, { destinationId: plain, da…
+       |                                                                                 ^
+     88|         .rejects.toMatchObject({ status: 409, code: 'not_sponsored' });
+     89|       await expect(recordSponsoredStop(uid, { destinationId: `fixture-…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/lib/sponsored/stop-emulator.test.ts > sponsored stop against the demo emulator (fixture) > R4: refuses a place that stopped being sponsored, even after it was shown that day
+AssertionError: promise resolved "{ allowed: true }" instead of rejecting
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- Error {[39m
+[32m-   "message": "rejected promise",[39m
+[31m+ {[39m
+[31m+   "allowed": true,[39m
+[2m  }[22m
+
+ ❯ src/lib/sponsored/stop-emulator.test.ts:143:82
+    141|       expect(await recordSponsoredStop(uid, { destinationId: lapsed, d…
+    142|       await db().doc(`destinations/${lapsed}`).update({ isSponsored: f…
+    143|       await expect(recordSponsoredStop(uid, { destinationId: lapsed, d…
+       |                                                                                  ^
+    144|         .rejects.toMatchObject({ status: 409, code: 'not_sponsored' });
+    145|     } finally {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  2 failed | 3 passed | 7 skipped (12)
+   Start at  21:50:20
+   Duration  13.13s (transform 900ms, setup 90ms, collect 7.06s, tests 2.65s, environment 1ms, prepare 642ms)
+
