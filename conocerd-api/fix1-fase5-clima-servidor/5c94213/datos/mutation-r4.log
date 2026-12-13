@@ -1,0 +1,53 @@
+# R4 at 5c94213, with R4.patch applied
+# $ pnpm exec vitest run test/weather/points-route.test.ts
+
+ RUN  v3.2.7 /home/decruce/.t3/worktrees/ConoceRD/t3-23be5a44-5f78e9fc6e73acc9/api
+
+ ❯ test/weather/points-route.test.ts (18 tests | 1 failed) 160ms
+   ✓ POST /weather/points > answers the contract shape with local hours, levels and the evening before 69ms
+   ✓ POST /weather/points > gives empty hours beyond the forecast and a null eveningBefore without a snapshot 9ms
+   ✓ POST /weather/points > gives a point over 40 km from every cell a null cellId, no hours, a null eveningBefore and no reads 5ms
+   ✓ POST /weather/points > keeps the far point null beside a near one, and a null updatedAt while the cell has no data 11ms
+   ✓ POST /weather/points > R6: a second call within 10 minutes reads nothing from Firestore, and the first one after them reads again 5ms
+   ✓ POST /weather/points > R6: another day of the same cell reads only its snapshot 4ms
+   ✓ POST /weather/points > R6: a date outside yesterday..today+3 in Santo Domingo (two days ago) answers empty lists and reads nothing 5ms
+   ✓ POST /weather/points > R6: a date outside yesterday..today+3 in Santo Domingo (four days ahead) answers empty lists and reads nothing 5ms
+   ✓ POST /weather/points > R6: a date outside yesterday..today+3 in Santo Domingo (years ahead) answers empty lists and reads nothing 3ms
+   ✓ POST /weather/points > R6: a date outside yesterday..today+3 in Santo Domingo (years ago) answers empty lists and reads nothing 3ms
+   ✓ POST /weather/points > R6: the days answered are counted in Santo Domingo, not in UTC 5ms
+   ✓ POST /weather/points > rejects no points with 422 3ms
+   × POST /weather/points > rejects 26 points with 422 7ms
+     → expected 200 to be 422 // Object.is equality
+   ✓ POST /weather/points > rejects a date that does not exist with 422 4ms
+   ✓ POST /weather/points > rejects a date in another format with 422 7ms
+   ✓ POST /weather/points > rejects a latitude out of range with 422 6ms
+   ✓ POST /weather/points > rejects a point without id with 422 3ms
+   ✓ POST /weather/points > accepts 25 points 5ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/weather/points-route.test.ts > POST /weather/points > rejects 26 points with 422
+AssertionError: expected 200 to be 422 // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 422[39m
+[31m+ 200[39m
+
+ ❯ test/weather/points-route.test.ts:241:20
+    239|   ])('rejects %s with 422', async (_case, body) => {
+    240|     const { status, json } = await post(body);
+    241|     expect(status).toBe(422);
+       |                    ^
+    242|     expect(json.error).toBe('invalid_body');
+    243|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 17 passed (18)
+   Start at  23:21:04
+   Duration  348ms (transform 66ms, setup 9ms, collect 46ms, tests 160ms, environment 0ms, prepare 39ms)
+
