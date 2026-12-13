@@ -1,0 +1,53 @@
+# R6 at 6891dcf, with R6.patch applied
+# $ flock /tmp/claude-1000/conocerd-emulators.lock firebase emulators:exec --only firestore --project demo-conocerd "pnpm exec vitest run src/hoy/repositorio-emulador.test.ts -t 'R6:'"
+i  emulators: Starting emulators: firestore
+i  emulators: Detected demo project ID "demo-conocerd", emulated services will use a demo configuration and attempts to access non-emulated services for this project will fail.
+⚠  firestore: Cloud Firestore Emulator does not support multiple databases yet.
+⚠  firestore: Did not find a Cloud Firestore rules file specified in a firebase.json config file.
+⚠  firestore: The emulator will default to allowing all reads and writes. Learn more about this option: https://firebase.google.com/docs/emulator-suite/install_and_configure#security_rules_configuration.
+i  firestore: Firestore Emulator logging to firestore-debug.log
+✔  firestore: Firestore Emulator was started in standard edition.
+✔  firestore: Firestore Emulator UI websocket is running on 9150.
+i  Running script: pnpm exec vitest run src/hoy/repositorio-emulador.test.ts -t 'R6:'
+
+ RUN  v4.1.10 /home/decruce/.t3/worktrees/ConoceRD/t3-32714f73-b1f6563223129843/admin
+
+ ❯ src/hoy/repositorio-emulador.test.ts (12 tests | 1 failed | 9 skipped) 661ms
+     × R6: aprobar una rechazada y rechazar una aprobada fallan con YaDecidida y no escriben nada 53ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/hoy/repositorio-emulador.test.ts > Hoy contra el emulador de Firestore > R6: aprobar una rechazada y rechazar una aprobada fallan con YaDecidida y no escriben nada
+AssertionError: promise resolved "undefined" instead of rejecting
+
+- Expected:
+Error {
+  "message": "rejected promise",
+}
+
++ Received:
+undefined
+
+ ❯ src/hoy/repositorio-emulador.test.ts:166:91
+    164|
+    165|     await expect(aprobarPropuesta('p-ya-rechazada', 'admin-fixture')).…
+    166|     await expect(rechazarPropuesta('p-ya-aprobada', 'Cambio de opinión…
+       |                                                                                           ^
+    167|
+    168|     expect(await foto('p-ya-rechazada')).toEqual(antes.rechazada);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed | 9 skipped (12)
+   Start at  22:50:17
+   Duration  1.13s (transform 192ms, setup 0ms, import 352ms, tests 661ms, environment 0ms)
+
+⚠  Script exited unsuccessfully (code 1)
+i  emulators: Shutting down emulators.
+i  firestore: Stopping Firestore Emulator
+i  hub: Stopping emulator hub
+i  logging: Stopping Logging Emulator
+
+Error: Script "pnpm exec vitest run src/hoy/repositorio-emulador.test.ts -t 'R6:'" exited with code 1
