@@ -1,0 +1,45 @@
+# R4 at 70b71f4, with R4.patch applied
+# $ pnpm exec vitest run test/weather/points-route.test.ts
+
+ RUN  v3.2.7 /home/decruce/.t3/worktrees/ConoceRD/t3-b4bdd91c-46523c9e8ce904ee/api
+
+ ❯ test/weather/points-route.test.ts (10 tests | 1 failed) 90ms
+   ✓ POST /weather/points > answers the contract shape with local hours, levels and the evening before 76ms
+   ✓ POST /weather/points > gives empty hours beyond the forecast and a null eveningBefore without a snapshot 1ms
+   ✓ POST /weather/points > gives a point over 40 km from every cell no cell and no reads 1ms
+   ✓ POST /weather/points > rejects no points with 422 1ms
+   × POST /weather/points > rejects 26 points with 422 7ms
+     → expected 200 to be 422 // Object.is equality
+   ✓ POST /weather/points > rejects a date that does not exist with 422 1ms
+   ✓ POST /weather/points > rejects a date in another format with 422 1ms
+   ✓ POST /weather/points > rejects a latitude out of range with 422 1ms
+   ✓ POST /weather/points > rejects a point without id with 422 1ms
+   ✓ POST /weather/points > accepts 25 points 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/weather/points-route.test.ts > POST /weather/points > rejects 26 points with 422
+AssertionError: expected 200 to be 422 // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 422[39m
+[31m+ 200[39m
+
+ ❯ test/weather/points-route.test.ts:134:20
+    132|   ])('rejects %s with 422', async (_case, body) => {
+    133|     const { status, json } = await post(body);
+    134|     expect(status).toBe(422);
+       |                    ^
+    135|     expect(json.error).toBe('invalid_body');
+    136|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 9 passed (10)
+   Start at  22:55:20
+   Duration  283ms (transform 68ms, setup 10ms, collect 40ms, tests 90ms, environment 0ms, prepare 42ms)
+
