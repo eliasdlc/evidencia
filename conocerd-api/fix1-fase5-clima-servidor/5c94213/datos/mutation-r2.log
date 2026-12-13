@@ -1,0 +1,50 @@
+# R2 at 5c94213, with R2.patch applied
+# $ pnpm exec vitest run test/weather/met.test.ts
+
+ RUN  v3.2.7 /home/decruce/.t3/worktrees/ConoceRD/t3-23be5a44-5f78e9fc6e73acc9/api
+
+ ❯ test/weather/met.test.ts (15 tests | 1 failed) 117ms
+   ✓ parseCompact > keeps the 60 hourly steps (next_1_hours) as UTC hour starts with mm, symbol and temperature 4ms
+   ✓ parseCompact > drops past hours and stops 60 h after the current hour 1ms
+   ✓ parseCompact > rejects a body that is not a compact forecast 1ms
+   ✓ parseCompact > leaves out an hour without its rain or its temperature instead of writing 0 1ms
+   ✓ fetchForecast > sends the contract User-Agent, 4 decimal coordinates and no If-Modified-Since the first time 10ms
+   × fetchForecast > revalidates with If-Modified-Since and takes the new Expires of a 304 9ms
+     → expected undefined to be 'Sun, 13 Dec 2026 00:39:51 GMT' // Object.is equality
+   ✓ fetchForecast > waits an hour when Expires is missing 2ms
+   ✓ fetchForecast > reports throttling, a ban, a network error and a broken body as failed, never throws 2ms
+   ✓ fetchForecast > gives up a request that never answers after its timeout, as failed 41ms
+   ✓ fetchForecast > gives up a body that never arrives after the same timeout 41ms
+   ✓ fetchForecast > waits 10 seconds for MET by default 0ms
+   ✓ fetchForecast > reports a 200 without a single hour as failed, so the cell keeps the hours it had 2ms
+   ✓ fetchForecast > builds the URL with at most 4 decimals 0ms
+   ✓ levels and Santo Domingo time > classifies rain in one hour 0ms
+   ✓ levels and Santo Domingo time > reads UTC-4 days and hours 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/weather/met.test.ts > fetchForecast > revalidates with If-Modified-Since and takes the new Expires of a 304
+AssertionError: expected undefined to be 'Sun, 13 Dec 2026 00:39:51 GMT' // Object.is equality
+
+[32m- Expected:[39m 
+"Sun, 13 Dec 2026 00:39:51 GMT"
+
+[31m+ Received:[39m 
+undefined
+
+ ❯ test/weather/met.test.ts:87:68
+     85|     );
+     86|     const result = await fetchForecast({ lat: 19.2, lng: -70.5 }, { la…
+     87|     expect(fetcher.mock.calls[0]![1].headers['If-Modified-Since']).toB…
+       |                                                                    ^
+     88|     expect(result).toEqual({
+     89|       kind: 'not-modified',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 14 passed (15)
+   Start at  23:19:57
+   Duration  388ms (transform 48ms, setup 12ms, collect 93ms, tests 117ms, environment 0ms, prepare 48ms)
+
