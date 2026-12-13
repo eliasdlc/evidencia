@@ -1,0 +1,155 @@
+# R1 at baca095, with R1.patch applied
+# $ pnpm exec vitest run test/rewards-schema.test.ts test/rewards-migration.test.ts -t "R1:"
+
+ RUN  v3.2.7 /home/decruce/.t3/worktrees/ConoceRD/t3-08201579-de19943b77044813/api
+
+stdout | test/rewards-migration.test.ts > R1: rewards, migrate-benefits-v2 against the emulator > dry run, apply once, apply again, restore
+App Check omitido: emuladores demo
+
+stdout | test/rewards-migration.test.ts > R1: rewards, migrate-benefits-v2 against the emulator > dry run, apply once, apply again, restore
+[app-check] valido /business/migra-prop-23119f41/reward emuladores-demo
+
+ ❯ test/rewards-migration.test.ts (2 tests | 1 failed) 1096ms
+   × R1: rewards, migrate-benefits-v2 against the emulator > dry run, apply once, apply again, restore 281ms
+     → expected { eligible: false, reward: null, …(6) } to match object { eligible: false, reward: null, …(2) }
+(12 matching properties omitted from actual)
+   ✓ R1: rewards, migrate-benefits-v2 against the emulator > restore never overwrites a v2 reward approved after the migration 70ms
+ ❯ test/rewards-schema.test.ts (21 tests | 3 failed | 9 skipped) 23ms
+   × R1: schema v2 > fills the defaults: one item per redemption and the first visit wins 14ms
+     → expected { active: true, kind: 'dessert', …(8) } to match object { perCode: 'one', maxPerCode: 1, …(1) }
+(9 matching properties omitted from actual)
+   × R1: schema v2 > minSpend takes 100..20000 and refuses the rest 2ms
+     → minSpend=99: expected true to be false // Object.is equality
+   ✓ R1: schema v2 > monthlyQuota takes 1..500 and refuses the rest 1ms
+   ✓ R1: schema v2 > dailyMax takes 1..200 and refuses the rest 1ms
+   ✓ R1: schema v2 > visitsRequired takes 1..10 and refuses the rest 1ms
+   ✓ R1: schema v2 > dailyMax null is no daily cap; minSpend and monthlyQuota are required 0ms
+   ✓ R1: schema v2 > dish is a kind, discount no longer is (in kind only, never a bill discount) 0ms
+   ✓ R1: schema v2 > perCode and maxPerCode are literals: per_person or 2 items is 422 0ms
+   × R1: schema v2 > a v1 document (no minSpend) reads as absent; a v2 one reads whole 2ms
+     → expected { active: true, kind: 'dessert', …(9) } to match object { active: true, kind: 'dessert', …(8) }
+(1 matching property omitted from actual)
+   ↓ R2: redeem body > is strict: no scannedAt (online only), no unknown target
+   ↓ R2: code tail and clock > is 4 characters without 0, O, 1 or I, and the same scanId gives the same code
+   ↓ R2: code tail and clock > the day and month roll at Santo Domingo midnight (04:00 UTC)
+   ↓ R3: auto-pause rule > 11 to 5 pauses; 7 to 0 does not (sample); 10 to 6 does not (ratio); 10 to 5 does not (exactly half)
+   ↓ R3: auto-pause rule > grace: under 28 days since activation or resume never pauses; a failed count never pauses
+   ↓ R3: auto-pause rule > the windows are the 28 Santo Domingo days before today and the 28 before those
+   ✓ R1: migration guard > requires --project equal to the configured project 0ms
+   ✓ R1: migration guard > a demo project only through a local emulator; a real project never through an emulator host 0ms
+   ✓ R1: migration guard > prints destination, before and action 0ms
+   ↓ R4: the 8A traveler-QR door flow is retired > POST /qr/issue answers 410 moved_to_point_qr
+   ↓ R4: the 8A traveler-QR door flow is retired > POST /qr/check answers 410 moved_to_point_qr
+   ↓ R4: the 8A traveler-QR door flow is retired > POST /qr/redeem answers 410 moved_to_point_qr
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/rewards-migration.test.ts > R1: rewards, migrate-benefits-v2 against the emulator > dry run, apply once, apply again, restore
+AssertionError: expected { eligible: false, reward: null, …(6) } to match object { eligible: false, reward: null, …(2) }
+(12 matching properties omitted from actual)
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[2m    "eligible": false,[22m
+[32m-   "proposal": {[39m
+[32m-     "benefit": null,[39m
+[32m-     "decidedAt": Any<String>,[39m
+[32m-     "reason": "Actualiza tu premio: ahora lleva consumo mínimo y cupo del mes",[39m
+[32m-     "status": "rejected",[39m
+[32m-     "submittedAt": "2026-11-20T12:00:00.000Z",[39m
+[32m-   },[39m
+[31m+   "proposal": null,[39m
+[2m    "reward": null,[22m
+[2m    "state": {[22m
+[2m      "status": "off",[22m
+[2m    },[22m
+[2m  }[22m
+
+ ❯ test/rewards-migration.test.ts:89:35
+     87|     );
+     88|     expect(response.status).toBe(200);
+     89|     expect(await response.json()).toMatchObject({
+       |                                   ^
+     90|       eligible: false, reward: null, state: { status: 'off' },
+     91|       proposal: {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  test/rewards-schema.test.ts > R1: schema v2 > fills the defaults: one item per redemption and the first visit wins
+AssertionError: expected { active: true, kind: 'dessert', …(8) } to match object { perCode: 'one', maxPerCode: 1, …(1) }
+(9 matching properties omitted from actual)
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[2m    "maxPerCode": 1,[22m
+[2m    "perCode": "one",[22m
+[32m-   "visitsRequired": 1,[39m
+[31m+   "visitsRequired": 3,[39m
+[2m  }[22m
+
+ ❯ test/rewards-schema.test.ts:27:41
+     25| describe('R1: schema v2', () => {
+     26|   it('fills the defaults: one item per redemption and the first visit …
+     27|     expect(benefitBodySchema.parse(V2)).toMatchObject({ perCode: 'one'…
+       |                                         ^
+     28|   });
+     29| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  test/rewards-schema.test.ts > R1: schema v2 > minSpend takes 100..20000 and refuses the rest
+AssertionError: minSpend=99: expected true to be false // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- false[39m
+[31m+ true[39m
+
+ ❯ test/rewards-schema.test.ts:37:122
+     35|   ] as const)('%s takes %s..%s and refuses the rest', (field, min, max…
+     36|     for (const ok of [min, max]) expect(benefitBodySchema.safeParse({ …
+     37|     for (const value of bad) expect(benefitBodySchema.safeParse({ ...V…
+       |                                                                                                                          ^
+     38|   });
+     39| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  test/rewards-schema.test.ts > R1: schema v2 > a v1 document (no minSpend) reads as absent; a v2 one reads whole
+AssertionError: expected { active: true, kind: 'dessert', …(9) } to match object { active: true, kind: 'dessert', …(8) }
+(1 matching property omitted from actual)
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[33m@@ -9,7 +9,7 @@[39m
+[2m    "perCode": "one",[22m
+[2m    "title": {[22m
+[2m      "en": "House dessert",[22m
+[2m      "es": "Postre de la casa",[22m
+[2m    },[22m
+[32m-   "visitsRequired": 1,[39m
+[31m+   "visitsRequired": 3,[39m
+[2m  }[22m
+
+ ❯ test/rewards-schema.test.ts:63:60
+     61|       visitsRequired: 3, updatedAt: new Date(0) };
+     62|     expect(readBenefit(v1)).toBeNull();
+     63|     expect(readBenefit({ ...V2, updatedAt: new Date(0) })).toMatchObje…
+       |                                                            ^
+     64|   });
+     65| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  4 failed | 10 passed | 9 skipped (23)
+   Start at  01:25:49
+   Duration  2.01s (transform 425ms, setup 11ms, collect 576ms, tests 1.12s, environment 0ms, prepare 87ms)
+
