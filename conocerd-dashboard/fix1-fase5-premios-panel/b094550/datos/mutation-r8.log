@@ -1,0 +1,30 @@
+# R8 at b094550, with R8.patch applied
+# $ pnpm exec vitest run src/features/personas/copy.test.ts -t "R8:"
+
+ RUN  v5.0.5 /home/decruce/.t3/worktrees/ConoceRD/t3-0641dfd2-a3b97ab505c2bd06/dashboard
+
+ ❯ src/features/personas/copy.test.ts (19 tests | 1 failed | 18 skipped) 4ms
+   ❯ the words of the people screens (4)
+     × R8: counts a v2 dish reward, and an unknown kind with a neutral noun instead of throwing 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/features/personas/copy.test.ts > the words of the people screens > R8: counts a v2 dish reward, and an unknown kind with a neutral noun instead of throwing
+TypeError: undefined is not iterable (cannot read property Symbol(Symbol.iterator))
+ ❯ Module.units src/features/personas/copy.ts:31:23
+     29| /** "6 postres", "1 plato"; a kind the panel does not know (a v1 `disc…
+     30| export function units(count: number, kind: BenefitKind): string {
+     31|   const [one, many] = NOUNS[kind as KnownKind];
+       |                       ^
+     32|   return `${count} ${count === 1 ? one : many}`;
+     33| }
+ ❯ src/features/personas/copy.test.ts:59:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 18 skipped (19)
+   Start at  09:26:12
+   Duration  130ms (import 52%, transform 39%, tests 5%, worker 3%)
+
