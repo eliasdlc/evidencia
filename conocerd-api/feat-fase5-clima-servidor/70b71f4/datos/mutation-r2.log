@@ -1,0 +1,45 @@
+# R2 at 70b71f4, with R2.patch applied
+# $ pnpm exec vitest run test/weather/met.test.ts
+
+ RUN  v3.2.7 /home/decruce/.t3/worktrees/ConoceRD/t3-b4bdd91c-46523c9e8ce904ee/api
+
+ ❯ test/weather/met.test.ts (10 tests | 1 failed) 21ms
+   ✓ parseCompact > keeps the 60 hourly steps (next_1_hours) as UTC hour starts with mm, symbol and temperature 5ms
+   ✓ parseCompact > drops past hours and stops 60 h after the current hour 1ms
+   ✓ parseCompact > rejects a body that is not a compact forecast 1ms
+   ✓ fetchForecast > sends the contract User-Agent, 4 decimal coordinates and no If-Modified-Since the first time 5ms
+   × fetchForecast > revalidates with If-Modified-Since and takes the new Expires of a 304 5ms
+     → expected undefined to be 'Sun, 13 Dec 2026 00:39:51 GMT' // Object.is equality
+   ✓ fetchForecast > waits an hour when Expires is missing 1ms
+   ✓ fetchForecast > reports throttling, a ban, a network error and a broken body as failed, never throws 1ms
+   ✓ fetchForecast > builds the URL with at most 4 decimals 0ms
+   ✓ levels and Santo Domingo time > classifies rain in one hour 0ms
+   ✓ levels and Santo Domingo time > reads UTC-4 days and hours 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/weather/met.test.ts > fetchForecast > revalidates with If-Modified-Since and takes the new Expires of a 304
+AssertionError: expected undefined to be 'Sun, 13 Dec 2026 00:39:51 GMT' // Object.is equality
+
+[32m- Expected:[39m 
+"Sun, 13 Dec 2026 00:39:51 GMT"
+
+[31m+ Received:[39m 
+undefined
+
+ ❯ test/weather/met.test.ts:72:68
+     70|     );
+     71|     const result = await fetchForecast({ lat: 19.2, lng: -70.5 }, { la…
+     72|     expect(fetcher.mock.calls[0]![1].headers['If-Modified-Since']).toB…
+       |                                                                    ^
+     73|     expect(result).toEqual({
+     74|       kind: 'not-modified',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 9 passed (10)
+   Start at  22:54:25
+   Duration  376ms (transform 92ms, setup 13ms, collect 176ms, tests 21ms, environment 0ms, prepare 50ms)
+
