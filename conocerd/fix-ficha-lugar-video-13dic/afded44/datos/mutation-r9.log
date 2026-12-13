@@ -1,0 +1,59 @@
+# R9 at afded44, with R9.patch applied
+# $ flutter test --no-pub test/features/destinations/opening_hours_visual_test.dart
+00:00 +0: loading /home/decruce/dev/wt/conocerd/fix-ficha-lugar-video-13dic/test/features/destinations/opening_hours_visual_test.dart
+00:00 +0: R9 OpeningStatus open now: closes at the end of the range
+00:00 +1: R9 OpeningStatus before opening: opens today
+00:00 +2: R9 OpeningStatus after closing on Friday: opens Monday, not tomorrow
+00:00 +3: R9 OpeningStatus after closing on Monday: opens tomorrow
+00:00 +4: R9 OpeningStatus a bar open past midnight is open at 00:30 of the next day
+00:00 +5: R9 OpeningStatus a week with no ranges is closed with no invented opening
+00:00 +6: R9 status text Spanish open and closed phrases with a 12 hour clock
+00:00 +6 -1: R9 status text Spanish open and closed phrases with a 12 hour clock [E]
+  Expected: 'Abierto, cierra a las 4:00 p. m.'
+    Actual: 'Abierto hasta a las 4:00 p. m.'
+     Which: is different.
+            Expected: Abierto, cierra a ...
+              Actual: Abierto hasta a l ...
+                             ^
+             Differ at offset 7
+  
+  package:matcher                                                 expect
+  package:flutter_test/src/widget_tester.dart 473:18              expect
+  test/features/destinations/opening_hours_visual_test.dart 77:7  main.<fn>.<fn>
+  
+00:00 +6 -1: R9 status text English phrases
+00:00 +7 -1: R9 status text 24 hour preference goes through the one clock helper
+00:00 +8 -1: R9 status text one o clock reads "a la"
+00:00 +9 -1: R9 widget seven day cells, status first, hours of today under them
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: exactly one matching candidate
+  Actual: _TextWidgetFinder:<Found 0 widgets with text "Abierto, cierra a las 4:00 p. m.": []>
+   Which: means none were found but one was expected
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure>.<anonymous closure> (file:///home/decruce/dev/wt/conocerd/fix-ficha-lugar-video-13dic/test/features/destinations/opening_hours_visual_test.dart:131:7)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///home/decruce/dev/wt/conocerd/fix-ficha-lugar-video-13dic/test/features/destinations/opening_hours_visual_test.dart line 131
+The test description was:
+  seven day cells, status first, hours of today under them
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:00 +9 -2: R9 widget seven day cells, status first, hours of today under them [E]
+  Test failed. See exception logs above.
+  The test description was: seven day cells, status first, hours of today under them
+  
+00:00 +9 -2: R9 widget tapping Sunday shows it closed, in text too
+00:00 +10 -2: R9 widget English at 360 dp has no overflow
+00:01 +11 -2: Some tests failed.
+
+Failing tests:
+  /home/decruce/dev/wt/conocerd/fix-ficha-lugar-video-13dic/test/features/destinations/opening_hours_visual_test.dart: R9 status text Spanish open and closed phrases with a 12 hour clock
+  /home/decruce/dev/wt/conocerd/fix-ficha-lugar-video-13dic/test/features/destinations/opening_hours_visual_test.dart: R9 widget seven day cells, status first, hours of today under them
