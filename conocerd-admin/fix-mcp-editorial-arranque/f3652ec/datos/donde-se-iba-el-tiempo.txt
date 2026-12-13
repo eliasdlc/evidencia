@@ -1,0 +1,11 @@
+Where the 40 s went before (13 Dec 2026, agentbox).
+- pnpm: `pnpm -s exec true` alone took 48.7 s cold and 1.3 s warm. A stack trace from a failed run shows pnpm 11 running
+  runDepsStatusCheck before the script, which stats the lockfile and every manifest.
+- tsx: warm, `sh scripts/mcp-arranque.sh editorial` took 3.9 to 4.6 s: about 1.3 s of pnpm and tsx before main, 0.5 to 1.4 s
+  of static imports, 1.1 s resolving the actor against Firebase, 0.1 s each for the dynamic imports. 2 186 files opened.
+- The Firebase graph (firebase-admin, grpc, protobufjs, google-gax: about 1 200 files) loaded before the server could answer:
+  1 238 files opened before the reply to initialize, 419 once Firebase is deferred and zod, ajv and the MCP SDK are bundled.
+- Loading firebase-admin is synchronous require: cold, it blocked the event loop for seconds, so even a server that
+  answered "first" could not read stdin until it finished.
+- esbuild on every start (an intermediate build of this branch): 10 to 30 s cold between the first source read and the
+  import of the bundle. That is why mcp/arranque.mjs keeps the build in a cache.
