@@ -1,0 +1,57 @@
+# R2 at 5fb5a68, with r1-grace.patch applied
+# $ ~/dev/wt/conocerd/fl timeout 900 flutter test test/features/home/home_screen_camera_test.dart
+00:00 +0: loading /home/decruce/dev/wt/conocerd/fix-mapa-tab-13dic/test/features/home/home_screen_camera_test.dart
+00:00 +0: manual cancel invalidates fitBounds computed before the gesture
+00:00 +1: dispose rejects bounds released after native view teardown
+00:00 +2: latest user recenter wins over earlier delayed bounds
+00:00 +3: mounted Home preserves deliberate pitch and bearing on user recenter
+CAMERA_SEED fix=1 scenario=precise accuracy=12.0
+00:00 +4: mounted Home flushes queued recenter after an early camera callback and late ready
+CAMERA_SEED fix=1 scenario=precise accuracy=12.0
+00:00 +5: mounted Home cancels queued recenter when a gesture precedes ready
+CAMERA_SEED fix=1 scenario=precise accuracy=12.0
+00:00 +6: mounted Home manual intent survives hide and map rebuild without resuming tracking
+CAMERA_SEED fix=1 scenario=precise accuracy=12.0
+00:01 +7: mounted Home keeps the same map across a round trip to another tab
+CAMERA_SEED fix=1 scenario=precise accuracy=12.0
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: <0>
+  Actual: <1>
+the map must survive a round trip to another tab (kHomeMapGracePeriod); a teardown reloads the whole
+style
+
+When the exception was thrown, this was the stack:
+#4      mountedHomeCameraTests.<anonymous closure> (file:///home/decruce/dev/wt/conocerd/fix-mapa-tab-13dic/test/features/home/home_screen_camera_test.dart:508:7)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///home/decruce/dev/wt/conocerd/fix-mapa-tab-13dic/test/features/home/home_screen_camera_test.dart line 508
+The test description was:
+  mounted Home keeps the same map across a round trip to another tab
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:01 +7 -1: mounted Home keeps the same map across a round trip to another tab [E]
+  Test failed. See exception logs above.
+  The test description was: mounted Home keeps the same map across a round trip to another tab
+  
+00:01 +7 -1: latest recenter wins while cancellation is pending
+00:01 +8 -1: manual gesture invalidates a queued automatic transition
+00:01 +9 -1: reduced motion uses immediate native camera, preserving bearing
+00:01 +10 -1: SDK effect completion is ordered before a newer user command
+00:01 +11 -1: dispose invalidates a camera waiting for native cancellation
+00:01 +12 -1: tracking fix waits for an explicit recenter to finish
+00:01 +13 -1: latest tracking fix wins while recenter is still moving
+00:02 +14 -1: pending tracking is discarded by manual
+00:02 +15 -1: pending tracking is discarded by new recenter
+00:02 +16 -1: pending tracking is discarded by dispose
+00:02 +17 -1: GPS pan writes center only, keeping zoom pitch and rotation
+00:02 +18 -1: Some tests failed.
+
+Failing tests:
+  /home/decruce/dev/wt/conocerd/fix-mapa-tab-13dic/test/features/home/home_screen_camera_test.dart: mounted Home keeps the same map across a round trip to another tab
