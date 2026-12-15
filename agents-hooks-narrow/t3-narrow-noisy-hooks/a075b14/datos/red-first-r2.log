@@ -1,0 +1,115 @@
+# R2 at a075b14, with hooks/secrets.sh back at 7a985a6
+# $ python3 -m unittest discover -s tests -p test_shell_hooks.py -k SecretsTests
+FFFFFFFFFFFF
+======================================================================
+FAIL: test_three_steps (test_shell_hooks.SecretsTests.test_three_steps) (passes='cat .env.example')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/decruce/.t3/worktrees/agents/t3-e2c37e45-ce6c0e13a10cc16e/tests/test_shell_hooks.py", line 97, in test_three_steps
+    self.assertEqual(run(command).returncode, 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0
+
+======================================================================
+FAIL: test_three_steps (test_shell_hooks.SecretsTests.test_three_steps) (passes='head -5 .env.sample')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/decruce/.t3/worktrees/agents/t3-e2c37e45-ce6c0e13a10cc16e/tests/test_shell_hooks.py", line 97, in test_three_steps
+    self.assertEqual(run(command).returncode, 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0
+
+======================================================================
+FAIL: test_three_steps (test_shell_hooks.SecretsTests.test_three_steps) (passes='cat config/.env.template')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/decruce/.t3/worktrees/agents/t3-e2c37e45-ce6c0e13a10cc16e/tests/test_shell_hooks.py", line 97, in test_three_steps
+    self.assertEqual(run(command).returncode, 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0
+
+======================================================================
+FAIL: test_three_steps (test_shell_hooks.SecretsTests.test_three_steps) (passes="cat 'x/.env.dist'")
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/decruce/.t3/worktrees/agents/t3-e2c37e45-ce6c0e13a10cc16e/tests/test_shell_hooks.py", line 97, in test_three_steps
+    self.assertEqual(run(command).returncode, 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0
+
+======================================================================
+FAIL: test_three_steps (test_shell_hooks.SecretsTests.test_three_steps) (passes='cat backend/.env.example | wc -l')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/decruce/.t3/worktrees/agents/t3-e2c37e45-ce6c0e13a10cc16e/tests/test_shell_hooks.py", line 97, in test_three_steps
+    self.assertEqual(run(command).returncode, 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0
+
+======================================================================
+FAIL: test_three_steps (test_shell_hooks.SecretsTests.test_three_steps) (blocked='cat .env')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/decruce/.t3/worktrees/agents/t3-e2c37e45-ce6c0e13a10cc16e/tests/test_shell_hooks.py", line 104, in test_three_steps
+    self.assertIn("grep -o '^[A-Za-z_][A-Za-z0-9_]*=' file", blocked.stderr)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "grep -o '^[A-Za-z_][A-Za-z0-9_]*=' file" not found in "Blocked: 'cat' on a file with secrets would print its values into the transcript. Check without showing: grep -c KEY file, grep -q, test -f, or load it with set -a; . file; set +a. The real values live in ~/.config/secrets/<project>.env and are not pasted into the chat.\n"
+
+======================================================================
+FAIL: test_three_steps (test_shell_hooks.SecretsTests.test_three_steps) (blocked='cat .env.example .env')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/decruce/.t3/worktrees/agents/t3-e2c37e45-ce6c0e13a10cc16e/tests/test_shell_hooks.py", line 104, in test_three_steps
+    self.assertIn("grep -o '^[A-Za-z_][A-Za-z0-9_]*=' file", blocked.stderr)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "grep -o '^[A-Za-z_][A-Za-z0-9_]*=' file" not found in "Blocked: 'cat' on a file with secrets would print its values into the transcript. Check without showing: grep -c KEY file, grep -q, test -f, or load it with set -a; . file; set +a. The real values live in ~/.config/secrets/<project>.env and are not pasted into the chat.\n"
+
+======================================================================
+FAIL: test_three_steps (test_shell_hooks.SecretsTests.test_three_steps) (blocked='sed -n 1,5p .env.local')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/decruce/.t3/worktrees/agents/t3-e2c37e45-ce6c0e13a10cc16e/tests/test_shell_hooks.py", line 104, in test_three_steps
+    self.assertIn("grep -o '^[A-Za-z_][A-Za-z0-9_]*=' file", blocked.stderr)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "grep -o '^[A-Za-z_][A-Za-z0-9_]*=' file" not found in "Blocked: 'sed' on a file with secrets would print its values into the transcript. Check without showing: grep -c KEY file, grep -q, test -f, or load it with set -a; . file; set +a. The real values live in ~/.config/secrets/<project>.env and are not pasted into the chat.\n"
+
+======================================================================
+FAIL: test_three_steps (test_shell_hooks.SecretsTests.test_three_steps) (blocked='head -1 android/local.properties')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/decruce/.t3/worktrees/agents/t3-e2c37e45-ce6c0e13a10cc16e/tests/test_shell_hooks.py", line 104, in test_three_steps
+    self.assertIn("grep -o '^[A-Za-z_][A-Za-z0-9_]*=' file", blocked.stderr)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "grep -o '^[A-Za-z_][A-Za-z0-9_]*=' file" not found in "Blocked: 'head' on a file with secrets would print its values into the transcript. Check without showing: grep -c KEY file, grep -q, test -f, or load it with set -a; . file; set +a. The real values live in ~/.config/secrets/<project>.env and are not pasted into the chat.\n"
+
+======================================================================
+FAIL: test_three_steps (test_shell_hooks.SecretsTests.test_three_steps) (blocked='cat ~/.config/secrets/app.env')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/decruce/.t3/worktrees/agents/t3-e2c37e45-ce6c0e13a10cc16e/tests/test_shell_hooks.py", line 104, in test_three_steps
+    self.assertIn("grep -o '^[A-Za-z_][A-Za-z0-9_]*=' file", blocked.stderr)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "grep -o '^[A-Za-z_][A-Za-z0-9_]*=' file" not found in "Blocked: 'cat' on a file with secrets would print its values into the transcript. Check without showing: grep -c KEY file, grep -q, test -f, or load it with set -a; . file; set +a. The real values live in ~/.config/secrets/<project>.env and are not pasted into the chat.\n"
+
+======================================================================
+FAIL: test_three_steps (test_shell_hooks.SecretsTests.test_three_steps) (blocked='tail -3 .env.production')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/decruce/.t3/worktrees/agents/t3-e2c37e45-ce6c0e13a10cc16e/tests/test_shell_hooks.py", line 104, in test_three_steps
+    self.assertIn("grep -o '^[A-Za-z_][A-Za-z0-9_]*=' file", blocked.stderr)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "grep -o '^[A-Za-z_][A-Za-z0-9_]*=' file" not found in "Blocked: 'tail' on a file with secrets would print its values into the transcript. Check without showing: grep -c KEY file, grep -q, test -f, or load it with set -a; . file; set +a. The real values live in ~/.config/secrets/<project>.env and are not pasted into the chat.\n"
+
+======================================================================
+FAIL: test_three_steps (test_shell_hooks.SecretsTests.test_three_steps)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/decruce/.t3/worktrees/agents/t3-e2c37e45-ce6c0e13a10cc16e/tests/test_shell_hooks.py", line 105, in test_three_steps
+    self.assertEqual(run("cat .env.example").returncode, 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0
+
+----------------------------------------------------------------------
+Ran 1 test in 2.041s
+
+FAILED (failures=12)
