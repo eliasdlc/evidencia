@@ -1,0 +1,45 @@
+# R2 at e401057, with R2.patch applied
+# $ pnpm exec vitest run test/shared-routes-route.test.ts --hookTimeout=120000 --testTimeout=90000 -t "la copia no lleva uid"
+
+ RUN  v3.2.7 /home/decruce/dev/wt/conocerd/api-feat-enlaces-de-ruta
+
+stdout | test/shared-routes-route.test.ts > enlaces de ruta contra el emulador > la copia no lleva uid, correo, punto de partida ni ningún campo privado
+App Check omitido: emuladores demo
+
+stdout | test/shared-routes-route.test.ts > enlaces de ruta contra el emulador > la copia no lleva uid, correo, punto de partida ni ningún campo privado
+[app-check] valido /routes/r3/share emuladores-demo
+
+ ❯ test/shared-routes-route.test.ts (11 tests | 1 failed | 10 skipped) 1829ms
+   ↓ enlaces de ruta contra el emulador > sin token no se comparte ni se revoca nada
+   ↓ enlaces de ruta contra el emulador > con el correo sin verificar no se comparte
+   ↓ enlaces de ruta contra el emulador > el dueño comparte: copia pública con su id de enlace y la URL /r/
+   × enlaces de ruta contra el emulador > la copia no lleva uid, correo, punto de partida ni ningún campo privado 285ms
+     → expected [ 'title', 'description', …(14) ] to include 'ownerId'
+   ↓ enlaces de ruta contra el emulador > volver a compartir reutiliza el enlace y refresca la copia
+   ↓ enlaces de ruta contra el emulador > la ruta de otra persona no se comparte ni se revoca
+   ↓ enlaces de ruta contra el emulador > un shareId ajeno escrito en la ruta propia no revoca ni secuestra el enlace
+   ↓ enlaces de ruta contra el emulador > dejar de compartir borra la copia y el id de la ruta privada
+   ↓ enlaces de ruta contra el emulador > una ruta sin paradas no se comparte
+   ↓ enlaces de ruta contra el emulador > borrar la cuenta borra sus enlaces
+   ↓ enlaces de ruta contra el emulador > el borrado de cuenta completo quita sus enlaces públicos
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/shared-routes-route.test.ts > enlaces de ruta contra el emulador > la copia no lleva uid, correo, punto de partida ni ningún campo privado
+AssertionError: expected [ 'title', 'description', …(14) ] to include 'ownerId'
+ ❯ test/shared-routes-route.test.ts:123:70
+    121| 
+    122|     const doc = (await copia(cuerpo.shareId)).data() ?? {};
+    123|     for (const campo of Object.keys(doc)) expect(CAMPOS_COMPARTIDOS).t…
+       |                                                                      ^
+    124|     for (const campo of CAMPOS_PRIVADOS) expect(doc).not.toHavePropert…
+    125|     const texto = JSON.stringify(doc);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 10 skipped (11)
+   Start at  11:20:15
+   Duration  2.53s (transform 325ms, setup 29ms, collect 225ms, tests 1.83s, environment 0ms, prepare 112ms)
+
