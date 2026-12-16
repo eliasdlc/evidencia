@@ -1,0 +1,185 @@
+# R2 at 365cc32, with R2.patch applied
+# $ pnpm exec vitest run src/lib/tester-applications.test.ts test/tester-beta-badge-route.test.ts -t "R2:"
+
+ RUN  v3.2.7 /home/decruce/.t3/worktrees/ConoceRD/beta-cerrada/api
+
+stdout | test/tester-beta-badge-route.test.ts > sello Beta tester contra el emulador > R2: sin token es 401 y con una cuenta sin admin 403, sin escribir
+App Check omitido: emuladores demo
+
+stdout | test/tester-beta-badge-route.test.ts > sello Beta tester contra el emulador > R2: sin token es 401 y con una cuenta sin admin 403, sin escribir
+[app-check] valido /admin/tester-applications/c1a78737da0aab20fdd14fc3bb554f5d45091f5b9342a406fce54e3366b463a1/beta-badge emuladores-demo
+
+stdout | test/tester-beta-badge-route.test.ts > sello Beta tester contra el emulador > R2: con admin, dar a una pendiente es 409 not_approved y una op desconocida 422
+[app-check] valido /admin/tester-applications/78b7af12f65f3853e6a9bdf01b4bf728095b61b71f89b6463bd60fe6dd6183db/beta-badge emuladores-demo
+
+stdout | test/tester-beta-badge-route.test.ts > sello Beta tester contra el emulador > R2: R3: dar, leerlo desde la app, dar otra vez sin cambiar la fecha, y quitar
+[app-check] valido /me/beta-badge emuladores-demo
+
+stdout | test/tester-beta-badge-route.test.ts > sello Beta tester contra el emulador > R2: R3: dar, leerlo desde la app, dar otra vez sin cambiar la fecha, y quitar
+[app-check] valido /admin/tester-applications/f1f33bd00fba19b5afba19f2caf54c0dbd3106f9b17947aec37b5848a01a9327/beta-badge emuladores-demo
+
+stdout | test/tester-beta-badge-route.test.ts > sello Beta tester contra el emulador > R2: R3: dar, leerlo desde la app, dar otra vez sin cambiar la fecha, y quitar
+[app-check] valido /me/beta-badge emuladores-demo
+
+stdout | test/tester-beta-badge-route.test.ts > sello Beta tester contra el emulador > R2: R3: dar, leerlo desde la app, dar otra vez sin cambiar la fecha, y quitar
+[app-check] valido /admin/tester-applications/f1f33bd00fba19b5afba19f2caf54c0dbd3106f9b17947aec37b5848a01a9327/beta-badge emuladores-demo
+
+ ❯ test/tester-beta-badge-route.test.ts (4 tests | 3 failed | 1 skipped) 606ms
+   × sello Beta tester contra el emulador > R2: sin token es 401 y con una cuenta sin admin 403, sin escribir 231ms
+     → expected 200 to be 403 // Object.is equality
+   × sello Beta tester contra el emulador > R2: con admin, dar a una pendiente es 409 not_approved y una op desconocida 422 31ms
+     → expected 200 to be 409 // Object.is equality
+   × sello Beta tester contra el emulador > R2: R3: dar, leerlo desde la app, dar otra vez sin cambiar la fecha, y quitar 56ms
+     → expected { …(2) } to deeply equal { …(2) }
+   ↓ sello Beta tester contra el emulador > R3: con el correo sin verificar la app no ve el sello, y sin sesión es 401
+ ❯ src/lib/tester-applications.test.ts (22 tests | 3 failed | 15 skipped) 11ms
+   ↓ lo que acepta el formulario > normaliza el correo y deja fuera los opcionales vacíos
+   ↓ lo que acepta el formulario > el idioma por defecto es español
+   ↓ lo que acepta el formulario > rechaza un correo que no se entiende y un nombre vacío
+   ↓ lo que acepta el formulario > el id es la huella del correo, sin mayúsculas ni espacios
+   ↓ guardar > una solicitud nueva queda pendiente con un envío
+   ↓ guardar > un correo repetido no vuelve a pendiente a quien ya se decidió
+   ↓ aprobar y rechazar > aprobar marca el documento y devuelve a quién escribirle, nada más
+   ↓ aprobar y rechazar > rechazar marca el documento
+   ↓ aprobar y rechazar > la decisión se lee y se escribe dentro de una sola transacción
+   ↓ aprobar y rechazar > aprobar a una aprobada la deja aprobada: es Reenviar correo
+   ↓ aprobar y rechazar > una solicitud que no existe es 404 y no escribe nada
+   ↓ aprobar y rechazar > un id que no es una huella es 404 sin abrir transacción
+   ✓ R2: el sello Beta tester > dar a una aprobada guarda la fecha del servidor y quién lo dio 2ms
+   × R2: el sello Beta tester > dar a quien ya lo tiene conserva la fecha y quién lo dio 5ms
+     → expected { …(2) } to be { otorgadoEn: { …(1) }, …(1) } // Object.is equality
+   × R2: el sello Beta tester > dar a una solicitud pendiente es 409 not_approved y no escribe 2ms
+     → promise resolved "{ …(6) }" instead of rejecting
+   × R2: el sello Beta tester > dar a una solicitud rechazado es 409 not_approved y no escribe 0ms
+     → promise resolved "{ …(6) }" instead of rejecting
+   ✓ R2: el sello Beta tester > quitar borra el campo, y quitar otra vez no hace nada 0ms
+   ✓ R2: el sello Beta tester > una solicitud que no existe es 404 y un id que no es huella no abre transacción 0ms
+   ✓ R2: el sello Beta tester > el cuerpo solo acepta grant y revoke 1ms
+   ↓ R3: lo que responde /me/beta-badge > sin correo verificado no hay correo que buscar
+   ↓ R3: lo que responde /me/beta-badge > con sello, true y la fecha en ISO, sin correo ni id
+   ↓ R3: lo que responde /me/beta-badge > sin solicitud, sin sello o con un sello sin fecha, false
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/tester-beta-badge-route.test.ts > sello Beta tester contra el emulador > R2: sin token es 401 y con una cuenta sin admin 403, sin escribir
+AssertionError: expected 200 to be 403 // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 403[39m
+[31m+ 200[39m
+
+ ❯ test/tester-beta-badge-route.test.ts:63:64
+     61|     const viajero = await newUser(firebase);
+     62|     expect((await cambiar(id, 'grant')).status).toBe(401);
+     63|     expect((await cambiar(id, 'grant', viajero.token)).status).toBe(40…
+       |                                                                ^
+     64|     const doc = await firebase.adminDb().collection(modelo.TESTER_APPL…
+     65|     expect(doc.get('selloBeta')).toBeUndefined();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  test/tester-beta-badge-route.test.ts > sello Beta tester contra el emulador > R2: con admin, dar a una pendiente es 409 not_approved y una op desconocida 422
+AssertionError: expected 200 to be 409 // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 409[39m
+[31m+ 200[39m
+
+ ❯ test/tester-beta-badge-route.test.ts:72:30
+     70|     const { id } = await sembrar('pendiente');
+     71|     const respuesta = await cambiar(id, 'grant', admin.token);
+     72|     expect(respuesta.status).toBe(409);
+       |                              ^
+     73|     expect(await respuesta.json()).toMatchObject({ error: 'not_approve…
+     74|     expect((await cambiar(id, 'dar', admin.token)).status).toBe(422);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  test/tester-beta-badge-route.test.ts > sello Beta tester contra el emulador > R2: R3: dar, leerlo desde la app, dar otra vez sin cambiar la fecha, y quitar
+AssertionError: expected { …(2) } to deeply equal { …(2) }
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "otorgadoEn": "2026-12-16T22:36:38.149Z",[39m
+[31m+   "otorgadoEn": "2026-12-16T22:36:38.167Z",[39m
+[2m    "otorgadoPor": "rAi3gBIQBey38Ekmwvg2sZQNTfhI",[22m
+[2m  }[22m
+
+ ❯ test/tester-beta-badge-route.test.ts:98:43
+     96| 
+     97|     const otraVez = (await (await cambiar(id, 'grant', admin.token)).j…
+     98|     expect(otraVez.application.selloBeta).toEqual(application.selloBet…
+       |                                           ^
+     99| 
+    100|     const quitado = (await (await cambiar(id, 'revoke', admin.token)).…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  src/lib/tester-applications.test.ts > R2: el sello Beta tester > dar a quien ya lo tiene conserva la fecha y quién lo dio
+AssertionError: expected { …(2) } to be { otorgadoEn: { …(1) }, …(1) } // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "otorgadoEn": {[39m
+[32m-     "toDate": [Function toDate],[39m
+[32m-   },[39m
+[32m-   "otorgadoPor": "admin-0",[39m
+[31m+   "otorgadoEn": ServerTimestampTransform {},[39m
+[31m+   "otorgadoPor": "admin-2",[39m
+[2m  }[22m
+
+ ❯ src/lib/tester-applications.test.ts:170:37
+    168|     docs.set(id, { ...aprobada, selloBeta: sello });
+    169|     const vista = await cambiarSelloBeta(id, 'grant', 'admin-2');
+    170|     expect(docs.get(id)?.selloBeta).toBe(sello);
+       |                                     ^
+    171|     expect(vista.selloBeta).toEqual({ otorgadoEn: fecha.toISOString(),…
+    172|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  src/lib/tester-applications.test.ts > R2: el sello Beta tester > dar a una solicitud pendiente es 409 not_approved y no escribe
+ FAIL  src/lib/tester-applications.test.ts > R2: el sello Beta tester > dar a una solicitud rechazado es 409 not_approved y no escribe
+AssertionError: promise resolved "{ …(6) }" instead of rejecting
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- Error {[39m
+[32m-   "message": "rejected promise",[39m
+[31m+ {[39m
+[31m+   "correo": "ana@example.com",[39m
+[31m+   "estado": "pendiente",[39m
+[31m+   "id": "8e43ca37701228e74983efdbd0cff5c16b3b1e5d4e29a7c05626d4d25a018e11",[39m
+[31m+   "idioma": "es",[39m
+[31m+   "nombre": "Ana",[39m
+[31m+   "selloBeta": {[39m
+[31m+     "otorgadoEn": null,[39m
+[31m+     "otorgadoPor": "admin-1",[39m
+[31m+   },[39m
+[2m  }[22m
+
+ ❯ src/lib/tester-applications.test.ts:176:58
+    174|   it.each(['pendiente', 'rechazado'])('dar a una solicitud %s es 409 n…
+    175|     docs.set(id, { ...aprobada, estado });
+    176|     await expect(cambiarSelloBeta(id, 'grant', 'admin-1')).rejects.toM…
+       |                                                          ^
+    177|     expect('selloBeta' in (docs.get(id) ?? {})).toBe(false);
+    178|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  6 failed | 4 passed | 16 skipped (26)
+   Start at  18:36:37
+   Duration  1.07s (transform 144ms, setup 11ms, collect 199ms, tests 617ms, environment 0ms, prepare 77ms)
+
