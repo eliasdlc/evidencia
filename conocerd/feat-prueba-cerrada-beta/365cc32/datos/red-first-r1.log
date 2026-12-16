@@ -1,0 +1,197 @@
+# R1 at 365cc32, with .proof/feat/prueba-cerrada-beta.toml, .proof/feat/prueba-cerrada-beta/R2.patch, .proof/feat/prueba-cerrada-beta/R3.patch, src/app/admin/tester-applications/[id]/beta-badge/route.ts, src/app/me/beta-badge/route.ts, src/lib/tester-applications.ts, src/lib/tester-feedback.ts back at 588eecc
+# $ pnpm exec vitest run src/lib/tester-feedback.test.ts test/tester-feedback-ill-formed.test.ts -t "R1:"
+
+ RUN  v3.2.7 /home/decruce/.t3/worktrees/ConoceRD/beta-cerrada/api
+
+ ❯ test/tester-feedback-ill-formed.test.ts (5 tests | 1 failed | 4 skipped) 305ms
+   ↓ tester-feedback con texto mal formado contra el emulador > titulo "\ud800" da 422 y no escribe nada
+   ↓ tester-feedback con texto mal formado contra el emulador > titulo "\udc00" da 422 y no escribe nada
+   ↓ tester-feedback con texto mal formado contra el emulador > titulo "x\ud800" da 422 y no escribe nada
+   × tester-feedback con texto mal formado contra el emulador > R1: el contexto que manda la app llega al documento 78ms
+     → expected { versionApp: '0.18.8', …(1) } to deeply equal { versionApp: '0.18.8', …(4) }
+   ↓ tester-feedback con texto mal formado contra el emulador > un emoji sí se guarda
+ ❯ src/lib/tester-feedback.test.ts (32 tests | 9 failed | 23 skipped) 12ms
+   ↓ lo que se acepta > un error con todo lo que un error pide
+   ↓ lo que se acepta > los cuatro tipos
+   ↓ lo que se acepta > una idea no guarda lo que solo pregunta un error
+   ↓ lo que se acepta > un correo vacío cuenta como no dado
+   ↓ lo que se acepta > pero no un correo que no se entiende, ni una zona fuera de la lista
+   × lo que se acepta > R1: el contexto de la app: build, sistema y origen 7ms
+     → expected { versionApp: '0.18.8', …(1) } to deeply equal { versionApp: '0.18.8', …(4) }
+   × lo que se acepta > R1: una build o un sistema vacíos cuentan como no dados 1ms
+     → expected {} to deeply equal { origen: 'web' }
+   × lo que se acepta > R1: una build "44a" que no son de uno a doce dígitos es rechazada 1ms
+     → expected true to be false // Object.is equality
+   × lo que se acepta > R1: una build "4.4" que no son de uno a doce dígitos es rechazada 0ms
+     → expected true to be false // Object.is equality
+   × lo que se acepta > R1: una build "-1" que no son de uno a doce dígitos es rechazada 0ms
+     → expected true to be false // Object.is equality
+   × lo que se acepta > R1: una build "1234567890123" que no son de uno a doce dígitos es rechazada 0ms
+     → expected true to be false // Object.is equality
+   × lo que se acepta > R1: una build " 12 34 " que no son de uno a doce dígitos es rechazada 0ms
+     → expected true to be false // Object.is equality
+   × lo que se acepta > R1: ni un sistema de más de cuarenta ni un origen fuera de app y web 0ms
+     → expected true to be false // Object.is equality
+   ↓ lo que se acepta > ni una calificación fuera de una a cinco
+   ↓ los adjuntos > reconoce JPEG, PNG y WebP por sus bytes
+   ↓ los adjuntos > rechaza un fichero que dice ser imagen y no lo es
+   ↓ los adjuntos > acepta hasta 6 y rechaza una más
+   ↓ los adjuntos > rechaza un cuerpo por encima del límite antes de leerlo
+   ↓ los adjuntos > rechaza un cuerpo que no es multipart
+   ↓ el código de referencia > no lleva vocales ni 0, 1, O, I, L, en diez mil códigos
+   ↓ el código de referencia > se normaliza igual con o sin prefijo, separador y caja
+   ↓ el código de referencia > una T que abre el código no se confunde con el prefijo
+   ↓ el código de referencia > rechaza lo que no es un código
+   ↓ el código de referencia > los códigos antiguos T-XXXXXX siguen siendo válidos y se derivan del id
+   ↓ la cuota > deja pasar ciento veinte en la misma hora y frena el siguiente
+   ↓ la cuota > y se olvida al pasar la hora
+   ↓ lo que se guarda > sube las imágenes bajo el id y guarda el documento como nuevo
+   × lo que se guarda > R1: guarda build, sistema y origen bajo contexto, tal cual 1ms
+     → expected { versionApp: '0.18.8' } to deeply equal { versionApp: '0.18.8', …(3) }
+   ↓ lo que se guarda > si la primera subida falla, limpia el prefijo igual
+   ↓ lo que se guarda > si el documento falla, borra lo que ya subió
+   ↓ la URL de una captura > es la de Firebase Storage con su token
+   ↓ la URL de una captura > y la del emulador cuando se corre contra él
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/tester-feedback-ill-formed.test.ts > tester-feedback con texto mal formado contra el emulador > R1: el contexto que manda la app llega al documento
+AssertionError: expected { versionApp: '0.18.8', …(1) } to deeply equal { versionApp: '0.18.8', …(4) }
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "build": "4433",[39m
+[2m    "dispositivo": "Google Pixel 7",[22m
+[32m-   "origen": "app",[39m
+[32m-   "sistema": "Android 14 (API 34)",[39m
+[2m    "versionApp": "0.18.8",[22m
+[2m  }[22m
+
+ ❯ test/tester-feedback-ill-formed.test.ts:61:83
+     59|     expect(response.status).toBe(201);
+     60|     const { id } = (await response.json()) as { id: string };
+     61|     expect((await db.collection('testerFeedback').doc(id).get()).get('…
+       |                                                                                   ^
+     62|   });
+     63| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/10]⎯
+
+ FAIL  src/lib/tester-feedback.test.ts > lo que se acepta > R1: el contexto de la app: build, sistema y origen
+AssertionError: expected { versionApp: '0.18.8', …(1) } to deeply equal { versionApp: '0.18.8', …(4) }
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "build": "4433",[39m
+[2m    "dispositivo": "Google Pixel 7",[22m
+[32m-   "origen": "app",[39m
+[32m-   "sistema": "Android 14 (API 34)",[39m
+[2m    "versionApp": "0.18.8",[22m
+[2m  }[22m
+
+ ❯ src/lib/tester-feedback.test.ts:93:22
+     91|       contexto: { versionApp: '0.18.8', build: '4433', dispositivo: 'G…
+     92|     });
+     93|     expect(contexto).toEqual({
+       |                      ^
+     94|       versionApp: '0.18.8',
+     95|       build: '4433',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/10]⎯
+
+ FAIL  src/lib/tester-feedback.test.ts > lo que se acepta > R1: una build o un sistema vacíos cuentan como no dados
+AssertionError: expected {} to deeply equal { origen: 'web' }
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- {[39m
+[32m-   "origen": "web",[39m
+[32m- }[39m
+[31m+ {}[39m
+
+ ❯ src/lib/tester-feedback.test.ts:104:22
+    102|   it('R1: una build o un sistema vacíos cuentan como no dados', () => {
+    103|     const { contexto } = testerFeedback.parse({ ...falla, contexto: { …
+    104|     expect(contexto).toEqual({ origen: 'web' });
+       |                      ^
+    105|   });
+    106| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/10]⎯
+
+ FAIL  src/lib/tester-feedback.test.ts > lo que se acepta > R1: una build "44a" que no son de uno a doce dígitos es rechazada
+ FAIL  src/lib/tester-feedback.test.ts > lo que se acepta > R1: una build "4.4" que no son de uno a doce dígitos es rechazada
+ FAIL  src/lib/tester-feedback.test.ts > lo que se acepta > R1: una build "-1" que no son de uno a doce dígitos es rechazada
+ FAIL  src/lib/tester-feedback.test.ts > lo que se acepta > R1: una build "1234567890123" que no son de uno a doce dígitos es rechazada
+ FAIL  src/lib/tester-feedback.test.ts > lo que se acepta > R1: una build " 12 34 " que no son de uno a doce dígitos es rechazada
+AssertionError: expected true to be false // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- false[39m
+[31m+ true[39m
+
+ ❯ src/lib/tester-feedback.test.ts:108:81
+    106| 
+    107|   it.each(['44a', '4.4', '-1', '1234567890123', ' 12 34 '])('R1: una b…
+    108|     expect(testerFeedback.safeParse({ ...falla, contexto: { build } })…
+       |                                                                                 ^
+    109|   });
+    110| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/10]⎯
+
+ FAIL  src/lib/tester-feedback.test.ts > lo que se acepta > R1: ni un sistema de más de cuarenta ni un origen fuera de app y web
+AssertionError: expected true to be false // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- false[39m
+[31m+ true[39m
+
+ ❯ src/lib/tester-feedback.test.ts:112:99
+    110| 
+    111|   it('R1: ni un sistema de más de cuarenta ni un origen fuera de app y…
+    112|     expect(testerFeedback.safeParse({ ...falla, contexto: { sistema: '…
+       |                                                                                                   ^
+    113|     expect(testerFeedback.safeParse({ ...falla, contexto: { origen: 'i…
+    114|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/10]⎯
+
+ FAIL  src/lib/tester-feedback.test.ts > lo que se guarda > R1: guarda build, sistema y origen bajo contexto, tal cual
+AssertionError: expected { versionApp: '0.18.8' } to deeply equal { versionApp: '0.18.8', …(3) }
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "build": "4433",[39m
+[32m-   "origen": "app",[39m
+[32m-   "sistema": "Android 14 (API 34)",[39m
+[2m    "versionApp": "0.18.8",[22m
+[2m  }[22m
+
+ ❯ src/lib/tester-feedback.test.ts:250:45
+    248|     const contexto = { versionApp: '0.18.8', build: '4433', sistema: '…
+    249|     await guardarOpinion(testerFeedback.parse({ ...falla, contexto }),…
+    250|     expect(set.mock.lastCall?.[0].contexto).toEqual(contexto);
+       |                                             ^
+    251|   });
+    252| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/10]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  10 failed | 27 skipped (37)
+   Start at  18:36:29
+   Duration  912ms (transform 117ms, setup 8ms, collect 230ms, tests 317ms, environment 0ms, prepare 154ms)
+
