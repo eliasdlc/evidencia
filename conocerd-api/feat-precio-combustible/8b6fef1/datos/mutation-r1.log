@@ -1,0 +1,52 @@
+# R1 at 8b6fef1, with R1.patch applied
+# $ pnpm exec vitest run test/fuel-prices.test.ts
+
+ RUN  v3.2.7 /home/decruce/dev/wt/conocerd/api-feat-precio-combustible
+
+stderr | test/fuel-prices.test.ts > fuel prices cron > keeps the previous week and reports the error when MICM fails
+[fuel-prices] kept 2026-12-05: MICM 503 at https://micm.gob.do/direcciones/combustibles/avisos-semanales-de-precios/avisos-semanales-de-precios-de-combustibles/
+
+stderr | test/fuel-prices.test.ts > fuel prices cron > never writes a notice that does not parse
+[fuel-prices] kept 2026-12-05: Row "gasolina regular" is not all amounts: Gasolina Regular | 0.00
+
+ ❯ test/fuel-prices.test.ts (11 tests | 1 failed) 94ms
+   ✓ MICM weekly notice > reads regular, premium and diesel from the 12 to 18 Dec 2026 notice 22ms
+   ✓ MICM weekly notice > keeps "Gasoil Regular" apart from its EGP rows 12ms
+   ✓ MICM weekly notice > lists the index PDFs newest week first, with their dates 11ms
+   ✓ MICM weekly notice > dates a week across months and across years 1ms
+   × MICM weekly notice > refuses a row whose columns do not add up 7ms
+     → expected [Function] to throw an error
+   ✓ MICM weekly notice > refuses a notice without one of the three fuels 1ms
+   ✓ fuel prices cron > writes the newest week with its source and dates 17ms
+   ✓ fuel prices cron > asks MICM with a User-Agent, which it requires 13ms
+   ✓ fuel prices cron > does not download a week it already holds 2ms
+   ✓ fuel prices cron > keeps the previous week and reports the error when MICM fails 3ms
+   ✓ fuel prices cron > never writes a notice that does not parse 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/fuel-prices.test.ts > MICM weekly notice > refuses a row whose columns do not add up
+AssertionError: expected [Function] to throw an error
+
+[32m- Expected:[39m 
+null
+
+[31m+ Received:[39m 
+undefined
+
+ ❯ test/fuel-prices.test.ts:72:35
+     70|       ['Gasoil Regular', ...tail, '274.20', '\\(3.40\\)', '270.80', '0…
+     71|     ]);
+     72|     expect(() => parseAviso(pdf)).toThrow(/Gasolina Regular.*does not …
+       |                                   ^
+     73|   });
+     74| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 10 passed (11)
+   Start at  02:57:28
+   Duration  4.54s (transform 83ms, setup 21ms, collect 4.12s, tests 94ms, environment 0ms, prepare 89ms)
+
