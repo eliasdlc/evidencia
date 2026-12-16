@@ -1,0 +1,44 @@
+# R4 at 99f85eb, with R4.patch applied
+# $ pnpm exec vitest run src/solicitudes-testers/modelo.test.ts src/app/testers/solicitudes/acciones.test.ts -t "R4:"
+
+ RUN  v4.1.10 /home/decruce/.t3/worktrees/ConoceRD/beta-cerrada/admin
+
+ ❯ src/app/testers/solicitudes/acciones.test.ts (13 tests | 1 failed | 7 skipped) 26ms
+     × R4: darlo y quitarlo es pedírselo a la api con la operación en el cuerpo 12ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/app/testers/solicitudes/acciones.test.ts > el sello Beta tester > R4: darlo y quitarlo es pedírselo a la api con la operación en el cuerpo
+AssertionError: expected last "vi.fn()" call to have been called with [ 'admin-1', …(2) ]
+
+- Expected
++ Received
+
+  [
+    "admin-1",
+    "/admin/tester-applications/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/beta-badge",
+    {
+-     "body": {
+-       "op": "grant",
+-     },
++     "body": {},
+      "method": "POST",
+    },
+  ]
+
+ ❯ src/app/testers/solicitudes/acciones.test.ts:111:23
+    109|   it('R4: darlo y quitarlo es pedírselo a la api con la operación en e…
+    110|     const dado = await cambiarSelloBeta(ID, 'grant');
+    111|     expect(llamarApi).toHaveBeenLastCalledWith('admin-1', `/admin/test…
+       |                       ^
+    112|       method: 'POST',
+    113|       body: { op: 'grant' },
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 6 passed | 20 skipped (27)
+   Start at  18:32:50
+   Duration  1.27s (transform 395ms, setup 0ms, import 1.19s, tests 30ms, environment 0ms)
+
