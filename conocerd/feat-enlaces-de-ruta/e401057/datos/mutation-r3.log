@@ -1,0 +1,52 @@
+# R3 at e401057, with R3.patch applied
+# $ pnpm exec vitest run test/shared-routes-route.test.ts --hookTimeout=120000 --testTimeout=90000 -t "volver a compartir reutiliza"
+
+ RUN  v3.2.7 /home/decruce/dev/wt/conocerd/api-feat-enlaces-de-ruta
+
+stdout | test/shared-routes-route.test.ts > enlaces de ruta contra el emulador > volver a compartir reutiliza el enlace y refresca la copia
+App Check omitido: emuladores demo
+
+stdout | test/shared-routes-route.test.ts > enlaces de ruta contra el emulador > volver a compartir reutiliza el enlace y refresca la copia
+[app-check] valido /routes/r4/share emuladores-demo
+
+stdout | test/shared-routes-route.test.ts > enlaces de ruta contra el emulador > volver a compartir reutiliza el enlace y refresca la copia
+[app-check] valido /routes/r4/share emuladores-demo
+
+ ❯ test/shared-routes-route.test.ts (11 tests | 1 failed | 10 skipped) 5302ms
+   ↓ enlaces de ruta contra el emulador > sin token no se comparte ni se revoca nada
+   ↓ enlaces de ruta contra el emulador > con el correo sin verificar no se comparte
+   ↓ enlaces de ruta contra el emulador > el dueño comparte: copia pública con su id de enlace y la URL /r/
+   ↓ enlaces de ruta contra el emulador > la copia no lleva uid, correo, punto de partida ni ningún campo privado
+   × enlaces de ruta contra el emulador > volver a compartir reutiliza el enlace y refresca la copia 97ms
+     → expected 'd78Tv2st93Pa' to be 'ksdRBFm6E6Te' // Object.is equality
+   ↓ enlaces de ruta contra el emulador > la ruta de otra persona no se comparte ni se revoca
+   ↓ enlaces de ruta contra el emulador > un shareId ajeno escrito en la ruta propia no revoca ni secuestra el enlace
+   ↓ enlaces de ruta contra el emulador > dejar de compartir borra la copia y el id de la ruta privada
+   ↓ enlaces de ruta contra el emulador > una ruta sin paradas no se comparte
+   ↓ enlaces de ruta contra el emulador > borrar la cuenta borra sus enlaces
+   ↓ enlaces de ruta contra el emulador > el borrado de cuenta completo quita sus enlaces públicos
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/shared-routes-route.test.ts > enlaces de ruta contra el emulador > volver a compartir reutiliza el enlace y refresca la copia
+AssertionError: expected 'd78Tv2st93Pa' to be 'ksdRBFm6E6Te' // Object.is equality
+
+Expected: [32m"ksdRBFm6E6Te"[39m
+Received: [31m"d78Tv2st93Pa"[39m
+
+ ❯ test/shared-routes-route.test.ts:142:21
+    140|     const segundo = (await compartir('r4', viajero.token)).cuerpo.shar…
+    141| 
+    142|     expect(segundo).toBe(primero);
+       |                     ^
+    143|     expect((await copia(primero)).data()?.title).toEqual({ es: 'Nuevo …
+    144|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 10 skipped (11)
+   Start at  11:20:25
+   Duration  5.80s (transform 139ms, setup 13ms, collect 60ms, tests 5.30s, environment 0ms, prepare 44ms)
+
