@@ -1,0 +1,51 @@
+# R3 at 24febc9, with R3.patch applied
+# $ pnpm exec vitest run test/shared-routes-route.test.ts -t "volver a compartir reutiliza"
+
+ RUN  v3.2.7 /home/decruce/dev/wt/conocerd/api-feat-enlaces-de-ruta
+
+stdout | test/shared-routes-route.test.ts > enlaces de ruta contra el emulador > volver a compartir reutiliza el enlace y refresca la copia
+App Check omitido: emuladores demo
+
+stdout | test/shared-routes-route.test.ts > enlaces de ruta contra el emulador > volver a compartir reutiliza el enlace y refresca la copia
+[app-check] valido /routes/r4/share emuladores-demo
+
+stdout | test/shared-routes-route.test.ts > enlaces de ruta contra el emulador > volver a compartir reutiliza el enlace y refresca la copia
+[app-check] valido /routes/r4/share emuladores-demo
+
+ ❯ test/shared-routes-route.test.ts (10 tests | 1 failed | 9 skipped) 5579ms
+   ↓ enlaces de ruta contra el emulador > sin token no se comparte ni se revoca nada
+   ↓ enlaces de ruta contra el emulador > con el correo sin verificar no se comparte
+   ↓ enlaces de ruta contra el emulador > el dueño comparte: copia pública con su id de enlace y la URL /r/
+   ↓ enlaces de ruta contra el emulador > la copia no lleva uid, correo, punto de partida ni ningún campo privado
+   × enlaces de ruta contra el emulador > volver a compartir reutiliza el enlace y refresca la copia 950ms
+     → expected 'RZFa6c0n3QYQ' to be '3gIiLFE0TXAe' // Object.is equality
+   ↓ enlaces de ruta contra el emulador > la ruta de otra persona no se comparte ni se revoca
+   ↓ enlaces de ruta contra el emulador > un shareId ajeno escrito en la ruta propia no revoca ni secuestra el enlace
+   ↓ enlaces de ruta contra el emulador > dejar de compartir borra la copia y el id de la ruta privada
+   ↓ enlaces de ruta contra el emulador > una ruta sin paradas no se comparte
+   ↓ enlaces de ruta contra el emulador > borrar la cuenta borra sus enlaces
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/shared-routes-route.test.ts > enlaces de ruta contra el emulador > volver a compartir reutiliza el enlace y refresca la copia
+AssertionError: expected 'RZFa6c0n3QYQ' to be '3gIiLFE0TXAe' // Object.is equality
+
+Expected: [32m"3gIiLFE0TXAe"[39m
+Received: [31m"RZFa6c0n3QYQ"[39m
+
+ ❯ test/shared-routes-route.test.ts:142:21
+    140|     const segundo = (await compartir('r4', viajero.token)).cuerpo.shar…
+    141| 
+    142|     expect(segundo).toBe(primero);
+       |                     ^
+    143|     expect((await copia(primero)).data()?.title).toEqual({ es: 'Nuevo …
+    144|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 9 skipped (10)
+   Start at  11:13:52
+   Duration  7.41s (transform 1.05s, setup 65ms, collect 560ms, tests 5.58s, environment 1ms, prepare 366ms)
+
