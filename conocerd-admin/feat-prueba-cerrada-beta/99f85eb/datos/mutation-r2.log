@@ -1,0 +1,39 @@
+# R2 at 99f85eb, with R2.patch applied
+# $ pnpm exec vitest run src/testers/modelo.test.ts -t "R2:"
+
+ RUN  v4.1.10 /home/decruce/.t3/worktrees/ConoceRD/beta-cerrada/admin
+
+ ❯ src/testers/modelo.test.ts (15 tests | 1 failed | 13 skipped) 13ms
+     × R2: filtra por build y ofrece los builds del más nuevo al más viejo 7ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/testers/modelo.test.ts > el teléfono y la versión (enlace "Opinar" de la app) > R2: filtra por build y ofrece los builds del más nuevo al más viejo
+AssertionError: expected [ 'app1', 'web1', 'vieja', 'app2' ] to deeply equal [ 'app1' ]
+
+- Expected
++ Received
+
+  [
+    "app1",
++   "web1",
++   "vieja",
++   "app2",
+  ]
+
+ ❯ src/testers/modelo.test.ts:148:73
+    146|     const lista = [desdeLaApp, desdeLaWeb, vieja, otra];
+    147|     expect(buildsDe(lista)).toEqual(['4433', '999']);
+    148|     expect(filtrar(lista, { ...base, build: '4433' }).map((o) => o.id)…
+       |                                                                         ^
+    149|   });
+    150| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed | 13 skipped (15)
+   Start at  18:32:36
+   Duration  349ms (transform 156ms, setup 0ms, import 185ms, tests 13ms, environment 0ms)
+
