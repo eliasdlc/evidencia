@@ -1,0 +1,56 @@
+# R1 at 99f85eb, with R1.patch applied
+# $ pnpm exec vitest run src/testers/modelo.test.ts -t "R1:"
+
+ RUN  v4.1.10 /home/decruce/.t3/worktrees/ConoceRD/beta-cerrada/admin
+
+ ❯ src/testers/modelo.test.ts (15 tests | 2 failed | 12 skipped) 12ms
+     × R1: lee build y origen del contexto 9ms
+     × R1: la lista muestra versión con build y teléfono en una línea 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/testers/modelo.test.ts > el teléfono y la versión (enlace "Opinar" de la app) > R1: lee build y origen del contexto
+AssertionError: expected { id: 'app1', …(23) } to match object { build: '4433', origen: 'app' }
+(28 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "build": "4433",
++   "build": null,
+    "origen": "app",
+  }
+
+ ❯ src/testers/modelo.test.ts:125:24
+    123|
+    124|   it('R1: lee build y origen del contexto', () => {
+    125|     expect(desdeLaApp).toMatchObject({ build: '4433', origen: 'app' });
+       |                        ^
+    126|     expect(desdeLaApp.contexto.sistema).toBe('Android 14 (API 34)');
+    127|     expect(desdeLaWeb).toMatchObject({ build: null, origen: 'web' });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/testers/modelo.test.ts > el teléfono y la versión (enlace "Opinar" de la app) > R1: la lista muestra versión con build y teléfono en una línea
+AssertionError: expected '0.18.8' to be '0.18.8 (4433)' // Object.is equality
+
+Expected: "0.18.8 (4433)"
+Received: "0.18.8"
+
+ ❯ src/testers/modelo.test.ts:137:41
+    135|
+    136|   it('R1: la lista muestra versión con build y teléfono en una línea',…
+    137|     expect(versionConBuild(desdeLaApp)).toBe('0.18.8 (4433)');
+       |                                         ^
+    138|     expect(lineaDelTelefono(desdeLaApp)).toBe('0.18.8 (4433), Google P…
+    139|     expect(lineaDelTelefono(desdeLaWeb)).toBe('0.18.7');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 1 passed | 12 skipped (15)
+   Start at  18:32:26
+   Duration  440ms (transform 239ms, setup 0ms, import 255ms, tests 12ms, environment 0ms)
+
