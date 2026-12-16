@@ -1,0 +1,49 @@
+# R2 at 8b6fef1, with R2.patch applied
+# $ pnpm exec vitest run test/fuel-prices.test.ts
+
+ RUN  v3.2.7 /home/decruce/dev/wt/conocerd/api-feat-precio-combustible
+
+stderr | test/fuel-prices.test.ts > fuel prices cron > keeps the previous week and reports the error when MICM fails
+[fuel-prices] kept 2026-12-05: MICM 503 at https://micm.gob.do/direcciones/combustibles/avisos-semanales-de-precios/avisos-semanales-de-precios-de-combustibles/
+
+stderr | test/fuel-prices.test.ts > fuel prices cron > never writes a notice that does not parse
+[fuel-prices] kept 2026-12-05: Row "gasolina regular" is not all amounts: Gasolina Regular | 0.00
+
+ ❯ test/fuel-prices.test.ts (11 tests | 1 failed) 97ms
+   ✓ MICM weekly notice > reads regular, premium and diesel from the 12 to 18 Dec 2026 notice 19ms
+   ✓ MICM weekly notice > keeps "Gasoil Regular" apart from its EGP rows 9ms
+   ✓ MICM weekly notice > lists the index PDFs newest week first, with their dates 7ms
+   ✓ MICM weekly notice > dates a week across months and across years 0ms
+   ✓ MICM weekly notice > refuses a row whose columns do not add up 1ms
+   ✓ MICM weekly notice > refuses a notice without one of the three fuels 0ms
+   ✓ fuel prices cron > writes the newest week with its source and dates 17ms
+   ✓ fuel prices cron > asks MICM with a User-Agent, which it requires 14ms
+   × fuel prices cron > does not download a week it already holds 18ms
+     → expected 'updated' to be 'unchanged' // Object.is equality
+   ✓ fuel prices cron > keeps the previous week and reports the error when MICM fails 2ms
+   ✓ fuel prices cron > never writes a notice that does not parse 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/fuel-prices.test.ts > fuel prices cron > does not download a week it already holds
+AssertionError: expected 'updated' to be 'unchanged' // Object.is equality
+
+Expected: [32m"u[7mnchang[27med"[39m
+Received: [31m"u[7mpdat[27med"[39m
+
+ ❯ test/fuel-prices.test.ts:145:28
+    143|     const fetcher = micm(AVISO_PDF);
+    144|     const result = await runFuelPricesCron({ store, fetcher, now: () =…
+    145|     expect(result.outcome).toBe('unchanged');
+       |                            ^
+    146|     expect(store.writes).toBe(0);
+    147|     expect(fetcher).toHaveBeenCalledTimes(1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 10 passed (11)
+   Start at  02:57:59
+   Duration  481ms (transform 62ms, setup 16ms, collect 111ms, tests 97ms, environment 0ms, prepare 66ms)
+
