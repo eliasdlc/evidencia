@@ -1,0 +1,205 @@
+# R1 at 5d04855, with R1.patch applied
+# $ cd tests && python3 -m unittest test_heavy_queue.py
+E.FFFFFFFFFFFFFF.EFE
+======================================================================
+ERROR: test_an_emulator_launched_through_the_hook_leaves_the_build_lock_free (test_heavy_queue.LockTests.test_an_emulator_launched_through_the_hook_leaves_the_build_lock_free)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/decruce/dev/wt/agents/laptop-load-queue/tests/test_heavy_queue.py", line 143, in test_an_emulator_launched_through_the_hook_leaves_the_build_lock_free
+    emu = subprocess.Popen(["bash", "-c", command], env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+  File "/usr/lib/python3.14/subprocess.py", line 1039, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        pass_fds, cwd, env,
+                        ^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+                        gid, gids, uid, umask,
+                        ^^^^^^^^^^^^^^^^^^^^^^
+                        start_new_session, process_group)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 1920, in _execute_child
+    self.pid = _fork_exec(
+               ~~~~~~~~~~^
+            args, executable_list,
+            ^^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+            process_group, gid, gids, uid, umask,
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            preexec_fn)
+            ^^^^^^^^^^^
+TypeError: expected str, bytes or os.PathLike object, not NoneType
+
+======================================================================
+ERROR: test_the_other_fields_of_the_call_are_kept (test_heavy_queue.RewriteTests.test_the_other_fields_of_the_call_are_kept)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/decruce/dev/wt/agents/laptop-load-queue/tests/test_heavy_queue.py", line 115, in test_the_other_fields_of_the_call_are_kept
+    self.assertEqual(json.loads(done.stdout)["hookSpecificOutput"]["updatedInput"]["description"], "Build the APK")
+                     ~~~~~~~~~~^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/json/__init__.py", line 352, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/lib/python3.14/json/decoder.py", line 345, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/json/decoder.py", line 363, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+======================================================================
+ERROR: test_wait_max_is_half_the_tool_limit_of_the_call (test_heavy_queue.RewriteTests.test_wait_max_is_half_the_tool_limit_of_the_call)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/decruce/dev/wt/agents/laptop-load-queue/tests/test_heavy_queue.py", line 107, in test_wait_max_is_half_the_tool_limit_of_the_call
+    self.assertIn("--wait-max 300 ", rewritten("flutter build apk", timeout=600000))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1189, in assertIn
+    if member not in container:
+       ^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: argument of type 'NoneType' is not a container or iterable
+
+======================================================================
+FAIL: test_heavy_steps_are_wrapped_in_place_with_their_kind (test_heavy_queue.RewriteTests.test_heavy_steps_are_wrapped_in_place_with_their_kind) (command='flutter build apk --debug')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/decruce/dev/wt/agents/laptop-load-queue/tests/test_heavy_queue.py", line 93, in test_heavy_steps_are_wrapped_in_place_with_their_kind
+    self.assertEqual(rewritten(command), expected)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None != 'agents heavy --kind build --wait-max 60 -- flutter build apk --debug'
+
+======================================================================
+FAIL: test_heavy_steps_are_wrapped_in_place_with_their_kind (test_heavy_queue.RewriteTests.test_heavy_steps_are_wrapped_in_place_with_their_kind) (command='cd app && flutter build apk 2>&1 | tail -20')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/decruce/dev/wt/agents/laptop-load-queue/tests/test_heavy_queue.py", line 93, in test_heavy_steps_are_wrapped_in_place_with_their_kind
+    self.assertEqual(rewritten(command), expected)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None != 'cd app && agents heavy --kind build --wa[42 chars] -20'
+
+======================================================================
+FAIL: test_heavy_steps_are_wrapped_in_place_with_their_kind (test_heavy_queue.RewriteTests.test_heavy_steps_are_wrapped_in_place_with_their_kind) (command='./gradlew assembleDebug')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/decruce/dev/wt/agents/laptop-load-queue/tests/test_heavy_queue.py", line 93, in test_heavy_steps_are_wrapped_in_place_with_their_kind
+    self.assertEqual(rewritten(command), expected)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None != 'agents heavy --kind build --wait-max 60 -- ./gradlew assembleDebug'
+
+======================================================================
+FAIL: test_heavy_steps_are_wrapped_in_place_with_their_kind (test_heavy_queue.RewriteTests.test_heavy_steps_are_wrapped_in_place_with_their_kind) (command='cd android && ./gradlew :app:assembleRelease --no-daemon')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/decruce/dev/wt/agents/laptop-load-queue/tests/test_heavy_queue.py", line 93, in test_heavy_steps_are_wrapped_in_place_with_their_kind
+    self.assertEqual(rewritten(command), expected)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None != 'cd android && agents heavy --kind build [55 chars]emon'
+
+======================================================================
+FAIL: test_heavy_steps_are_wrapped_in_place_with_their_kind (test_heavy_queue.RewriteTests.test_heavy_steps_are_wrapped_in_place_with_their_kind) (command='android/gradlew -p android test')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/decruce/dev/wt/agents/laptop-load-queue/tests/test_heavy_queue.py", line 93, in test_heavy_steps_are_wrapped_in_place_with_their_kind
+    self.assertEqual(rewritten(command), expected)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None != 'agents heavy --kind build --wait-max 60 -- android/gradlew -p android test'
+
+======================================================================
+FAIL: test_heavy_steps_are_wrapped_in_place_with_their_kind (test_heavy_queue.RewriteTests.test_heavy_steps_are_wrapped_in_place_with_their_kind) (command='emulator -avd crd34 -no-window -no-audio -gpu swiftshader_indirect &')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/decruce/dev/wt/agents/laptop-load-queue/tests/test_heavy_queue.py", line 93, in test_heavy_steps_are_wrapped_in_place_with_their_kind
+    self.assertEqual(rewritten(command), expected)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None != 'agents heavy --kind emulator --wait-max [70 chars]ct &'
+
+======================================================================
+FAIL: test_heavy_steps_are_wrapped_in_place_with_their_kind (test_heavy_queue.RewriteTests.test_heavy_steps_are_wrapped_in_place_with_their_kind) (command='$ANDROID_HOME/emulator/emulator @crd34 -no-window &>/tmp/emu.log &')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/decruce/dev/wt/agents/laptop-load-queue/tests/test_heavy_queue.py", line 93, in test_heavy_steps_are_wrapped_in_place_with_their_kind
+    self.assertEqual(rewritten(command), expected)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None != 'agents heavy --kind emulator --wait-max [68 chars]og &'
+
+======================================================================
+FAIL: test_heavy_steps_are_wrapped_in_place_with_their_kind (test_heavy_queue.RewriteTests.test_heavy_steps_are_wrapped_in_place_with_their_kind) (command='FOO=1 nice -n 19 flutter build appbundle')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/decruce/dev/wt/agents/laptop-load-queue/tests/test_heavy_queue.py", line 93, in test_heavy_steps_are_wrapped_in_place_with_their_kind
+    self.assertEqual(rewritten(command), expected)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None != 'FOO=1 agents heavy --kind build --wait-m[39 chars]ndle'
+
+======================================================================
+FAIL: test_heavy_steps_are_wrapped_in_place_with_their_kind (test_heavy_queue.RewriteTests.test_heavy_steps_are_wrapped_in_place_with_their_kind) (command='time flutter build web')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/decruce/dev/wt/agents/laptop-load-queue/tests/test_heavy_queue.py", line 93, in test_heavy_steps_are_wrapped_in_place_with_their_kind
+    self.assertEqual(rewritten(command), expected)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None != 'time agents heavy --kind build --wait-max 60 -- flutter build web'
+
+======================================================================
+FAIL: test_heavy_steps_are_wrapped_in_place_with_their_kind (test_heavy_queue.RewriteTests.test_heavy_steps_are_wrapped_in_place_with_their_kind) (command='if flutter build apk; then echo ok; fi')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/decruce/dev/wt/agents/laptop-load-queue/tests/test_heavy_queue.py", line 93, in test_heavy_steps_are_wrapped_in_place_with_their_kind
+    self.assertEqual(rewritten(command), expected)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None != 'if agents heavy --kind build --wait-max [37 chars]; fi'
+
+======================================================================
+FAIL: test_heavy_steps_are_wrapped_in_place_with_their_kind (test_heavy_queue.RewriteTests.test_heavy_steps_are_wrapped_in_place_with_their_kind) (command='(cd android && ./gradlew assembleRelease)')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/decruce/dev/wt/agents/laptop-load-queue/tests/test_heavy_queue.py", line 93, in test_heavy_steps_are_wrapped_in_place_with_their_kind
+    self.assertEqual(rewritten(command), expected)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None != '(cd android && agents heavy --kind build[40 chars]ase)'
+
+======================================================================
+FAIL: test_heavy_steps_are_wrapped_in_place_with_their_kind (test_heavy_queue.RewriteTests.test_heavy_steps_are_wrapped_in_place_with_their_kind) (command='for f in a b; do flutter build apk --flavor $f; done')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/decruce/dev/wt/agents/laptop-load-queue/tests/test_heavy_queue.py", line 93, in test_heavy_steps_are_wrapped_in_place_with_their_kind
+    self.assertEqual(rewritten(command), expected)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None != 'for f in a b; do agents heavy --kind bui[51 chars]done'
+
+======================================================================
+FAIL: test_heavy_steps_are_wrapped_in_place_with_their_kind (test_heavy_queue.RewriteTests.test_heavy_steps_are_wrapped_in_place_with_their_kind) (command='timeout 900 flutter build apk --release')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/decruce/dev/wt/agents/laptop-load-queue/tests/test_heavy_queue.py", line 93, in test_heavy_steps_are_wrapped_in_place_with_their_kind
+    self.assertEqual(rewritten(command), expected)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None != 'agents heavy --kind build --wait-max 60 [38 chars]ease'
+
+======================================================================
+FAIL: test_heavy_steps_are_wrapped_in_place_with_their_kind (test_heavy_queue.RewriteTests.test_heavy_steps_are_wrapped_in_place_with_their_kind) (command='fvm flutter build ios --no-codesign')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/decruce/dev/wt/agents/laptop-load-queue/tests/test_heavy_queue.py", line 93, in test_heavy_steps_are_wrapped_in_place_with_their_kind
+    self.assertEqual(rewritten(command), expected)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None != 'agents heavy --kind build --wait-max 60 -- fvm flutter build ios --no-codesign'
+
+======================================================================
+FAIL: test_two_heavy_steps_in_one_command_each_get_their_own_lock (test_heavy_queue.RewriteTests.test_two_heavy_steps_in_one_command_each_get_their_own_lock)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/decruce/dev/wt/agents/laptop-load-queue/tests/test_heavy_queue.py", line 101, in test_two_heavy_steps_in_one_command_each_get_their_own_lock
+    self.assertEqual(
+    ~~~~~~~~~~~~~~~~^
+        rewritten("flutter build apk --debug && emulator -avd crd34 -no-window &"),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        WRAP.format(kind="build", n=60) + "flutter build apk --debug && "
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        + WRAP.format(kind="emulator", n=60) + "emulator -avd crd34 -no-window &")
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None != 'agents heavy --kind build --wait-max 60 [106 chars]ow &'
+
+----------------------------------------------------------------------
+Ran 7 tests in 9.051s
+
+FAILED (failures=15, errors=3)
