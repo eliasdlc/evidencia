@@ -1,0 +1,75 @@
+# R2 at 5d04855, green at the head
+$ cd tests && python3 -m unittest test_app_testing.py
+........
+----------------------------------------------------------------------
+Ran 8 tests in 0.016s
+
+OK
+
+# R2 red: the prose mutated by this patch
+diff --git i/skills/app-testing/references/android.md w/skills/app-testing/references/android.md
+index f1c51cc..613d091 100644
+--- i/skills/app-testing/references/android.md
++++ w/skills/app-testing/references/android.md
+@@ -4,7 +4,7 @@ Read this for Flutter Android, the phone, and any `native` or `device-simulated`
+ 
+ ## Which device
+ 
+-The Moto G (moto g60s, adb over Wi-Fi) comes first, because Elias tests on it: take its serial from the `adb devices -l` line with `model:moto_g_60_s` (its address changes, so never write it down) and run `flutter run -d <serial>`. The emulator runs when he asks for it in that task, and then it runs without another question, through the heavy steps below. Drive with `adb -s <serial> shell input` for taps, `adb -s <serial> exec-out screencap -p` for captures, `integration_test/` for flows; a flow that signs in uses the seeded account, not Elias's.
++The emulator comes first, and the Moto G (moto g60s, adb over Wi-Fi) serves measurements: take its serial from the `adb devices -l` line with `model:moto_g_60_s` (its address changes, so never write it down) and run `flutter run -d <serial>`. The emulator runs when he asks for it in that task, and then it runs without another question, through the heavy steps below. Drive with `adb -s <serial> shell input` for taps, `adb -s <serial> exec-out screencap -p` for captures, `integration_test/` for flows; a flow that signs in uses the seeded account, not Elias's.
+ 
+ ## Preflight and receipt
+ 
+$ cd tests && python3 -m unittest test_app_testing.py
+FF.F....
+======================================================================
+FAIL: test_a_removed_rule_is_caught_by_name_and_fixed (test_app_testing.AppTestingCutTests.test_a_removed_rule_is_caught_by_name_and_fixed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+AssertionError: Lists differ: ['moto g first', 'name phone actions first'] != ['name phone actions first']
+
+First differing element 0:
+'moto g first'
+'name phone actions first'
+
+First list contains 1 additional elements.
+First extra element 1:
+'name phone actions first'
+
+- ['moto g first', 'name phone actions first']
+?  ----------------
+
++ ['name phone actions first']
+
+======================================================================
+FAIL: test_a_weakened_rule_is_caught (test_app_testing.AppTestingCutTests.test_a_weakened_rule_is_caught)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+AssertionError: Lists differ: ['claim never above its channel', 'moto g first'] != ['claim never above its channel']
+
+First list contains 1 additional elements.
+First extra element 1:
+'moto g first'
+
+- ['claim never above its channel', 'moto g first']
+?                                 ----------------
+
++ ['claim never above its channel']
+
+======================================================================
+FAIL: test_every_must_keep_rule_survives (test_app_testing.AppTestingCutTests.test_every_must_keep_rule_survives)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+AssertionError: Lists differ: ['moto g first'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'moto g first'
+
+- ['moto g first']
++ []
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.019s
+
+FAILED (failures=3)
