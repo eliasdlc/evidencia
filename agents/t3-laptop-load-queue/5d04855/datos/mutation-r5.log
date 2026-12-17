@@ -1,0 +1,28 @@
+# R5 at 5d04855, with R5.patch applied
+# $ cd tests && python3 -m unittest test_progress_hook.py
+...F.
+======================================================================
+FAIL: test_the_tick_starts_without_a_login_shell (test_progress_hook.HookTests.test_the_tick_starts_without_a_login_shell)
+bash -lc read the profile on every tick and timed out when the disk stalled (156 times by 16 Dec 2026).
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/decruce/dev/wt/agents/laptop-load-queue/tests/test_progress_hook.py", line 54, in test_the_tick_starts_without_a_login_shell
+    self.assertEqual(starts, ["ExecStart=%h/.local/bin/agents progress tick"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['ExecStart=/bin/bash -lc \'exec "$HOME/.local/bin/agents" progress tick\''] != ['ExecStart=%h/.local/bin/agents progress tick']
+
+First differing element 0:
+'ExecStart=/bin/bash -lc \'exec "$HOME/.local/bin/agents" progress tick\''
+'ExecStart=%h/.local/bin/agents progress tick'
+
+- ['ExecStart=/bin/bash -lc \'exec "$HOME/.local/bin/agents" progress tick\'']
+?             ^^^^^^^^ ------------------                  -              --
+
++ ['ExecStart=%h/.local/bin/agents progress tick']
+?             ^
+
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.699s
+
+FAILED (failures=1)
