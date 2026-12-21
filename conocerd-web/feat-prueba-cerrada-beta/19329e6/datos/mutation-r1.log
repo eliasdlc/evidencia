@@ -1,0 +1,38 @@
+# R1 at 19329e6, with R1.patch applied
+# $ pnpm exec vitest run src/lib/testers/enlace.test.ts -t "R1:"
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v4.1.10 /mnt/data/home/.t3/worktrees/ConoceRD/beta-cerrada/web
+
+ ❯ src/lib/testers/enlace.test.ts (7 tests | 1 failed) 12ms
+     × solo src=app marca el origen como la app 5ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/testers/enlace.test.ts > R1: datosDelEnlace > solo src=app marca el origen como la app
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ src/lib/testers/enlace.test.ts:25:36
+     23|
+     24|   it("solo src=app marca el origen como la app", () => {
+     25|     expect(de("src=App").desdeApp).toBe(false);
+       |                                    ^
+     26|     expect(de("src=web").desdeApp).toBe(false);
+     27|     expect(de("v=0.18.8").desdeApp).toBe(false);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 passed (7)
+   Start at  15:51:43
+   Duration  147ms (transform 23ms, setup 0ms, import 32ms, tests 12ms, environment 0ms)
+
