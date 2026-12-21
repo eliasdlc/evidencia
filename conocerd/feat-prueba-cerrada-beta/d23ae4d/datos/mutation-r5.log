@@ -1,0 +1,95 @@
+# R5 at d23ae4d, with R5.patch applied
+# $ flutter test --no-pub test/core/analytics/analytics_policy_gate_test.dart
+00:00 +0: loading /mnt/data/home/.t3/worktrees/ConoceRD/beta-cerrada/app/test/core/analytics/analytics_policy_gate_test.dart
+00:00 +0: the policy gate only an ISO date on or after 2026-12-16 opens it
+00:00 +0 -1: the policy gate only an ISO date on or after 2026-12-16 opens it [E]
+  Expected: false
+    Actual: <true>
+  
+  package:matcher                                           expect
+  package:flutter_test/src/widget_tester.dart 473:18        expect
+  test/core/analytics/analytics_policy_gate_test.dart 40:7  main.<fn>.<fn>
+  
+00:00 +0 -1: the policy gate under the current policy the payload is exactly the old one
+00:00 +0 -2: the policy gate under the current policy the payload is exactly the old one [E]
+  Expected: [
+              {'event': 'app_open', 'schema_version': 1, 'platform': 'app'},
+              {
+                'event': 'route_started',
+                'schema_version': 1,
+                'platform': 'app',
+                'travel_mode': 'drive',
+                'stop_count': 3
+              }
+            ]
+    Actual: [
+              {
+                'event': 'app_open',
+                'schema_version': 1,
+                'platform': 'app',
+                'app_version': '0.18.8',
+                'app_build': 4433,
+                'device_model': 'Google Pixel 7',
+                'os_version': '14',
+                'android_sdk': 34,
+                'beta_build': true,
+                '$session_id': '<uuid masked>',
+                'start': 'cold'
+              },
+              {
+                'event': 'route_started',
+                'schema_version': 1,
+                'platform': 'app',
+                'app_version': '0.18.8',
+                'app_build': 4433,
+                'device_model': 'Google Pixel 7',
+                'os_version': '14',
+                'android_sdk': 34,
+                'beta_build': true,
+                '$session_id': '<uuid masked>',
+                'travel_mode': 'drive',
+                'stop_count': 3
+              },
+              {
+                'event': '$screen',
+                'schema_version': 1,
+                'platform': 'app',
+                'app_version': '0.18.8',
+                'app_build': 4433,
+                'device_model': 'Google Pixel 7',
+                'os_version': '14',
+                'android_sdk': 34,
+                'beta_build': true,
+                '$session_id': '<uuid masked>',
+                '$screen_name': '/explore'
+              }
+            ]
+     Which: at location [0] is {
+              'event': 'app_open',
+              'schema_version': 1,
+              'platform': 'app',
+              'app_version': '0.18.8',
+              'app_build': 4433,
+              'device_model': 'Google Pixel 7',
+              'os_version': '14',
+              'android_sdk': 34,
+              'beta_build': true,
+              '$session_id': '<uuid masked>',
+              'start': 'cold'
+            } which has different length and has extra map key 'app_version'
+  
+  package:matcher                                           expect
+  package:flutter_test/src/widget_tester.dart 473:18        expect
+  test/core/analytics/analytics_policy_gate_test.dart 62:9  main.<fn>.<fn>
+  
+00:00 +0 -2: the policy gate under the new policy every event carries the context and screens are sent
+00:00 +1 -2: the policy gate a context that cannot be read still sends the event
+00:00 +2 -2: the context properties a value outside its contract is left out, not sent
+00:00 +3 -2: the context properties off Android only the build and the beta flag remain
+00:00 +4 -2: the context properties names match the contract
+00:00 +5 -2: $screen refuses a concrete location or an unknown screen
+00:00 +6 -2: Some tests failed.
+
+Failing tests:
+  /mnt/data/home/.t3/worktrees/ConoceRD/beta-cerrada/app/test/core/analytics/analytics_policy_gate_test.dart: the policy gate only an ISO date on or after 2026-12-16 opens it
+  /mnt/data/home/.t3/worktrees/ConoceRD/beta-cerrada/app/test/core/analytics/analytics_policy_gate_test.dart: the policy gate under the current policy the payload is exactly the old one
