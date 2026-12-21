@@ -1,0 +1,60 @@
+diff --git i/android/app/build.gradle.kts w/android/app/build.gradle.kts
+index b16094c7..bd28d67e 100644
+--- i/android/app/build.gradle.kts
++++ w/android/app/build.gradle.kts
+@@ -113,6 +113,11 @@ android {
+     }
+ 
+     buildTypes {
++        debug {
++            applicationIdSuffix = ".simulacro"
++            manifestPlaceholders["appLabel"] = "ConoceRD simulacro"
++            manifestPlaceholders["appLinksEnabled"] = "false"
++        }
+         release {
+             if (isReviewBuild) {
+                 applicationIdSuffix = ".review"
+diff --git i/lib/core/bootstrap/emulators.dart w/lib/core/bootstrap/emulators.dart
+index 07dbeb29..e1df6149 100644
+--- i/lib/core/bootstrap/emulators.dart
++++ w/lib/core/bootstrap/emulators.dart
+@@ -86,7 +86,7 @@ const FirebaseOptions _simulacroOptions = FirebaseOptions(
+   appId: '1:000000000000:android:0000000000000000',
+   messagingSenderId: '000000000000',
+   projectId: simulacroProjectId,
+-  storageBucket: '$simulacroProjectId.appspot.com',
++  storageBucket: '$simulacroProjectId.firebasestorage.app',
+ );
+ 
+ // Los tres accesores son LA puerta a Auth, Firestore y Storage. La app por
+@@ -137,9 +137,9 @@ Future<void> connectEmulatorsIfRequested() async {
+     name: simulacroAppName,
+     options: _simulacroOptions,
+   );
+-  await appAuth().useAuthEmulator(plan.host, plan.authPort);
+-  appFirestore().useFirestoreEmulator(plan.host, plan.firestorePort);
+-  await appStorage().useStorageEmulator(plan.host, plan.storagePort);
++  await appAuth().useAuthEmulator(plan.host, plan.authPort, automaticHostMapping: false);
++  appFirestore().useFirestoreEmulator(plan.host, plan.firestorePort, automaticHostMapping: false);
++  await appStorage().useStorageEmulator(plan.host, plan.storagePort, automaticHostMapping: false);
+   debugPrint(
+     'Simulacro: emuladores conectados ($plan), '
+     'projectId ${app.options.projectId}',
+diff --git i/lib/features/reviews/presentation/providers/review_providers.dart w/lib/features/reviews/presentation/providers/review_providers.dart
+index 86b9c7d6..ecf9eee7 100644
+--- i/lib/features/reviews/presentation/providers/review_providers.dart
++++ w/lib/features/reviews/presentation/providers/review_providers.dart
+@@ -177,7 +177,12 @@ Future<String> uploadReviewPhoto(
+   final task = ref.putData(jpeg, SettableMetadata(contentType: 'image/jpeg'));
+   Future<String> finish() async {
+     await task;
+-    return ref.getDownloadURL();
++    // Simulation only (throwaway checkout): the emulator answers
++    // http://127.0.0.1, production answers this host, and the API accepts only it.
++    return (await ref.getDownloadURL()).replaceFirst(
++      RegExp(r'^http://[^/]+'),
++      'https://firebasestorage.googleapis.com',
++    );
+   }
+ 
+   return finish().timeout(
