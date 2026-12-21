@@ -1,0 +1,28 @@
+# R10 at 5313cc4, with R10.patch applied
+# $ flutter test --no-pub test/core/analytics/analytics_round2_test.dart --plain-name 'session'
+00:00 +0: loading /mnt/data/home/.t3/worktrees/ConoceRD/beta-cerrada/app/test/core/analytics/analytics_round2_test.dart
+00:00 +0: the policy gate under 2026-12-16 each one leaves with the session code
+00:00 +1: the session code is a random UUIDv7, never the same twice
+00:00 +2: the session code a new session replaces it, and a withdrawal drops it
+00:00 +3: sessions follow the app lifecycle background sends its time in front; 30 minutes away start a new session
+00:00 +3 -1: sessions follow the app lifecycle background sends its time in front; 30 minutes away start a new session [E]
+  Expected: ['app_backgrounded', 'app_backgrounded', 'app_open']
+    Actual: MappedListIterable<ProductEvent, String>:[
+              'app_backgrounded',
+              'app_open',
+              'app_backgrounded'
+            ]
+     Which: at location [1] is 'app_open' instead of 'app_backgrounded'
+  
+  package:matcher                                        expect
+  package:flutter_test/src/widget_tester.dart 473:18     expect
+  test/core/analytics/analytics_round2_test.dart 258:11  main.<fn>.<fn>.<fn>
+  dart:async                                             runZoned
+  package:clock/src/default.dart 52:10                   withClock
+  test/core/analytics/analytics_round2_test.dart 241:9   main.<fn>.<fn>
+  
+00:00 +3 -1: sessions follow the app lifecycle the start time is handed out once, after the first frame
+00:00 +4 -1: Some tests failed.
+
+Failing tests:
+  /mnt/data/home/.t3/worktrees/ConoceRD/beta-cerrada/app/test/core/analytics/analytics_round2_test.dart: sessions follow the app lifecycle background sends its time in front; 30 minutes away start a new session
