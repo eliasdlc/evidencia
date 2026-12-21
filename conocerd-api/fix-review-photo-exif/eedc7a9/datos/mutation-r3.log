@@ -1,0 +1,81 @@
+# R3 at eedc7a9, with R3.patch applied
+# $ pnpm exec vitest run test/review-photo-moderation.test.ts -t "R15:"
+
+ RUN  v3.2.7 /home/decruce/dev/wt/conocerd-api/review-photo-exif
+
+stdout | test/review-photo-moderation.test.ts > reseñas con foto y filtro de texto contra el emulador > R15: una foto de staging que no es una imagen sana o pesa de más se rechaza, y no copia ni encola nada
+App Check omitido: emuladores demo
+
+stdout | test/review-photo-moderation.test.ts > reseñas con foto y filtro de texto contra el emulador > R15: una foto de staging que no es una imagen sana o pesa de más se rechaza, y no copia ni encola nada
+[app-check] valido /reviews emuladores-demo
+
+stderr | test/review-photo-moderation.test.ts > reseñas con foto y filtro de texto contra el emulador > R15: una foto de staging que no es una imagen sana o pesa de más se rechaza, y no copia ni encola nada
+[conocerd-api] el aviso de reseña nueva queda para el barrido
+
+ ❯ test/review-photo-moderation.test.ts (34 tests | 1 failed | 33 skipped) 1042ms
+   ↓ reseñas con foto y filtro de texto contra el emulador > R1: una reseña con foto publica el texto al momento y deja la foto en revisión, con el aviso para la app
+   ↓ reseñas con foto y filtro de texto contra el emulador > R1: una URL de staging de la app de hoy también espera, y el staging se vacía
+   ↓ reseñas con foto y filtro de texto contra el emulador > R1: una foto con EXIF se rechaza con el error de los aportes y no escribe nada
+   ↓ reseñas con foto y filtro de texto contra el emulador > R2: una reseña con una palabra de la lista va a moderación, no se publica, no cuenta ni paga
+   ↓ reseñas con foto y filtro de texto contra el emulador > R2: editar una reseña publicada con un teléfono la retira de la vista y de los contadores
+   ↓ reseñas con foto y filtro de texto contra el emulador > R3: aceptar la foto la publica en la reseña y paga 15 XP una sola vez, aunque se acepte dos veces a la vez
+   ↓ reseñas con foto y filtro de texto contra el emulador > R3: rechazar guarda el motivo, borra la foto y no paga
+   ↓ reseñas con foto y filtro de texto contra el emulador > R3: con la autoridad de estadísticas apagada, aceptar es 503 y no publica ni paga
+   ↓ reseñas con foto y filtro de texto contra el emulador > R4: la cola lista las fotos pendientes con URL firmada, y solo un admin la ve o decide
+   ↓ reseñas con foto y filtro de texto contra el emulador > R5: un commit que se aplicó pero cuya respuesta se perdió no borra la foto que publicó
+   ↓ reseñas con foto y filtro de texto contra el emulador > R6: borrar la cuenta se lleva sus filas de la cola y las fotos que esperaban
+   ↓ reseñas con foto y filtro de texto contra el emulador > borrar la reseña se lleva las fotos que esperaban
+   ↓ reseñas con foto y filtro de texto contra el emulador > una reseña no pasa de cuatro fotos contando las que esperan
+   ↓ reseñas con foto y filtro de texto contra el emulador > R7: con más de 200 filas la cola sale en orden: pendientes de la más vieja, decididas de la más nueva
+   ↓ reseñas con foto y filtro de texto contra el emulador > R8: una edición conserva la foto que el panel aceptó mientras tanto
+   ↓ reseñas con foto y filtro de texto contra el emulador > R8: una edición borra solo lo que el autor quitó, nunca la copia de una aceptación en vuelo
+   ↓ reseñas con foto y filtro de texto contra el emulador > R10: una reseña retenida paga, cuenta y avisa la primera vez que sale a la vista, y borrarla sin restaurar no resta
+   ↓ reseñas con foto y filtro de texto contra el emulador > R11: una escritura cuyo commit se aplicó y cuya respuesta se perdió no borra las fotos que encoló
+   ↓ reseñas con foto y filtro de texto contra el emulador > R12: borrar la cuenta barre las fotos en revisión de cada reseña suya, con fila o sin ella, y sus filas de cobro
+   ↓ reseñas con foto y filtro de texto contra el emulador > R13: aceptar la foto de una reseña retenida es 409 review_held y no publica; restaurada, se acepta
+   ↓ reseñas con foto y filtro de texto contra el emulador > R14: un doble envío con la misma foto de staging la encola una sola vez
+   ↓ reseñas con foto y filtro de texto contra el emulador > R27: una foto de staging con EXIF, XMP o en PNG se acepta, y la copia guardada queda derecha y sin metadatos
+   ↓ reseñas con foto y filtro de texto contra el emulador > R28: una foto de staging que ya venía limpia se guarda byte a byte
+   × reseñas con foto y filtro de texto contra el emulador > R15: una foto de staging que no es una imagen sana o pesa de más se rechaza, y no copia ni encola nada 238ms
+     → expected { name: 'svg.jpg', status: 201 } to deeply equal { name: 'svg.jpg', status: 422 }
+   ↓ reseñas con foto y filtro de texto contra el emulador > R16: borrar una reseña y escribirla otra vez paga los 40 XP una sola vez; reviewsWritten sigue contando
+   ↓ reseñas con foto y filtro de texto contra el emulador > R19: borrar una reseña contada borra la reseña y resta su cuenta, sin tocar reviewCredits
+   ↓ reseñas con foto y filtro de texto contra el emulador > R17: quien ya llegó al tope diario de fotos recibe 429 sin que se lea ni se escriba nada en Storage
+   ↓ reseñas con foto y filtro de texto contra el emulador > R18: aceptar la foto de una reseña que un moderador retiró es 409 review_hidden y no publica ni paga
+   ↓ reseñas con foto y filtro de texto contra el emulador > R20: photo XP is paid for at most 4 accepted photos per review, ever: removing, rewriting or deleting does not pay again
+   ↓ reseñas con foto y filtro de texto contra el emulador > R21: retiring a counted review lowers reviewsWritten, restoring raises it back, and the 40 XP is paid once
+   ↓ reseñas con foto y filtro de texto contra el emulador > R22: with the authority off, deleting a review leaves stats/summary to the legacy client
+   ↓ reseñas con foto y filtro de texto contra el emulador > R23: a review counted before the flip, deleted and rewritten after it, does not pay the 40 XP again
+   ↓ reseñas con foto y filtro de texto contra el emulador > R24: a review counted before the flip, held by the filter after it and restored by a moderator, is counted again
+   ↓ reseñas con foto y filtro de texto contra el emulador > R25: a review counted with the authority on, held by the filter and restored by a moderator, is counted again
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/review-photo-moderation.test.ts > reseñas con foto y filtro de texto contra el emulador > R15: una foto de staging que no es una imagen sana o pesa de más se rechaza, y no copia ni encola nada
+AssertionError: expected { name: 'svg.jpg', status: 201 } to deeply equal { name: 'svg.jpg', status: 422 }
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[2m    "name": "svg.jpg",[22m
+[32m-   "status": 422,[39m
+[31m+   "status": 201,[39m
+[2m  }[22m
+
+ ❯ test/review-photo-moderation.test.ts:714:45
+    712|       store.objects.set(bad, { bytes, public: false });
+    713|       const sent = await write({ text: 'Bien', photoUrls: [stagingUrlO…
+    714|       expect({ name, status: sent.status }).toEqual({ name, status });
+       |                                             ^
+    715|       expect(sent.body).toMatchObject(body);
+    716|       if (status === 422) expect(sent.body.reason).toEqual(expect.any(…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 33 skipped (34)
+   Start at  17:13:18
+   Duration  1.58s (transform 566ms, setup 12ms, collect 368ms, tests 1.04s, environment 0ms, prepare 44ms)
+
