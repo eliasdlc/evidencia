@@ -1,0 +1,72 @@
+# R3 at 19329e6, with .proof/feat/prueba-cerrada-beta.toml, .proof/feat/prueba-cerrada-beta/R1.patch, src/app/[lang]/(legal)/privacidad/TextoEn.tsx, src/app/[lang]/(legal)/privacidad/TextoEs.tsx, src/app/[lang]/testers/Formulario.tsx, src/app/[lang]/testers/textos.ts, src/lib/testers/enlace.ts, src/lib/testers/modelo.ts back at cced0ab
+# $ pnpm exec vitest run src/lib/testers/modelo.test.ts -t "R3:"
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v4.1.10 /mnt/data/home/.t3/worktrees/ConoceRD/beta-cerrada/web
+
+ ❯ src/lib/testers/modelo.test.ts (14 tests | 2 failed | 11 skipped) 10ms
+     × R3: lo que trajo el enlace de la app viaja por separado: versión, build, teléfono, sistema y origen 7ms
+     × R3: conserva build y sistema y rellena lo que falte en un perfil viejo 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/testers/modelo.test.ts > cuerpoDelEnvio > R3: lo que trajo el enlace de la app viaja por separado: versión, build, teléfono, sistema y origen
+AssertionError: expected { versionApp: '0.18.8', …(3) } to deeply equal { versionApp: '0.18.8', …(6) }
+
+- Expected
++ Received
+
+  {
+-   "build": "4433",
+    "dispositivo": "Google Pixel 7",
+    "idioma": "es",
+    "navegador": "Mozilla/5.0 (Linux; Android 14)",
+-   "origen": "app",
+-   "sistema": "Android 14 (API 34)",
+    "versionApp": "0.18.8",
+  }
+
+ ❯ src/lib/testers/modelo.test.ts:62:29
+     60|     };
+     61|     const cuerpo = cuerpoDelEnvio(falla, perfil, { ...contexto, origen…
+     62|     expect(cuerpo.contexto).toEqual({
+       |                             ^
+     63|       versionApp: "0.18.8",
+     64|       build: "4433",
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/lib/testers/modelo.test.ts > perfilGuardado > R3: conserva build y sistema y rellena lo que falte en un perfil viejo
+AssertionError: expected { nombre: '', correo: '', …(2) } to match object { Object (build, sistema) }
+(4 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "build": "4433",
+-   "sistema": "Android 14",
++   "correo": "",
++   "dispositivo": "",
++   "nombre": "",
++   "versionApp": "",
+  }
+
+ ❯ src/lib/testers/modelo.test.ts:86:70
+     84|       dispositivo: "A54",
+     85|     });
+     86|     expect(perfilGuardado({ build: "4433", sistema: "Android 14" })).t…
+       |                                                                      ^
+     87|   });
+     88| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 1 passed | 11 skipped (14)
+   Start at  15:51:01
+   Duration  187ms (transform 40ms, setup 0ms, import 76ms, tests 10ms, environment 0ms)
+
