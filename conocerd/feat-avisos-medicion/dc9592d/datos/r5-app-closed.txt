@@ -1,0 +1,47 @@
+Moto G60s (Android 12), 22 Dec 2026. Copy com.conocerd.app.avisos, debug build of dc9592da plus a patch that is not in the branch:
+policy version 2026-12-22 (which opens the gate), PostHog host 127.0.0.1:4599 (a local stand-in), Firebase demo-conocerd on local emulators,
+and three trip notices per launch: Aviso uno (fixed id), Aviso dos (new id each launch), Aviso prueba (test, never measured).
+notice_events: 'c' is a notice already counted, 'e' an event waiting to leave.
+
+17:12:47 pid after am kill: []
+17:13:55
+pid now: [16412]
+      1 android.title=String (Aviso dos)
+      1 android.title=String (Aviso prueba)
+      1 android.title=String (Aviso uno)
+-- notice_events
+c	bad4c2ba4c73a3e2
+c	2d87af4000a4913f
+e	notice_posted	trip	event_reminder	17	1797973200000
+e	notice_posted	trip	saved_route	17	1797973200000
+12-22 17:11:56.238  1699  1734 I ActivityManager: Start proc 15979:com.conocerd.app.avisos/u0a6 for broadcast {com.conocerd.app.avisos/com.conocerd.app.NoticeBootReceiver}
+12-22 17:12:43.235  1699  2466 I ActivityManager: Killing 15979:com.conocerd.app.avisos/u0a6 (adj 700, setSvc -10000): kill background
+12-22 17:13:48.618  1699  1734 I ActivityManager: Start proc 16412:com.conocerd.app.avisos/u0a6 for broadcast {com.conocerd.app.avisos/com.conocerd.app.NoticeReceiver}
+17:14:04 pid after am kill: []
+pid before the swipe: []
+17:14:39 after swiping Aviso uno, pid [16610]
+      1 android.title=String (Aviso dos)
+      1 android.title=String (Aviso prueba)
+c	bad4c2ba4c73a3e2
+c	2d87af4000a4913f
+c	b2e2bb72150b6019
+e	notice_posted	trip	event_reminder	17	1797973200000
+e	notice_posted	trip	saved_route	17	1797973200000
+e	notice_dismissed	trip	event_reminder	17	1797973200000
+17:14:44 pid after am kill: []
+17:14:50 pid before the tap: []
+17:15:20 after tapping Aviso dos, pid [16713]
+-- notice_events
+c	bad4c2ba4c73a3e2
+c	2d87af4000a4913f
+c	b2e2bb72150b6019
+c	03d1adb2acc28573
+-- the local server
+17:12:06 app_open
+17:12:08 $screen
+17:12:43 app_backgrounded
+17:15:00 notice_posted 2026-12-22T21:00:00.000Z {"$geoip_disable": true, "$process_person_profile": false, "family": "trip", "hour": 17, "kind": "event_reminder", "platform": "app", "schema_version": 1}
+17:15:00 notice_posted 2026-12-22T21:00:00.000Z {"$geoip_disable": true, "$process_person_profile": false, "family": "trip", "hour": 17, "kind": "saved_route", "platform": "app", "schema_version": 1}
+17:15:00 notice_dismissed 2026-12-22T21:00:00.000Z {"$geoip_disable": true, "$process_person_profile": false, "family": "trip", "hour": 17, "kind": "event_reminder", "platform": "app", "schema_version": 1}
+17:15:00 notice_opened 2026-12-22T21:00:00.000Z {"$geoip_disable": true, "$process_person_profile": false, "family": "trip", "hour": 17, "kind": "saved_route", "platform": "app", "schema_version": 1}
+17:15:00 app_open
