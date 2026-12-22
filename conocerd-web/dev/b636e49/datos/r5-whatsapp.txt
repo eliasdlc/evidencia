@@ -1,0 +1,30 @@
+Row R5 of conocerd-web #152: pasting https://www.conocerd.app/d/aguilas in WhatsApp shows the preview, and tapping it opens the place.
+
+1. The preview, seen by the owner on their own phone, 21 Dec 2026.
+   Asked whether the photo and the title show in the WhatsApp preview, the answer was: "Sí, sale la foto y el título".
+   This is the owner's statement. No capture of the chat was taken.
+
+2. What the link serves to WhatsApp, read 2026-12-22T00:39:22Z with its user agent:
+   HTTP/2 200 
+   content-type: text/html; charset=utf-8
+   <meta property="og:title" content="Bahía de las Águilas, Pedernales"/>
+   <meta property="og:url" content="https://www.conocerd.app/d/aguilas"/>
+   <meta property="og:image" content="https://www.conocerd.app/d/aguilas/tarjeta"/>
+   <meta property="og:image:width" content="1200"/>
+   <meta property="og:image:height" content="630"/>
+   HTTP/2 200 
+   content-type: image/png
+
+3. The tap, on a Moto G(60)s with Android 12 and the signed release APK of conocerd/conocerd #446 (fb0a474).
+   The link was opened with an Android VIEW intent, not from inside a WhatsApp chat: the app opened on the place, with no chooser and no browser.
+   A build without #446 opens the web page instead, because it claimed the host that redirects.
+
+4. Which commit was live: 762019b. Changes to the share page between it and this release head (b636e49):
+   --- a/src/app/[lang]/d/[id]/page.tsx
+   +++ b/src/app/[lang]/d/[id]/page.tsx
+   -// 580 ms of CPU against the Free plan's 10 (docs/cloudflare.md).
+   +// 580 ms of CPU against the Worker's budget of 10 (docs/cloudflare.md).
+   --- a/src/app/[lang]/d/[id]/tarjeta/route.tsx
+   +++ b/src/app/[lang]/d/[id]/tarjeta/route.tsx
+   -// crop and the drawing cost 400 to 1,100 ms of CPU against the Free plan's 10.
+   +// crop and the drawing cost 400 to 1,100 ms of CPU against the Worker's budget of 10.
