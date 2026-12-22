@@ -1,0 +1,48 @@
+# node --test scripts/test-source-health.mjs with this mutation applied:
+diff --git a/src/sourceHealth.js b/src/sourceHealth.js
+index ba5a945..746666b 100644
+--- a/src/sourceHealth.js
++++ b/src/sourceHealth.js
+@@ -22,7 +22,7 @@ export function readSourceProblems(userId, { now = Date.now() } = {}) {
+ /** Tells the student about new incidents and forgets the ones that ended. */
+ export function checkSourceHealth(userId, { now = Date.now(), emit }) {
+   const key = incidentsKey(userId);
+-  const before = readMetaJson(key, {});
++  const before = ({});
+   const { notice, open } = planHealthNotice(assess(userId, now), before, now);
+   if (notice) emit({ type: 'notice', userId, link: '/ajustes', ...notice });
+   if (JSON.stringify(open) !== JSON.stringify(before)) writeMetaJson(key, open);
+[schema] esquema 1 → 20
+node:internal/modules/run_main:111
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: more ticks repeat nothing
+
+6 !== 1
+
+    at file:///home/decruce/dev/projects/mikampus-better-solution/.claude/worktrees/agent-af8a0cfc11fadc86b/scripts/test-source-health.mjs:188:10 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 6,
+  expected: 1,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v26.13.1
+✖ scripts/test-source-health.mjs (10859.565797ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 10865.987534
+
+✖ failing tests:
+
+test at scripts/test-source-health.mjs:1:1
+✖ scripts/test-source-health.mjs (10859.565797ms)
+  'test failed'
