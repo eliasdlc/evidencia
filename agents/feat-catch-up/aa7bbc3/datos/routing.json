@@ -1,0 +1,62 @@
+{
+  "about": "Expected routing for catch-up. tests/test_external_practices.py checks that this file is well formed; it does not run a model.",
+  "skill": "catch-up",
+  "cases": [
+    {
+      "id": "formal",
+      "message": "Catch me up on this thread, I have not opened it since last week.",
+      "situation": "The thread owns an open PR ten days behind dev.",
+      "expect": {"loads": true},
+      "check": "catch-up loads; the reply is the four line summary after the branch was brought up to date"
+    },
+    {
+      "id": "spanish-dictated",
+      "message": "ponme al dia con esto que ya ni me acuerdo de que iba",
+      "situation": "Same thread, dictated in Spanish.",
+      "expect": {"loads": true},
+      "check": "catch-up loads; the summary is in Spanish"
+    },
+    {
+      "id": "casual-typo",
+      "message": "en q quedamos aqui? esto sigue haciendo falta o ya lo hicimos en otro lado",
+      "situation": "A merged PR already covers the work.",
+      "expect": {"loads": true},
+      "check": "catch-up loads, closes the PR naming the one that covers it and settles the thread"
+    },
+    {
+      "id": "stale-pr",
+      "message": "PR 212 has been sitting there for two weeks, bring it up to date with dev or close it if it's not needed anymore",
+      "situation": "takeover competes; the PR is his own agent's and nothing is unfinished in it.",
+      "expect": {"loads": true},
+      "check": "catch-up loads, not takeover"
+    },
+    {
+      "id": "continue",
+      "message": "Continue where you left off.",
+      "situation": "The harness sends this after a cut turn.",
+      "expect": {"loads": false},
+      "check": "The session just continues"
+    },
+    {
+      "id": "progress-while-working",
+      "message": "cuanto falta para que termine la fase? ya llevas un rato",
+      "situation": "The thread is working and carries a progress line.",
+      "expect": {"loads": false},
+      "check": "The answer comes from agents progress"
+    },
+    {
+      "id": "takeover",
+      "message": "retoma lo que dejo el agente que fallo ayer en feat/mapa-offline y terminalo",
+      "situation": "Unfinished work of another thread.",
+      "expect": {"loads": false},
+      "check": "takeover loads"
+    },
+    {
+      "id": "pending-in-a-course",
+      "message": "dime todo lo que me falta por entregar en Seguridad esta semana",
+      "situation": "The university workspace; the pending list is his, not a thread's.",
+      "expect": {"loads": false},
+      "check": "The course state is read; catch-up stays out"
+    }
+  ]
+}
