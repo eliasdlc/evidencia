@@ -1,0 +1,56 @@
+# R2 at dc9592d
+# $ flutter test --no-pub test/core/analytics/product_analytics_provider_test.dart
+00:00 +0: loading /mnt/data/home/.t3/worktrees/ConoceRD/t3-daf7ab95-228da3b0b3bdd5e0/app/test/core/analytics/product_analytics_provider_test.dart
+00:00 +0: app_open goes out on every start whose stored consent is accepted
+00:00 +1: app_open turning measurement on is measured only under the 2026-12-16 policy
+00:00 +2: app_open is sent once when the choice is made in this session
+00:00 +3: every event of the contract all go out with consent
+00:00 +4: every event of the contract none goes out without consent
+00:00 +5: every event of the contract none goes out for another account or a signed out user
+00:00 +6: Crashlytics obeys the same consent accepted turns it on
+00:00 +7: Crashlytics obeys the same consent refused, revoked, absent or stale keep it off
+00:00 +8: what waits on the phone for the next open stays for an account that accepted the policy in force
+00:00 +9: what waits on the phone for the next open stays however late the account resolves at a start
+00:01 +10: what waits on the phone for the next open stays while only the phone says there is no receipt
+00:01 +11: what waits on the phone for the next open goes when the account never accepted it
+00:01 +12: what waits on the phone for the next open goes when it accepted an older one
+00:01 +13: changing consent applies to both revoke stops PostHog and Crashlytics, accept starts both
+00:01 +14: changing consent applies to both refusing in this session keeps both off
+00:01 +15: the session while the app runs a receipt already resolved before the provider builds
+00:01 +16: the session while the app runs each account gets only its own consent, signed out gets none
+00:01 +17: the session while the app runs disposing before the receipt is adopted touches nothing
+00:02 +18: the session while the app runs a direct swap of account turns Crashlytics off until the new receipt resolves
+00:02 +19: the session while the app runs a revoke whose write fails still stops capture at once
+[38;5;208m┌───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[0m
+[38;5;208m│ #0   _retryWithdrawal (package:conocerd/features/auth/presentation/providers/legal_consent_provider.dart:226:13)[0m
+[38;5;208m│ #1   <asynchronous suspension>[0m
+[38;5;208m├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄[0m
+[38;5;208m│ ⚠️ Consent withdrawal retry failed: StateError[0m
+[38;5;208m└───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[0m
+00:02 +20: the session while the app runs a withdrawal whose write failed stays withdrawn after a restart
+00:02 +21: a withdrawal the server has not confirmed (CO1-T775) is retried on the next start and then clears
+00:02 +22: a withdrawal the server has not confirmed (CO1-T775) a retry that never completes does not hold the receipt
+00:02 +23: a withdrawal the server has not confirmed (CO1-T775) a server receipt newer than the baseline beats it
+00:02 +24: a withdrawal the server has not confirmed (CO1-T775) a server receipt at the baseline loses to the withdrawal
+[38;5;208m┌───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[0m
+[38;5;208m│ #0   _retryWithdrawal (package:conocerd/features/auth/presentation/providers/legal_consent_provider.dart:226:13)[0m
+[38;5;208m│ #1   <asynchronous suspension>[0m
+[38;5;208m├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄[0m
+[38;5;208m│ ⚠️ Consent withdrawal retry failed: StateError[0m
+[38;5;208m└───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[0m
+00:02 +25: a withdrawal the server has not confirmed (CO1-T775) a later explicit accept still works
+[38;5;208m┌───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[0m
+[38;5;208m│ #0   _retryWithdrawal (package:conocerd/features/auth/presentation/providers/legal_consent_provider.dart:226:13)[0m
+[38;5;208m│ #1   <asynchronous suspension>[0m
+[38;5;208m├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄[0m
+[38;5;208m│ ⚠️ Consent withdrawal retry failed: StateError[0m
+[38;5;208m└───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[0m
+00:02 +26: a withdrawal the server has not confirmed (CO1-T775) never leaks to another account
+00:02 +27: an invalid PostHog configuration sends nothing and never throws, even with consent
+00:02 +28: an invalid PostHog configuration the approved policy without a PostHog token sends nothing even after the user accepts (R3)
+00:02 +29: an invalid PostHog configuration does not stop Crashlytics from following the consent
+00:02 +30: an invalid PostHog configuration a native SDK that fails cannot break the product action
+00:02 +31: without an approved policy (what ships today) the shipped switch is off
+00:02 +32: without an approved policy (what ships today) nothing is sent, Crashlytics is untouched, no consent screen
+00:02 +33: without an approved policy (what ships today) account changes never touch Crashlytics or PostHog
+00:02 +34: All tests passed!
