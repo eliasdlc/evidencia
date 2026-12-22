@@ -1,0 +1,42 @@
+# R6 at dc9592d, with R5.patch applied
+# $ flutter test --no-pub test/core/analytics/analytics_policy_gate_test.dart
+00:00 +0: loading /mnt/data/home/.t3/worktrees/ConoceRD/t3-daf7ab95-228da3b0b3bdd5e0/app/test/core/analytics/analytics_policy_gate_test.dart
+00:00 +0: the policy gate only an ISO date on or after 2026-12-16 opens it
+00:00 +1: the policy gate under the current policy the payload is exactly the old one
+00:00 +2: the policy gate under the new policy every event carries the context and screens are sent
+00:00 +3: the policy gate a context that cannot be read still sends the event
+00:00 +4: the notice events wait for the policy that names them
+00:00 +4 -1: the notice events wait for the policy that names them [E]
+  Expected: an object with length of <0>
+    Actual: [
+              {
+                'event': 'notice_posted',
+                'schema_version': 1,
+                'platform': 'app',
+                'app_version': '0.18.8',
+                'app_build': 4433,
+                'device_model': 'Google Pixel 7',
+                'os_version': '14',
+                'android_sdk': 34,
+                'beta_build': true,
+                '$session_id': '0193d5a2-7f00-7abc-8def-0123456789ab',
+                'family': 'trip',
+                'kind': 'event_reminder',
+                'hour': 14
+              }
+            ]
+     Which: has length of <1>
+  2026-12-16
+  
+  package:matcher                                            expect
+  package:flutter_test/src/widget_tester.dart 473:18         expect
+  test/core/analytics/analytics_policy_gate_test.dart 151:7  main.<fn>
+  
+00:00 +4 -1: the context properties a value outside its contract is left out, not sent
+00:00 +5 -1: the context properties off Android only the build and the beta flag remain
+00:00 +6 -1: the context properties names match the contract
+00:00 +7 -1: $screen refuses a concrete location or an unknown screen
+00:00 +8 -1: Some tests failed.
+
+Failing tests:
+  /mnt/data/home/.t3/worktrees/ConoceRD/t3-daf7ab95-228da3b0b3bdd5e0/app/test/core/analytics/analytics_policy_gate_test.dart: the notice events wait for the policy that names them
