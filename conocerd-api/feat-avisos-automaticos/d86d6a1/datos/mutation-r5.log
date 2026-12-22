@@ -1,0 +1,43 @@
+# R5 at d86d6a1, with R5.patch applied
+# $ pnpm exec vitest run test/notices-planners.test.ts -t 'R5:'
+
+ RUN  v3.2.7 /mnt/data/home/.t3/worktrees/ConoceRD/t3-6fa11ea1-41cb62087b437e66/api
+
+ ❯ test/notices-planners.test.ts (14 tests | 1 failed | 12 skipped) 65ms
+   ↓ lugares nuevos > R1: dos lugares de la semana salen en un aviso, con una variante cada semana
+   ↓ lugares nuevos > R1: uno solo, los de otra provincia, los viejos y los que ya se contaron no salen
+   ↓ ventana de clima > R2: mañana seco abre la ruta guardada y vence al empezar mañana
+   ↓ ventana de clima > R2: con lluvia mañana sale el sábado, y donde ya es otro día no se dice mañana
+   ↓ ventana de clima > R2: con lluvia, sin celda, con una vieja o con una hora de menos no sale
+   ↓ respuesta a una reseña > R3: dice de quién es la respuesta, uno por destino y día
+   ↓ reactivación > R4: a los 14 y 28 días cuenta el evento de su provincia, con fechas
+   ↓ reactivación > R10: el mes se dice una vez si las dos fechas son del mismo
+   ↓ reactivación > R10: lo que ya se veía cuando se le avisó a los 14 no se cuenta a los 28
+   ↓ reactivación > R4: sin evento cuenta un lugar publicado desde la última vez
+   ↓ reactivación > R4: sin contenido, fuera de sus días o a los 56 no sale
+   × lo que comparten > R5: ningún texto grita, culpa ni se pasa de largo, y las dos variantes se alternan 57ms
+     → expected 'Uno es Playa Macao. Míralos en Explor…' not to be 'Uno es Playa Macao. Míralos en Explor…' // Object.is equality
+   ✓ lo que comparten > R5: un nombre largo se recorta y el aviso sigue cabiendo 5ms
+   ↓ lo que comparten > R6: la hora y la fecha son las del teléfono
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/notices-planners.test.ts > lo que comparten > R5: ningún texto grita, culpa ni se pasa de largo, y las dos variantes se alternan
+AssertionError: expected 'Uno es Playa Macao. Míralos en Explor…' not to be 'Uno es Playa Macao. Míralos en Explor…' // Object.is equality
+ ❯ test/notices-planners.test.ts:300:38
+    298|     const [first = [], second = []] = all;
+    299|     first.forEach((both, i) => {
+    300|       expect(second[i]?.es.body).not.toBe(both.es.body);
+       |                                      ^
+    301|       expect(second[i]?.en.body).not.toBe(both.en.body);
+    302|     });
+ ❯ test/notices-planners.test.ts:299:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed | 12 skipped (14)
+   Start at  19:58:26
+   Duration  1.77s (transform 689ms, setup 34ms, collect 980ms, tests 65ms, environment 0ms, prepare 163ms)
+
