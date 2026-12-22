@@ -1,0 +1,31 @@
+# R1 at d9340de, with bin/usage.py back at 8c91c1e
+# $ cd tests && python3 -m unittest test_usage
+....F..F............
+======================================================================
+FAIL: test_report_carries_the_cost_and_json_stays_serializable (test_usage.SkillCostTest.test_report_carries_the_cost_and_json_stays_serializable)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/home/.t3/worktrees/agents/t3-7ae90cb5-10581048ce8fa02e/tests/test_usage.py", line 290, in test_report_carries_the_cost_and_json_stays_serializable
+    self.assertRegex(text, r"alpha\s+1\s+0\s+0\s+2\.6k\s+40")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Regex didn't match: 'alpha\\s+1\\s+0\\s+0\\s+2\\.6k\\s+40' not found in 'agents usage: last 30 days (since 2026-11-22), 1 transcripts, history reaches 0 days back\n\nSkills (calls = Skill tool, slash = typed by Elias; * = user-invoked only;\ntok/call and out/call = tokens from a Skill call to the next typed message, see --help)\nskill       calls  slash  tok/call  out/call\nalpha       1      0      2.6k      40\nbeta *      1      0      2.6k      40\naaa_unused  0      0      -         -\n\nSubagent launches\nnone\n\nHook blocks\nnone\n\nSkill calls outside this repo (plugins, vendored)\nname   count\ngamma  1\ndelta  1'
+
+======================================================================
+FAIL: test_a_keyword_a_file_read_and_a_program_each_count_where_they_belong (test_usage.UsageTest.test_a_keyword_a_file_read_and_a_program_each_count_where_they_belong)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/home/.t3/worktrees/agents/t3-7ae90cb5-10581048ce8fa02e/tests/test_usage.py", line 180, in test_a_keyword_a_file_read_and_a_program_each_count_where_they_belong
+    self.assertEqual(days, {"slash": {"full-send": 2, "full-circle": 1, "full-stop": 1}, "skill": {"beta": 2},
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                            "program": {"beta": 1, "alpha": 1}})
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'slash': {'beta': 1}, 'skill': {'alpha': 1}} != {'slash': {'full-send': 2, 'full-circle': 1, 'full-st[61 chars]: 1}}
+- {'skill': {'alpha': 1}, 'slash': {'beta': 1}}
++ {'program': {'alpha': 1, 'beta': 1},
++  'skill': {'beta': 2},
++  'slash': {'full-circle': 1, 'full-send': 2, 'full-stop': 1}}
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.223s
+
+FAILED (failures=2)
