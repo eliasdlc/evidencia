@@ -1,0 +1,113 @@
+# R1 at ee67e37, with budget.patch applied
+# $ flutter test --no-pub test/features/notifications/notice_rules_test.dart
+00:00 +0: loading /mnt/data/home/.t3/worktrees/ConoceRD/t3-50b97096-140590623d055cba/app/test/features/notifications/notice_rules_test.dart
+00:00 +0: budget one a day, counting what is queued and what already went out
+00:00 +0 -1: budget one a day, counting what is queued and what already went out [E]
+  Expected: {
+              'a': DateTime:2027-02-02 12:00:00.000,
+              'b': NoticeDropReason:NoticeDropReason.budget
+            }
+    Actual: {'a': DateTime:2027-02-02 12:00:00.000, 'b': DateTime:2027-02-02 18:00:00.000}
+     Which: at location ['b'] is DateTime:<2027-02-02 18:00:00.000> instead of NoticeDropReason:<NoticeDropReason.budget>
+  
+  package:matcher                                          expect
+  package:flutter_test/src/widget_tester.dart 473:18       expect
+  test/features/notifications/notice_rules_test.dart 74:7  main.<fn>.<fn>
+  
+00:00 +0 -1: budget three a week, and the week turns on Sunday at midnight
+00:00 +0 -2: budget three a week, and the week turns on Sunday at midnight [E]
+  Expected: {
+              'sunday': NoticeDropReason:NoticeDropReason.budget,
+              'monday': DateTime:2027-02-08 00:00:00.000
+            }
+    Actual: {
+              'sunday': DateTime:2027-02-07 23:59:00.000,
+              'monday': DateTime:2027-02-08 00:00:00.000
+            }
+     Which: at location ['sunday'] is DateTime:<2027-02-07 23:59:00.000> instead of NoticeDropReason:<NoticeDropReason.budget>
+  
+  package:matcher                                          expect
+  package:flutter_test/src/widget_tester.dart 473:18       expect
+  test/features/notifications/notice_rules_test.dart 89:7  main.<fn>.<fn>
+  
+00:00 +0 -2: budget the one that matters more takes the day and the other moves
+00:00 +0 -3: budget the one that matters more takes the day and the other moves [E]
+  Expected: {
+              'memory': DateTime:2027-02-04 20:00:00.000,
+              'route': DateTime:2027-02-05 18:00:00.000,
+              'fixed': NoticeDropReason:NoticeDropReason.budget
+            }
+    Actual: {
+              'memory': DateTime:2027-02-04 20:00:00.000,
+              'route': DateTime:2027-02-04 18:00:00.000,
+              'fixed': DateTime:2027-02-04 12:00:00.000
+            }
+     Which: at location ['route'] is DateTime:<2027-02-04 18:00:00.000> instead of DateTime:<2027-02-05 18:00:00.000>
+  
+  package:matcher                                           expect
+  package:flutter_test/src/widget_tester.dart 473:18        expect
+  test/features/notifications/notice_rules_test.dart 118:7  main.<fn>.<fn>
+  
+00:00 +0 -3: budget it moves to a day nobody else wants before taking one
+00:00 +0 -4: budget it moves to a day nobody else wants before taking one [E]
+  Expected: {
+              'plan': DateTime:2027-02-06 18:00:00.000,
+              'streak': DateTime:2027-02-05 18:00:00.000
+            }
+    Actual: {
+              'plan': DateTime:2027-02-04 18:00:00.000,
+              'streak': DateTime:2027-02-05 18:00:00.000
+            }
+     Which: at location ['plan'] is DateTime:<2027-02-04 18:00:00.000> instead of DateTime:<2027-02-06 18:00:00.000>
+  
+  package:matcher                                           expect
+  package:flutter_test/src/widget_tester.dart 473:18        expect
+  test/features/notifications/notice_rules_test.dart 126:7  main.<fn>.<fn>
+  
+00:00 +0 -4: budget a tie keeps the one that was already queued
+00:00 +0 -5: budget a tie keeps the one that was already queued [E]
+  Expected: {
+              'old': DateTime:2027-02-02 18:00:00.000,
+              'new': NoticeDropReason:NoticeDropReason.budget
+            }
+    Actual: {
+              'old': DateTime:2027-02-02 18:00:00.000,
+              'new': DateTime:2027-02-02 12:00:00.000
+            }
+     Which: at location ['new'] is DateTime:<2027-02-02 12:00:00.000> instead of NoticeDropReason:<NoticeDropReason.budget>
+  
+  package:matcher                                           expect
+  package:flutter_test/src/widget_tester.dart 473:18        expect
+  test/features/notifications/notice_rules_test.dart 145:7  main.<fn>.<fn>
+  
+00:00 +0 -5: budget a kind the app does not know goes last and never fails
+00:00 +0 -6: budget a kind the app does not know goes last and never fails [E]
+  Expected: {
+              'odd': NoticeDropReason:NoticeDropReason.budget,
+              'last': DateTime:2027-02-02 18:00:00.000
+            }
+    Actual: {
+              'last': DateTime:2027-02-02 18:00:00.000,
+              'odd': DateTime:2027-02-02 12:00:00.000
+            }
+     Which: at location ['odd'] is DateTime:<2027-02-02 12:00:00.000> instead of NoticeDropReason:<NoticeDropReason.budget>
+  
+  package:matcher                                           expect
+  package:flutter_test/src/widget_tester.dart 473:18        expect
+  test/features/notifications/notice_rules_test.dart 152:7  main.<fn>.<fn>
+  
+00:00 +0 -6: budget what the traveler asked for, a reply, a reward and a test pass with the budget full, and spend none
+00:00 +1 -6: quiet hours move a notice to their end, across midnight too
+00:00 +2 -6: quiet hours move one whose window crosses midnight, and drop one whose window ends inside them
+00:00 +3 -6: quiet hours hold a reply from a business too
+00:00 +4 -6: cooldown 72 hours without that family after a dismissal
+00:00 +5 -6: cooldown three dismissals in a row leave the family at one a week
+00:00 +6 -6: cooldown opening one brings the usual pace back
+00:00 +7 -6: Some tests failed.
+
+Failing tests:
+  /mnt/data/home/.t3/worktrees/ConoceRD/t3-50b97096-140590623d055cba/app/test/features/notifications/notice_rules_test.dart: budget a kind the app does not know goes last and never fails
+  /mnt/data/home/.t3/worktrees/ConoceRD/t3-50b97096-140590623d055cba/app/test/features/notifications/notice_rules_test.dart: budget a tie keeps the one that was already queued
+  /mnt/data/home/.t3/worktrees/ConoceRD/t3-50b97096-140590623d055cba/app/test/features/notifications/notice_rules_test.dart: budget it moves to a day nobody else wants before taking one
+  /mnt/data/home/.t3/worktrees/ConoceRD/t3-50b97096-140590623d055cba/app/test/features/notifications/notice_rules_test.dart: budget one a day, counting what is queued and what already went out
+  ... and 2 more
