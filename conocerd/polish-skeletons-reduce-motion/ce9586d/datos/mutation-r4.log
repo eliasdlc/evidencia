@@ -1,0 +1,35 @@
+# R4 at ce9586d, with R4.patch applied
+# $ flutter test --no-pub test/core/utils/avatar_initials_test.dart
+00:00 +0: loading /home/decruce/dev/wt/conocerd/esqueletos/test/core/utils/avatar_initials_test.dart
+00:00 +0: two words give the first letter of each, accents kept
+00:00 +1: one word gives its first letter
+00:00 +2: a name that starts with an emoji gives the whole emoji
+00:00 +2 -1: a name that starts with an emoji gives the whole emoji [E]
+  Expected: '😀S'
+    Actual: '�S'
+     Which: is different.
+            Expected: 😀S
+              Actual: �S
+                       ^
+             Differ at offset 1
+  
+  package:matcher                                     expect
+  package:flutter_test/src/widget_tester.dart 473:18  expect
+  test/core/utils/avatar_initials_test.dart 19:5      main.<fn>
+  
+00:00 +2 -1: a decomposed accent stays whole
+00:00 +2 -2: a decomposed accent stays whole [E]
+  Expected: 'É'
+    Actual: 'E'
+     Which: is different. Both strings start the same, but the actual value is missing the following trailing characters: ́
+  
+  package:matcher                                     expect
+  package:flutter_test/src/widget_tester.dart 473:18  expect
+  test/core/utils/avatar_initials_test.dart 31:5      main.<fn>
+  
+00:00 +2 -2: empty, blank or missing gives null (the person glyph)
+00:00 +3 -2: Some tests failed.
+
+Failing tests:
+  /home/decruce/dev/wt/conocerd/esqueletos/test/core/utils/avatar_initials_test.dart: a decomposed accent stays whole
+  /home/decruce/dev/wt/conocerd/esqueletos/test/core/utils/avatar_initials_test.dart: a name that starts with an emoji gives the whole emoji
