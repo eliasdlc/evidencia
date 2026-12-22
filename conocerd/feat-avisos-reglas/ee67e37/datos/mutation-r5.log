@@ -1,0 +1,96 @@
+# R5 at ee67e37, with quiet.patch applied
+# $ flutter test --no-pub test/features/notifications/notice_rules_test.dart
+00:00 +0: loading /mnt/data/home/.t3/worktrees/ConoceRD/t3-50b97096-140590623d055cba/app/test/features/notifications/notice_rules_test.dart
+00:00 +0: budget one a day, counting what is queued and what already went out
+00:00 +1: budget three a week, and the week turns on Sunday at midnight
+00:00 +2: budget the one that matters more takes the day and the other moves
+00:00 +3: budget it moves to a day nobody else wants before taking one
+00:00 +4: budget a tie keeps the one that was already queued
+00:00 +5: budget a kind the app does not know goes last and never fails
+00:00 +6: budget what the traveler asked for, a reply, a reward and a test pass with the budget full, and spend none
+00:00 +6 -1: budget what the traveler asked for, a reply, a reward and a test pass with the budget full, and spend none [E]
+  Expected: {
+              'trip': DateTime:2027-02-03 23:00:00.000,
+              'reply': DateTime:2027-02-03 18:00:00.000,
+              'reward': DateTime:2027-02-03 19:00:00.000,
+              'test': DateTime:2027-02-03 22:00:00.000
+            }
+    Actual: {
+              'trip': DateTime:2027-02-04 08:00:00.000,
+              'reply': DateTime:2027-02-03 18:00:00.000,
+              'reward': DateTime:2027-02-03 19:00:00.000,
+              'test': DateTime:2027-02-04 08:00:00.000
+            }
+     Which: at location ['trip'] is DateTime:<2027-02-04 08:00:00.000> instead of DateTime:<2027-02-03 23:00:00.000>
+  
+  package:matcher                                           expect
+  package:flutter_test/src/widget_tester.dart 473:18        expect
+  test/features/notifications/notice_rules_test.dart 166:7  main.<fn>.<fn>
+  
+00:00 +6 -1: quiet hours move a notice to their end, across midnight too
+00:00 +6 -2: quiet hours move a notice to their end, across midnight too [E]
+  Expected: {'a': DateTime:2027-02-03 08:00:00.000}
+    Actual: {'a': DateTime:2027-02-02 22:00:00.000}
+     Which: at location ['a'] is DateTime:<2027-02-02 22:00:00.000> instead of DateTime:<2027-02-03 08:00:00.000>
+  
+  package:matcher                                           expect
+  package:flutter_test/src/widget_tester.dart 473:18        expect
+  test/features/notifications/notice_rules_test.dart 211:7  main.<fn>.<fn>
+  
+00:00 +6 -2: quiet hours move one whose window crosses midnight, and drop one whose window ends inside them
+00:00 +6 -3: quiet hours move one whose window crosses midnight, and drop one whose window ends inside them [E]
+  Expected: {'long': DateTime:2027-02-03 08:00:00.000}
+    Actual: {'long': DateTime:2027-02-02 22:00:00.000}
+     Which: at location ['long'] is DateTime:<2027-02-02 22:00:00.000> instead of DateTime:<2027-02-03 08:00:00.000>
+  
+  package:matcher                                           expect
+  package:flutter_test/src/widget_tester.dart 473:18        expect
+  test/features/notifications/notice_rules_test.dart 221:7  main.<fn>.<fn>
+  
+00:00 +6 -3: quiet hours hold a reply from a business too
+00:00 +6 -4: quiet hours hold a reply from a business too [E]
+  Expected: {'reply': DateTime:2027-02-03 08:00:00.000}
+    Actual: {'reply': DateTime:2027-02-02 22:00:00.000}
+     Which: at location ['reply'] is DateTime:<2027-02-02 22:00:00.000> instead of DateTime:<2027-02-03 08:00:00.000>
+  
+  package:matcher                                           expect
+  package:flutter_test/src/widget_tester.dart 473:18        expect
+  test/features/notifications/notice_rules_test.dart 244:7  main.<fn>.<fn>
+  
+00:00 +6 -4: cooldown 72 hours without that family after a dismissal
+00:00 +6 -5: cooldown 72 hours without that family after a dismissal [E]
+  Expected: {'a': NoticeDropReason:NoticeDropReason.cooldown}
+    Actual: {'a': DateTime:2027-02-04 08:59:00.000}
+     Which: at location ['a'] is DateTime:<2027-02-04 08:59:00.000> instead of NoticeDropReason:<NoticeDropReason.cooldown>
+  
+  package:matcher                                           expect
+  package:flutter_test/src/widget_tester.dart 473:18        expect
+  test/features/notifications/notice_rules_test.dart 261:7  main.<fn>.<fn>
+  
+00:00 +6 -5: cooldown three dismissals in a row leave the family at one a week
+00:00 +6 -6: cooldown three dismissals in a row leave the family at one a week [E]
+  Expected: {
+              'a': DateTime:2027-02-02 18:00:00.000,
+              'b': NoticeDropReason:NoticeDropReason.cooldown,
+              'c': DateTime:2027-02-09 18:00:00.000
+            }
+    Actual: {
+              'a': DateTime:2027-02-02 18:00:00.000,
+              'b': DateTime:2027-02-04 18:00:00.000,
+              'c': DateTime:2027-02-09 18:00:00.000
+            }
+     Which: at location ['b'] is DateTime:<2027-02-04 18:00:00.000> instead of NoticeDropReason:<NoticeDropReason.cooldown>
+  
+  package:matcher                                           expect
+  package:flutter_test/src/widget_tester.dart 473:18        expect
+  test/features/notifications/notice_rules_test.dart 285:7  main.<fn>.<fn>
+  
+00:00 +6 -6: cooldown opening one brings the usual pace back
+00:00 +7 -6: Some tests failed.
+
+Failing tests:
+  /mnt/data/home/.t3/worktrees/ConoceRD/t3-50b97096-140590623d055cba/app/test/features/notifications/notice_rules_test.dart: budget what the traveler asked for, a reply, a reward and a test pass with the budget full, and spend none
+  /mnt/data/home/.t3/worktrees/ConoceRD/t3-50b97096-140590623d055cba/app/test/features/notifications/notice_rules_test.dart: cooldown 72 hours without that family after a dismissal
+  /mnt/data/home/.t3/worktrees/ConoceRD/t3-50b97096-140590623d055cba/app/test/features/notifications/notice_rules_test.dart: cooldown three dismissals in a row leave the family at one a week
+  /mnt/data/home/.t3/worktrees/ConoceRD/t3-50b97096-140590623d055cba/app/test/features/notifications/notice_rules_test.dart: quiet hours hold a reply from a business too
+  ... and 2 more
