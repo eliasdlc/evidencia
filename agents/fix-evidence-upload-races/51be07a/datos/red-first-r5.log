@@ -1,0 +1,28 @@
+# R5 at 51be07a, with bin/evidence.py back at 201718e
+# $ cd tests && python3 -m unittest -v test_evidence.ReplaceTests.test_a_file_already_in_the_keep_folder_is_published_from_there
+test_a_file_already_in_the_keep_folder_is_published_from_there (test_evidence.ReplaceTests.test_a_file_already_in_the_keep_folder_is_published_from_there) ... ERROR
+
+======================================================================
+ERROR: test_a_file_already_in_the_keep_folder_is_published_from_there (test_evidence.ReplaceTests.test_a_file_already_in_the_keep_folder_is_published_from_there)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/home/.t3/worktrees/agents/t3-7ae90cb5-10581048ce8fa02e/tests/test_evidence.py", line 482, in test_a_file_already_in_the_keep_folder_is_published_from_there
+    self.publish(self.write("keep/run.log", "ok\n"), extra=["--replace"])
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/home/.t3/worktrees/agents/t3-7ae90cb5-10581048ce8fa02e/tests/test_evidence.py", line 400, in publish
+    evidence.main([f"web/feat-x/{self.sha}", *map(str, files), "--keep", str(self.dir / "keep"), *extra])
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/home/.t3/worktrees/agents/t3-7ae90cb5-10581048ce8fa02e/bin/evidence.py", line 484, in main
+    shutil.copy2(f, keep / f.name)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/shutil.py", line 529, in copy2
+    copyfile(src, dst, follow_symlinks=follow_symlinks)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/shutil.py", line 293, in copyfile
+    raise SameFileError("{!r} and {!r} are the same file".format(src, dst))
+shutil.SameFileError: PosixPath('/tmp/tmp42pte_97/keep/run.log') and PosixPath('/tmp/tmp42pte_97/keep/run.log') are the same file
+
+----------------------------------------------------------------------
+Ran 1 test in 0.097s
+
+FAILED (errors=1)
