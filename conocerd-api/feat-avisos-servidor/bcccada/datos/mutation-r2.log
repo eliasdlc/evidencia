@@ -1,0 +1,90 @@
+# R2 at bcccada, with R2.patch applied
+# $ firebase emulators:exec --only auth,firestore,storage --project demo-conocerd "pnpm exec vitest run test/notices-devices.test.ts -t 'R2:'"
+i  emulators: Starting emulators: auth, firestore, storage
+i  emulators: Detected demo project ID "demo-conocerd", emulated services will use a demo configuration and attempts to access non-emulated services for this project will fail.
+⚠  firestore: Cloud Firestore Emulator does not support multiple databases yet.
+⚠  firestore: Did not find a Cloud Firestore rules file specified in a firebase.json config file.
+⚠  firestore: The emulator will default to allowing all reads and writes. Learn more about this option: https://firebase.google.com/docs/emulator-suite/install_and_configure#security_rules_configuration.
+i  firestore: Firestore Emulator logging to firestore-debug.log
+✔  firestore: Firestore Emulator was started in standard edition.
+✔  firestore: Firestore Emulator UI websocket is running on 9150.
+⚠  Unexpected rules runtime error: WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::arrayBaseOffset has been called by com.google.protobuf.UnsafeUtil$MemoryAccessor (file:/home/decruce/.cache/firebase/emulators/cloud-storage-rules-runtime-v1.1.3.jar)
+WARNING: Please consider reporting this to the maintainers of class com.google.protobuf.UnsafeUtil$MemoryAccessor
+WARNING: sun.misc.Unsafe::arrayBaseOffset will be removed in a future release
+
+i  Running script: pnpm exec vitest run test/notices-devices.test.ts -t 'R2:'
+
+ RUN  v3.2.7 /mnt/data/home/.t3/worktrees/ConoceRD/t3-db442cff-c52023f4521440d3/api
+
+ ❯ test/notices-devices.test.ts (12 tests | 2 failed | 9 skipped) 7623ms
+   ↓ avisos: teléfonos y reportes contra el emulador > R1: registrar dos veces deja una fila, y solo abrir la app mueve lastOpenAt
+   ↓ avisos: teléfonos y reportes contra el emulador > R1: entrar con otra cuenta en el mismo teléfono cambia el dueño y no hereda nada
+   ↓ avisos: teléfonos y reportes contra el emulador > R1: un token que estaba en otra instalación se borra de la otra
+   ↓ avisos: teléfonos y reportes contra el emulador > R1: dos registros a la vez con el mismo token dejan una sola fila
+   ↓ avisos: teléfonos y reportes contra el emulador > R1: sin sesión 401, cuerpo malo 422, y el teléfono número once saca al más viejo
+   ↓ avisos: teléfonos y reportes contra el emulador > R1: pasado el límite por hora responde 429 y no escribe
+   × avisos: teléfonos y reportes contra el emulador > R2: una cuenta no borra el teléfono de otra, y borrar contesta 204 siempre 4008ms
+     → expected false to be true // Object.is equality
+   × avisos: teléfonos y reportes contra el emulador > R2: una cuenta no marca el aviso de otra, y la primera marca gana 446ms
+     → expected 204 to be 404 // Object.is equality
+   ✓ avisos: teléfonos y reportes contra el emulador > R2: descartado guarda la razón conocida, y mostrado en otro teléfono le gana en la cuenta  709ms
+   ↓ avisos: teléfonos y reportes contra el emulador > R4: borrar la cuenta deja cero filas suyas y no toca las de otra
+   ↓ avisos: teléfonos y reportes contra el emulador > R4: mientras la cuenta se borra no entra ni un teléfono ni un aviso
+   ↓ avisos: teléfonos y reportes contra el emulador > R4: una fila que aparece a mitad del borrado se va en la segunda pasada
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/notices-devices.test.ts > avisos: teléfonos y reportes contra el emulador > R2: una cuenta no borra el teléfono de otra, y borrar contesta 204 siempre
+AssertionError: expected false to be true // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+ ❯ test/notices-devices.test.ts:121:51
+    119|     await put(ana, installation);
+    120|     expect((await remove(luis, installation)).status).toBe(204);
+    121|     expect((await phoneDoc(installation)).exists).toBe(true);
+       |                                                   ^
+    122|     expect((await remove(ana, installation)).status).toBe(204);
+    123|     expect((await phoneDoc(installation)).exists).toBe(false);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  test/notices-devices.test.ts > avisos: teléfonos y reportes contra el emulador > R2: una cuenta no marca el aviso de otra, y la primera marca gana
+AssertionError: expected 204 to be 404 // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 404[39m
+[31m+ 204[39m
+
+ ❯ test/notices-devices.test.ts:129:66
+    127|   it('R2: una cuenta no marca el aviso de otra, y la primera marca gan…
+    128|     const id = await delivery(ana);
+    129|     expect((await report(luis, id, { event: 'opened' })).status).toBe(…
+       |                                                                  ^
+    130|     expect((await report(ana, 'no-existe', { event: 'opened' })).statu…
+    131|     expect((await deliveryDoc(id)).get('openedAt')).toBeUndefined();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 1 passed | 9 skipped (12)
+   Start at  12:36:57
+   Duration  8.07s (transform 1.38s, setup 14ms, collect 141ms, tests 7.62s, environment 0ms, prepare 75ms)
+
+⚠  Script exited unsuccessfully (code 1)
+i  emulators: Shutting down emulators.
+i  firestore: Stopping Firestore Emulator
+i  auth: Stopping Authentication Emulator
+i  storage: Stopping Storage Emulator
+i  hub: Stopping emulator hub
+i  logging: Stopping Logging Emulator
+
+Error: Script "pnpm exec vitest run test/notices-devices.test.ts -t 'R2:'" exited with code 1
