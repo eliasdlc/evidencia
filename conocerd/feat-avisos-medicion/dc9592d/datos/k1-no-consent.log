@@ -1,0 +1,21 @@
+mutation:
+--- a/android/app/src/main/kotlin/com/conocerd/app/NoticeMetrics.kt
++++ b/android/app/src/main/kotlin/com/conocerd/app/NoticeMetrics.kt
+@@ -81,7 +81,7 @@
+     /** Counts [event] (`posted`, `opened` or `dismissed`) of the notice [key], once. */
+     fun record(event: String, key: String, family: NoticeFamily, kind: String, now: Long, zone: TimeZone) {
+         synchronized(lock) {
+-            val lines = read() ?: return
++            val lines = read() ?: emptyList()
+             val counted = "c\t" + hash("$event|$key")
+             if (counted in lines) return
+             val hour = Calendar.getInstance(zone).apply { timeInMillis = now }.get(Calendar.HOUR_OF_DAY)
+
+./gradlew :app:testDebugUnitTest --tests '*NoticeMetricsTest'
+NoticeMetricsTest > withdrawingDeletesWhatWaitedAndStopsTheCount FAILED
+    java.lang.AssertionError at NoticeMetricsTest.kt:65
+NoticeMetricsTest > withoutConsentNothingIsWritten FAILED
+    java.lang.AssertionError at NoticeMetricsTest.kt:55
+8 tests completed, 2 failed
+> Task :app:testDebugUnitTest FAILED
+BUILD FAILED in 24s
