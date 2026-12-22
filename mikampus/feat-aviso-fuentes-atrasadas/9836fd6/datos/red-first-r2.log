@@ -1,0 +1,50 @@
+# node --test scripts/test-source-health.mjs with this mutation applied:
+diff --git a/src/shared/sourceHealth.ts b/src/shared/sourceHealth.ts
+index aa23d70..e245316 100644
+--- a/src/shared/sourceHealth.ts
++++ b/src/shared/sourceHealth.ts
+@@ -139,7 +139,7 @@ export function assessSources(sources: readonly SourceFacts[], now: number): Sou
+     // A rejected password deletes the credential, so "not linked" and "the
+     // session expired" look the same. Data on screen tells them apart: with none,
+     // the account was never linked and nothing here is out of date.
+-    if (lastStatus === 'skipped' || (paused && syncedMs === null)) {
++    if (lastStatus === 'skipped') {
+       return { ...base, status: 'not_applicable', cause: null, confirmed: false };
+     }
+ 
+[schema] esquema 1 → 20
+node:internal/modules/run_main:111
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: PVA never linked
++ actual - expected
+
++ 'never_synced'
+- 'not_applicable'
+
+    at file:///home/decruce/dev/projects/mikampus-better-solution/.claude/worktrees/agent-af8a0cfc11fadc86b/scripts/test-source-health.mjs:84:10 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 'never_synced',
+  expected: 'not_applicable',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v26.13.1
+✖ scripts/test-source-health.mjs (1982.128707ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1987.97457
+
+✖ failing tests:
+
+test at scripts/test-source-health.mjs:1:1
+✖ scripts/test-source-health.mjs (1982.128707ms)
+  'test failed'
