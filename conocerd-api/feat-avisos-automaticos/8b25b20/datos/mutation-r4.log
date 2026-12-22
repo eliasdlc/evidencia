@@ -1,0 +1,89 @@
+# R4 at 8b25b20, with R4.patch applied
+# $ firebase emulators:exec --only auth,firestore,storage --project demo-conocerd "pnpm exec vitest run test/notices-planners.test.ts test/notices-automatic.test.ts -t 'R4:'"
+i  emulators: Starting emulators: auth, firestore, storage
+i  emulators: Detected demo project ID "demo-conocerd", emulated services will use a demo configuration and attempts to access non-emulated services for this project will fail.
+⚠  firestore: Cloud Firestore Emulator does not support multiple databases yet.
+⚠  firestore: Did not find a Cloud Firestore rules file specified in a firebase.json config file.
+⚠  firestore: The emulator will default to allowing all reads and writes. Learn more about this option: https://firebase.google.com/docs/emulator-suite/install_and_configure#security_rules_configuration.
+i  firestore: Firestore Emulator logging to firestore-debug.log
+✔  firestore: Firestore Emulator was started in standard edition.
+✔  firestore: Firestore Emulator UI websocket is running on 9150.
+⚠  Unexpected rules runtime error: WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::arrayBaseOffset has been called by com.google.protobuf.UnsafeUtil$MemoryAccessor (file:/home/decruce/.cache/firebase/emulators/cloud-storage-rules-runtime-v1.1.3.jar)
+WARNING: Please consider reporting this to the maintainers of class com.google.protobuf.UnsafeUtil$MemoryAccessor
+WARNING: sun.misc.Unsafe::arrayBaseOffset will be removed in a future release
+
+i  Running script: pnpm exec vitest run test/notices-planners.test.ts test/notices-automatic.test.ts -t 'R4:'
+
+ RUN  v3.2.7 /mnt/data/home/.t3/worktrees/ConoceRD/t3-6fa11ea1-41cb62087b437e66/api
+
+ ✓ test/notices-automatic.test.ts (14 tests | 13 skipped) 3183ms
+   ✓ avisos automáticos contra el emulador > los periódicos > R4: a los 14 y a los 28 días cuenta un evento real, una vez cada uno, y sin contenido se calla  1668ms
+ ❯ test/notices-planners.test.ts (12 tests | 1 failed | 9 skipped) 15ms
+   ↓ lugares nuevos > R1: dos lugares de la semana salen en un aviso, con una variante cada semana
+   ↓ lugares nuevos > R1: uno solo, los de otra provincia, los viejos y los que ya se contaron no salen
+   ↓ ventana de clima > R2: mañana seco abre la ruta guardada y vence al empezar mañana
+   ↓ ventana de clima > R2: con lluvia mañana sale el sábado, y donde ya es otro día no se dice mañana
+   ↓ ventana de clima > R2: con lluvia, sin celda, con una vieja o con una hora de menos no sale
+   ↓ respuesta a una reseña > R3: dice de quién es la respuesta, uno por destino y día
+   ✓ reactivación > R4: a los 14 y 28 días cuenta el evento de su provincia, con fechas 9ms
+   ✓ reactivación > R4: sin evento cuenta un lugar publicado desde la última vez 0ms
+   × reactivación > R4: sin contenido, fuera de sus días o a los 56 no sale 5ms
+     → expected { …(7) } to be null
+   ↓ lo que comparten > R5: ningún texto grita, culpa ni se pasa de largo, y las dos variantes se alternan
+   ↓ lo que comparten > R5: un nombre largo se recorta y el aviso sigue cabiendo
+   ↓ lo que comparten > R6: la hora y la fecha son las del teléfono
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/notices-planners.test.ts > reactivación > R4: sin contenido, fuera de sus días o a los 56 no sale
+AssertionError: expected { …(7) } to be null
+
+[32m- Expected:[39m 
+null
+
+[31m+ Received:[39m 
+{
+  "family": "discovery",
+  "kind": "reactivation",
+  "notAfter": 1930572000000,
+  "notBefore": 1930399200000,
+  "route": "/destination/macao",
+  "source": "reactivation:14:2031-02-18",
+  "texts": {
+    "en": {
+      "body": "Recently added to the map of La Altagracia. See what it is like and how to get there.",
+      "title": "New in your province: Macao Beach",
+    },
+    "es": {
+      "body": "Se agregó hace poco al mapa de La Altagracia. Mira cómo es y cómo llegar.",
+      "title": "Nuevo en tu provincia: Playa Macao",
+    },
+  },
+}
+
+ ❯ test/notices-planners.test.ts:230:47
+    228|   it('R4: sin contenido, fuera de sus días o a los 56 no sale', () => {
+    229|     expect(plan(14, {})).toBeNull();
+    230|     expect(plan(14, { places: [place(20)] })).toBeNull();
+       |                                               ^
+    231|     expect(plan(14, { events: [{ ...event, provinceKey: 'samana' }] })…
+    232|     expect(plan(14, { events: [{ ...event, startDate: '2031-03-01', en…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 3 passed | 22 skipped (26)
+   Start at  15:49:55
+   Duration  3.81s (transform 946ms, setup 13ms, collect 286ms, tests 3.20s, environment 0ms, prepare 80ms)
+
+⚠  Script exited unsuccessfully (code 1)
+i  emulators: Shutting down emulators.
+i  firestore: Stopping Firestore Emulator
+i  auth: Stopping Authentication Emulator
+i  storage: Stopping Storage Emulator
+i  hub: Stopping emulator hub
+i  logging: Stopping Logging Emulator
+
+Error: Script "pnpm exec vitest run test/notices-planners.test.ts test/notices-automatic.test.ts -t 'R4:'" exited with code 1
