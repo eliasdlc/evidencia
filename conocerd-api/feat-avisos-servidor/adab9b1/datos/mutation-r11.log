@@ -1,0 +1,102 @@
+# R11 at adab9b1, with R11.patch applied
+# $ firebase emulators:exec --only auth,firestore,storage --project demo-conocerd "pnpm exec vitest run test/notices-campaigns.test.ts -t 'R11:'"
+i  emulators: Starting emulators: auth, firestore, storage
+i  emulators: Detected demo project ID "demo-conocerd", emulated services will use a demo configuration and attempts to access non-emulated services for this project will fail.
+⚠  firestore: Cloud Firestore Emulator does not support multiple databases yet.
+⚠  firestore: Did not find a Cloud Firestore rules file specified in a firebase.json config file.
+⚠  firestore: The emulator will default to allowing all reads and writes. Learn more about this option: https://firebase.google.com/docs/emulator-suite/install_and_configure#security_rules_configuration.
+i  firestore: Firestore Emulator logging to firestore-debug.log
+✔  firestore: Firestore Emulator was started in standard edition.
+✔  firestore: Firestore Emulator UI websocket is running on 9150.
+⚠  Unexpected rules runtime error: WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::arrayBaseOffset has been called by com.google.protobuf.UnsafeUtil$MemoryAccessor (file:/home/decruce/.cache/firebase/emulators/cloud-storage-rules-runtime-v1.1.3.jar)
+WARNING: Please consider reporting this to the maintainers of class com.google.protobuf.UnsafeUtil$MemoryAccessor
+WARNING: sun.misc.Unsafe::arrayBaseOffset will be removed in a future release
+
+i  Running script: pnpm exec vitest run test/notices-campaigns.test.ts -t 'R11:'
+
+ RUN  v3.2.7 /mnt/data/home/.t3/worktrees/ConoceRD/t3-db442cff-c52023f4521440d3/api
+
+ ❯ test/notices-campaigns.test.ts (25 tests | 1 failed | 22 skipped) 2878ms
+   ↓ avisos: campañas contra el emulador > R12: de punta a punta, registrar, crear, barrer, mostrar y abrir, y el detalle lo cuenta
+   ↓ avisos: campañas contra el emulador > R8: el mensaje lleva solo datos, todo texto, con prioridad normal y vencimiento de 48 h
+   ↓ avisos: campañas contra el emulador > R5: sin el rol admin, 403 en cada ruta del panel, y sin sesión 401
+   ↓ avisos: campañas contra el emulador > R6: un segmento sin filtro es 400 audience_too_broad, al crear y en la vista previa
+   ↓ avisos: campañas contra el emulador > R6: la hora de envío va de ahora a 30 días
+   ↓ avisos: campañas contra el emulador > R7: sin nombre ni ruta llega la reserva; con ruta sin empezar llega su título y la abre
+   ↓ avisos: campañas contra el emulador > R9: el mismo requestId dos veces a la vez crea una campaña y manda un aviso
+   ↓ avisos: campañas contra el emulador > R9: dos barridos a la vez mandan una sola vez a cada persona
+   ↓ avisos: campañas contra el emulador > R9: un reparto cortado a la mitad retoma en su cursor sin repetir a nadie
+   ↓ avisos: campañas contra el emulador > R10: cancelar una programada la frena; una que ya arrancó contesta 409 already_sending
+   ↓ avisos: campañas contra el emulador > R10: cancelar justo cuando arranca deja uno de los dos, nunca los dos
+   ↓ avisos: campañas contra el emulador > R3: un token muerto borra el teléfono y el aviso guarda la razón
+   ↓ avisos: campañas contra el emulador > R3: el teléfono que renovó su token mientras se mandaba no se borra
+   ↓ avisos: campañas contra el emulador > R3: cada persona que no puede recibir queda con un solo motivo y sin mensaje
+   ↓ avisos: campañas contra el emulador > R9: un fallo pasajero se repite solo en el teléfono que faltó, hasta tres veces
+   ↓ avisos: campañas contra el emulador > R4: una cuenta borrada entre el reparto y el envío no recibe nada y no deja fila
+   ↓ avisos: campañas contra el emulador > R8: apagado no sale nada, la campaña espera programada y al vencer dice push_disabled
+   ↓ avisos: campañas contra el emulador > R8: apagarlo con filas en la cola las deja sin salir y las vence
+   ↓ avisos: campañas contra el emulador > R8: con la lista de cuentas permitidas solo reciben esas, y las respuestas lo dicen
+   ✓ avisos: campañas contra el emulador > R11: la vista previa cuenta, dice por qué no llega, da hasta 3 muestras y no manda ni nombra a nadie  792ms
+   ✓ avisos: campañas contra el emulador > R11: los filtros se combinan con Y: provincia, interés viejo, ruta sin empezar e inactividad  328ms
+   × avisos: campañas contra el emulador > R11: la prueba sale solo a los teléfonos de quien la pide, marcada y con prioridad alta 244ms
+     → expected { …(3) } to match object { …(3) }
+(10 matching properties omitted from actual)
+   ↓ avisos: campañas contra el emulador > la lista va de 10 en 10, de la más nueva a la más vieja
+   ↓ avisos: campañas contra el emulador > un aviso automático que falla no frena a los demás, y repetirlo no manda dos veces
+   ↓ avisos: campañas contra el emulador > R8: ni el token ni el uid salen en un log cuando FCM falla
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/notices-campaigns.test.ts > avisos: campañas contra el emulador > R11: la prueba sale solo a los teléfonos de quien la pide, marcada y con prioridad alta
+AssertionError: expected { …(3) } to match object { …(3) }
+(10 matching properties omitted from actual)
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[2m    "android": {[22m
+[32m-     "priority": "high",[39m
+[31m+     "priority": "normal",[39m
+[2m    },[22m
+[2m    "data": {[22m
+[32m-     "test": "1",[39m
+[31m+     "body": "Hay algo nuevo cerca de ti.",[39m
+[31m+     "deliveryId": "539c494877e6d592ba067932f3efef71669e9156dacfa975c6bc97a6d8a679cf",[39m
+[31m+     "family": "discovery",[39m
+[31m+     "kind": "team_message",[39m
+[31m+     "notAfter": "1797961176173",[39m
+[31m+     "notBefore": "1797960276173",[39m
+[31m+     "route": "/home",[39m
+[31m+     "title": "Hola viajero",[39m
+[31m+     "v": "1",[39m
+[2m    },[22m
+[2m    "token": "fcm-de-prueba-ab43d9b1bfee",[22m
+[2m  }[22m
+
+ ❯ test/notices-campaigns.test.ts:526:27
+    524|     expect([sent.status, await sent.json()]).toEqual([200, { sent: tru…
+    525|     expect(fcm.outbox).toHaveLength(1);
+    526|     expect(fcm.outbox[0]).toMatchObject({ token: mine.token, data: { t…
+       |                           ^
+    527|     await sweep.sweepNotices(at(HOUR));
+    528|     expect(fcm.outbox).toHaveLength(1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed | 22 skipped (25)
+   Start at  13:24:33
+   Duration  3.16s (transform 869ms, setup 14ms, collect 100ms, tests 2.88s, environment 0ms, prepare 42ms)
+
+⚠  Script exited unsuccessfully (code 1)
+i  emulators: Shutting down emulators.
+i  firestore: Stopping Firestore Emulator
+i  auth: Stopping Authentication Emulator
+i  storage: Stopping Storage Emulator
+i  hub: Stopping emulator hub
+i  logging: Stopping Logging Emulator
+
+Error: Script "pnpm exec vitest run test/notices-campaigns.test.ts -t 'R11:'" exited with code 1
