@@ -1,0 +1,47 @@
+# R14 at cef174d, with R14.patch applied
+# $ pnpm exec vitest run test/notices-message.test.ts -t 'R14:'
+
+ RUN  v3.2.7 /mnt/data/home/.t3/worktrees/ConoceRD/t3-db442cff-c52023f4521440d3/api
+
+ ❯ test/notices-message.test.ts (12 tests | 1 failed | 11 skipped) 81ms
+   ↓ avisos: el mensaje > R7: con nombre y ruta sale el texto real; sin ellos, la reserva de cada variable
+   ↓ avisos: el mensaje > R7: un nombre con llaves no abre otra variable
+   ↓ avisos: el mensaje > R7: se recorta la variable y nunca el texto escrito, sin partir un emoji
+   × avisos: el mensaje > R14: un nombre enorme se corta antes de medirlo, venga de la cuenta, la ruta o el catálogo 69ms
+     → expected 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa…' to have a length of 200 but got 500000
+   ↓ avisos: el mensaje > R7: si no caben ni tres letras del nombre, sale la reserva
+   ↓ avisos: el mensaje > R6: lo que no sirve es 400 con su código
+   ↓ avisos: el mensaje > la API arma la ruta de la app
+   ↓ avisos: a quién le llega > R3: una persona tiene un solo motivo, en el orden del contrato
+   ↓ avisos: a quién le llega > el silencio cruza la medianoche y usa la zona del teléfono
+   ↓ avisos: a quién le llega > el registro rechaza zona, idioma, minutos y familias que no existen
+   ↓ avisos: encendido y FCM > R8: solo el texto exacto true enciende, y la lista vacía no limita a nadie
+   ↓ avisos: encendido y FCM > R3: qué error mata el token, cuál se repite y cuál no
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/notices-message.test.ts > avisos: el mensaje > R14: un nombre enorme se corta antes de medirlo, venga de la cuenta, la ruta o el catálogo
+AssertionError: expected 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa…' to have a length of 200 but got 500000
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 200[39m
+[31m+ 500000[39m
+
+ ❯ test/notices-message.test.ts:86:36
+     84|   it('R14: un nombre enorme se corta antes de medirlo, venga de la cue…
+     85|     const huge = 'a'.repeat(500_000);
+     86|     expect(localizedName(huge).es).toHaveLength(200);
+       |                                    ^
+     87|     expect(localizedName({ es: huge, en: huge }).en).toHaveLength(200);
+     88|     // El corte cae a mitad de un emoji: no queda medio carácter.
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 11 skipped (12)
+   Start at  16:24:14
+   Duration  18.77s (transform 10.93s, setup 161ms, collect 17.58s, tests 81ms, environment 0ms, prepare 193ms)
+
