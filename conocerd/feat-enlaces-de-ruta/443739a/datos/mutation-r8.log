@@ -1,0 +1,39 @@
+# R8 at 443739a, with R8.patch applied
+# $ flutter test --no-pub test/core/deep_links/app_links_manifest_test.dart
+00:00 +0: loading /home/decruce/dev/wt/conocerd/feat-enlaces-de-ruta/test/core/deep_links/app_links_manifest_test.dart
+00:00 +0: www.conocerd.app/d/ y /{es,en}/d/ se verifican automáticamente
+00:00 +0 -1: www.conocerd.app/d/ y /{es,en}/d/ se verifican automáticamente [E]
+  Expected: contains 'android:pathPrefix="/r/"'
+    Actual: '<activity-alias\n'
+              '            android:name=".LinkAlias"\n'
+              '            android:targetActivity=".MainActivity"\n'
+              '            android:enabled="${appLinksEnabled}"\n'
+              '            android:exported="true">\n'
+              '            <intent-filter android:autoVerify="true">\n'
+              '                <action android:name="android.intent.action.VIEW" />\n'
+              '                <category android:name="android.intent.category.DEFAULT" />\n'
+              '                <category android:name="android.intent.category.BROWSABLE" />\n'
+              '                <data android:scheme="https" />\n'
+              '                <data android:host="www.conocerd.app" />\n'
+              '                <data android:pathPrefix="/d/" />\n'
+              '                <data android:pathPrefix="/es/d/" />\n'
+              '                <data android:pathPrefix="/en/d/" />\n'
+              '                <!-- Rutas compartidas por enlace (CO1-T1104): conocerd.app/r/<id>,\n'
+              '                     la página /r/[id] de la web. assetlinks.json vale para todo\n'
+              '                     el dominio, así que no cambia. -->\n'
+              '                <data android:pathPrefix="/es/r/" />\n'
+              '                <data android:pathPrefix="/en/r/" />\n'
+              '            </intent-filter>\n'
+              '        </activity-alias>'
+     Which: does not contain 'android:pathPrefix="/r/"'
+  
+  package:matcher                                         expect
+  package:flutter_test/src/widget_tester.dart 473:18      expect
+  test/core/deep_links/app_links_manifest_test.dart 46:7  main.<fn>
+  
+00:00 +0 -1: el build de revisión no reclama los enlaces
+00:00 +1 -1: MainActivity no declara el host: solo el alias lo reclama
+00:00 +2 -1: Some tests failed.
+
+Failing tests:
+  /home/decruce/dev/wt/conocerd/feat-enlaces-de-ruta/test/core/deep_links/app_links_manifest_test.dart: www.conocerd.app/d/ y /{es,en}/d/ se verifican automáticamente
