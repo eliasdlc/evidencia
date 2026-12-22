@@ -1,0 +1,135 @@
+# R1 at d86d6a1, with R1.patch applied
+# $ firebase emulators:exec --only auth,firestore,storage --project demo-conocerd "pnpm exec vitest run test/notices-planners.test.ts test/notices-automatic.test.ts -t 'R1:'"
+i  emulators: Starting emulators: auth, firestore, storage
+i  emulators: Detected demo project ID "demo-conocerd", emulated services will use a demo configuration and attempts to access non-emulated services for this project will fail.
+⚠  firestore: Cloud Firestore Emulator does not support multiple databases yet.
+⚠  firestore: Did not find a Cloud Firestore rules file specified in a firebase.json config file.
+⚠  firestore: The emulator will default to allowing all reads and writes. Learn more about this option: https://firebase.google.com/docs/emulator-suite/install_and_configure#security_rules_configuration.
+i  firestore: Firestore Emulator logging to firestore-debug.log
+✔  firestore: Firestore Emulator was started in standard edition.
+✔  firestore: Firestore Emulator UI websocket is running on 9150.
+⚠  Unexpected rules runtime error: WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::arrayBaseOffset has been called by com.google.protobuf.UnsafeUtil$MemoryAccessor (file:/home/decruce/.cache/firebase/emulators/cloud-storage-rules-runtime-v1.1.3.jar)
+WARNING: Please consider reporting this to the maintainers of class com.google.protobuf.UnsafeUtil$MemoryAccessor
+WARNING: sun.misc.Unsafe::arrayBaseOffset will be removed in a future release
+
+i  Running script: pnpm exec vitest run test/notices-planners.test.ts test/notices-automatic.test.ts -t 'R1:'
+
+ RUN  v3.2.7 /mnt/data/home/.t3/worktrees/ConoceRD/t3-6fa11ea1-41cb62087b437e66/api
+
+ ❯ test/notices-automatic.test.ts (25 tests | 1 failed | 23 skipped) 13944ms
+   ✓ avisos automáticos contra el emulador > los periódicos > R1: dos lugares nuevos en su provincia salen una vez por semana, en el idioma del teléfono  6144ms
+   × avisos automáticos contra el emulador > los periódicos > R1: lo que se contó la semana pasada no vuelve a contar como nuevo 1813ms
+     → expected [ [ …(2) ], [ …(2) ] ] to have a length of 1 but got 2
+   ↓ avisos automáticos contra el emulador > los periódicos > R2: un día seco en la ruta guardada sale una vez; empezada, con lluvia o con una celda vieja, no
+   ↓ avisos automáticos contra el emulador > los periódicos > R4: a los 14 y a los 28 días cuenta un evento real, una vez cada uno, y sin contenido se calla
+   ↓ avisos automáticos contra el emulador > los periódicos > R6: solo encola de 9:00 a 20:00 del teléfono, y apagado no encola ni avanza
+   ↓ avisos automáticos contra el emulador > los periódicos > R6: la lista de cuentas permitidas también limita a los automáticos
+   ↓ avisos automáticos contra el emulador > los periódicos > R6: dos barridos a la vez no duplican, y uno cortado sigue donde iba
+   ↓ avisos automáticos contra el emulador > los periódicos > R6: un proceso muerto a media página se retoma al vencer su turno, sin repetir avisos
+   ↓ avisos automáticos contra el emulador > los periódicos > R6: si uno falla, los otros avisos salen, y una página mala no detiene la vuelta
+   ↓ avisos automáticos contra el emulador > los periódicos > R8: una página que mata el proceso se salta, y el barrido siguiente planifica la otra y vacía la cola
+   ↓ avisos automáticos contra el emulador > los periódicos > R8: los avisos leen como mucho 50 rutas de cada persona, y de 5 personas a la vez
+   ↓ avisos automáticos contra el emulador > los periódicos > R8: las campañas leen como mucho 50 rutas de cada persona, y de 5 personas a la vez
+   ↓ avisos automáticos contra el emulador > los periódicos > R9: borrar el teléfono más reciente no repite la reactivación, con otro de hace 15 días
+   ↓ avisos automáticos contra el emulador > los periódicos > R9: borrar el teléfono más reciente no repite la reactivación, con otro de hace 28 días
+   ↓ avisos automáticos contra el emulador > los periódicos > R9: lo de la semana pasada que no llegó se vuelve a contar
+   ↓ avisos automáticos contra el emulador > los periódicos > R9: un fallo al leer el catálogo no deja sin aviso a los que vienen después
+   ↓ avisos automáticos contra el emulador > los periódicos > R10: a los 28 días no repite lo de los 14: o algo nuevo, o nada
+   ↓ avisos automáticos contra el emulador > los periódicos > R10: un evento que Explorar no alcanza a mostrar no se nombra
+   ↓ avisos automáticos contra el emulador > los periódicos > R7: el catálogo se lee una vez por barrido, no por persona, y la vuelta no se repite antes de 6 horas
+   ↓ avisos automáticos contra el emulador > la respuesta a una reseña > R3: responder avisa enseguida, editar no repite, y el aviso no lleva lo que dice
+   ↓ avisos automáticos contra el emulador > la respuesta a una reseña > R3: retirarla antes de que salga cancela el aviso
+   ↓ avisos automáticos contra el emulador > la respuesta a una reseña > R9: retirar durante el envío fallido y responder otra vez avisa: la fila vieja está en espera del reintento
+   ↓ avisos automáticos contra el emulador > la respuesta a una reseña > R9: retirar durante el envío fallido y responder otra vez avisa: la fila vieja está ya vencida
+   ↓ avisos automáticos contra el emulador > la respuesta a una reseña > R3: si el aviso falla, la respuesta se guarda y contesta igual
+   ↓ avisos automáticos contra el emulador > la respuesta a una reseña > R3: no se avisa a quien no tiene cuenta, está suspendido, es el dueño o tiene los avisos apagados
+ ❯ test/notices-planners.test.ts (14 tests | 1 failed | 12 skipped) 33ms
+   ✓ lugares nuevos > R1: dos lugares de la semana salen en un aviso, con una variante cada semana 7ms
+   × lugares nuevos > R1: uno solo, los de otra provincia, los viejos y los que ya se contaron no salen 23ms
+     → expected { …(7) } to be null
+   ↓ ventana de clima > R2: mañana seco abre la ruta guardada y vence al empezar mañana
+   ↓ ventana de clima > R2: con lluvia mañana sale el sábado, y donde ya es otro día no se dice mañana
+   ↓ ventana de clima > R2: con lluvia, sin celda, con una vieja o con una hora de menos no sale
+   ↓ respuesta a una reseña > R3: dice de quién es la respuesta, uno por destino y día
+   ↓ reactivación > R4: a los 14 y 28 días cuenta el evento de su provincia, con fechas
+   ↓ reactivación > R10: el mes se dice una vez si las dos fechas son del mismo
+   ↓ reactivación > R10: lo que ya se veía cuando se le avisó a los 14 no se cuenta a los 28
+   ↓ reactivación > R4: sin evento cuenta un lugar publicado desde la última vez
+   ↓ reactivación > R4: sin contenido, fuera de sus días o a los 56 no sale
+   ↓ lo que comparten > R5: ningún texto grita, culpa ni se pasa de largo, y las dos variantes se alternan
+   ↓ lo que comparten > R5: un nombre largo se recorta y el aviso sigue cabiendo
+   ↓ lo que comparten > R6: la hora y la fecha son las del teléfono
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/notices-automatic.test.ts > avisos automáticos contra el emulador > los periódicos > R1: lo que se contó la semana pasada no vuelve a contar como nuevo
+AssertionError: expected [ [ …(2) ], [ …(2) ] ] to have a length of 1 but got 2
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 1[39m
+[31m+ 2[39m
+
+ ❯ test/notices-automatic.test.ts:185:28
+    183|       await publish('avisos-2', 0.5);
+    184|       await run(monday);
+    185|       expect(said(person)).toHaveLength(1);
+       |                            ^
+    186|       await db.doc(STATE).delete();
+    187|       await publish('avisos-2', -1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  test/notices-planners.test.ts > lugares nuevos > R1: uno solo, los de otra provincia, los viejos y los que ya se contaron no salen
+AssertionError: expected { …(7) } to be null
+
+[32m- Expected:[39m 
+null
+
+[31m+ Received:[39m 
+{
+  "family": "discovery",
+  "kind": "new_places",
+  "notAfter": 1930572000000,
+  "notBefore": 1930399200000,
+  "route": "/explore",
+  "source": "new_places:provincia:2031-03-03",
+  "texts": {
+    "en": {
+      "body": "1 places just added to the map, Esmeralda Beach among them.",
+      "title": "New in La Altagracia",
+    },
+    "es": {
+      "body": "1 lugares recién llegados al mapa, Playa Esmeralda entre ellos.",
+      "title": "Novedades en La Altagracia",
+    },
+  },
+}
+
+ ❯ test/notices-planners.test.ts:56:43
+     54| 
+     55|   it('R1: uno solo, los de otra provincia, los viejos y los que ya se …
+     56|     expect(plan([place('Esmeralda', 1)])).toBeNull();
+       |                                           ^
+     57|     expect(plan([place('Esmeralda', 1), place('Macao', 8)])).toBeNull(…
+     58|     expect(plan([place('Esmeralda', 1), place('Rincón', 1, { provinceK…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  2 failed | 2 passed | 35 skipped (39)
+   Start at  19:52:38
+   Duration  16.44s (transform 4.42s, setup 100ms, collect 1.33s, tests 13.98s, environment 1ms, prepare 327ms)
+
+⚠  Script exited unsuccessfully (code 1)
+i  emulators: Shutting down emulators.
+i  firestore: Stopping Firestore Emulator
+i  auth: Stopping Authentication Emulator
+i  storage: Stopping Storage Emulator
+i  hub: Stopping emulator hub
+i  logging: Stopping Logging Emulator
+
+Error: Script "pnpm exec vitest run test/notices-planners.test.ts test/notices-automatic.test.ts -t 'R1:'" exited with code 1
