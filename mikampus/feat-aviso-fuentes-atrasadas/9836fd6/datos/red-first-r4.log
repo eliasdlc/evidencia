@@ -1,0 +1,50 @@
+# node --test scripts/test-source-health.mjs with this mutation applied:
+diff --git a/src/shared/sourceHealth.ts b/src/shared/sourceHealth.ts
+index aa23d70..4c0930e 100644
+--- a/src/shared/sourceHealth.ts
++++ b/src/shared/sourceHealth.ts
+@@ -116,7 +116,7 @@ const NETWORK_ERROR =
+ 
+ function causeOf(source: SourceFacts, byKey: ReadonlyMap<string, SourceFacts>): Cause | null {
+   const { platform, key } = source;
+-  if (source.lastStatus === 'paused') return { id: `login:${platform}`, kind: 'login', platform, root: key };
++  if (source.lastStatus === 'paused') return { id: `login:${key}`, kind: 'login', platform, root: key };
+   if (source.lastStatus === 'blocked') {
+     const culprit = source.dependsOn
+       .map((dependency) => byKey.get(dependency))
+[schema] esquema 1 → 20
+node:internal/modules/run_main:111
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ 'Hay datos sin actualizar'
+- 'La PVA necesita que entres de nuevo'
+
+    at file:///home/decruce/dev/projects/mikampus-better-solution/.claude/worktrees/agent-af8a0cfc11fadc86b/scripts/test-source-health.mjs:105:10 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 'Hay datos sin actualizar',
+  expected: 'La PVA necesita que entres de nuevo',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v26.13.1
+✖ scripts/test-source-health.mjs (3465.481993ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3491.14038
+
+✖ failing tests:
+
+test at scripts/test-source-health.mjs:1:1
+✖ scripts/test-source-health.mjs (3465.481993ms)
+  'test failed'
