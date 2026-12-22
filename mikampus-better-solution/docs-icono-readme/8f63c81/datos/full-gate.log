@@ -1,0 +1,470 @@
+$ npm test  [agents evidence scrubbed U+2014 x2 as "-", U+00B7 x6 as "."]
+
+> mikampus@0.1.0 test
+> node scripts/run-tests.mjs
+
+── test-academic-calendar.mjs (0.2 s)
+[schema] esquema 1 → 26
+✓ calendario académico: JSON-LD oficial, fechas sin correrse de día, dedupe real y caché que sobrevive al offline
+── test-advisement-parser.mjs (0.9 s)
+[schema] esquema 1 → 26
+✓ advisement: 63 materias del pensum, 8 subjects ({"pending":45,"taken":18})
+✓ duplicados del informe: 63 filas → 49 materias, aprobadas intactas
+── test-advisement-db.mjs (1.0 s)
+[schema] esquema 1 → 26
+✓ árbol en DB: 37 grupos, 63 cursos → pénsum derivado de 37 materias (19 pendientes reales)
+✓ derivación: 12 candidatas puras excluidas del pénsum, 37 códigos obligatorios
+✓ merge conservador: 3 candidatas sobreviven al informe colapsado de otro usuario del mismo plan
+── test-aula-labels.mjs (0.1 s)
+✓ pantalla Aula: cuándo en la forma más corta exacta, y "no se sabe" nunca se pinta como "sin entregar"
+── test-advisement-tree.mjs (0.9 s)
+[schema] esquema 1 → 26
+✓ árbol de requisitos: 27 grupos (3 ✓ / 24 ✗), 12 períodos, 10 electivas satisfechas ocultas
+✓ 63 materias en grupos (37 obligatorias/cursadas, 26 candidatas), raíz: 85 créditos faltantes de 212
+✓ perfil: pénsum 2020 - INGENIERÍA EN CIENCIAS DE LA COMPUTACIÓN
+── test-aula.mjs (0.2 s)
+[schema] esquema 1 → 26
+✓ pantalla Aula: lo próximo es lo que falta hacer, el libro cerrado no es un cero y un curso sin bajar no es un curso vacío
+── test-auth.mjs (0.5 s)
+[schema] esquema 1 → 26
+✓ auth: sesiones con hash + expiración, cookie SameSite, CSRF obligatorio en mutaciones, rate-limit de login, y una sola contraseña vincula las dos fuentes sin gastar intentos
+── test-backup-lifecycle.mjs (0.7 s)
+[schema] esquema 1 → 26
+[backup] copia al arrancar (se había atrasado): /tmp/mikampus-backup-life-6z7yTj/backups/mikampus-2026-07-13.sqlite
+[backup] próxima copia: 23/12/2026, 3:30:00 a. m.
+✓ copias: última exitosa, catch-up tras apagón, retención, verificación y exportación
+── test-backups.mjs (0.7 s)
+[schema] esquema 1 → 26
+✓ backup SQLite consistente, rotación de siete días y la copia del último upgrade nunca se borra primero
+── test-browser-pick.mjs (0.0 s)
+✓ navegador: el shim del snap se descarta, el administrado gana cuando ya está bajado y CHROME_PATH sigue mandando
+── test-calendar-phases.mjs (0.1 s)
+✓ calendario PUCMM → etapas: qué es etapa, de qué ciclo es cada fecha, y qué se cierra en cada una
+── test-campus-order.mjs (0.2 s)
+✓ orden de campus: el propio primero, lo desconocido explícito, Virtual al final
+── test-browse-parser.mjs (1.2 s)
+[schema] esquema 1 → 26
+✓ browse parser: 33 subjects, 48 materias ICC con título
+── test-account-parser.mjs (3.3 s)
+[schema] esquema 1 → 26
+✓ account: read in cents, three summary pages and no click, an odd page is an error, no amount in the log
+── test-cart-db.mjs (0.7 s)
+[schema] esquema 1 → 26
+✓ capa de cache del carrito (6 filas, ida y vuelta sin pérdidas)
+── test-catalog-campus-db.mjs (0.3 s)
+[schema] esquema 1 → 26
+✓ campus en el catálogo: el portal manda al escribir, y la lectura llega ordenada y agrupada
+── test-catalog-db.mjs (0.3 s)
+[schema] esquema 1 → 26
+✓ Capa de escritura del catálogo OK (títulos preservados, upsert idempotente).
+── test-cart-parser.mjs (0.7 s)
+[schema] esquema 1 → 26
+✓ Parser del carrito OK contra HTML real (filas atadas, horario, código canónico).
+── test-catalog-sweep.mjs (0.3 s)
+[schema] esquema 1 → 26
+✓ barrido de catálogo: campus como primer eje, dígitos adentro, campus preservado al bajar
+── test-cart-remove.mjs (1.0 s)
+[schema] esquema 1 → 26
+✓ quitar del carrito: por NRC y no por índice, filas atadas explicadas, y verificación contra el portal releído
+── test-catalog-parser.mjs (0.8 s)
+[schema] esquema 1 → 26
+✓ fixtures/recon-catalog-ICC3.html
+✓ fixtures/recon-catalog-ICC.html
+
+Parser del class search OK contra HTML real.
+── test-class-reminders.mjs (0.6 s)
+[schema] esquema 1 → 26
+✓ recordatorios de clase: solo lo inscrito, solo en ventana, nunca atrasado y apagados por defecto
+── test-course-code.mjs (0.1 s)
+✓ courseCode: ICC223 / ICCE01 / ITE326 / 1ITE326, y las dos pantallas coinciden
+── test-credential-store.mjs (0.1 s)
+── test-cli-service.mjs (0.6 s)
+✓ servicio: la unidad arranca mikampus y no lleva el token
+── test-degree-path.mjs (0.1 s)
+✓ ruta a graduación: cadena vs carga, co-requisitos atómicos, compuertas, electivas como cupos y determinismo; ICC-2020 completo: 10 ciclos . 165 créditos . cadena crítica de 9 (ICC-101 → ICC-103 → ICC-104 → ICC-223 → ICC-342 → ICC-343 → ICC-471 → ICC-1ICC472 → ICC-1ICC473)
+── test-diagnostics.mjs (0.0 s)
+✓ diagnósticos: en app-data, redactados, con retención y salida solo explícita
+── test-cron.mjs (0.6 s)
+[schema] esquema 1 → 26
+✓ cron de catálogo (hora, rotación por antigüedad, y la guarda de la inscripción)
+── test-digest-routing.mjs (0.2 s)
+[schema] esquema 1 → 26
+✓ avisos: the digest and the three interrupt, what was turned on by hand stays, the rest goes to the feed
+── test-digest.mjs (0.1 s)
+✓ avisos: the digest in the words of the mock, its hour, and the three notices apart
+── test-digest-agent.mjs (0.7 s)
+[schema] esquema 1 → 26
+✓ avisos in the agent: once a day at its hour, after a restart and a sleep; the three once per date; nothing outside with a grade or an amount
+── test-eligibility.mjs (0.1 s)
+✓ elegibilidad: prerrequisitos, co-requisitos de laboratorio, compuertas, alias y lo desconocido que no bloquea
+── test-enroll-guard.mjs (0.1 s)
+✓ nada se inscribe solo: solo una revisión confirmada llega a inscribir o dar de baja
+── test-docs-mcp.mjs (0.4 s)
+[schema] esquema 1 → 26
+✓ docs/mcp.md y MCP: 39 herramientas, las mismas en los dos
+── test-agent-log.mjs (5.9 s)
+[schema] esquema 1 → 26
+[registro] no se pudo anotar: no such table: agent_log
+✓ registro de agentes: una fila por llamada, sin textos, falla del lado seguro, solo inserta, 90 días, y solo el estudiante lo lee
+── test-enrollment-deadlines.mjs (0.9 s)
+[schema] esquema 1 → 26
+✓ plazos de baja: tres fechas por clase, orden numérico deducido y la consecuencia de darla de baja hoy
+── test-enrollment-lock.mjs (0.8 s)
+[schema] esquema 1 → 26
+✓ un segundo arranque sale antes de tocar un envío en curso
+── test-cli-llavero.mjs (3.5 s)
+[schema] esquema 1 → 26
+── test-enrollment-review-after.mjs (1.2 s)
+[schema] esquema 1 → 26
+[inscripción] el historial falló: disk full
+[inscripción] no pude guardar qué pasó con un envío: disk full
+[inscripción] no pude guardar qué pasó con un envío: disk full
+[inscripción] no pude guardar qué pasó con un envío: disk full
+✓ después de enviar: nada se da por hecho con evidencia floja y nada se queda trancado
+── test-erase.mjs (0.3 s)
+✓ erase: preview completo, borrado en caliente sin capturas y desinstalación que preserva solo lo elegido
+── test-enrollment-review.mjs (1.0 s)
+[schema] esquema 1 → 26
+enrollment review: ok
+── test-fixture-policy.mjs (0.1 s)
+✓ política de fixtures: 41 fixtures revisados y dentro de presupuesto
+✓ auditoría pública: 7 reglas, cada una con un caso que pasa y uno que falla
+── test-fixture-sanitizer.mjs (0.0 s)
+✓ sanitizer de fixtures (atributos en cualquier orden y PII)
+── test-goals-db.mjs (0.3 s)
+[schema] esquema 1 → 26
+✓ metas: CRUD con rango de escala validado + veredicto en vivo (reachable/unreachable)
+── test-gpa-projection.mjs (0.1 s)
+✓ proyecciones: abanico 3.3/2.9/2.5 sobre 85 faltantes, veredictos reachable/tight/unreachable/secured/met
+── test-grade-diff.mjs (0.2 s)
+[schema] esquema 1 → 26
+✓ diff de notas nuevas (sin flood inicial ni duplicados)
+── test-grades-db.mjs (0.7 s)
+[schema] esquema 1 → 26
+✓ capa de escritura de notas (52 materias, ida y vuelta sin pérdidas)
+── test-grades-parser.mjs (0.7 s)
+[schema] esquema 1 → 26
+✓ notas: 52 materias, 10 términos ({"taken":46,"in_progress":5,"transferred":1})
+✓ el índice calculado reproduce al portal: 400/139 = 2.900
+── test-grid.mjs (0.1 s)
+✓ Layout del WeeklyGrid OK (carriles, choques, bordes, TBA, ventana horaria, paleta, bandas plegadas, días visibles y horas en a.m./p.m.).
+── test-evaluations-parser.mjs (2.5 s)
+[schema] esquema 1 → 26
+✓ evaluations: the list is read, no row is followed or submitted, the route with the id is never kept
+── test-ics.mjs (0.2 s)
+✓ Export ICS OK (primera ocurrencia, recurrencia, escapes, TBA).
+── test-insights.mjs (0.1 s)
+✓ señales: tendencia/área/carga/repetidas/retiradas, cada una respeta su umbral de datos
+✓ señales: una caída del último ciclo encabeza y la tendencia no la tapa
+── test-intervals.mjs (0.8 s)
+[schema] esquema 1 → 26
+✓ ritmos: default sin preferencia, techo de frescura que no es piso, y límites validados en el backend
+── test-enrolled-now.mjs (6.2 s)
+[schema] esquema 1 → 26
+✓ lo inscrito se lee con su estado y los cupos son de esta lectura
+── test-journeys.mjs (3.4 s)
+[schema] esquema 1 → 26
+✓ journeys: los siete recorridos del gate pasan juntos - identidad, agenda, ventana, proyección, calendario y carrito
+── test-legacy-routes.mjs (0.1 s)
+✓ rutas legadas: planear/planner/builder/mesa caen en su etapa del workspace sin perder plan ni ciclo
+✓ rutas legadas del Panel: cada pantalla vieja tiene casa nueva y su dirección vieja redirige
+── test-login-secreto.mjs (0.2 s)
+✓ login: la contraseña nunca sale en el error, y un fallo previo al submit reintenta sin gastar intentos contra el portal
+── test-holds-parser.mjs (7.4 s)
+[schema] esquema 1 → 26
+✓ holds: panel vacío leído como vacío, centinela no confundido, panel ausente = error
+── test-mcp-isolation.mjs (0.4 s)
+[schema] esquema 1 → 26
+✓ MCP aislado: sin vault ni conexión de escritura, allowlist cerrada y respuestas saneadas
+── test-mcp-http.mjs (3.0 s)
+[schema] esquema 1 → 26
+mcp-http: ok
+── test-mcp-kino.mjs (0.5 s)
+[schema] esquema 1 → 26
+✓ MCP para Kino: ids estables, revisión reproducible, allDay honesto y contratos validados
+── test-mcp-pva.mjs (0.6 s)
+[schema] esquema 1 → 26
+✓ MCP de la PVA: las herramientas del aula con su contrato, pendientes y novedades con estado y hora local, el libro oculto se declara en vez de contestar cero, y la identidad no sale
+── test-mcp-read.mjs (0.5 s)
+[schema] esquema 1 → 26
+✓ MCP lectura: sobre con freshness y ausencias explícitas, campus sin deducir, sin identidad filtrada
+── test-mcp-tickets.mjs (0.6 s)
+[schema] esquema 1 → 26
+[push] envío falló (endpoint 1): 500 push service caído
+✓ MCP acciones: apagadas por defecto, código de un solo uso por push al teléfono y rastro en action_log
+── test-mesa.mjs (0.2 s)
+[schema] esquema 1 → 26
+✓ mesa: lo inscrito fuera de candidatas, créditos del pénsum, frescura de cupo con su antigüedad, par teórica+práctica y fase sin fechas
+── test-mcp-write.mjs (1.2 s)
+[schema] esquema 1 → 26
+✓ escritura por MCP: preview sin red, token de un solo uso atado al contenido, verificación releyendo, sin declaraciones ni términos, y el token de lectura sigue siendo de lectura
+── test-moodle-client.mjs (0.1 s)
+✓ cliente de la PVA: sobres, excepciones con 200, aplanado, reintentos, tope de 2 y token tapado
+── test-moodle-session.mjs (0.1 s)
+✓ sesión de la PVA: el token vive con la contraseña, se renueva solo una vez y ninguna fuente tumba a la otra
+── test-no-auto-enrollment.mjs (0.7 s)
+[schema] esquema 1 → 26
+✓ sin inscripción automática: lo programado y el watcher viejo se apagan una vez, con un aviso, y nada se envía
+── test-notifications.mjs (0.5 s)
+[schema] esquema 1 → 26
+✓ notificaciones: dedupe durable, deep-link por evento y adaptadores externos opt-in
+── test-notify.mjs (0.3 s)
+[schema] esquema 1 → 26
+✓ política de notificaciones (qué interrumpe, qué va al feed, y con qué urgencia)
+── test-onboarding.mjs (0.4 s)
+[schema] esquema 1 → 26
+✓ onboarding: modo con garantías, prerequisitos y credencial siempre después del browser
+── test-panel-agentes-api.mjs (0.7 s)
+[schema] esquema 1 → 26
+✓ agentes: deshacer devuelve la fecha vieja y ni un día más, desconectar quita todo, y cada área dice si sirve de algo
+── test-panel-agentes-rules.mjs (0.1 s)
+✓ panel: Agentes de IA dice lo que la puerta deja pasar, lo que se revocó y lo que falta para escribir
+── test-panel-ahora.mjs (0.1 s)
+✓ panel Ahora: duraciones, tareas, elegir otra, progreso del día
+── test-panel-ajustes-paused.mjs (0.8 s)
+[schema] esquema 1 → 26
+panel paused card: ok
+── test-panel-ajustes.mjs (0.1 s)
+✓ panel: Ajustes dice el estado de cada cuenta, dónde viven las contraseñas y la línea de cada apartado
+── test-enrollment-review-click.mjs (19.3 s)
+[schema] esquema 1 → 26
+✓ el clic final solo ocurre si la página lista exactamente lo revisado; lo que no contesta queda sin saber
+── test-panel-api.mjs (1.9 s)
+[schema] esquema 1 → 26
+✓ panel API: guard y sesión, Hoy, Cambios entre dos lecturas, Notas y tarjetas
+── test-panel-cambios.mjs (0.1 s)
+✓ panel Cambios: frases por tipo, cuándo, dónde vive y los dos grupos
+── test-panel-cards.mjs (0.1 s)
+✓ panel: el Tablero lo ordena la fecha y ocultar nunca esconde un pago
+── test-panel-career.mjs (0.1 s)
+✓ panel: carrera, barra de créditos, proyectado, exoneradas y mapa por ciclo
+── test-panel-changes.mjs (0.1 s)
+✓ panel: Cambios con fechas movidas, lo nuevo y desde ayer
+── test-panel-dinero-screen.mjs (0.2 s)
+✓ panel: Dinero, sus seis estados, el orden, la barra de cuotas y el cálculo del estimado
+── test-panel-erase.mjs (0.5 s)
+[schema] esquema 1 → 26
+✓ what the Panel stores is erased with the rest of the personal data
+── test-panel-dinero.mjs (2.0 s)
+[schema] esquema 1 → 26
+✓ panel dinero: off is no_data with its reason, owed by date in cents, an estimate only from real numbers
+── test-panel-format.mjs (0.1 s)
+✓ panel: formats, destinations, keys 1 to 4, pushed pages and the typed word
+── test-panel-focus.mjs (1.7 s)
+[schema] esquema 1 → 26
+✓ panel focus: guard y sesión, empezar, recargar, Listo con su tiempo, deshacer y el día
+── test-panel-inscripcion-baja.mjs (0.6 s)
+✓ dar de baja enseña lo que tiene su revisión, con los plazos de hoy
+── test-keychain.mjs (17.7 s)
+[schema] esquema 1 → 26
+lectura del llavero sin caché: 39.4 ms por llamada (secret-tool falso en Node)
+── test-panel-inscripcion-copy.mjs (0.3 s)
+panel inscripción copy: ok
+── test-panel-inscripcion-review-copy.mjs (0.6 s)
+review copy: ok
+── test-panel-inscripcion-api.mjs (1.9 s)
+[schema] esquema 1 → 26
+panel inscripción api: ok
+── test-panel-inscripcion.mjs (0.4 s)
+panel inscripción: ok
+── test-panel-notas.mjs (0.3 s)
+✓ panel: las fechas de Notas se leen en la hora del estudiante
+── test-panel-paused.mjs (0.3 s)
+✓ panel: una fuente apagada lo dice con las mismas palabras
+── test-panel-standing.mjs (0.2 s)
+✓ panel: ¿voy a pasar? por materia, y lo que no se sabe se dice
+── test-panel-time.mjs (0.6 s)
+✓ panel: el reloj de Santo Domingo, medianoche y la semana desde el lunes
+── test-panel-today.mjs (0.6 s)
+✓ panel: Hoy con lo próximo, el día y la semana en los bordes del reloj
+── test-panel-tokens.mjs (0.2 s)
+✓ every pv-* color used on a screen is declared in @theme
+── test-panel-tramites-screen.mjs (0.3 s)
+✓ panel: Trámites, sus tres verdades sobre las retenciones y cuándo puede decir que no hay nada
+── test-panel-unlocks.mjs (0.5 s)
+✓ panel: lo que destraba cada materia, con sus nombres y toda la cadena
+── test-paths.mjs (0.2 s)
+✓ paths: app-data por OS, sin dependencia del CWD
+── test-migrations.mjs (12.9 s)
+✓ migraciones: versión de esquema, transaccionalidad, copia pre-upgrade y compatibilidad declarada
+── test-pensum-rules.mjs (0.5 s)
+✓ plan académico: columnas de requisitos por posición, labs de 0 unidades, continuaciones y compuertas
+── test-panel-tramites.mjs (2.2 s)
+[schema] esquema 1 → 26
+✓ panel trámites: only what is pending by date, what MiCampus says, done apart, off says so
+── test-permissions-lanes.mjs (2.2 s)
+[schema] esquema 1 → 26
+✓ permisos en los carriles: el agente juzga cada conexión, un ticket vale por su tipo, solo salen las rutas del carril y un nombre raro no es una herramienta
+── test-permissions-pieces.mjs (2.3 s)
+[schema] esquema 1 → 26
+✓ permisos por pieza: 20 combinaciones de áreas sobre 24 herramientas de lectura, ninguna pieza de un área sin permiso (10 áreas)
+── test-permissions.mjs (1.8 s)
+[schema] esquema 1 → 26
+✓ permisos de agentes: un área por herramienta, lectura conservada y escritura apagada, falla cerrado, revocar es inmediato, solo el estudiante los cambia
+── test-plans-db.mjs (0.4 s)
+[schema] esquema 1 → 26
+✓ Capa de planes OK (estado↔sección, recomendado transaccional, guardas, duplicado, cascade).
+── test-projection.mjs (0.2 s)
+✓ proyecciones: dos horizontes acotados, baseline del portal y suspensión honesta cuando no reconcilian
+── test-phase4.mjs (1.0 s)
+[schema] esquema 1 → 26
+✓ fase 4: el cupo abierto se avisa sin inscribir, y fallback del operador
+── test-pva-alertas.mjs (0.4 s)
+[schema] esquema 1 → 26
+✓ avisos del aula: nacen apagados, el primer sync siembra sin avisar, solo el foro news habla y un recordatorio repetido suena una vez
+── test-pva-avisos.mjs (0.3 s)
+[schema] esquema 1 → 26
+✓ avisos de la PVA: instance es el cmid, el evento ausente se marca, y solo el foro news habla
+── test-panel-inscripcion-demo.mjs (7.0 s)
+panel inscripción demo: ok
+── test-pva-escritura.mjs (0.5 s)
+[schema] esquema 1 → 26
+✓ escritura en la PVA: el ensayo no manda nada, guardar sin borrador exige confirmar, la declaración no se firma por nadie y el sync no alcanza este módulo
+── test-pva-foros.mjs (0.5 s)
+[schema] esquema 1 → 26
+foros: ok
+── test-pva-kino.mjs (0.4 s)
+[schema] esquema 1 → 26
+test-pva-kino: ok
+── test-pva-material.mjs (0.4 s)
+[schema] esquema 1 → 26
+✓ material del aula: bajado y buscable son dos estados, el peso declarado no se hace pasar por real y el archivo de 45 MB nunca entra en "bajar lo que falta"
+── test-pva-model.mjs (0.4 s)
+[schema] esquema 1 → 26
+✓ modelo de la PVA: identidad sin la llave privada, catálogo por token, árbol con su orden, delta que no borra
+── test-pva-materias.mjs (0.5 s)
+[schema] esquema 1 → 26
+✓ materias: el par se reconoce solo, mikampus no adivina cuando las dos tienen contenido, esconder es local y reversible, y una copia no se mezcla con un ciclo pasado
+── test-pva-notas.mjs (0.3 s)
+[schema] esquema 1 → 26
+✓ notas de la PVA: los dos centinelas, bitácora que no avisa el primer día, y sin permiso es un estado, no un error
+── test-pva-archivos.mjs (1.6 s)
+[schema] esquema 1 → 26
+✓ archivos de la PVA: las dos plantillas de ruta, el 200 con basura detectado antes de escribir, ETag como delta y texto buscable
+── test-pva-tareas.mjs (0.3 s)
+[schema] esquema 1 → 26
+✓ tareas de la PVA: unión discriminada sin feedback, centinelas de fecha, editar distinto de entregar, TTL por urgencia
+── test-pva-sync.mjs (1.0 s)
+[schema] esquema 1 → 26
+✓ sync de la PVA: diez fuentes en su orden, pausa por su propia credencial, y sus datos se borran con los del portal
+── test-reading-prefs.mjs (1.1 s)
+[schema] esquema 1 → 26
+reading prefs: ok
+── test-recommend.mjs (1.2 s)
+[schema] esquema 1 → 26
+✓ recomendador: perfiles al día/atrasado/solo electivas, doble conteo y reducción por choques; fixture real: 6 materias . 16 créditos . horario válido
+── test-runtime.mjs (0.3 s)
+[schema] esquema 1 → 26
+✓ runtime durable: lock, health token y monitoring gap persistidos
+── test-reconciliation.mjs (1.4 s)
+[schema] esquema 1 → 26
+✓ reconciliación: appointment real, Validate/waitlist ausentes y drop hasta confirmación
+── test-related-radio.mjs (0.8 s)
+✓ Radio de sección relacionada OK contra HTML real.
+── test-schedule-identity.mjs (0.3 s)
+[schema] esquema 1 → 26
+✓ horario por identificador: aparece por etiqueta, se reporta sincronizado y converge al STRM sin duplicar
+── test-seat-trend.mjs (0.1 s)
+✓ ritmo de cupo: describe lo observado (cuántos, en cuánto tiempo, cuándo cerró) sin predecir nada
+── test-section-campus.mjs (0.2 s)
+✓ campus de sección: vocabulario exacto, portal sobre inferencia, NULL explícito e idempotencia
+── test-schedule-api.mjs (1.0 s)
+[schema] esquema 1 → 26
+✓ API de inscripción: /api/schedule responde 410, /api/watch rechaza lo automático con su motivo, /api/state no lo promete
+── test-scheduler-db.mjs (0.8 s)
+[schema] esquema 1 → 26
+✓ scheduler persistido: el watcher sobrevive reinicios, lo programado se apaga, action_log con respuesta literal
+── test-section-merge.mjs (0.4 s)
+[schema] esquema 1 → 26
+✓ merge de secciones: el sync de horario ya no borra el profesor, y dos grupos parecidos no se mezclan
+── test-sections.mjs (0.2 s)
+✓ secciones: el grupo es la teórica, la práctica se acota a su campus y nunca se ofrece como grupo
+── test-schedule-parser.mjs (1.1 s)
+[schema] esquema 1 → 26
+✓ fixtures/recon-my-classes-view.html (extracción)
+✓ toSchedule (descarta bajas, agrupa por class number, normaliza)
+✓ código con dígito de delante (1ICC472 → ICC-1ICC472) y cabeceras omitidas
+✓ capa de escritura del horario (etiqueta, STRM opcional, baja, re-sync)
+✓ selección de término (pickTermRow: etiqueta, default, ausente)
+
+Mi Horario OK contra HTML real (View My Classes).
+── test-solver.mjs (0.1 s)
+✓ Solver OK (enumeración, choques, métricas, ranking por pesos, límite, condiciones duras y materias bloqueadas).
+── test-status.mjs (0.3 s)
+[schema] esquema 1 → 26
+✓ estado permanente: agente, watcher, backoff, gap, próxima acción, copias y energía
+── test-shared-watcher.mjs (0.8 s)
+[schema] esquema 1 → 26
+✓ watcher compartido: unión por materia, presupuesto rotativo, snapshots y diff de grupos nuevos
+── test-sync-orchestrator.mjs (0.9 s)
+[schema] esquema 1 → 26
+✓ sync: orden por dependencias, una sola operación por fuente, relevancia por ciclo, prioridad de inscripción, reanudación sin replay y espera tras un fallo
+── test-teams-sesion.mjs (0.6 s)
+[schema] esquema 1 → 26
+test-teams-sesion: ok
+── test-teams-sitios.mjs (0.3 s)
+[schema] esquema 1 → 26
+test-teams-sitios: ok
+── test-term-dates.mjs (0.2 s)
+✓ fechas de ciclo: se borran las prestadas de otro ciclo, se conservan las reales y no se pierde ninguna fila
+── test-term-default.mjs (0.2 s)
+[schema] esquema 1 → 26
+✓ defaults por nextTerm; TARGET_TERM ausente o presente no cambia la app
+── test-source-health.mjs (1.4 s)
+[schema] esquema 1 → 26
+✓ source health: thresholds, three failures, one notice per incident across restarts, grouping and quiet recovery
+── test-term-events-db.mjs (0.2 s)
+✓ eventos de ciclo: tabla vacía, procedencia obligatoria, sin filas sin fecha e identidad de ciclo compartida
+── test-term-phase.mjs (0.1 s)
+✓ fases del ciclo: 14 casos, 10 etapas cubiertas, planear y recomendar siempre encendidos
+── test-term-identity.mjs (0.2 s)
+✓ identidad de ciclo: saneo label-as-code, fusión de duplicados, idempotencia y aborto ante conflicto
+── test-teams-transcripciones.mjs (0.7 s)
+[schema] esquema 1 → 26
+test-teams-transcripciones: ok
+── test-term-events-store.mjs (0.3 s)
+[schema] esquema 1 → 26
+✓ calendario del ciclo: portal proyectado, corrección del estudiante intocable, alias de ciclo respetados
+── test-terms.mjs (0.1 s)
+✓ resolución de términos (con fechas, sin fechas, entre ciclos, bordes)
+── test-terms-db.mjs (0.3 s)
+[schema] esquema 1 → 26
+✓ capa de disco del tiempo (cruce STRM↔etiqueta, current/next, COALESCE idempotente)
+── test-updates.mjs (0.2 s)
+[schema] esquema 1 → 26
+✓ updates: chequeo manual u apagado, descarga verificada y flujo con respaldo y recuperación
+── test-webpush.mjs (0.3 s)
+[schema] esquema 1 → 26
+✓ web push: upsert por dispositivo, poda de endpoints muertos, dedupe por usuario, gating por SILENT
+── test-watcher-scope.mjs (0.9 s)
+[schema] esquema 1 → 26
+✓ alcance del watcher: cupos y grupos nuevos se filtran por usuario sin duplicar consultas al portal
+── test-trajectory.mjs (0.9 s)
+[schema] esquema 1 → 26
+✓ trayectoria: posición Año 1 Período 3 de 12, 127/212 créditos, 24 materias faltantes
+✓ atraso: 9 ciclos cursando . 3/12 bloques cerrados . bloque más viejo pendiente Año 1 Período 3 (1 materia(s), 6 ciclos de atraso)
+✓ 9 bloques futuros en orden de carrera
+── test-worktree-guard.mjs (0.9 s)
+✓ a task worktree never migrates the real database
+
+✓ 159 test files passed in 43 s
+exit 0
+$ npm run typecheck
+
+> mikampus@0.1.0 typecheck
+> tsc --noEmit
+
+exit 0
+$ npm run lint
+
+> mikampus@0.1.0 lint
+> eslint src scripts --max-warnings 0
+
+exit 0
+$ npm run audit:public
+
+> mikampus@0.1.0 audit:public
+> node scripts/audit-public.mjs
+
+✓ Auditoría head: 1 revisión(es) sin secretos o PII conocida
+exit 0
