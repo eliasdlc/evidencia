@@ -1,0 +1,52 @@
+# node --test scripts/test-source-health.mjs with this mutation applied:
+diff --git a/src/sourceHealth.js b/src/sourceHealth.js
+index ba5a945..118038c 100644
+--- a/src/sourceHealth.js
++++ b/src/sourceHealth.js
+@@ -16,7 +16,7 @@ function assess(userId, now) {
+ 
+ /** The stale or failing sources, for a status output. Never notifies. */
+ export function readSourceProblems(userId, { now = Date.now() } = {}) {
+-  return sourceProblems(assess(userId, now), now);
++  return [];
+ }
+ 
+ /** Tells the student about new incidents and forgets the ones that ended. */
+[schema] esquema 1 → 20
+node:internal/modules/run_main:111
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
++ []
+- [
+-   'grades'
+- ]
+
+    at file:///home/decruce/dev/projects/mikampus-better-solution/.claude/worktrees/agent-af8a0cfc11fadc86b/scripts/test-source-health.mjs:181:10 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [],
+  expected: [ 'grades' ],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v26.13.1
+✖ scripts/test-source-health.mjs (23631.229753ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 23635.868596
+
+✖ failing tests:
+
+test at scripts/test-source-health.mjs:1:1
+✖ scripts/test-source-health.mjs (23631.229753ms)
+  'test failed'
