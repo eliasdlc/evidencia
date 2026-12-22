@@ -1,0 +1,77 @@
+# R6 at ee67e37, with digest.patch applied
+# $ flutter test --no-pub test/features/notifications/notice_engine_test.dart
+00:00 +0: loading /mnt/data/home/.t3/worktrees/ConoceRD/t3-50b97096-140590623d055cba/app/test/features/notifications/notice_engine_test.dart
+00:00 +0: a notice is queued with its family, time and route
+00:00 +1: turning a family off removes its notices from the queue
+00:00 +2: a family that is off takes nothing new until it is on again
+00:00 +3: a notice with a window goes out at the hour the traveler opens
+00:00 +4: a notice whose time already passed is not queued
+00:00 +5: the policy hook decides the time or drops the notice
+00:00 +6: a change of preferences passes the queue through the policy again
+00:00 +7: a notice that matters more takes the day of one already queued
+00:00 +8: two notices submitted at once still share one budget
+00:00 +9: changing the quiet hours moves the queue at once
+00:00 +10: a notice already shown is not queued again
+00:00 +11: opening the app inside the window does not push the notice later
+00:00 +12: coming back after a dismissal clears that family for 72 hours
+00:00 +13: one summary a week with nothing saved, nothing goes out
+00:00 +14: one summary a week one candidate goes out on Thursday between 17:00 and 21:00
+00:00 +14 -1: one summary a week one candidate goes out on Thursday between 17:00 and 21:00 [E]
+  Expected: 'digest:2027-02-04'
+    Actual: 'cacao'
+     Which: is different.
+            Expected: digest:202 ...
+              Actual: cacao
+                      ^
+             Differ at offset 0
+  
+  package:matcher                                            expect
+  package:flutter_test/src/widget_tester.dart 473:18         expect
+  test/features/notifications/notice_engine_test.dart 279:7  main.<fn>.<fn>
+  
+00:00 +14 -1: one summary a week three become one: the main one names it and it says how many more
+00:00 +14 -2: one summary a week three become one: the main one names it and it says how many more [E]
+  Bad state: Too many elements
+  dart:core                                                   Iterable.single
+  test/features/notifications/notice_engine_test.dart 292:40  main.<fn>.<fn>
+  
+00:00 +14 -2: one summary a week it goes out once: what was in it stays out and the new waits for the next Thursday
+00:00 +14 -3: one summary a week it goes out once: what was in it stays out and the new waits for the next Thursday [E]
+  Null check operator used on a null value
+  package:conocerd/features/notifications/data/notice_scheduler.dart 64:75  MemoryNoticeScheduler.fire
+  test/features/notifications/notice_engine_test.dart 310:17                main.<fn>.<fn>
+  
+00:00 +14 -3: one summary a week one that says "tomorrow" is not saved for another day
+00:00 +14 -4: one summary a week one that says "tomorrow" is not saved for another day [E]
+  Expected: false
+    Actual: <true>
+  
+  package:matcher                                            expect
+  package:flutter_test/src/widget_tester.dart 473:18         expect
+  test/features/notifications/notice_engine_test.dart 320:7  main.<fn>.<fn>
+  
+00:00 +14 -4: one summary a week it takes Thursday before a memory, which does not change otherwise
+00:00 +14 -5: one summary a week it takes Thursday before a memory, which does not change otherwise [E]
+  Expected: equals ['memory', 'digest:2027-02-04'] unordered
+    Actual: _CompactKeysIterable<String>:['memory', 'route']
+     Which: has no match for 'digest:2027-02-04' at index 1
+  
+  package:matcher                                            expect
+  package:flutter_test/src/widget_tester.dart 473:18         expect
+  test/features/notifications/notice_engine_test.dart 338:7  main.<fn>.<fn>
+  
+00:00 +14 -5: one summary a week turning it off brings the usual pace back
+00:00 +15 -5: one summary a week cancelling the only candidate cancels the summary
+00:00 +16 -5: start tells the native side which families are off
+00:00 +17 -5: every open is counted in the hour histogram
+00:00 +18 -5: a tapped notice reports its route
+00:00 +19 -5: NoticePreferences quiet hours across midnight
+00:00 +20 -5: NoticePreferences survive their storage and ignore what they do not know
+00:00 +21 -5: Some tests failed.
+
+Failing tests:
+  /mnt/data/home/.t3/worktrees/ConoceRD/t3-50b97096-140590623d055cba/app/test/features/notifications/notice_engine_test.dart: one summary a week it goes out once: what was in it stays out and the new waits for the next Thursday
+  /mnt/data/home/.t3/worktrees/ConoceRD/t3-50b97096-140590623d055cba/app/test/features/notifications/notice_engine_test.dart: one summary a week it takes Thursday before a memory, which does not change otherwise
+  /mnt/data/home/.t3/worktrees/ConoceRD/t3-50b97096-140590623d055cba/app/test/features/notifications/notice_engine_test.dart: one summary a week one candidate goes out on Thursday between 17:00 and 21:00
+  /mnt/data/home/.t3/worktrees/ConoceRD/t3-50b97096-140590623d055cba/app/test/features/notifications/notice_engine_test.dart: one summary a week one that says "tomorrow" is not saved for another day
+  /mnt/data/home/.t3/worktrees/ConoceRD/t3-50b97096-140590623d055cba/app/test/features/notifications/notice_engine_test.dart: one summary a week three become one: the main one names it and it says how many more
