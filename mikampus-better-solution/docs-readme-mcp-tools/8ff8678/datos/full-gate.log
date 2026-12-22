@@ -1,0 +1,218 @@
+  [agents evidence scrubbed U+2014 x2 as "-", U+00B7 x6 as "."]
+> mikampus@0.1.0 test
+> rm -rf /tmp/mikampus-test && mkdir -p /tmp/mikampus-test && export MIKAMPUS_DATA_DIR=/tmp/mikampus-test && node scripts/test-course-code.mjs && node scripts/test-catalog-parser.mjs && node scripts/test-browse-parser.mjs && node scripts/test-advisement-parser.mjs && node scripts/test-advisement-tree.mjs && node scripts/test-advisement-db.mjs && node scripts/test-grades-parser.mjs && node scripts/test-holds-parser.mjs && node scripts/test-grades-db.mjs && node scripts/test-grade-diff.mjs && node scripts/test-gpa-projection.mjs && node scripts/test-insights.mjs && node scripts/test-catalog-db.mjs && node scripts/test-section-campus.mjs && node scripts/test-campus-order.mjs && node scripts/test-catalog-campus-db.mjs && node scripts/test-catalog-sweep.mjs && node scripts/test-cart-parser.mjs && node scripts/test-cart-db.mjs && node scripts/test-cart-remove.mjs && node scripts/test-reconciliation.mjs && node scripts/test-plans-db.mjs && node scripts/test-mesa.mjs && node scripts/test-goals-db.mjs && node scripts/test-solver.mjs && node scripts/test-pensum-rules.mjs && node scripts/test-eligibility.mjs && node scripts/test-recommend.mjs && node scripts/test-degree-path.mjs && node scripts/test-notify.mjs && node scripts/test-cron.mjs && node scripts/test-backups.mjs && node scripts/test-related-radio.mjs && node scripts/test-schedule-parser.mjs && node scripts/test-grid.mjs && node scripts/test-agenda.mjs && node scripts/test-ics.mjs && node scripts/test-terms.mjs && node scripts/test-terms-db.mjs && node scripts/test-term-default.mjs && node scripts/test-term-identity.mjs && node scripts/test-term-dates.mjs && node scripts/test-term-events-db.mjs && node scripts/test-term-events-store.mjs && node scripts/test-term-phase.mjs && node scripts/test-calendar-phases.mjs && node scripts/test-enrollment-deadlines.mjs && node scripts/test-schedule-identity.mjs && node scripts/test-trajectory.mjs && node scripts/test-phase0.mjs && node scripts/test-fixture-sanitizer.mjs && node scripts/test-fixture-policy.mjs && node scripts/test-credential-store.mjs && node scripts/test-moodle-client.mjs && node scripts/test-moodle-session.mjs && node scripts/test-pva-model.mjs && node scripts/test-pva-tareas.mjs && node scripts/test-pva-notas.mjs && node scripts/test-pva-avisos.mjs && node scripts/test-pva-archivos.mjs && node scripts/test-pva-alertas.mjs && node scripts/test-pva-sync.mjs && node scripts/test-pva-escritura.mjs && node scripts/test-pva-material.mjs && node scripts/test-pva-materias.mjs &&node scripts/test-aula.mjs && node scripts/test-aula-labels.mjs && node scripts/test-auth.mjs && node scripts/test-login-secreto.mjs && node scripts/test-browser-pick.mjs &&node scripts/test-scheduler-db.mjs && node scripts/test-shared-watcher.mjs && node scripts/test-sync-orchestrator.mjs && node scripts/test-legacy-routes.mjs && node scripts/test-academic-calendar.mjs && node scripts/test-sections.mjs && node scripts/test-section-merge.mjs && node scripts/test-projection.mjs && node scripts/test-journeys.mjs && node scripts/test-seat-trend.mjs && node scripts/test-class-reminders.mjs && node scripts/test-watcher-scope.mjs && node scripts/test-runtime.mjs && node scripts/test-webpush.mjs && node scripts/test-phase4.mjs && node scripts/test-launch-readiness.mjs && node scripts/test-paths.mjs && node scripts/test-migrations.mjs && node scripts/test-onboarding.mjs && node scripts/test-status.mjs && node scripts/test-notifications.mjs && node scripts/test-backup-lifecycle.mjs && node scripts/test-diagnostics.mjs && node scripts/test-erase.mjs && node scripts/test-updates.mjs && node scripts/test-intervals.mjs && node scripts/test-mcp-isolation.mjs && node scripts/test-mcp-http.mjs && node scripts/test-mcp-read.mjs && node scripts/test-mcp-pva.mjs && node scripts/test-pva-foros.mjs && node scripts/test-mcp-tickets.mjs && node scripts/test-mcp-write.mjs &&node scripts/test-mcp-kino.mjs && node scripts/test-pva-kino.mjs && node scripts/test-teams-sesion.mjs && node scripts/test-teams-transcripciones.mjs && node scripts/test-teams-sitios.mjs
+
+✓ courseCode: ICC223 / ICCE01 / ITE326 / 1ITE326, y las dos pantallas coinciden
+[schema] esquema 1 → 20
+✓ fixtures/recon-catalog-ICC3.html
+✓ fixtures/recon-catalog-ICC.html
+
+Parser del class search OK contra HTML real.
+✓ browse parser: 33 subjects, 48 materias ICC con título
+✓ advisement: 63 materias del pensum, 8 subjects ({"pending":45,"taken":18})
+✓ duplicados del informe: 63 filas → 49 materias, aprobadas intactas
+✓ árbol de requisitos: 27 grupos (3 ✓ / 24 ✗), 12 períodos, 10 electivas satisfechas ocultas
+✓ 63 materias en grupos (37 obligatorias/cursadas, 26 candidatas), raíz: 85 créditos faltantes de 212
+✓ perfil: pénsum 2020 - INGENIERÍA EN CIENCIAS DE LA COMPUTACIÓN
+[schema] esquema 1 → 20
+✓ árbol en DB: 37 grupos, 63 cursos → pénsum derivado de 37 materias (19 pendientes reales)
+✓ derivación: 12 candidatas puras excluidas del pénsum, 37 códigos obligatorios
+✓ merge conservador: 3 candidatas sobreviven al informe colapsado de otro usuario del mismo plan
+✓ notas: 52 materias, 10 términos ({"taken":46,"in_progress":5,"transferred":1})
+✓ el índice calculado reproduce al portal: 400/139 = 2.900
+✓ holds: panel vacío leído como vacío, centinela no confundido, panel ausente = error
+[schema] esquema 1 → 20
+✓ capa de escritura de notas (52 materias, ida y vuelta sin pérdidas)
+[schema] esquema 1 → 20
+✓ diff de notas nuevas (sin flood inicial ni duplicados)
+✓ proyecciones: abanico 3.3/2.9/2.5 sobre 85 faltantes, veredictos reachable/tight/unreachable/secured/met
+✓ señales: tendencia/área/carga/repetidas/retiradas, cada una respeta su umbral de datos
+✓ señales: una caída del último ciclo encabeza y la tendencia no la tapa
+[schema] esquema 1 → 20
+✓ Capa de escritura del catálogo OK (títulos preservados, upsert idempotente).
+✓ campus de sección: vocabulario exacto, portal sobre inferencia, NULL explícito e idempotencia
+✓ orden de campus: el propio primero, lo desconocido explícito, Virtual al final
+[schema] esquema 1 → 20
+✓ campus en el catálogo: el portal manda al escribir, y la lectura llega ordenada y agrupada
+[schema] esquema 1 → 20
+✓ barrido de catálogo: campus como primer eje, dígitos adentro, campus preservado al bajar
+[schema] esquema 1 → 20
+✓ Parser del carrito OK contra HTML real (filas atadas, horario, código canónico).
+[schema] esquema 1 → 20
+✓ capa de cache del carrito (6 filas, ida y vuelta sin pérdidas)
+[schema] esquema 1 → 20
+✓ quitar del carrito: por NRC y no por índice, filas atadas explicadas, y verificación contra el portal releído
+[schema] esquema 1 → 20
+✓ reconciliación: appointment real, Validate/waitlist ausentes y drop hasta confirmación
+[schema] esquema 1 → 20
+✓ Capa de planes OK (estado↔sección, recomendado transaccional, guardas, duplicado, cascade).
+[schema] esquema 1 → 20
+✓ mesa: lo inscrito fuera de candidatas, créditos del pénsum, frescura de cupo con su antigüedad, par teórica+práctica y fase sin fechas
+[schema] esquema 1 → 20
+✓ metas: CRUD con rango de escala validado + veredicto en vivo (reachable/unreachable)
+✓ Solver OK (enumeración, choques, métricas, ranking por pesos, límite, condiciones duras y materias bloqueadas).
+✓ plan académico: columnas de requisitos por posición, labs de 0 unidades, continuaciones y compuertas
+✓ elegibilidad: prerrequisitos, co-requisitos de laboratorio, compuertas, alias y lo desconocido que no bloquea
+[schema] esquema 1 → 20
+✓ recomendador: perfiles al día/atrasado/solo electivas, doble conteo y reducción por choques; fixture real: 6 materias . 16 créditos . horario válido
+✓ ruta a graduación: cadena vs carga, co-requisitos atómicos, compuertas, electivas como cupos y determinismo; ICC-2020 completo: 10 ciclos . 165 créditos . cadena crítica de 9 (ICC-101 → ICC-103 → ICC-104 → ICC-223 → ICC-342 → ICC-343 → ICC-471 → ICC-1ICC472 → ICC-1ICC473)
+✓ política de notificaciones (qué interrumpe, qué va al feed, y con qué urgencia)
+[schema] esquema 1 → 20
+✓ cron de catálogo (hora, rotación por antigüedad, y la guarda de la inscripción)
+[schema] esquema 1 → 20
+✓ backup SQLite consistente, rotación de siete días y la copia del último upgrade nunca se borra primero
+✓ Radio de sección relacionada OK contra HTML real.
+[schema] esquema 1 → 20
+✓ fixtures/recon-my-classes-view.html (extracción)
+✓ toSchedule (descarta bajas, agrupa por class number, normaliza)
+✓ código con dígito de delante (1ICC472 → ICC-1ICC472) y cabeceras omitidas
+✓ capa de escritura del horario (etiqueta, STRM opcional, baja, re-sync)
+✓ selección de término (pickTermRow: etiqueta, default, ausente)
+
+Mi Horario OK contra HTML real (View My Classes).
+✓ Layout del WeeklyGrid OK (carriles, choques, bordes, TBA, ventana horaria, paleta, bandas plegadas, días visibles y horas en a.m./p.m.).
+✓ agenda del día y próxima clase (bordes de hora, vuelta de semana, horario vacío)
+✓ Export ICS OK (primera ocurrencia, recurrencia, escapes, TBA).
+✓ resolución de términos (con fechas, sin fechas, entre ciclos, bordes)
+[schema] esquema 1 → 20
+✓ capa de disco del tiempo (cruce STRM↔etiqueta, current/next, COALESCE idempotente)
+[schema] esquema 1 → 20
+✓ defaults por nextTerm; TARGET_TERM ausente o presente no cambia la app
+✓ identidad de ciclo: saneo label-as-code, fusión de duplicados, idempotencia y aborto ante conflicto
+✓ fechas de ciclo: se borran las prestadas de otro ciclo, se conservan las reales y no se pierde ninguna fila
+✓ eventos de ciclo: tabla vacía, procedencia obligatoria, sin filas sin fecha e identidad de ciclo compartida
+[schema] esquema 1 → 20
+✓ calendario del ciclo: portal proyectado, corrección del estudiante intocable, alias de ciclo respetados
+✓ fases del ciclo: 14 casos, 10 etapas cubiertas, planear y recomendar siempre encendidos
+✓ calendario PUCMM → etapas: qué es etapa, de qué ciclo es cada fecha, y qué se cierra en cada una
+[schema] esquema 1 → 20
+✓ plazos de baja: tres fechas por clase, orden numérico deducido y la consecuencia de darla de baja hoy
+[schema] esquema 1 → 20
+✓ horario por identificador: aparece por etiqueta, se reporta sincronizado y converge al STRM sin duplicar
+[schema] esquema 1 → 20
+✓ trayectoria: posición Año 1 Período 3 de 12, 127/212 créditos, 24 materias faltantes
+✓ atraso: 9 ciclos cursando . 3/12 bloques cerrados . bloque más viejo pendiente Año 1 Período 3 (1 materia(s), 6 ciclos de atraso)
+✓ 9 bloques futuros en orden de carrera
+✓ configuración segura del probe de Fase 0
+✓ sanitizer de fixtures (atributos en cualquier orden y PII)
+✓ política de fixtures: 34 fixtures revisados y dentro de presupuesto
+✓ auditoría pública: 5 reglas, cada una con un caso que pasa y uno que falla
+✓ cliente de la PVA: sobres, excepciones con 200, aplanado, reintentos, tope de 2 y token tapado
+✓ sesión de la PVA: el token vive con la contraseña, se renueva solo una vez y ninguna fuente tumba a la otra
+[schema] esquema 1 → 20
+✓ modelo de la PVA: identidad sin la llave privada, catálogo por token, árbol con su orden, delta que no borra
+[schema] esquema 1 → 20
+✓ tareas de la PVA: unión discriminada sin feedback, centinelas de fecha, editar distinto de entregar, TTL por urgencia
+[schema] esquema 1 → 20
+✓ notas de la PVA: los dos centinelas, bitácora que no avisa el primer día, y sin permiso es un estado, no un error
+[schema] esquema 1 → 20
+✓ avisos de la PVA: instance es el cmid, el evento ausente se marca, y solo el foro news habla
+[schema] esquema 1 → 20
+✓ archivos de la PVA: las dos plantillas de ruta, el 200 con basura detectado antes de escribir, ETag como delta y texto buscable
+[schema] esquema 1 → 20
+✓ avisos del aula: nacen apagados, el primer sync siembra sin avisar, solo el foro news habla y un recordatorio repetido suena una vez
+[schema] esquema 1 → 20
+✓ sync de la PVA: diez fuentes en su orden, pausa por su propia credencial, y sus datos se borran con los del portal
+[schema] esquema 1 → 20
+✓ escritura en la PVA: el ensayo no manda nada, guardar sin borrador exige confirmar, la declaración no se firma por nadie y el sync no alcanza este módulo
+[schema] esquema 1 → 20
+✓ material del aula: bajado y buscable son dos estados, el peso declarado no se hace pasar por real y el archivo de 45 MB nunca entra en "bajar lo que falta"
+[schema] esquema 1 → 20
+✓ materias: el par se reconoce solo, mikampus no adivina cuando las dos tienen contenido, esconder es local y reversible, y una copia no se mezcla con un ciclo pasado
+[schema] esquema 1 → 20
+✓ pantalla Aula: lo próximo es lo que falta hacer, el libro cerrado no es un cero y un curso sin bajar no es un curso vacío
+✓ pantalla Aula: cuándo en la forma más corta exacta, y "no se sabe" nunca se pinta como "sin entregar"
+[schema] esquema 1 → 20
+✓ auth: sesiones con hash + expiración, cookie SameSite, CSRF obligatorio en mutaciones, rate-limit de login, y una sola contraseña vincula las dos fuentes sin gastar intentos
+✓ login: la contraseña nunca sale en el error, y un fallo previo al submit reintenta sin gastar intentos contra el portal
+✓ navegador: el shim del snap se descarta, el administrado gana cuando ya está bajado y CHROME_PATH sigue mandando
+[schema] esquema 1 → 20
+✓ scheduler persistido: disparo/watcher por usuario sobreviven reinicios, action_log con respuesta literal
+[schema] esquema 1 → 20
+✓ watcher compartido: unión por materia, presupuesto rotativo, snapshots y diff de grupos nuevos
+[schema] esquema 1 → 20
+✓ sync: orden por dependencias, una sola operación por fuente, relevancia por ciclo, prioridad de inscripción, reanudación sin replay y espera tras un fallo
+✓ rutas legadas: planear/planner/builder/mesa caen en su etapa del workspace sin perder plan ni ciclo
+[schema] esquema 1 → 20
+✓ calendario académico: JSON-LD oficial, fechas sin correrse de día, dedupe real y caché que sobrevive al offline
+✓ secciones: el grupo es la teórica, la práctica se acota a su campus y nunca se ofrece como grupo
+[schema] esquema 1 → 20
+✓ merge de secciones: el sync de horario ya no borra el profesor, y dos grupos parecidos no se mezclan
+✓ proyecciones: dos horizontes acotados, baseline del portal y suspensión honesta cuando no reconcilian
+[schema] esquema 1 → 20
+✓ journeys: los siete recorridos del gate pasan juntos - identidad, agenda, ventana, proyección, calendario y carrito
+✓ ritmo de cupo: describe lo observado (cuántos, en cuánto tiempo, cuándo cerró) sin predecir nada
+[schema] esquema 1 → 20
+✓ recordatorios de clase: solo lo inscrito, solo en ventana, nunca atrasado y apagados por defecto
+[schema] esquema 1 → 20
+✓ alcance del watcher: cupos y grupos nuevos se filtran por usuario sin duplicar consultas al portal
+[schema] esquema 1 → 20
+✓ runtime durable: lock, health token y monitoring gap persistidos
+[schema] esquema 1 → 20
+✓ web push: upsert por dispositivo, poda de endpoints muertos, dedupe por usuario, gating por SILENT
+[schema] esquema 1 → 20
+✓ fase 4: watcher FIFO, cola persistida y fallback del operador
+[schema] esquema 1 → 20
+✓ lanzamiento: pre-warms repartidos, estables y con margen antes de T0
+✓ paths: app-data por OS, sin dependencia del CWD
+✓ migraciones: versión de esquema, transaccionalidad, copia pre-upgrade y compatibilidad declarada
+[schema] esquema 1 → 20
+✓ onboarding: modo con garantías, prerequisitos y credencial siempre después del browser
+[schema] esquema 1 → 20
+✓ estado permanente: agente, watcher, backoff, gap, próxima acción, copias y energía
+[schema] esquema 1 → 20
+✓ notificaciones: dedupe durable, deep-link por evento y adaptadores externos opt-in
+[schema] esquema 1 → 20
+[backup] copia al arrancar (se había atrasado): /tmp/mikampus-backup-life-m64WLZ/backups/mikampus-2026-07-13.sqlite
+[backup] próxima copia: 22/12/2026, 3:30:00 a. m.
+✓ copias: última exitosa, catch-up tras apagón, retención, verificación y exportación
+✓ diagnósticos: en app-data, redactados, con retención y salida solo explícita
+✓ erase: preview completo, borrado en caliente sin capturas y desinstalación que preserva solo lo elegido
+[schema] esquema 1 → 20
+✓ updates: chequeo manual u apagado, descarga verificada y flujo con respaldo y recuperación
+[schema] esquema 1 → 20
+✓ ritmos: default sin preferencia, techo de frescura que no es piso, y límites validados en el backend
+[schema] esquema 1 → 20
+✓ MCP aislado: sin vault ni conexión de escritura, allowlist cerrada y respuestas saneadas
+[schema] esquema 1 → 20
+mcp-http: ok
+[schema] esquema 1 → 20
+✓ MCP lectura: sobre con freshness y ausencias explícitas, campus sin deducir, sin identidad filtrada
+[schema] esquema 1 → 20
+✓ MCP de la PVA: las herramientas del aula con su contrato, pendientes y novedades con estado y hora local, el libro oculto se declara en vez de contestar cero, y la identidad no sale
+[schema] esquema 1 → 20
+foros: ok
+[schema] esquema 1 → 20
+[push] envío falló (endpoint 1): 500 push service caído
+✓ MCP acciones: apagadas por defecto, código de un solo uso por push al teléfono y rastro en action_log
+[schema] esquema 1 → 20
+✓ escritura por MCP: preview sin red, token de un solo uso atado al contenido, verificación releyendo, sin declaraciones ni términos, y el token de lectura sigue siendo de lectura
+[schema] esquema 1 → 20
+✓ MCP para Kino: ids estables, revisión reproducible, allDay honesto y contratos validados
+[schema] esquema 1 → 20
+test-pva-kino: ok
+[schema] esquema 1 → 20
+test-teams-sesion: ok
+[schema] esquema 1 → 20
+test-teams-transcripciones: ok
+[schema] esquema 1 → 20
+test-teams-sitios: ok
+
+> mikampus@0.1.0 posttest
+> node scripts/test-readme-mcp.mjs
+
+[schema] esquema 1 → 20
+✓ README y MCP: 40 herramientas, las mismas en los dos
+
+> mikampus@0.1.0 typecheck
+> tsc --noEmit
+
+
+> mikampus@0.1.0 lint
+> eslint src scripts --max-warnings 0
+
+
+> mikampus@0.1.0 audit:public
+> node scripts/audit-public.mjs
+
+✓ Auditoría head: 1 revisión(es) sin secretos o PII conocida
