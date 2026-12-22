@@ -1,0 +1,35 @@
+# R3 at 51be07a, with no-retry.patch applied
+# $ cd tests && python3 -m unittest -v test_evidence.ReplaceTests.test_an_upload_another_session_raced_is_sent_again_and_any_other_error_is_not
+test_an_upload_another_session_raced_is_sent_again_and_any_other_error_is_not (test_evidence.ReplaceTests.test_an_upload_another_session_raced_is_sent_again_and_any_other_error_is_not) ... 
+  test_an_upload_another_session_raced_is_sent_again_and_any_other_error_is_not (test_evidence.ReplaceTests.test_an_upload_another_session_raced_is_sent_again_and_any_other_error_is_not) (sent=3) ... ERROR
+  test_an_upload_another_session_raced_is_sent_again_and_any_other_error_is_not (test_evidence.ReplaceTests.test_an_upload_another_session_raced_is_sent_again_and_any_other_error_is_not) (sent=6) ... FAIL
+
+======================================================================
+ERROR: test_an_upload_another_session_raced_is_sent_again_and_any_other_error_is_not (test_evidence.ReplaceTests.test_an_upload_another_session_raced_is_sent_again_and_any_other_error_is_not) (sent=3)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/home/.t3/worktrees/agents/t3-7ae90cb5-10581048ce8fa02e/tests/test_evidence.py", line 477, in test_an_upload_another_session_raced_is_sent_again_and_any_other_error_is_not
+    evidence.upload("p/run.log", file)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/home/.t3/worktrees/agents/t3-7ae90cb5-10581048ce8fa02e/bin/evidence.py", line 147, in upload
+    fail(f"{file.name}: the upload failed\n{output.strip()}")
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/home/.t3/worktrees/agents/t3-7ae90cb5-10581048ce8fa02e/bin/evidence.py", line 113, in fail
+    sys.exit("  x   " + m)
+    ~~~~~~~~^^^^^^^^^^^^^^
+SystemExit:   x   run.log: the upload failed
+gh: is at 3022 but expected 60cd (HTTP 409)
+
+======================================================================
+FAIL: test_an_upload_another_session_raced_is_sent_again_and_any_other_error_is_not (test_evidence.ReplaceTests.test_an_upload_another_session_raced_is_sent_again_and_any_other_error_is_not) (sent=6)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/home/.t3/worktrees/agents/t3-7ae90cb5-10581048ce8fa02e/tests/test_evidence.py", line 478, in test_an_upload_another_session_raced_is_sent_again_and_any_other_error_is_not
+    self.assertEqual(gh.call_count, sent)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 6
+
+----------------------------------------------------------------------
+Ran 1 test in 0.016s
+
+FAILED (failures=1, errors=1)
