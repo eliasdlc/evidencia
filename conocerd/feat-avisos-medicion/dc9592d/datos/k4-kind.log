@@ -1,0 +1,19 @@
+mutation:
+--- a/android/app/src/main/kotlin/com/conocerd/app/NoticeMetrics.kt
++++ b/android/app/src/main/kotlin/com/conocerd/app/NoticeMetrics.kt
+@@ -85,7 +85,7 @@
+             val counted = "c\t" + hash("$event|$key")
+             if (counted in lines) return
+             val hour = Calendar.getInstance(zone).apply { timeInMillis = now }.get(Calendar.HOUR_OF_DAY)
+-            val known = if (kind in measuredNoticeKinds) kind else "other"
++            val known = kind
+             val (marks, events) = lines.partition { it.startsWith("c\t") }
+             write(
+                 (marks + counted).takeLast(KEEP_COUNTED) +
+
+./gradlew :app:testDebugUnitTest --tests '*NoticeMetricsTest'
+> Task :app:testDebugUnitTest FAILED
+NoticeMetricsTest > anUnknownKindIsCountedWithoutItsName FAILED
+    java.lang.AssertionError at NoticeMetricsTest.kt:73
+8 tests completed, 1 failed
+BUILD FAILED in 22s
