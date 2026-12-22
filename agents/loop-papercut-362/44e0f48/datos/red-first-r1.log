@@ -1,0 +1,42 @@
+# R1 at 44e0f48, with bin/proof_ci.py, bin/proof_gate.py back at ec2f28e
+# $ python3 -m unittest -v tests.test_proof_gate.RuleTests.test_a_gradle_test_row_is_judged tests.test_proof_ci.NodeScriptTests.test_a_gradle_class_is_named_and_its_failure_is_read
+test_a_gradle_test_row_is_judged (tests.test_proof_gate.RuleTests.test_a_gradle_test_row_is_judged) ... FAIL
+test_a_gradle_class_is_named_and_its_failure_is_read (tests.test_proof_ci.NodeScriptTests.test_a_gradle_class_is_named_and_its_failure_is_read) ... FAIL
+
+======================================================================
+FAIL: test_a_gradle_test_row_is_judged (tests.test_proof_gate.RuleTests.test_a_gradle_test_row_is_judged)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/decruce/.t3/worktrees/agents/t3-b8aebc17-3e665c395bbf0cba/tests/test_proof_gate.py", line 276, in test_a_gradle_test_row_is_judged
+    self.assertEqual(judged(gradle, fetch=lambda url: red.replace("{}", "ExportTest")), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['RED_FIRST: R2: the row names no test fil[56 chars]uns'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'RED_FIRST: R2: the row names no test file (export_test.dart, test_x.py): name the test its log runs'
+
++ []
+- ['RED_FIRST: R2: the row names no test file (export_test.dart, test_x.py): '
+-  'name the test its log runs']
+
+======================================================================
+FAIL: test_a_gradle_class_is_named_and_its_failure_is_read (tests.test_proof_ci.NodeScriptTests.test_a_gradle_class_is_named_and_its_failure_is_read)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/decruce/.t3/worktrees/agents/t3-b8aebc17-3e665c395bbf0cba/tests/test_proof_ci.py", line 674, in test_a_gradle_class_is_named_and_its_failure_is_read
+    self.assertEqual(proof_ci.stems("./gradlew :app:testDebugUnitTest --tests com.x.NoticeRulesTest"), ["NoticeRulesTest"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [] != ['NoticeRulesTest']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'NoticeRulesTest'
+
+- []
++ ['NoticeRulesTest']
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.003s
+
+FAILED (failures=2)
