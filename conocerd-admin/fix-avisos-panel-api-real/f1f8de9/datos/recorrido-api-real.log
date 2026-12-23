@@ -1,0 +1,57 @@
+# Walkthrough against the real API d86d6a1, panel f1f8de9, seeded data
+ok    E1.1 una persona: confirmación = mensajes [1 / 1]
+ok    E1.1 el mensaje va a su cuenta
+ok    E1.1 la cuenta se borra por su ruta real [200 {"diaryEntriesDeleted":0,"placeRequestsDeleted":0,"reviewsAnonymized":0,"publishedRoutesDeleted":0,"photosDeleted":0,"arrivalsDeleted":0,"ownershipsRevoked":0,"peopleRemoved":0,"membershipsRemoved":0,"ownerRequestsWithdrawn":0,"businessPhotosRemoved":0,"linksRevoked":0,"notified":false}]
+ok    E1.1 el panel dice que la cuenta se borró
+ok    E1.6 el alcance dice 7 coinciden y 3 no [Le puede llegar a 4 personas |  | Coinciden 7 personas; a 3 no les puede llegar. |  | 1 sin teléfono registrado | 1 sin permiso para avisar]
+ok    E1.4 la ficha se pone al día sin recargar [Enviado {"tocaba":7,"enviado":4,"mostraron":0,"abrieron":0}]
+ok    E1.1 segmento: confirmación = mensajes [4 / 4]
+ok    E1.4 doble clic: una campaña y un mensaje por persona
+ok    E1.2 e1-es-con-nombre [Alfa, Salto Inventado te queda cerca | Se combina con Ruta Inventada. Mira cómo llegar.]
+ok    E1.2 e1-en-con-nombre [Bravo, Madeup Falls is close | It pairs with your next route. See how to get there.]
+ok    E1.2 e1-es-sin-nombre [Viajero, Salto Inventado te queda cerca | Se combina con tu próxima ruta. Mira cómo llegar.]
+ok    E1.2 e1-en-sin-nombre [Traveler, Madeup Falls is close | It pairs with your next route. See how to get there.]
+ok    E1.1 forma del contrato: solo data, normal, 48 h, sin test [{"priority":"normal","ttl":172798993,"claves":"v,deliveryId,account,family,kind,title,body,route,notBefore,notAfter"}]
+ok    E1.6 e1-familia-apagada no recibe [skipped family_off]
+ok    E1.6 e1-sin-avisos no recibe [skipped no_permission]
+ok    E1.6 e1-sin-telefono no recibe [skipped no_device]
+ok    E1.6 el detalle: 7 tocaban, 4 enviados [{"tocaba":7,"enviado":4,"mostraron":0,"abrieron":0}]
+ok    E1.4 repetida: 200; con otro contenido: 409 [200 409]
+ok    E1.4 repetir y pasar el cron no graba nada [0]
+ok    E1.4 tres a la vez: un 201 y un mensaje [200,200,201 / 1]
+ok    E1.3 un mensaje, a quien pulsa, con test y prioridad alta [1 token-de-mentira-e1-admin-dos-0]
+ok    E1.3 sin teléfono: lo explica y no graba
+ok    E1.5 cancelar deja canceled
+ok    E1.5 antes de la hora el cron no manda [{"pushEnabled":true,"distributed":0,"campaignsFailed":0,"settled":0,"plannersFailed":0,"deliveries":{"sent":0,"skipped":0,"failed":0,"retry":0}}]
+ok    E1.5 el cron sin Bearer contesta 401
+ok    E1.5 a la hora sale el programado y no el cancelado [1 {"pushEnabled":true,"distributed":1,"campaignsFailed":0,"settled":1,"plannersFailed":0,"deliveries":{"sent":1,"skipped":0,"failed":0,"retry":0}}]
+ok    E1.5 otra pasada no repite
+ok    E1.7 204 siempre para su dueña, 404 para otra [204,204,204,204 204,204,204 ajeno 404]
+ok    E1.7 uno recibido y uno abierto [{"tocaba":7,"enviado":4,"mostraron":1,"abrieron":1}]
+ok    E1.8 sin rol no ve /notificaciones [/entrar?volver=%2Fnotificaciones]
+ok    E1.8 sin rol no ve /notificaciones/nuevo [/entrar?volver=%2Fnotificaciones%2Fnuevo]
+ok    E1.8 sin rol no ve /notificaciones/<id> [/entrar?volver=%2Fnotificaciones%2F<id>]
+ok    E1.8 directo a la API: 403 con su token, 401 sin token [403/401 403/401 403/401 403/401 403/401 403/401]
+      sesión del panel para la cuenta sin rol: 403
+ok    borde e1-dos-telefonos: confirma 1, graba 2 [2 sent {"tocaba":1,"enviado":1,"mostraron":0,"abrieron":0}]
+ok    borde e1-dos-telefonos: el estado dice la verdad
+ok    borde e1-token-muerto: confirma 1, graba 0 [0 sent {"tocaba":1,"enviado":0,"mostraron":0,"abrieron":0}]
+ok    borde e1-token-muerto: el estado dice la verdad
+Consola del navegador sin errores
+Todo pasa
+API con el envío apagado
+ok    E1.9 la lista dice que está apagado
+ok    E1.9 el formulario lo dice
+ok    E1.9 la ficha dice que espera y hasta cuándo
+ok    E1.9 ni la prueba, ni el envío, ni el cron graban nada [0 scheduled {"pushEnabled":false,"distributed":0,"campaignsFailed":0,"settled":0,"plannersFailed":0,"deliveries":{"sent":0,"skipped":0,"failed":0,"retry":0}}]
+      campaña hecha con el envío apagado: <id>
+Consola del navegador sin errores
+Todo pasa
+ok    E1.8 con cookie válida y sin rol tampoco ve /notificaciones [/entrar?expirada=1]
+ok    E1.8 con cookie válida y sin rol tampoco ve /notificaciones/nuevo [/entrar?expirada=1]
+Consola del navegador sin errores
+Todo pasa
+API con el envío encendido
+{"pushEnabled":true,"distributed":1,"campaignsFailed":0,"settled":1,"plannersFailed":0,"deliveries":{"sent":1,"skipped":0,"failed":0,"retry":0}}
+12
+2026-12-23T00:06:19.404Z panel cortado registry.npmjs.org
