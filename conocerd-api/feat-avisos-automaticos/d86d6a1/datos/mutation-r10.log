@@ -1,0 +1,84 @@
+# R10 at d86d6a1, with R10.patch applied
+# $ firebase emulators:exec --only auth,firestore,storage --project demo-conocerd "pnpm exec vitest run test/notices-planners.test.ts test/notices-automatic.test.ts -t 'R10:'"
+i  emulators: Starting emulators: auth, firestore, storage
+i  emulators: Detected demo project ID "demo-conocerd", emulated services will use a demo configuration and attempts to access non-emulated services for this project will fail.
+⚠  firestore: Cloud Firestore Emulator does not support multiple databases yet.
+⚠  firestore: Did not find a Cloud Firestore rules file specified in a firebase.json config file.
+⚠  firestore: The emulator will default to allowing all reads and writes. Learn more about this option: https://firebase.google.com/docs/emulator-suite/install_and_configure#security_rules_configuration.
+i  firestore: Firestore Emulator logging to firestore-debug.log
+✔  firestore: Firestore Emulator was started in standard edition.
+✔  firestore: Firestore Emulator UI websocket is running on 9150.
+⚠  Unexpected rules runtime error: WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::arrayBaseOffset has been called by com.google.protobuf.UnsafeUtil$MemoryAccessor (file:/home/decruce/.cache/firebase/emulators/cloud-storage-rules-runtime-v1.1.3.jar)
+WARNING: Please consider reporting this to the maintainers of class com.google.protobuf.UnsafeUtil$MemoryAccessor
+WARNING: sun.misc.Unsafe::arrayBaseOffset will be removed in a future release
+
+i  Running script: pnpm exec vitest run test/notices-planners.test.ts test/notices-automatic.test.ts -t 'R10:'
+
+ RUN  v3.2.7 /mnt/data/home/.t3/worktrees/ConoceRD/t3-6fa11ea1-41cb62087b437e66/api
+
+ ❯ test/notices-automatic.test.ts (25 tests | 1 failed | 23 skipped) 11939ms
+   ↓ avisos automáticos contra el emulador > los periódicos > R1: dos lugares nuevos en su provincia salen una vez por semana, en el idioma del teléfono
+   ↓ avisos automáticos contra el emulador > los periódicos > R1: lo que se contó la semana pasada no vuelve a contar como nuevo
+   ↓ avisos automáticos contra el emulador > los periódicos > R2: un día seco en la ruta guardada sale una vez; empezada, con lluvia o con una celda vieja, no
+   ↓ avisos automáticos contra el emulador > los periódicos > R4: a los 14 y a los 28 días cuenta un evento real, una vez cada uno, y sin contenido se calla
+   ↓ avisos automáticos contra el emulador > los periódicos > R6: solo encola de 9:00 a 20:00 del teléfono, y apagado no encola ni avanza
+   ↓ avisos automáticos contra el emulador > los periódicos > R6: la lista de cuentas permitidas también limita a los automáticos
+   ↓ avisos automáticos contra el emulador > los periódicos > R6: dos barridos a la vez no duplican, y uno cortado sigue donde iba
+   ↓ avisos automáticos contra el emulador > los periódicos > R6: un proceso muerto a media página se retoma al vencer su turno, sin repetir avisos
+   ↓ avisos automáticos contra el emulador > los periódicos > R6: si uno falla, los otros avisos salen, y una página mala no detiene la vuelta
+   ↓ avisos automáticos contra el emulador > los periódicos > R8: una página que mata el proceso se salta, y el barrido siguiente planifica la otra y vacía la cola
+   ↓ avisos automáticos contra el emulador > los periódicos > R8: los avisos leen como mucho 50 rutas de cada persona, y de 5 personas a la vez
+   ↓ avisos automáticos contra el emulador > los periódicos > R8: las campañas leen como mucho 50 rutas de cada persona, y de 5 personas a la vez
+   ↓ avisos automáticos contra el emulador > los periódicos > R9: borrar el teléfono más reciente no repite la reactivación, con otro de hace 15 días
+   ↓ avisos automáticos contra el emulador > los periódicos > R9: borrar el teléfono más reciente no repite la reactivación, con otro de hace 28 días
+   ↓ avisos automáticos contra el emulador > los periódicos > R9: lo de la semana pasada que no llegó se vuelve a contar
+   ↓ avisos automáticos contra el emulador > los periódicos > R9: un fallo al leer el catálogo no deja sin aviso a los que vienen después
+   × avisos automáticos contra el emulador > los periódicos > R10: a los 28 días no repite lo de los 14: o algo nuevo, o nada 5618ms
+     → expected [ [ …(2) ], [ …(2) ] ] to have a length of 1 but got 2
+   ✓ avisos automáticos contra el emulador > los periódicos > R10: un evento que Explorar no alcanza a mostrar no se nombra  1454ms
+   ↓ avisos automáticos contra el emulador > los periódicos > R7: el catálogo se lee una vez por barrido, no por persona, y la vuelta no se repite antes de 6 horas
+   ↓ avisos automáticos contra el emulador > la respuesta a una reseña > R3: responder avisa enseguida, editar no repite, y el aviso no lleva lo que dice
+   ↓ avisos automáticos contra el emulador > la respuesta a una reseña > R3: retirarla antes de que salga cancela el aviso
+   ↓ avisos automáticos contra el emulador > la respuesta a una reseña > R9: retirar durante el envío fallido y responder otra vez avisa: la fila vieja está en espera del reintento
+   ↓ avisos automáticos contra el emulador > la respuesta a una reseña > R9: retirar durante el envío fallido y responder otra vez avisa: la fila vieja está ya vencida
+   ↓ avisos automáticos contra el emulador > la respuesta a una reseña > R3: si el aviso falla, la respuesta se guarda y contesta igual
+   ↓ avisos automáticos contra el emulador > la respuesta a una reseña > R3: no se avisa a quien no tiene cuenta, está suspendido, es el dueño o tiene los avisos apagados
+ ✓ test/notices-planners.test.ts (14 tests | 12 skipped) 47ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/notices-automatic.test.ts > avisos automáticos contra el emulador > los periódicos > R10: a los 28 días no repite lo de los 14: o algo nuevo, o nada
+AssertionError: expected [ [ …(2) ], [ …(2) ] ] to have a length of 1 but got 2
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 1[39m
+[31m+ 2[39m
+
+ ❯ test/notices-automatic.test.ts:512:28
+    510|       await row?.ref.update({ createdAt: Timestamp.fromMillis(NOW) });
+    511|       await run(NOW + 14 * DAY);
+    512|       expect(said(person)).toHaveLength(1);
+       |                            ^
+    513|       await publish('avisos-2', -10);
+    514|       await run(NOW + 14 * DAY + 7 * HOUR);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 3 passed | 35 skipped (39)
+   Start at  20:05:09
+   Duration  14.43s (transform 3.21s, setup 31ms, collect 1.17s, tests 11.99s, environment 2ms, prepare 372ms)
+
+⚠  Script exited unsuccessfully (code 1)
+i  emulators: Shutting down emulators.
+i  firestore: Stopping Firestore Emulator
+i  auth: Stopping Authentication Emulator
+i  storage: Stopping Storage Emulator
+i  hub: Stopping emulator hub
+i  logging: Stopping Logging Emulator
+
+Error: Script "pnpm exec vitest run test/notices-planners.test.ts test/notices-automatic.test.ts -t 'R10:'" exited with code 1
