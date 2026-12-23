@@ -1,0 +1,88 @@
+# R1 at d0e194a, with R1.patch applied
+# $ pnpm exec vitest run test/notices-weekly.test.ts -t 'semanal R1:'
+
+ RUN  v3.2.7 /mnt/data/home/.t3/worktrees/ConoceRD/t3-23fc0b7d-3553f2d41e051f79/api
+
+ ❯ test/notices-weekly.test.ts (17 tests | 2 failed | 14 skipped) 105ms
+   × semanal > R1: los textos son los de textos-de-los-avisos.json, palabra por palabra y en su orden 10ms
+     → expected [ { key: 'review_reply', …(1) }, …(5) ] to deeply equal [ { key: 'review_reply', …(1) }, …(5) ]
+   ✓ semanal > R1: todas las variantes caben con nombres largos y no gritan, en los dos idiomas 92ms
+   × semanal > R1: se turnan todas las variantes, sean dos o más 1ms
+     → expected [ 'a', 'b', 'a', 'b' ] to deeply equal [ 'a', 'b', 'c', 'a' ]
+   ↓ semanal > R2: en America/Santo_Domingo el jueves 2031-03-06 sale antes de las 17:00 y vale desde las 21:00 UTC
+   ↓ semanal > R2: en America/Santo_Domingo el jueves 2031-07-03 sale antes de las 17:00 y vale desde las 21:00 UTC
+   ↓ semanal > R2: en America/New_York el jueves 2031-03-06 sale antes de las 17:00 y vale desde las 22:00 UTC
+   ↓ semanal > R2: en America/New_York el jueves 2031-03-13 sale antes de las 17:00 y vale desde las 21:00 UTC
+   ↓ semanal > R2: en America/New_York el jueves 2031-10-30 sale antes de las 17:00 y vale desde las 21:00 UTC
+   ↓ semanal > R2: en America/New_York el jueves 2031-11-06 sale antes de las 17:00 y vale desde las 22:00 UTC
+   ↓ semanal > R2: en Europe/Madrid el jueves 2031-03-27 sale antes de las 17:00 y vale desde las 16:00 UTC
+   ↓ semanal > R2: en Europe/Madrid el jueves 2031-04-03 sale antes de las 17:00 y vale desde las 15:00 UTC
+   ↓ semanal > R2: en Europe/Madrid el jueves 2031-10-23 sale antes de las 17:00 y vale desde las 15:00 UTC
+   ↓ semanal > R2: en Europe/Madrid el jueves 2031-10-30 sale antes de las 17:00 y vale desde las 16:00 UTC
+   ↓ semanal > R2: la hora local se resuelve también el mismo día del cambio
+   ↓ semanal > R3: cada etapa tiene un jueves y solo uno, a cualquier hora que se abriera y se mire
+   ↓ semanal > R3: al retroceder la última apertura se mira la fila de cada apertura posterior de la etapa
+   ↓ semanal > R5: el evento dura al menos hasta el viernes, y el aviso vence con él
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/notices-weekly.test.ts > semanal > R1: los textos son los de textos-de-los-avisos.json, palabra por palabra y en su orden
+AssertionError: expected [ { key: 'review_reply', …(1) }, …(5) ] to deeply equal [ { key: 'review_reply', …(1) }, …(5) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[33m@@ -62,11 +62,11 @@[39m
+[2m            "Look what is new near you",[22m
+[2m            "{n} new places in {provincia}. Take a look at {lugar}.",[22m
+[2m          ],[22m
+[2m          "es": [[22m
+[2m            "Mira lo que llegó cerca de ti",[22m
+[32m-           "{n} lugares nuevos en {provincia}. Échale un ojo a {lugar}.",[39m
+[31m+           "{n} lugares nuevos en {provincia}. Mira {lugar}.",[39m
+[2m          ],[22m
+[2m        },[22m
+[2m      ],[22m
+[2m    },[22m
+[2m    {[22m
+
+ ❯ test/notices-weekly.test.ts:40:21
+     38|       variantes: variants.map(({ es, en }) => ({ es: [es.title, es.bod…
+     39|     }));
+     40|     expect(written).toEqual(
+       |                     ^
+     41|       approved.map(({ key, variantes }) => ({ key, variantes: variante…
+     42|     );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  test/notices-weekly.test.ts > semanal > R1: se turnan todas las variantes, sean dos o más
+AssertionError: expected [ 'a', 'b', 'a', 'b' ] to deeply equal [ 'a', 'b', 'c', 'a' ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[2m    "a",[22m
+[2m    "b",[22m
+[32m-   "c",[39m
+[2m    "a",[22m
+[31m+   "b",[39m
+[2m  ][22m
+
+ ❯ test/notices-weekly.test.ts:78:29
+     76|       [0, 1, 2, 3].map((turn) => compose('discovery', variants, turn, …
+     77|     expect(said([a, b])).toEqual(['a', 'b', 'a', 'b']);
+     78|     expect(said([a, b, c])).toEqual(['a', 'b', 'c', 'a']);
+       |                             ^
+     79|   });
+     80| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 1 passed | 14 skipped (17)
+   Start at  02:28:51
+   Duration  509ms (transform 125ms, setup 11ms, collect 197ms, tests 105ms, environment 0ms, prepare 71ms)
+
