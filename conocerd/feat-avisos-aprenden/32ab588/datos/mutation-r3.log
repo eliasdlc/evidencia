@@ -1,0 +1,32 @@
+# R3 at 32ab588, with R3.patch applied
+# $ flutter test --no-pub test/features/notifications/notice_rules_test.dart
+00:00 +0: loading /mnt/data/home/.t3/worktrees/ConoceRD/t3-4d75711d-da2b5d1dd08ac86b/app/test/features/notifications/notice_rules_test.dart
+00:00 +0: budget one a day, counting what is queued and what already went out
+00:00 +1: budget three a week, and the week turns on Sunday at midnight
+00:00 +2: budget the one that matters more takes the day and the other moves
+00:00 +3: budget it moves to a day nobody else wants before taking one
+00:00 +4: budget a tie keeps the one that was already queued
+00:00 +5: budget a kind the app does not know goes last and never fails
+00:00 +6: budget what the traveler asked for, a reply, a reward and a test pass with the budget full, and spend none
+00:00 +7: quiet hours move a notice to their end, across midnight too
+00:00 +8: quiet hours move one whose window crosses midnight, and drop one whose window ends inside them
+00:00 +9: quiet hours hold a reply from a business too
+00:00 +10: cooldown 72 hours without that family after a dismissal
+00:00 +11: cooldown three dismissals in a row leave the family at one a week
+00:00 +12: cooldown two opens in a row bring the usual pace back, one does not
+00:00 +12 -1: cooldown two opens in a row bring the usual pace back, one does not [E]
+  Expected: {
+              'a': DateTime:2027-02-02 18:00:00.000,
+              'b': NoticeDropReason:NoticeDropReason.cooldown
+            }
+    Actual: {'a': DateTime:2027-02-02 18:00:00.000, 'b': DateTime:2027-02-04 18:00:00.000}
+     Which: at location ['b'] is DateTime:<2027-02-04 18:00:00.000> instead of NoticeDropReason:<NoticeDropReason.cooldown>
+  
+  package:matcher                                           expect
+  package:flutter_test/src/widget_tester.dart 473:18        expect
+  test/features/notifications/notice_rules_test.dart 303:7  main.<fn>.<fn>
+  
+00:00 +12 -1: Some tests failed.
+
+Failing tests:
+  /mnt/data/home/.t3/worktrees/ConoceRD/t3-4d75711d-da2b5d1dd08ac86b/app/test/features/notifications/notice_rules_test.dart: cooldown two opens in a row bring the usual pace back, one does not
