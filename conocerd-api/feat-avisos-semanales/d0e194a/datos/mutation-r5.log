@@ -1,0 +1,69 @@
+# R5 at d0e194a, with R5.patch applied
+# $ pnpm exec vitest run test/notices-weekly.test.ts -t 'semanal R5:'
+
+ RUN  v3.2.7 /mnt/data/home/.t3/worktrees/ConoceRD/t3-23fc0b7d-3553f2d41e051f79/api
+
+ ❯ test/notices-weekly.test.ts (17 tests | 1 failed | 16 skipped) 13ms
+   ↓ semanal > R1: los textos son los de textos-de-los-avisos.json, palabra por palabra y en su orden
+   ↓ semanal > R1: todas las variantes caben con nombres largos y no gritan, en los dos idiomas
+   ↓ semanal > R1: se turnan todas las variantes, sean dos o más
+   ↓ semanal > R2: en America/Santo_Domingo el jueves 2031-03-06 sale antes de las 17:00 y vale desde las 21:00 UTC
+   ↓ semanal > R2: en America/Santo_Domingo el jueves 2031-07-03 sale antes de las 17:00 y vale desde las 21:00 UTC
+   ↓ semanal > R2: en America/New_York el jueves 2031-03-06 sale antes de las 17:00 y vale desde las 22:00 UTC
+   ↓ semanal > R2: en America/New_York el jueves 2031-03-13 sale antes de las 17:00 y vale desde las 21:00 UTC
+   ↓ semanal > R2: en America/New_York el jueves 2031-10-30 sale antes de las 17:00 y vale desde las 21:00 UTC
+   ↓ semanal > R2: en America/New_York el jueves 2031-11-06 sale antes de las 17:00 y vale desde las 22:00 UTC
+   ↓ semanal > R2: en Europe/Madrid el jueves 2031-03-27 sale antes de las 17:00 y vale desde las 16:00 UTC
+   ↓ semanal > R2: en Europe/Madrid el jueves 2031-04-03 sale antes de las 17:00 y vale desde las 15:00 UTC
+   ↓ semanal > R2: en Europe/Madrid el jueves 2031-10-23 sale antes de las 17:00 y vale desde las 15:00 UTC
+   ↓ semanal > R2: en Europe/Madrid el jueves 2031-10-30 sale antes de las 17:00 y vale desde las 16:00 UTC
+   ↓ semanal > R2: la hora local se resuelve también el mismo día del cambio
+   ↓ semanal > R3: cada etapa tiene un jueves y solo uno, a cualquier hora que se abriera y se mire
+   ↓ semanal > R3: al retroceder la última apertura se mira la fila de cada apertura posterior de la etapa
+   × semanal > R5: el evento dura al menos hasta el viernes, y el aviso vence con él 12ms
+     → expected { texts: { es: { …(2) }, …(1) }, …(6) } to be null
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/notices-weekly.test.ts > semanal > R5: el evento dura al menos hasta el viernes, y el aviso vence con él
+AssertionError: expected { texts: { es: { …(2) }, …(1) }, …(6) } to be null
+
+[32m- Expected:[39m 
+null
+
+[31m+ Received:[39m 
+{
+  "family": "discovery",
+  "kind": "reactivation",
+  "notAfter": 1930622400000,
+  "notBefore": 1930597200000,
+  "route": "/event/festival",
+  "source": "reactivation:14:2031-02-19",
+  "texts": {
+    "en": {
+      "body": "Festival del Coco runs from March 1 to 6. Tell your people.",
+      "title": "Plans in your province",
+    },
+    "es": {
+      "body": "Festival del Coco va del 1 al 6 de marzo. Avísale a tu gente.",
+      "title": "Hay plan en tu provincia",
+    },
+  },
+}
+
+ ❯ test/notices-weekly.test.ts:152:32
+    150|     const thursday = Date.parse('2031-03-06T14:00:00Z');
+    151|     const plan = (endDate: string) => back(thursday, thursday - 15 * D…
+    152|     expect(plan('2031-03-06')).toBeNull();
+       |                                ^
+    153|     const friday = plan('2031-03-07');
+    154|     expect(friday?.notAfter).toBe(Date.parse('2031-03-08T04:00:00Z'));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 16 skipped (17)
+   Start at  02:30:28
+   Duration  370ms (transform 120ms, setup 9ms, collect 193ms, tests 13ms, environment 0ms, prepare 45ms)
+
