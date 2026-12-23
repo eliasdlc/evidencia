@@ -1,0 +1,40 @@
+# R6 at fc387b3, with r6.patch applied
+# $ pnpm exec vitest run src/notificaciones/modelo.test.ts -t 'sin los filtros que quedaron'
+
+ RUN  v4.1.10 /mnt/data/home/.t3/worktrees/ConoceRD/t3-f0e90697-1e7421c081442f17/admin
+
+ ❯ src/notificaciones/modelo.test.ts (35 tests | 1 failed | 34 skipped) 8ms
+     × a todas las personas va sin los filtros que quedaron marcados 7ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/notificaciones/modelo.test.ts > a quién > a todas las personas va sin los filtros que quedaron marcados
+AssertionError: expected { type: 'segment', …(1) } to deeply equal { type: 'everyone' }
+
+- Expected
++ Received
+
+  {
+-   "type": "everyone",
++   "provinces": [
++     "la-vega",
++   ],
++   "type": "segment",
+  }
+
+ ❯ src/notificaciones/modelo.test.ts:129:28
+    127|   it('a todas las personas va sin los filtros que quedaron marcados', …
+    128|     const b: Borrador = { ...completo, para: 'todos', uid: 'u1', diasS…
+    129|     expect(audienciaDe(b)).toEqual({ type: 'everyone' });
+       |                            ^
+    130|     expect(erroresDeBorrador(b, AHORA)).toEqual({});
+    131|     const nombres = { provincia: () => '', interes: () => '', persona:…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 34 skipped (35)
+   Start at  11:27:13
+   Duration  173ms (transform 55ms, setup 0ms, import 68ms, tests 8ms, environment 0ms)
+
