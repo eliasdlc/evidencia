@@ -1,0 +1,35 @@
+# R6 at 8f1b426, with r6.patch applied
+# $ pnpm exec vitest run src/lib/analytics-preferences.test.ts
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v4.1.10 /mnt/data/home/.t3/worktrees/ConoceRD/t3-b164cc85-1ca5292b79224982/web
+
+ ❯ src/lib/analytics-preferences.test.ts (5 tests | 1 failed) 15ms
+     × asks again when the policy changes: a yes covers only its own version 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/analytics-preferences.test.ts > web consent producer and browser contexts > asks again when the policy changes: a yes covers only its own version
+AssertionError: expected 'accepted' to be 'unknown' // Object.is equality
+
+Expected: "unknown"
+Received: "accepted"
+
+ ❯ src/lib/analytics-preferences.test.ts:65:46
+     63|       records.set(ANALYTICS_PREFERENCE_KEY, old);
+     64|       const next = tab();
+     65|       expect(next.preferences.getSnapshot()).toBe("unknown");
+       |                                              ^
+     66|       expect(next.preferences.getPending()).toBe(true);
+     67|       expect(next.gate.capture("waitlist_view", event())).toBe(false);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (5)
+   Start at  23:18:39
+   Duration  185ms (transform 53ms, setup 0ms, import 66ms, tests 15ms, environment 0ms)
+
