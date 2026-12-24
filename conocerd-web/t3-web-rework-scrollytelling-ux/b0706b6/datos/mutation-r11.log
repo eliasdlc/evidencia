@@ -1,0 +1,55 @@
+# R11 at b0706b6, with r11.patch applied
+# $ pnpm exec vitest run src/data/sellos.test.ts
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v4.1.10 /mnt/data/home/.t3/worktrees/ConoceRD/t3-b164cc85-1ca5292b79224982/web
+
+ ❯ src/data/sellos.test.ts (3 tests | 2 failed) 8ms
+     × cada foto de la portada lleva un sello distinto 4ms
+     × un lugar enseña el sello de su ruta, el de su clase y los de cualquier salida 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/data/sellos.test.ts > los sellos > cada foto de la portada lleva un sello distinto
+AssertionError: expected 12 to be 13 // Object.is equality
+
+- Expected
++ Received
+
+- 13
++ 12
+
+ ❯ src/data/sellos.test.ts:18:34
+     16|   it("cada foto de la portada lleva un sello distinto", () => {
+     17|     const usados = Object.values(SELLO_DE_LUGAR);
+     18|     expect(new Set(usados).size).toBe(usados.length);
+       |                                  ^
+     19|     for (const id of usados) expect(existsSync(path.join(CARPETA, `${i…
+     20|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/data/sellos.test.ts > los sellos > un lugar enseña el sello de su ruta, el de su clase y los de cualquier salida
+AssertionError: expected 'esmeralda' to be 'tortuga' // Object.is equality
+
+Expected: "tortuga"
+Received: "esmeralda"
+
+ ❯ src/data/sellos.test.ts:27:65
+     25|     ]);
+     26|     expect(sellosDe({ nombre: "Playa Rincón", tipo: "playa" })[0].nomb…
+     27|     expect(selloDe("aguilas", "Bahía de las Águilas", "playa")).toBe("…
+       |                                                                 ^
+     28|     expect(selloDe("x", "Sin clase")).toBe("brujula");
+     29|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 1 passed (3)
+   Start at  06:54:59
+   Duration  170ms (transform 43ms, setup 28ms, import 30ms, tests 8ms, environment 0ms)
+
