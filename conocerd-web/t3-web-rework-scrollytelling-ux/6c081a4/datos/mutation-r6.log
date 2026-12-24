@@ -1,0 +1,52 @@
+# R6 at 6c081a4, with r6.patch applied
+# $ pnpm exec vitest run src/lib/analytics-preferences.test.ts
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v4.1.10 /mnt/data/home/.t3/worktrees/ConoceRD/t3-b164cc85-1ca5292b79224982/web
+
+ ❯ src/lib/analytics-preferences.test.ts (5 tests | 2 failed) 19ms
+     × starts off, persists refusal, and remembers a yes for the same policy version 9ms
+     × asks again when the policy changes: a yes covers only its own version 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/analytics-preferences.test.ts > web consent producer and browser contexts > starts off, persists refusal, and remembers a yes for the same policy version
+AssertionError: expected 'accepted' to be 'accepted@fixture-v1' // Object.is equality
+
+Expected: "accepted@fixture-v1"
+Received: "accepted"
+
+ ❯ src/lib/analytics-preferences.test.ts:52:51
+     50|     expect(second.preferences.accept()).toBe(true);
+     51|     expect(second.gate.capture("waitlist_view", event())).toBe(true);
+     52|     expect(records.get(ANALYTICS_PREFERENCE_KEY)).toBe("accepted@fixtu…
+       |                                                   ^
+     53|     second.dispose();
+     54|     const reloaded = tab();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/lib/analytics-preferences.test.ts > web consent producer and browser contexts > asks again when the policy changes: a yes covers only its own version
+AssertionError: expected 'accepted' to be 'unknown' // Object.is equality
+
+Expected: "unknown"
+Received: "accepted"
+
+ ❯ src/lib/analytics-preferences.test.ts:65:46
+     63|       records.set(ANALYTICS_PREFERENCE_KEY, old);
+     64|       const next = tab();
+     65|       expect(next.preferences.getSnapshot()).toBe("unknown");
+       |                                              ^
+     66|       expect(next.preferences.getPending()).toBe(true);
+     67|       expect(next.gate.capture("waitlist_view", event())).toBe(false);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 3 passed (5)
+   Start at  06:39:33
+   Duration  245ms (transform 99ms, setup 22ms, import 102ms, tests 19ms, environment 0ms)
+
