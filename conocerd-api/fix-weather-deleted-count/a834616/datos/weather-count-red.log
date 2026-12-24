@@ -1,0 +1,25 @@
+RED: new test at a834616 with src/lib/weather/cron.ts from origin/dev
+ RUN  v3.2.7 /mnt/data/home/.t3/worktrees/ConoceRD/t3-156751fb-cc977dfdc0130e21/api
+   ✓ weather cron against the emulator > writes each cell and the evening snapshot, then deletes snapshots older than 3 days  304ms
+   ✓ weather cron against the emulator > does not ask MET again before Expires, nor take a second snapshot the same evening 95ms
+   ✓ weather cron against the emulator > revalidates an expired cell with If-Modified-Since and keeps its hours on a 304 43ms
+   ✓ weather cron against the emulator > R7: a MET that never answers ends the run at its budget, with a summary and those cells failed  1645ms
+   ✓ weather cron against the emulator > R7: the cells are taken stalest first, a never fetched one before any 170ms
+   ✓ weather cron against the emulator > R7: the cells a cut run did not reach open the next run 185ms
+   ✓ weather cron against the emulator > stops taking cells after a 429 from MET and says so in the summary 123ms
+   ✓ weather cron against the emulator > stops taking cells after a 403 from MET and says so in the summary 100ms
+   ✓ weather cron against the emulator > goes through every cell when MET fails without throttling 102ms
+   ✓ weather cron against the emulator > keeps the hours of a cell through a 200 without hours, and takes the snapshot on a later run 60ms
+   × weather cron against the emulator > counts every old snapshot it deletes when several cells finish at once 210ms
+     → expected { cells: 6, fetched: 1, …(7) } to match object { failed: +0, snapshots: 6, …(2) }
+   ✓ weather cron against the emulator > the route refuses a call without the cron secret 23ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  test/weather/cron-emulator.test.ts > weather cron against the emulator > counts every old snapshot it deletes when several cells finish at once
+AssertionError: expected { cells: 6, fetched: 1, …(7) } to match object { failed: +0, snapshots: 6, …(2) }
+-   "deleted": 6,
++   "deleted": 2,
+    "snapshots": 6,
+ ❯ test/weather/cron-emulator.test.ts:279:20
+    279|     expect(result).toMatchObject({ failed: 0, snapshots: 6, deleted: 6…
+ Test Files  1 failed (1)
+      Tests  1 failed | 11 passed (12)
