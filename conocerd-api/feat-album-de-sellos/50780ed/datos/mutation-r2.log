@@ -1,0 +1,91 @@
+# R2 at 50780ed, with r2.patch applied
+# $ pnpm exec vitest run src/lib/album/rules.test.ts
+
+ RUN  v3.2.7 /home/decruce/dev/wt/conocerd/api-album
+
+ ❯ src/lib/album/rules.test.ts (21 tests | 2 failed) 47ms
+   ✓ the catalog > has 200 seals with one id each and ascending levels 9ms
+   ✓ the catalog > keeps every old stamp, with the thresholds the engine pays 1ms
+   ✓ the catalog > names real provinces and real seals in its rules 1ms
+   ✓ the catalog > never counts a partner seal toward another one 1ms
+   ✓ places and levels > counts distinct places, dates each level and says what is next 5ms
+   ✓ places and levels > never asks for more places than the catalog has, nor shows a seal with none 2ms
+   ✓ places and levels > gives an old stamp the level its places reach, and never less than the engine paid 4ms
+   ✓ places and levels > hides a province with no published place 1ms
+   × routes > fills in any order, with its checklist, and is earned at the last stop 9ms
+     → expected [] to deeply equal [ true, false, true ]
+   ✓ routes > does not ask for a stop that closed, keeps one visited before it closed, and disappears with one stop left 2ms
+   ✓ routes > asks for both stops inside the days a seal gives 2ms
+   ✓ events > knows Easter and the windows that cross New Year 0ms
+   × events > adds one level per year, on the days and in the province it names 3ms
+     → expected { id: 'evento-independencia', …(11) } to match object { count: 2, level: 2, nextAt: 3, …(1) }
+(12 matching properties omitted from actual)
+   ✓ events > says when the window opens and closes in Santo Domingo time 1ms
+   ✓ rhythm > never breaks: weeks and months add up with gaps between them 1ms
+   ✓ rhythm > reads the day and the hour in Santo Domingo 1ms
+   ✓ seals made of seals > Quisqueya completa asks for every province, region, route and place that can be earned today, and nothing else 1ms
+   ✓ seals made of seals > partner seals appear with the first partner and count days 1ms
+   ✓ seals made of seals > shows the founder seal only to who has it 1ms
+   ✓ what comes next > proposes three reachable goals of different families, the open event first 1ms
+   ✓ what comes next > never proposes a partner business 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/album/rules.test.ts > routes > fills in any order, with its checklist, and is earned at the last stop
+AssertionError: expected [] to deeply equal [ true, false, true ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [[39m
+[32m-   true,[39m
+[32m-   false,[39m
+[32m-   true,[39m
+[32m- ][39m
+[31m+ [][39m
+
+ ❯ src/lib/album/rules.test.ts:101:68
+     99|     const half = run(stops, [['per-dulceria-las-marias', at('2026-01-0…
+    100|     expect(seal(half, 'ruta-dunas')).toMatchObject({ level: 0, count: …
+    101|     expect(seal(half, 'ruta-dunas')!.legs!.map((leg) => leg.done)).toE…
+       |                                                                    ^
+    102|     const whole = run(stops, [['per-dulceria-las-marias', at('2026-01-…
+    103|       ['per-playa-salinas', at('2026-03-05')]]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/lib/album/rules.test.ts > events > adds one level per year, on the days and in the province it names
+AssertionError: expected { id: 'evento-independencia', …(11) } to match object { count: 2, level: 2, nextAt: 3, …(1) }
+(12 matching properties omitted from actual)
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "count": 2,[39m
+[32m-   "level": 2,[39m
+[32m-   "nextAt": 3,[39m
+[31m+   "count": 3,[39m
+[31m+   "level": 3,[39m
+[31m+   "nextAt": null,[39m
+[2m    "window": {[22m
+[2m      "open": false,[22m
+[2m    },[22m
+[2m  }[22m
+
+ ❯ src/lib/album/rules.test.ts:139:49
+    137|   it('adds one level per year, on the days and in the province it name…
+    138|     const album = run(one, [['b', at('2025-02-27')], ['b', at('2026-02…
+    139|     expect(seal(album, 'evento-independencia')).toMatchObject({ count:…
+       |                                                 ^
+    140|     const whales = run(one, [['b', at('2026-02-20')]]);
+    141|     expect(seal(whales, 'evento-ballenas')).toMatchObject({ level: 0 }…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 19 passed (21)
+   Start at  02:34:23
+   Duration  435ms (transform 96ms, setup 17ms, collect 159ms, tests 47ms, environment 0ms, prepare 56ms)
+
