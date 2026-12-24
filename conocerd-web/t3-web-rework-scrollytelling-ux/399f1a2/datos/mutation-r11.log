@@ -1,0 +1,38 @@
+# R11 at 399f1a2, with r12.patch applied
+# $ pnpm exec vitest run src/data/sellos.test.ts
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v4.1.10 /mnt/data/home/.t3/worktrees/ConoceRD/t3-b164cc85-1ca5292b79224982/web
+
+ ❯ src/data/sellos.test.ts (3 tests | 1 failed) 6ms
+     × cada foto de la portada lleva un sello distinto 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/data/sellos.test.ts > los sellos > cada foto de la portada lleva un sello distinto
+AssertionError: expected 12 to be 13 // Object.is equality
+
+- Expected
++ Received
+
+- 13
++ 12
+
+ ❯ src/data/sellos.test.ts:18:34
+     16|   it("cada foto de la portada lleva un sello distinto", () => {
+     17|     const usados = Object.values(SELLO_DE_LUGAR);
+     18|     expect(new Set(usados).size).toBe(usados.length);
+       |                                  ^
+     19|     for (const id of usados) expect(existsSync(path.join(CARPETA, `${i…
+     20|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (3)
+   Start at  22:54:10
+   Duration  138ms (transform 26ms, setup 0ms, import 36ms, tests 6ms, environment 0ms)
+
