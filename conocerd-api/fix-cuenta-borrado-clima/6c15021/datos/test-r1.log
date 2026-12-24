@@ -1,0 +1,42 @@
+# R1 at 6c15021
+# $ firebase emulators:exec --only auth,firestore,storage --project demo-conocerd "pnpm exec vitest run test/weather/cron-emulator.test.ts"
+i  emulators: Starting emulators: auth, firestore, storage
+i  emulators: Detected demo project ID "demo-conocerd", emulated services will use a demo configuration and attempts to access non-emulated services for this project will fail.
+⚠  firestore: Cloud Firestore Emulator does not support multiple databases yet.
+⚠  firestore: Did not find a Cloud Firestore rules file specified in a firebase.json config file.
+⚠  firestore: The emulator will default to allowing all reads and writes. Learn more about this option: https://firebase.google.com/docs/emulator-suite/install_and_configure#security_rules_configuration.
+i  firestore: Firestore Emulator logging to firestore-debug.log
+✔  firestore: Firestore Emulator was started in standard edition.
+✔  firestore: Firestore Emulator UI websocket is running on 9150.
+⚠  Unexpected rules runtime error: WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::arrayBaseOffset has been called by com.google.protobuf.UnsafeUtil$MemoryAccessor (file:/home/decruce/.cache/firebase/emulators/cloud-storage-rules-runtime-v1.1.3.jar)
+WARNING: Please consider reporting this to the maintainers of class com.google.protobuf.UnsafeUtil$MemoryAccessor
+WARNING: sun.misc.Unsafe::arrayBaseOffset will be removed in a future release
+
+i  Running script: pnpm exec vitest run test/weather/cron-emulator.test.ts
+
+ RUN  v3.2.7 /home/decruce/dev/wt/conocerd/api-album
+
+ ✓ test/weather/cron-emulator.test.ts (11 tests) 16153ms
+   ✓ weather cron against the emulator > writes each cell and the evening snapshot, then deletes snapshots older than 3 days  2232ms
+   ✓ weather cron against the emulator > does not ask MET again before Expires, nor take a second snapshot the same evening  712ms
+   ✓ weather cron against the emulator > revalidates an expired cell with If-Modified-Since and keeps its hours on a 304  332ms
+   ✓ weather cron against the emulator > R7: a MET that never answers ends the run at its budget, with a summary and those cells failed  2029ms
+   ✓ weather cron against the emulator > R7: the cells are taken stalest first, a never fetched one before any  552ms
+   ✓ weather cron against the emulator > R7: the cells a cut run did not reach open the next run  742ms
+   ✓ weather cron against the emulator > stops taking cells after a 429 from MET and says so in the summary  559ms
+   ✓ weather cron against the emulator > stops taking cells after a 403 from MET and says so in the summary  344ms
+   ✓ weather cron against the emulator > goes through every cell when MET fails without throttling  389ms
+
+ Test Files  1 passed (1)
+      Tests  11 passed (11)
+   Start at  09:04:49
+   Duration  17.03s (transform 481ms, setup 17ms, collect 269ms, tests 16.15s, environment 0ms, prepare 88ms)
+
+✔  Script exited successfully (code 0)
+i  emulators: Shutting down emulators.
+i  firestore: Stopping Firestore Emulator
+i  auth: Stopping Authentication Emulator
+i  storage: Stopping Storage Emulator
+i  hub: Stopping emulator hub
+i  logging: Stopping Logging Emulator
