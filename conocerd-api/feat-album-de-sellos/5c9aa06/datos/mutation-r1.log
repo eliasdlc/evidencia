@@ -1,0 +1,61 @@
+# R1 at 5c9aa06, with r1.patch applied
+# $ pnpm exec vitest run src/lib/album/rules.test.ts -t 'the catalog'
+
+ RUN  v3.2.7 /home/decruce/dev/wt/conocerd/api-album
+
+ ❯ src/lib/album/rules.test.ts (22 tests | 1 failed | 17 skipped) 20ms
+   ✓ the catalog > has 200 seals with one id each and ascending levels 6ms
+   × the catalog > keeps every old stamp, with the thresholds the engine pays 8ms
+     → coleccionista: expected [ 26, 50, 100 ] to deeply equal [ 25, 50, 100 ]
+   ✓ the catalog > names real provinces and real seals in its rules 1ms
+   ✓ the catalog > never counts a partner seal toward another one 1ms
+   ↓ places and levels > counts distinct places, dates each level and says what is next
+   ✓ places and levels > never asks for more places than the catalog has, nor shows a seal with none 4ms
+   ↓ places and levels > gives an old stamp the level its places reach, and never less than the engine paid
+   ↓ places and levels > hides a province with no published place
+   ↓ routes > fills in any order, with its checklist, and is earned at the last stop
+   ↓ routes > does not ask for a stop that closed, keeps one visited before it closed, and disappears with one stop left
+   ↓ routes > asks for both stops inside the days a seal gives
+   ↓ events > knows Easter and the windows that cross New Year
+   ↓ events > adds one level per year, on the days and in the province it names
+   ↓ events > says when the window opens and closes in Santo Domingo time
+   ↓ rhythm > never breaks: weeks and months add up with gaps between them
+   ↓ rhythm > reads the day and the hour in Santo Domingo
+   ↓ seals made of seals > Quisqueya completa asks for every province, region, route and place that can be earned today, and nothing else
+   ↓ seals made of seals > partner seals appear with the first partner and count days
+   ↓ seals made of seals > shows the founder seal only to who has it
+   ↓ what comes next > proposes three reachable goals of different families, the open event first
+   ↓ what comes next > never proposes a partner business
+   ↓ what comes next > never proposes to drive more or before dawn, however close that seal is
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/album/rules.test.ts > the catalog > keeps every old stamp, with the thresholds the engine pays
+AssertionError: coleccionista: expected [ 26, 50, 100 ] to deeply equal [ 25, 50, 100 ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[32m-   25,[39m
+[31m+   26,[39m
+[2m    50,[22m
+[2m    100,[22m
+[2m  ][22m
+
+ ❯ src/lib/album/rules.test.ts:45:67
+     43|     const kept = SEALS.filter((s) => s.rule.k === 'stamp');
+     44|     expect(kept.map((s) => s.id).sort()).toEqual(STAMP_CATALOG.map((s)…
+     45|     for (const { id, thresholds } of kept) expect(thresholds, id).toEq…
+       |                                                                   ^
+     46|   });
+     47| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed | 17 skipped (22)
+   Start at  03:35:12
+   Duration  376ms (transform 90ms, setup 16ms, collect 138ms, tests 20ms, environment 0ms, prepare 56ms)
+
