@@ -1,0 +1,56 @@
+# R3 at 50780ed, with r3.patch applied
+# $ pnpm exec vitest run src/lib/album/rules.test.ts -t 'what comes next'
+
+ RUN  v3.2.7 /home/decruce/dev/wt/conocerd/api-album
+
+ ❯ src/lib/album/rules.test.ts (21 tests | 1 failed | 19 skipped) 88ms
+   ↓ the catalog > has 200 seals with one id each and ascending levels
+   ↓ the catalog > keeps every old stamp, with the thresholds the engine pays
+   ↓ the catalog > names real provinces and real seals in its rules
+   ↓ the catalog > never counts a partner seal toward another one
+   ↓ places and levels > counts distinct places, dates each level and says what is next
+   ↓ places and levels > never asks for more places than the catalog has, nor shows a seal with none
+   ↓ places and levels > gives an old stamp the level its places reach, and never less than the engine paid
+   ↓ places and levels > hides a province with no published place
+   ↓ routes > fills in any order, with its checklist, and is earned at the last stop
+   ↓ routes > does not ask for a stop that closed, keeps one visited before it closed, and disappears with one stop left
+   ↓ routes > asks for both stops inside the days a seal gives
+   ↓ events > knows Easter and the windows that cross New Year
+   ↓ events > adds one level per year, on the days and in the province it names
+   ↓ events > says when the window opens and closes in Santo Domingo time
+   ↓ rhythm > never breaks: weeks and months add up with gaps between them
+   ↓ rhythm > reads the day and the hour in Santo Domingo
+   ↓ seals made of seals > Quisqueya completa asks for every province, region, route and place that can be earned today, and nothing else
+   ↓ seals made of seals > partner seals appear with the first partner and count days
+   ↓ seals made of seals > shows the founder seal only to who has it
+   × what comes next > proposes three reachable goals of different families, the open event first 70ms
+     → expected 2 to be 3 // Object.is equality
+   ✓ what comes next > never proposes a partner business 11ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/album/rules.test.ts > what comes next > proposes three reachable goals of different families, the open event first
+AssertionError: expected 2 to be 3 // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 3[39m
+[31m+ 2[39m
+
+ ❯ src/lib/album/rules.test.ts:200:75
+    198|     expect(album.next).toHaveLength(3);
+    199|     expect(seal(album, album.next[0]!)!.family).toBe('eventos');
+    200|     expect(new Set(album.next.map((id) => seal(album, id)!.family)).si…
+       |                                                                           ^
+    201|     for (const id of album.next) expect(seal(album, id)!.nextAt).not.t…
+    202|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed | 19 skipped (21)
+   Start at  02:32:41
+   Duration  1.29s (transform 381ms, setup 39ms, collect 638ms, tests 88ms, environment 0ms, prepare 137ms)
+
