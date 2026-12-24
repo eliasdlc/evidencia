@@ -1,0 +1,43 @@
+# R2 at 1a766e2, with w2.patch applied
+# $ pnpm exec vitest run src/lib/sellos-v3.test.ts
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v4.1.10 /home/decruce/dev/wt/conocerd/web-sellos
+
+ ❯ src/lib/sellos-v3.test.ts (3 tests | 1 failed) 30ms
+     × is kept for a year on Cloudflare and on a preview 5ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/sellos-v3.test.ts > the photos of the seals > is kept for a year on Cloudflare and on a preview
+AssertionError: expected '# Cloudflare serves public/ without t…' to contain '/assets/sellos/*\n  Cache-Control: pu…'
+
+- Expected
++ Received
+
++ # Cloudflare serves public/ without the Worker, so next.config.ts headers do not
++ # reach these files. The seals of the app's album live in a folder per version
++ # (v3): a photo never changes under its name, and the phone keeps it.
+  /assets/sellos/*
+-   Cache-Control: public, max-age=31536000, immutable
++   Cache-Control: public, max-age=0, immutable
++
+
+ ❯ src/lib/sellos-v3.test.ts:34:53
+     32|
+     33|   it("is kept for a year on Cloudflare and on a preview", async () => {
+     34|     expect(readFileSync("public/_headers", "utf8")).toContain(`/assets…
+       |                                                     ^
+     35|     const regla = (await nextConfig.headers?.())?.find((r) => r.source…
+     36|     expect(regla?.headers).toContainEqual({ key: "Cache-Control", valu…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (3)
+   Start at  06:30:16
+   Duration  185ms (transform 31ms, setup 0ms, import 49ms, tests 30ms, environment 0ms)
+
