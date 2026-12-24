@@ -1,0 +1,78 @@
+# R1 at 6c15021, with src/lib/weather/cron.ts back at 640257e
+# $ firebase emulators:exec --only auth,firestore,storage --project demo-conocerd "pnpm exec vitest run test/weather/cron-emulator.test.ts"
+i  emulators: Starting emulators: auth, firestore, storage
+i  emulators: Detected demo project ID "demo-conocerd", emulated services will use a demo configuration and attempts to access non-emulated services for this project will fail.
+⚠  firestore: Cloud Firestore Emulator does not support multiple databases yet.
+⚠  firestore: Did not find a Cloud Firestore rules file specified in a firebase.json config file.
+⚠  firestore: The emulator will default to allowing all reads and writes. Learn more about this option: https://firebase.google.com/docs/emulator-suite/install_and_configure#security_rules_configuration.
+i  firestore: Firestore Emulator logging to firestore-debug.log
+✔  firestore: Firestore Emulator was started in standard edition.
+✔  firestore: Firestore Emulator UI websocket is running on 9150.
+⚠  Unexpected rules runtime error: WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::arrayBaseOffset has been called by com.google.protobuf.UnsafeUtil$MemoryAccessor (file:/home/decruce/.cache/firebase/emulators/cloud-storage-rules-runtime-v1.1.3.jar)
+WARNING: Please consider reporting this to the maintainers of class com.google.protobuf.UnsafeUtil$MemoryAccessor
+WARNING: sun.misc.Unsafe::arrayBaseOffset will be removed in a future release
+
+i  Running script: pnpm exec vitest run test/weather/cron-emulator.test.ts
+
+ RUN  v3.2.7 /home/decruce/dev/wt/conocerd/api-album
+
+ ❯ test/weather/cron-emulator.test.ts (11 tests | 1 failed) 5746ms
+   × weather cron against the emulator > writes each cell and the evening snapshot, then deletes snapshots older than 3 days 506ms
+     → expected { cells: 2, fetched: 2, …(7) } to deeply equal { cells: 2, fetched: 2, …(7) }
+   ✓ weather cron against the emulator > does not ask MET again before Expires, nor take a second snapshot the same evening 130ms
+   ✓ weather cron against the emulator > revalidates an expired cell with If-Modified-Since and keeps its hours on a 304 80ms
+   ✓ weather cron against the emulator > R7: a MET that never answers ends the run at its budget, with a summary and those cells failed  1776ms
+   ✓ weather cron against the emulator > R7: the cells are taken stalest first, a never fetched one before any 128ms
+   ✓ weather cron against the emulator > R7: the cells a cut run did not reach open the next run 171ms
+   ✓ weather cron against the emulator > stops taking cells after a 429 from MET and says so in the summary 101ms
+   ✓ weather cron against the emulator > stops taking cells after a 403 from MET and says so in the summary 98ms
+   ✓ weather cron against the emulator > goes through every cell when MET fails without throttling 98ms
+   ✓ weather cron against the emulator > keeps the hours of a cell through a 200 without hours, and takes the snapshot on a later run 65ms
+   ✓ weather cron against the emulator > the route refuses a call without the cron secret 30ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/weather/cron-emulator.test.ts > weather cron against the emulator > writes each cell and the evening snapshot, then deletes snapshots older than 3 days
+AssertionError: expected { cells: 2, fetched: 2, …(7) } to deeply equal { cells: 2, fetched: 2, …(7) }
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[33m@@ -1,9 +1,9 @@[39m
+[2m  {[22m
+[2m    "cells": 2,[22m
+[2m    "complete": true,[22m
+[32m-   "deleted": 2,[39m
+[31m+   "deleted": 1,[39m
+[2m    "failed": 0,[22m
+[2m    "fetched": 2,[22m
+[2m    "notModified": 0,[22m
+[2m    "skipped": 0,[22m
+[2m    "snapshots": 2,[22m
+
+ ❯ test/weather/cron-emulator.test.ts:94:20
+     92|     const fetcher = vi.fn<Fetcher>(async () => recordedAnswer());
+     93|     const result = await cron.runWeatherCron({ db, fetcher, cells: CEL…
+     94|     expect(result).toEqual({
+       |                    ^
+     95|       cells: 2,
+     96|       fetched: 2,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 10 passed (11)
+   Start at  09:05:35
+   Duration  6.08s (transform 169ms, setup 13ms, collect 98ms, tests 5.75s, environment 0ms, prepare 75ms)
+
+⚠  Script exited unsuccessfully (code 1)
+i  emulators: Shutting down emulators.
+i  firestore: Stopping Firestore Emulator
+i  auth: Stopping Authentication Emulator
+i  storage: Stopping Storage Emulator
+i  hub: Stopping emulator hub
+i  logging: Stopping Logging Emulator
+
+Error: Script "pnpm exec vitest run test/weather/cron-emulator.test.ts" exited with code 1
