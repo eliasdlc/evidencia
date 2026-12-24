@@ -1,0 +1,86 @@
+# R4 at 5c9aa06, with r4.patch applied
+# $ firebase emulators:exec --only auth,firestore,storage --project demo-conocerd "pnpm exec vitest run test/album-route.test.ts"
+i  emulators: Starting emulators: auth, firestore, storage
+i  emulators: Detected demo project ID "demo-conocerd", emulated services will use a demo configuration and attempts to access non-emulated services for this project will fail.
+⚠  firestore: Cloud Firestore Emulator does not support multiple databases yet.
+⚠  firestore: Did not find a Cloud Firestore rules file specified in a firebase.json config file.
+⚠  firestore: The emulator will default to allowing all reads and writes. Learn more about this option: https://firebase.google.com/docs/emulator-suite/install_and_configure#security_rules_configuration.
+i  firestore: Firestore Emulator logging to firestore-debug.log
+✔  firestore: Firestore Emulator was started in standard edition.
+✔  firestore: Firestore Emulator UI websocket is running on 9150.
+⚠  Unexpected rules runtime error: WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::arrayBaseOffset has been called by com.google.protobuf.UnsafeUtil$MemoryAccessor (file:/home/decruce/.cache/firebase/emulators/cloud-storage-rules-runtime-v1.1.3.jar)
+WARNING: Please consider reporting this to the maintainers of class com.google.protobuf.UnsafeUtil$MemoryAccessor
+WARNING: sun.misc.Unsafe::arrayBaseOffset will be removed in a future release
+
+i  Running script: pnpm exec vitest run test/album-route.test.ts
+
+ RUN  v3.2.7 /home/decruce/dev/wt/conocerd/api-album
+
+stdout | test/album-route.test.ts > GET /me/album against the emulator > answers 401 without a session, and an empty album with three goals to a new traveler
+App Check omitido: emuladores demo
+
+stdout | test/album-route.test.ts > GET /me/album against the emulator > answers 401 without a session, and an empty album with three goals to a new traveler
+[app-check] valido /me/album emuladores-demo
+
+stdout | test/album-route.test.ts > GET /me/album against the emulator > counts verified and late visits, with the stats authority off, and writes nothing
+[app-check] valido /me/album emuladores-demo
+
+stdout | test/album-route.test.ts > GET /me/album against the emulator > reads reviews, routes, contributions, events and the profile from where each one lives
+[app-check] valido /me/album emuladores-demo
+
+stdout | test/album-route.test.ts > GET /me/album against the emulator > shows the founder seal to a tester with a verified email, and partner seals once a place has a plan with QR
+[app-check] valido /me/album emuladores-demo
+
+stdout | test/album-route.test.ts > GET /me/album against the emulator > shows the founder seal to a tester with a verified email, and partner seals once a place has a plan with QR
+[app-check] valido /me/album emuladores-demo
+
+ ❯ test/album-route.test.ts (4 tests | 1 failed) 7947ms
+   ✓ GET /me/album against the emulator > answers 401 without a session, and an empty album with three goals to a new traveler  2725ms
+   × GET /me/album against the emulator > counts verified and late visits, with the stats authority off, and writes nothing 1169ms
+     → expected { id: 'cuevas', …(10) } to match object { count: 3, level: 2 }
+(13 matching properties omitted from actual)
+   ✓ GET /me/album against the emulator > reads reviews, routes, contributions, events and the profile from where each one lives 229ms
+   ✓ GET /me/album against the emulator > shows the founder seal to a tester with a verified email, and partner seals once a place has a plan with QR 215ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/album-route.test.ts > GET /me/album against the emulator > counts verified and late visits, with the stats authority off, and writes nothing
+AssertionError: expected { id: 'cuevas', …(10) } to match object { count: 3, level: 2 }
+(13 matching properties omitted from actual)
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "count": 3,[39m
+[32m-   "level": 2,[39m
+[31m+   "count": 2,[39m
+[31m+   "level": 1,[39m
+[2m  }[22m
+
+ ❯ test/album-route.test.ts:81:36
+     79|     const before = await collections();
+     80|     const { body } = await album(token);
+     81|     expect(sealOf(body, 'cuevas')).toMatchObject({ count: 3, level: 2 …
+       |                                    ^
+     82|     expect(sealOf(body, 'provincia-samana')).toMatchObject({ count: 3,…
+     83|     expect(sealOf(body, 'primer-monte')).toMatchObject({ level: 1 });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (4)
+   Start at  03:37:31
+   Duration  10.16s (transform 2.21s, setup 65ms, collect 1.16s, tests 7.95s, environment 1ms, prepare 276ms)
+
+⚠  Script exited unsuccessfully (code 1)
+i  emulators: Shutting down emulators.
+i  firestore: Stopping Firestore Emulator
+i  auth: Stopping Authentication Emulator
+i  storage: Stopping Storage Emulator
+i  hub: Stopping emulator hub
+i  logging: Stopping Logging Emulator
+
+Error: Script "pnpm exec vitest run test/album-route.test.ts" exited with code 1
