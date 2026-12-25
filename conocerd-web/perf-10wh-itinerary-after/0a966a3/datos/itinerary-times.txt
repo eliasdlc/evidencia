@@ -1,0 +1,29 @@
+channel: workerd (Miniflare), warm isolate, 7 runs each, interleaved, ms to the full answer
+provider | build | median | worst | runs | status | contact requests seen
+0 | before | 23 | 26 | 24 24 26 21 23 19 18 | 200 | 7/7
+0 | after | 22 | 25 | 20 23 25 22 23 18 18 | 200 | 7/7
+300 | before | 319 | 327 | 319 317 318 327 321 318 321 | 200 | 7/7
+300 | after | 26 | 76 | 20 19 18 76 29 30 26 | 200 | 7/7
+2000 | before | 2022 | 2039 | 2019 2021 2039 2022 2020 2025 2026 | 200 | 7/7
+2000 | after | 22 | 33 | 19 20 17 24 22 22 33 | 200 | 7/7
+never | before | >8000 | >8000 | >8000 >8000 >8000 >8000 >8000 >8000 >8000 | no answer | 7/7
+never | after | 47 | 101 | 101 50 42 47 21 17 51 | 200 | 7/7
+
+after build, order of events (ms from the submission)
+- slow provider (2,000 ms): status 200, email sent 33, answer 36, provider got the request 37, provider answered 2037
+  request: /audiences/stub-audience/contacts {"unsubscribed":false,"email":"run63@example.invalid"}
+- slow, visitor closes the page after the answer: status 200, email sent 27, answer 31, provider got the request 33, provider answered 2034
+  request: /audiences/stub-audience/contacts {"unsubscribed":false,"email":"run64@example.invalid"}
+- slow then 503, visitor closes the page: status 200, email sent 31, answer 33, provider got the request 34, provider answered 2035
+  request: /audiences/stub-audience/contacts {"unsubscribed":false,"email":"run65@example.invalid"}
+  worker log at 2050: [error] [itinerario] alta en el ESP falló stub down
+- provider down (503 at once): status 200, email sent 35, answer 39, provider got the request 40, provider answered 40
+  request: /audiences/stub-audience/contacts {"unsubscribed":false,"email":"run66@example.invalid"}
+  worker log at 41: [error] [itinerario] alta en el ESP falló stub down
+- connection dropped: status 200, email sent 31, answer 33, provider got the request 34, provider answered 35
+  request: /audiences/stub-audience/contacts {"unsubscribed":false,"email":"run67@example.invalid"}
+  worker log at 49: [error] [itinerario] alta en el ESP falló Internal server error. We are unable to process your request right now, please try again later.
+- same person again (already on the list): status 200, email sent 22, answer 24, provider got the request none, provider answered none
+  contact requests for that person in total: 1
+before: unexpected hosts [], uncaught errors []
+after: unexpected hosts [], uncaught errors []
