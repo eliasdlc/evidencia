@@ -1,0 +1,12 @@
+wrangler 4.177.0 dev (Cloudflare's local runtime), the Worker of this PR, API_BASE pointed at a local stub.
+The stub holds /health for 3 s and answers 503; every other route answers 200 at once.
+*/4 * * * * (/health) -> {"outcome":"exception","noRetry":false} after 3048 ms
+0 * * * * (/cron/review-notices), fired 0.3 s later -> {"outcome":"ok","noRetry":false} after 38 ms
+
+What the stub received:
+stub got GET /health authorization: absent
+stub got GET /cron/review-notices authorization: present
+
+What the Worker's log shows:
+✘ [ERROR] Uncaught Error: /health respondió 503 Error
+✘ [ERROR] Uncaught Error: /health respondió 503 
