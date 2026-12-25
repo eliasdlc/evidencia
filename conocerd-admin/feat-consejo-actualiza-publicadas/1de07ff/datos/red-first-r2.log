@@ -1,0 +1,35 @@
+# R2 at 1de07ff, with mcp/herramientas.ts back at 32520b7
+# $ pnpm exec vitest run mcp/herramientas.test.ts -t 'sin la huella, o con la de una ficha que ya'
+
+ RUN  v4.1.10 /home/decruce/dev/wt/conocerd-admin/feat/consejo-actualiza-publicadas
+
+ ❯ mcp/herramientas.test.ts (68 tests | 1 failed | 67 skipped) 25ms
+     × sin la huella, o con la de una ficha que ya cambió, no publica ni gasta un consejo 22ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  mcp/herramientas.test.ts > publicar_por_consejo sobre un lugar ya publicado > sin la huella, o con la de una ficha que ya cambió, no publica ni gasta un consejo
+AssertionError: expected 'Unrecognized key: "publicadaEsperada"' to match /ya está publicado.*publicadaEsperada/
+
+- Expected:
+/ya está publicado.*publicadaEsperada/
+
++ Received:
+"Unrecognized key: \"publicadaEsperada\""
+
+ ❯ mcp/herramientas.test.ts:489:41
+    487|       const { herramienta, publicacion, consejos } = correccion();
+    488|       const r = await herramienta('publicar_por_consejo').ejecutar({ .…
+    489|       expect(r.ok === false && r.error).toMatch(motivo);
+       |                                         ^
+    490|       expect(publicacion.aprobar).not.toHaveBeenCalled();
+    491|       expect(consejos.docs.size).toBe(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 67 skipped (68)
+   Start at  16:16:17
+   Duration  693ms (transform 294ms, setup 0ms, import 519ms, tests 25ms, environment 0ms)
+
