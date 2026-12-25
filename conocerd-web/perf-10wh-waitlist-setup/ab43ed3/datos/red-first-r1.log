@@ -1,0 +1,80 @@
+# R1 at ab43ed3, with src/lib/waitlist/store.ts back at bdd997c
+# $ pnpm exec vitest run src/lib/waitlist/store-gate.test.ts
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v4.1.10 /mnt/data/home/.t3/worktrees/ConoceRD/t3-dd45367f-4d98bdca62efd3f9/web
+
+ ❯ src/lib/waitlist/store-gate.test.ts (7 tests | 3 failed) 397ms
+     × a database that answers gets its schema after the answer (WAITLIST_UTM="") 334ms
+     × a database that answers gets its schema after the answer (WAITLIST_UTM="1") 14ms
+     × any other database error surfaces and prepares nothing 12ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/waitlist/store-gate.test.ts > schema setup through getWaitlistStore > a database that answers gets its schema after the answer (WAITLIST_UTM="")
+AssertionError: expected [ …(12) ] to have a length of 1 but got 12
+
+- Expected
++ Received
+
+- 1
++ 12
+
+ ❯ src/lib/waitlist/store-gate.test.ts:46:24
+     44|     vi.stubEnv("WAITLIST_UTM", flag as string);
+     45|     await (await freshStore()).list();
+     46|     expect(statements).toHaveLength(1);
+       |                        ^
+     47|     expect(later).toHaveLength(1);
+     48|     await later[0]();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  src/lib/waitlist/store-gate.test.ts > schema setup through getWaitlistStore > a database that answers gets its schema after the answer (WAITLIST_UTM="1")
+AssertionError: expected [ …(17) ] to have a length of 1 but got 17
+
+- Expected
++ Received
+
+- 1
++ 17
+
+ ❯ src/lib/waitlist/store-gate.test.ts:46:24
+     44|     vi.stubEnv("WAITLIST_UTM", flag as string);
+     45|     await (await freshStore()).list();
+     46|     expect(statements).toHaveLength(1);
+       |                        ^
+     47|     expect(later).toHaveLength(1);
+     48|     await later[0]();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  src/lib/waitlist/store-gate.test.ts > schema setup through getWaitlistStore > any other database error surfaces and prepares nothing
+AssertionError: promise resolved "[]" instead of rejecting
+
+- Expected:
+Error {
+  "message": "rejected promise",
+}
+
++ Received:
+[]
+
+ ❯ src/lib/waitlist/store-gate.test.ts:55:46
+     53|   it("any other database error surfaces and prepares nothing", async (…
+     54|     missing = "57P01"; // admin_shutdown
+     55|     await expect((await freshStore()).list()).rejects.toThrow("missing…
+       |                                              ^
+     56|     expect(statements.filter(isSchema)).toEqual([]);
+     57|     expect(later).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 4 passed (7)
+   Start at  08:57:19
+   Duration  1.47s (transform 482ms, setup 0ms, import 466ms, tests 397ms, environment 1ms)
+
