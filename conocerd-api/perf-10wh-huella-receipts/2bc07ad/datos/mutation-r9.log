@@ -1,0 +1,46 @@
+# R9 at 2bc07ad, with never-checks.patch applied
+# $ pnpm exec vitest run test/passport-v2.test.ts -t "share one read of a place"
+
+ RUN  v3.2.7 /mnt/data/home/.t3/worktrees/ConoceRD/t3-acca25ee-d68e917d2756eb4c/api
+
+ ❯ test/passport-v2.test.ts (7 tests | 1 failed | 6 skipped) 3391ms
+   ↓ passport v2 against Auth and Firestore > fog is distinct verified places over published places; stamp-only visits and the home province never count
+   ↓ passport v2 against Auth and Firestore > rank: Confiable at level 3 with 3 accepted, Curador when named, Nuevo after 3 rejections in 30 days
+   ↓ passport v2 against Auth and Firestore > streak: Santo Domingo months of verified visits and accepted contributions, one freeze per quarter
+   ↓ passport v2 against Auth and Firestore > huella: distinct other travelers verified after the acceptance; self, earlier and stamp-only visits never count
+   × passport v2 against Auth and Firestore > huella: the passport and the album of every contributor share one read of a place, each without themselves 2383ms
+     → expected { week: 1, total: 1 } to deeply equal { week: 2, total: 2 }
+   ↓ passport v2 against Auth and Firestore > GET /me/passport answers v2 next to the carnival fields, only to its caller
+   ↓ passport v2 against Auth and Firestore > GET /game/xp-table is public, cacheable for an hour, and returns the server constants
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/passport-v2.test.ts > passport v2 against Auth and Firestore > huella: the passport and the album of every contributor share one read of a place, each without themselves
+AssertionError: expected { week: 1, total: 1 } to deeply equal { week: 2, total: 2 }
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "total": 2,[39m
+[32m-   "week": 2,[39m
+[31m+   "total": 1,[39m
+[31m+   "week": 1,[39m
+[2m  }[22m
+
+ ❯ test/passport-v2.test.ts:240:61
+    238|       const nora = await traveler();
+    239|       await visit(nora, helped, now - 1000);
+    240|       expect((await passport.passportOf(luis, now)).huella).toEqual({ …
+       |                                                             ^
+    241|       // So does a pending receipt once confirmed, which keeps the tim…
+    242|       const late = db.doc(`visits/${id('late')}`);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 skipped (7)
+   Start at  10:29:59
+   Duration  3.98s (transform 615ms, setup 24ms, collect 404ms, tests 3.39s, environment 0ms, prepare 45ms)
+
