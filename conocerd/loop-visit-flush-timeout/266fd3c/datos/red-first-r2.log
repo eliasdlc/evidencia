@@ -1,0 +1,68 @@
+# R2 at 266fd3c, with lib/features/achievements/data/activity_outbox.dart back at 96e643f
+# $ flutter test --no-pub test/features/achievements/data/activity_outbox_test.dart
+00:00 +0: loading /home/decruce/.t3/worktrees/app/t3-4129fd31-82c7ef8271861260/test/features/achievements/data/activity_outbox_test.dart
+00:00 +0: restart keeps typed body and stable receipt identity with zero XP fields
+00:00 +1: concurrent same-action enqueue deduplicates while acknowledgements stay single-flight
+00:00 +2: a trip answer with unpaid_visit and pending_visit stops is final: the action leaves the outbox and unlocks nothing
+00:00 +3: a send with no answer in 25 s keeps the action without an error, and the next flush delivers it
+00:00 +3 -1: a send with no answer in 25 s keeps the action without an error, and the next flush delivers it [E]
+  Expected: empty
+    Actual: TimeoutException:<TimeoutException after 0:00:25.000000: Future not completed>
+  NoSuchMethodError: Class 'TimeoutException' has no instance getter 'isEmpty'.
+  Receiver: Instance of 'TimeoutException'
+  Tried calling: isEmpty at #0      Object.noSuchMethod (dart:core-patch/object_patch.dart:38:5)
+  #1      _Empty.matches (package:matcher/src/core_matchers.dart:18:25)
+  #2      _expect (package:matcher/src/expect/expect.dart:176:30)
+  #3      expect (package:matcher/src/expect/expect.dart:65:3)
+  #4      expect (package:flutter_test/src/widget_tester.dart:473:18)
+  #5      main.<anonymous closure>.<anonymous closure> (file:///home/decruce/.t3/worktrees/app/t3-4129fd31-82c7ef8271861260/test/features/achievements/data/activity_outbox_test.dart:103:7)
+  #6      FakeAsync.run.<anonymous closure>.<anonymous closure> (package:fake_async/fake_async.dart:182:47)
+  #7      _rootRun (dart:async/zone_root.dart:35:13)
+  #8      _CustomZone.run (dart:async/zone.dart:726:19)
+  #9      _runZoned (dart:async/zone_api.dart:166:6)
+  #10     runZoned (dart:async/zone_api.dart:92:10)
+  #11     withClock (package:clock/src/default.dart:52:10)
+  #12     FakeAsync.run.<anonymous closure> (package:fake_async/fake_async.dart:182:15)
+  #13     _rootRun (dart:async/zone_root.dart:35:13)
+  #14     _CustomZone.run (dart:async/zone.dart:726:19)
+  #15     _runZoned (dart:async/zone_api.dart:166:6)
+  #16     runZoned (dart:async/zone_api.dart:92:10)
+  #17     FakeAsync.run (package:fake_async/fake_async.dart:181:52)
+  #18     fakeAsync (package:fake_async/fake_async.dart:41:41)
+  #19     main.<anonymous closure> (file:///home/decruce/.t3/worktrees/app/t3-4129fd31-82c7ef8271861260/test/features/achievements/data/activity_outbox_test.dart:84:5)
+  #20     Declarer.test.<anonymous closure>.<anonymous closure> (package:test_api/src/backend/declarer.dart:253:25)
+  <asynchronous suspension>
+  #21     Declarer.test.<anonymous closure> (package:test_api/src/backend/declarer.dart:250:11)
+  <asynchronous suspension>
+  #22     Invoker._waitForOutstandingCallbacks.<anonymous closure> (package:test_api/src/backend/invoker.dart:318:9)
+  <asynchronous suspension>
+  
+  
+  package:matcher                                                  expect
+  package:flutter_test/src/widget_tester.dart 473:18               expect
+  test/features/achievements/data/activity_outbox_test.dart 103:7  main.<fn>.<fn>
+  package:fake_async/fake_async.dart 182:47                        FakeAsync.run.<fn>.<fn>
+  dart:async                                                       runZoned
+  package:clock/src/default.dart 52:10                             withClock
+  package:fake_async/fake_async.dart 182:15                        FakeAsync.run.<fn>
+  dart:async                                                       runZoned
+  package:fake_async/fake_async.dart 181:52                        FakeAsync.run
+  package:fake_async/fake_async.dart 41:41                         fakeAsync
+  test/features/achievements/data/activity_outbox_test.dart 84:5   main.<fn>
+  
+00:00 +3 -1: wrong receipt retains action instead of dropping it
+00:00 +4 -1: logout cancels a blocked local enqueue even if the same UID returns
+00:00 +5 -1: in-flight old-owner acknowledgement cannot revive A or delete B
+00:00 +6 -1: storage errors propagate and never claim durable delivery
+00:00 +7 -1: staged completion cannot dispatch until promotion and restart requires exact commit proof
+00:00 +8 -1: retiring a failed staged completion removes it without delivery
+00:00 +9 -1: duplicate staging cannot replace a committed completion awaiting acknowledgement
+00:00 +10 -1: a stamp unlocked on a retry after visits_pending still reaches onUnlocked
+00:00 +11 -1: undecided trip completion waits while the flag is unknown
+00:00 +12 -1: undecided trip completion takes the client writer once the flag resolves off
+00:00 +13 -1: undecided trip completion is sent to the server once the flag resolves on
+00:00 +14 -1: undecided trip completion flushUndecided leaves the typed actions for the server
+00:00 +15 -1: Some tests failed.
+
+Failing tests:
+  /home/decruce/.t3/worktrees/app/t3-4129fd31-82c7ef8271861260/test/features/achievements/data/activity_outbox_test.dart: a send with no answer in 25 s keeps the action without an error, and the next flush delivers it
