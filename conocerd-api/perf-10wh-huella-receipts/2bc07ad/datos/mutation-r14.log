@@ -1,0 +1,51 @@
+# R14 at 2bc07ad, with never-expires.patch applied
+# $ pnpm exec vitest run src/lib/game/huella.test.ts -t "reads an expired place again"
+
+ RUN  v3.2.7 /mnt/data/home/.t3/worktrees/ConoceRD/t3-acca25ee-d68e917d2756eb4c/api
+
+ ❯ src/lib/game/huella.test.ts (11 tests | 1 failed | 10 skipped) 11ms
+   ↓ receiptsOf > reads a place once while its count holds, and only the places it does not have
+   ↓ receiptsOf > answers with a receipt added or removed since the copy, reading only that place again
+   ↓ receiptsOf > shares one read per place between two requests at the same time, when it is new and when it changed
+   ↓ receiptsOf > does not answer from a read that started before the last visit
+   × receiptsOf > reads an expired place again, even with the same count 9ms
+     → expected [ { subject: 'x', …(1) } ] to deeply equal [ { subject: 'y', …(1) } ]
+   ↓ receiptsOf > does not cache a failed read: the next request reads that place again, and only that one
+   ↓ receiptsOf > reads the place when the count fails, never the copy nobody checked
+   ↓ receiptsOf > stops waiting on a read that never answers
+   ↓ receiptsOf > leaves out each caller, never the caller who filled the cache
+   ↓ receiptsOf > holds a bounded number of receipts: the oldest places leave, and the caller still gets all of them
+   ↓ receiptsOf > reads a place at the limit every time, since its copy is not the whole place
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/game/huella.test.ts > receiptsOf > reads an expired place again, even with the same count
+AssertionError: expected [ { subject: 'x', …(1) } ] to deeply equal [ { subject: 'y', …(1) } ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[2m    {[22m
+[2m      "receivedAt": 1798120740000,[22m
+[32m-     "subject": "y",[39m
+[31m+     "subject": "x",[39m
+[2m    },[22m
+[2m  ][22m
+
+ ❯ src/lib/game/huella.test.ts:92:75
+     90|     await receiptsOf(db, ['a'], now);
+     91|     places.a = [receipt('y')];
+     92|     expect((await receiptsOf(db, ['a'], now + RECEIPTS_TTL_MS)).get('a…
+       |                                                                           ^
+     93|     expect(reads).toEqual(['a', 'a']);
+     94|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 10 skipped (11)
+   Start at  10:31:21
+   Duration  241ms (transform 49ms, setup 13ms, collect 37ms, tests 11ms, environment 0ms, prepare 53ms)
+
