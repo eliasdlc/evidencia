@@ -1,0 +1,80 @@
+# R4 at 2db1533, with r4.patch applied
+# $ flutter test --no-pub -j 1 test/features/destinations/search/early_search_test.dart
+00:00 +0: loading /mnt/data/home/.t3/worktrees/ConoceRD/t3-5a0304b3-98b7f24ae60217b1/app/test/features/destinations/search/early_search_test.dart
+00:00 +0: a name shows at once, without waiting for the catalog
+00:00 +0 -1: a name shows at once, without waiting for the catalog [E]
+  Expected: contains 'sam-playa-rincon'
+    Actual: <null>
+     Which: is not a string, map or iterable
+  The catalog is still on its way and the index already knew.
+  
+  package:matcher                                                expect
+  package:flutter_test/src/widget_tester.dart 473:18             expect
+  test/features/destinations/search/early_search_test.dart 65:5  main.<fn>
+  
+00:00 +0 -1: the index costs one small read, and none with the catalog
+00:00 +0 -2: the index costs one small read, and none with the catalog [E]
+  Expected: ['playa']
+    Actual: []
+     Which: at location [0] is [] which shorter than expected
+  A chip asks nothing new.
+  
+  package:matcher                                                expect
+  package:flutter_test/src/widget_tester.dart 473:18             expect
+  test/features/destinations/search/early_search_test.dart 89:5  main.<fn>
+  
+00:00 +0 -2: a phrase waits for the catalog and costs no index read
+00:00 +1 -2: an index that finds nothing never says there is nothing
+00:00 +1 -3: an index that finds nothing never says there is nothing [E]
+  Expected: ['xyzzy']
+    Actual: []
+     Which: at location [0] is [] which shorter than expected
+  
+  package:matcher                                                 expect
+  package:flutter_test/src/widget_tester.dart 473:18              expect
+  test/features/destinations/search/early_search_test.dart 111:5  main.<fn>
+  
+00:00 +1 -3: a filter that empties the early answer waits, it does not deny
+00:00 +2 -3: typing fast shows only the answer to the last text
+00:00 +2 -4: typing fast shows only the answer to the last text [E]
+  Expected: ['rin', 'cayo']
+    Actual: _CompactKeysIterable<String>:[]
+     Which: at location [0] is _CompactKeysIterable<String>:[] which shorter than expected
+  
+  package:matcher                                                 expect
+  package:flutter_test/src/widget_tester.dart 473:18              expect
+  test/features/destinations/search/early_search_test.dart 133:5  main.<fn>
+  
+00:00 +2 -4: clearing the text drops the early answer
+00:00 +3 -4: the early list stays while a failed catalog falls back
+00:00 +4 -4: the early list stays when the index fails too
+00:00 +4 -5: the early list stays when the index fails too [E]
+  Expected: contains 'sam-playa-rincon'
+    Actual: <null>
+     Which: is not a string, map or iterable
+  
+  package:matcher                                                 expect
+  package:flutter_test/src/widget_tester.dart 473:18              expect
+  test/features/destinations/search/early_search_test.dart 174:5  main.<fn>
+  
+00:00 +4 -5: a catalog too big to hold is asked once, by the list
+00:00 +5 -5: the final list is the same one, whatever came first
+00:04 +5 -6: the final list is the same one, whatever came first [E]
+  Expected: a value greater than <196.8>
+    Actual: <0>
+     Which: is not a value greater than <196.8>
+  of {Salto de Aguas Blancas, La Esquina GastroBar, Valle Fresco Eco-Lodge, Las Pirámides de Valle Nuevo, Jamao Ecotours, Iglesia del Sagrado Corazón de Jesús, Playa de Gaspar Hernández, Reserva Científica Ébano Verde, Aroma de la Montaña (Jamaca de Dios), Salto Jimenoa Dos, Cayo Arena (Isla Paraíso), Parque Nacional El Morro, Soraya y Leonardo Tours, Reserva Ecológica Ojos Indígenas, Playa Juanillo, Playa Macao, La Yola Restaurant, Scape Park Cap Cana, Bahía de las Águilas, Laguna de Oviedo, Pozos Ecológicos de Romeo Francés, Restaurante De Bahía Doña Charo, El Navio Bar & Seafood, El Café de la Abuela, Café del Yaroa, 27 Charcos de Damajagua, Fortaleza de San Felipe, Playa Dorada, Playa La Ensenada, Los 3 Cocos, Parque Nacional Los Haitises, Playa Rincón, Restaurant Don Piron, Le Tre Caravelle, Salto El Limón, Jardín Botánico Nacional Dr. Rafael M. Moscoso, Parque Nacional Los Tres Ojos, Buche Perico, Maraca, Zona Colonial, Monumento a los Héroes de la Restauración, Balneario Los Patos, Playa San Rafael, Playa Quemaito, Polo Magnético, Minas de Larimar, Museo de Larimar, Hoyo de Pelempito, Playa de Cabo Rojo, Ruinas de Pueblo Viejo de Azua, Playa Monte Río, Momo's FC, La Puertecita Lunch Cafe, Comedor Mary, Lite Lounge Restaurant, Restaurante Brisas del Yaque, La Tinaja, Comedor y Pica Pollo Turístico, Jarabacoa Serie 50, Luisa Comida Criolla, Lorenzo Restaurant, Restaurante AltoCerro, Típico de Bonao Sur, Mario Pizza, Xaragua Gourmet Restaurante, Crab Cafe, Restaurante Lucas, Doña Clara Restaurant, Típico Bayahíbe, El Balconcito Típico, Café Lángos, Los Tres Hermanos, La Casa del Mofongo, La Terrassa, Chez MonReal, Casa Mami, Kalipso Beach Club, El Parrillón Monumental, Kúkara Mákara, Puerta del Sol, Cafetería de la Rosa, Restaurante Papeleta, Comedor la Rosa, Hotel Zitro, Hotel Gran Jimenoa, Hotel Pinar Dorado, Hotel Central, Hotel Alto Cerro, Villas Montelindo, KMA Hotel, Hotel Galsi, Iberostar Waves Costa Dorada, The Ocean Club, a Luxury Collection Resort, Hotel Europa, Villa Taina, Viva Wyndham Tangerine, Hostal Doña Chava, Madame Aparta Hotel, Hotel Casa Oasis, Hotel Jimaní, Hotel Restaurante Abys Nefertiti, El Pulpo, Hilton La Romana, Bayahibe Guest House, Hotel Platino, Hodelpa Gran Almirante, Hotel Santiago, Curio Collection by Hilton, Hostal del Cibao, Salto, Blancas, La, GastroBar, Valle, Eco-Lodge, Las, Pirámides, Jamao, Ecotours, Iglesia, Playa, Hernández, Reserva, Científica, Aroma, Montaña, Jimenoa, Cayo, Paraíso), Parque, Nacional, Soraya, Leonardo, Ecológica, Juanillo, Restaurant, Scape, Bahía, Águilas, Laguna, Pozos, Ecológicos, Restaurante, El, Seafood, Abuela, Café, Yaroa, 27, Damajagua, Fortaleza, Dorada, Ensenada, Los, Cocos, Rincón, Le, Caravelle, Jardín, Botánico, Buche, Perico, Zona, Colonial, Monumento, Restauración, Balneario, Rafael, Quemaito, Polo, Magnético, Minas, Larimar, Museo, Hoyo, Pelempito, Ruinas, Momo's, Puertecita, Comedor, Lite, Tinaja, Turístico, Jarabacoa, Luisa, Criolla, Lorenzo, Típico, Mario, Xaragua, Crab, Doña, Bayahíbe, Balconcito, Lángos, Hermanos, Mofongo, Terrassa, Chez, MonReal, Casa, Kalipso, Monumental, Kúkara, Puerta, Cafetería, Hotel, Dorado, Central, Villas, Montelindo, KMA, Iberostar, The, Collection, Europa, Villa, Viva, Tangerine, Hostal, Madame, Jimaní, Pulpo, Hilton, Bayahibe, Platino, Hodelpa, Almirante, La Vega, Espaillat, Monte Cristi, La Altagracia, Pedernales, Puerto Plata, Samaná, Santo Domingo, Santiago, Barahona, Azua, Monseñor Nouel, La Romana, Independencia, playa samana, restaurantes santiago, lugares en samana, playas con wifi en samana, asdfgh}
+  
+  package:matcher                                                 expect
+  package:flutter_test/src/widget_tester.dart 473:18              expect
+  test/features/destinations/search/early_search_test.dart 210:5  main.<fn>
+  
+00:04 +5 -6: what the index can answer is told from the words
+00:04 +6 -6: Some tests failed.
+
+Failing tests:
+  /mnt/data/home/.t3/worktrees/ConoceRD/t3-5a0304b3-98b7f24ae60217b1/app/test/features/destinations/search/early_search_test.dart: a name shows at once, without waiting for the catalog
+  /mnt/data/home/.t3/worktrees/ConoceRD/t3-5a0304b3-98b7f24ae60217b1/app/test/features/destinations/search/early_search_test.dart: an index that finds nothing never says there is nothing
+  /mnt/data/home/.t3/worktrees/ConoceRD/t3-5a0304b3-98b7f24ae60217b1/app/test/features/destinations/search/early_search_test.dart: the early list stays when the index fails too
+  /mnt/data/home/.t3/worktrees/ConoceRD/t3-5a0304b3-98b7f24ae60217b1/app/test/features/destinations/search/early_search_test.dart: the final list is the same one, whatever came first
+  ... and 2 more
