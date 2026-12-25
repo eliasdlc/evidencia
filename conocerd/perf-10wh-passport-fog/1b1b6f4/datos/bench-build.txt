@@ -1,0 +1,100 @@
+"""Builds the passport fog bench of one revision as compiled Dart.
+
+python3 build.py <app repo> <git rev | WORK> <out dir>
+
+The geometry files are copied whole. From the files that need Flutter widgets
+only the fog code is cut out, verbatim, so the bench runs the app's own
+`_fogFor` and `passportFogFor` of that revision.
+"""
+import os, re, subprocess, sys, tarfile
+
+repo, rev, out = sys.argv[1], sys.argv[2], sys.argv[3]
+here = os.path.dirname(os.path.abspath(__file__))
+
+
+def src(p):
+    if rev == "WORK":
+        return open(f"{repo}/{p}").read()
+    return subprocess.check_output(["git", "-C", repo, "show", f"{rev}:{p}"], text=True)
+
+
+def cut(text, a, b):
+    i = text.index(a)
+    return text[i : text.index(b, i)]
+
+
+def put(p, text):
+    os.makedirs(os.path.dirname(f"{out}/{p}"), exist_ok=True)
+    open(f"{out}/{p}", "w").write(text)
+
+
+os.makedirs(out, exist_ok=True)
+tarfile.open(f"{here}/../bench-app-compute/stubs.tgz").extractall(out, filter="data")
+put("stubs/flutter/lib/painting.dart", """class Color {
+  const Color(this.v);
+  final int v;
+  int toARGB32() => v;
+}
+""")
+put("pubspec.yaml", """name: conocerd
+environment: {sdk: ^3.8.0}
+dependencies:
+  meta: any
+  flutter: {path: stubs/flutter}
+""")
+for p in ["core/geo/hex_cells", "core/geo/zone_grid", "core/geo/zone_land"]:
+    put(f"lib/{p}.dart", src(f"lib/{p}.dart"))
+put("lib/core/map/lat_lng.dart", src("lib/core/map/lat_lng.dart"))
+prov = src("lib/core/geo/provinces.dart")
+prov = prov.replace("import 'dart:ui' show Path, Rect;", "import 'package:flutter/rect.dart';")
+prov = prov.replace("import 'package:flutter_riverpod/flutter_riverpod.dart';", "")
+prov = re.sub(r"\n(  ///[^\n]*\n)*  Path outline\(.*?\n  }\n", "\n", prov, flags=re.S)
+prov = re.sub(r"\n(///[^\n]*\n)*final provinceShapesProvider.*?;\n(?=\n|$)", "\n", prov, flags=re.S)
+put("lib/core/geo/provinces.dart", prov)
+view = src("lib/core/map/engine/app_map_view.dart")
+put("lib/core/map/engine/app_map_view.dart",
+    "import 'package:flutter/foundation.dart';\nimport 'package:flutter/painting.dart';\nimport 'package:conocerd/core/map/lat_lng.dart';\n"
+    + cut(view, "@immutable\nclass AppMapFog {", "/// The fog's animated reveal"))
+put("lib/core/map/fog_look.dart", src("lib/core/map/fog_look.dart"))
+geo = src("lib/core/map/engine/mapbox_geo.dart")
+put("lib/geojson.dart",
+    "import 'dart:convert';\nimport 'package:flutter/painting.dart';\nimport 'package:conocerd/core/map/engine/app_map_view.dart';\n"
+    + cut(geo, "String fogColor(", "/// The fog fill's color")
+    + cut(geo, "String fogFeatureCollection(", "/// One line layer of the fog"))
+look = src("lib/features/passport/presentation/passport_island_look.dart")
+fogmap = src("lib/features/passport/presentation/passport_map.dart")
+state = cut(fogmap, "class _PassportNativeMapState", "void _tapAt(")
+put("lib/fog.dart", "\n".join([
+    "import 'package:flutter/foundation.dart';",
+    "import 'package:flutter/painting.dart';",
+    *[f"import 'package:conocerd/core/{p}.dart';" for p in (
+        "geo/hex_cells", "geo/provinces", "geo/zone_grid", "geo/zone_land",
+        "map/lat_lng", "map/fog_look", "map/engine/app_map_view")],
+    cut(look, "abstract final class IslandLook {", "  /// The mark of every province (a bare") + "}",
+    cut(fogmap, "/// The fog the native map draws, bottom to top", "/// Where the full screen frames a tapped zone"),
+    """class PassportMapRequest {
+  Object? zones = 1;
+  Set<HexCell> open = const {};
+  List<HexCell> opening = const [];
+  HexCell? selectedZone;
+  String? focusedProvince;
+}
+class _Widget { final request = PassportMapRequest(); }
+class FogState {
+  FogState(this._land, this._shapes);
+  final widget = _Widget();
+  final ZoneLand? _land;
+  final ProvinceShapes? _shapes;
+  AppMapFog build({required bool night}) => _fogFor(night: night)!;
+""",
+    cut(state, "  AppMapFog? _fog;", "  @override\n  void initState"),
+    state[state.index("  AppMapFog? _fogFor("):],
+    "}",
+]))
+put("bin/bench.dart", open(f"{here}/bench.dart").read())
+data = f"{out}/provincias.json.gz"
+open(data, "wb").write(subprocess.check_output(
+    ["git", "-C", repo, "show", "origin/dev:assets/geo/provincias.json.gz"]))
+subprocess.check_call(["dart", "pub", "get"], cwd=out, stdout=subprocess.DEVNULL)
+subprocess.check_call(["dart", "compile", "exe", "bin/bench.dart", "-o", "bench.exe"], cwd=out, stdout=subprocess.DEVNULL)
+print("built", out)
