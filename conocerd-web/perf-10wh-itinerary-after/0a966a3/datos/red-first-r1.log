@@ -1,0 +1,68 @@
+# R1 at 0a966a3, with src/app/api/itinerario/route.ts back at 60b1f77
+# $ pnpm exec vitest run src/app/api/itinerario/route.test.ts
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v4.1.10 /mnt/data/home/.t3/worktrees/ConoceRD/t3-c1f351c4-dea680831d06905d/web
+
+ ❯ src/app/api/itinerario/route.test.ts (7 tests | 2 failed) 1038ms
+     × answers without waiting for a provider that never answers 1023ms
+     × answers after the row is saved and the email is sent, then adds the contact 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/app/api/itinerario/route.test.ts > mailing list signup of the itinerary form > answers without waiting for a provider that never answers
+AssertionError: expected 'still waiting for the provider' to be 200 // Object.is equality
+
+- Expected:
+200
+
++ Received:
+"still waiting for the provider"
+
+ ❯ src/app/api/itinerario/route.test.ts:61:20
+     59|       new Promise((resolve) => setTimeout(resolve, 1_000, "still waiti…
+     60|     ]);
+     61|     expect(answer).toBe(200);
+       |                    ^
+     62|   });
+     63|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/app/api/itinerario/route.test.ts > mailing list signup of the itinerary form > answers after the row is saved and the email is sent, then adds the contact
+AssertionError: expected "vi.fn()" to not be called at all, but actually been called 1 times
+
+Received:
+
+  1st vi.fn() call:
+
+    Array [
+      Object {
+        "audienceId": "audience-test",
+        "email": "ruta@ejemplo.test",
+        "firstName": undefined,
+        "unsubscribed": false,
+      },
+    ]
+
+
+Number of calls: 1
+
+ ❯ src/app/api/itinerario/route.test.ts:69:31
+     67|     expect(save).toHaveBeenCalledOnce();
+     68|     expect(sendItineraryEmail).toHaveBeenCalledOnce();
+     69|     expect(createContact).not.toHaveBeenCalled();
+       |                               ^
+     70|
+     71|     await runAfter();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 5 passed (7)
+   Start at  00:03:30
+   Duration  1.32s (transform 109ms, setup 0ms, import 188ms, tests 1.04s, environment 0ms)
+
