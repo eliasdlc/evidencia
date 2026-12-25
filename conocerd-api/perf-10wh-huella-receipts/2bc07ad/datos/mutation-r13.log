@@ -1,0 +1,54 @@
+# R13 at 2bc07ad, with keeps-a-cut-read.patch applied
+# $ pnpm exec vitest run src/lib/game/huella.test.ts -t "a place at the limit"
+
+ RUN  v3.2.7 /mnt/data/home/.t3/worktrees/ConoceRD/t3-acca25ee-d68e917d2756eb4c/api
+
+ ❯ src/lib/game/huella.test.ts (11 tests | 1 failed | 10 skipped) 21ms
+   ↓ receiptsOf > reads a place once while its count holds, and only the places it does not have
+   ↓ receiptsOf > answers with a receipt added or removed since the copy, reading only that place again
+   ↓ receiptsOf > shares one read per place between two requests at the same time, when it is new and when it changed
+   ↓ receiptsOf > does not answer from a read that started before the last visit
+   ↓ receiptsOf > reads an expired place again, even with the same count
+   ↓ receiptsOf > does not cache a failed read: the next request reads that place again, and only that one
+   ↓ receiptsOf > reads the place when the count fails, never the copy nobody checked
+   ↓ receiptsOf > stops waiting on a read that never answers
+   ↓ receiptsOf > leaves out each caller, never the caller who filled the cache
+   ↓ receiptsOf > holds a bounded number of receipts: the oldest places leave, and the caller still gets all of them
+   × receiptsOf > reads a place at the limit every time, since its copy is not the whole place 19ms
+     → expected [ [ 'a', 'a' ], [ 'a' ] ] to deeply equal [ [ 'a', 'a' ], [] ]
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/game/huella.test.ts > receiptsOf > reads a place at the limit every time, since its copy is not the whole place
+AssertionError: expected [ [ 'a', 'a' ], [ 'a' ] ] to deeply equal [ [ 'a', 'a' ], [] ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[2m    [[22m
+[2m      "a",[22m
+[2m      "a",[22m
+[2m    ],[22m
+[32m-   [],[39m
+[31m+   [[39m
+[31m+     "a",[39m
+[31m+   ],[39m
+[2m  ][22m
+
+ ❯ src/lib/game/huella.test.ts:154:29
+    152|     expect((await receiptsOf(db, ['a'], now)).get('a')).toHaveLength(H…
+    153|     await receiptsOf(db, ['a'], now + 1);
+    154|     expect([reads, counts]).toEqual([['a', 'a'], []]);
+       |                             ^
+    155|   });
+    156| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 10 skipped (11)
+   Start at  10:31:47
+   Duration  450ms (transform 92ms, setup 14ms, collect 46ms, tests 21ms, environment 0ms, prepare 163ms)
+
