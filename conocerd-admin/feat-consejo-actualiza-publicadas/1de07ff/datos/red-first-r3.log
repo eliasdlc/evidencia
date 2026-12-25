@@ -1,0 +1,35 @@
+# R3 at 1de07ff, with mcp/herramientas.ts back at 32520b7
+# $ pnpm exec vitest run mcp/herramientas.test.ts -t 'un cambio que deja la ficha con menos datos'
+
+ RUN  v4.1.10 /home/decruce/dev/wt/conocerd-admin/feat/consejo-actualiza-publicadas
+
+ ❯ mcp/herramientas.test.ts (68 tests | 1 failed | 67 skipped) 22ms
+     × un cambio que deja la ficha con menos datos o menos fotos queda para una persona 20ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  mcp/herramientas.test.ts > publicar_por_consejo sobre un lugar ya publicado > un cambio que deja la ficha con menos datos o menos fotos queda para una persona
+AssertionError: expected 'Unrecognized key: "publicadaEsperada"' to match /perdería: openingHours, fotos \(de 5 …/
+
+- Expected:
+/perdería: openingHours, fotos \(de 5 a 3\).*una persona/
+
++ Received:
+"Unrecognized key: \"publicadaEsperada\""
+
+ ❯ mcp/herramientas.test.ts:498:39
+    496|     const { herramienta, publicacion, consejos } = correccion([{ campo…
+    497|     const r = await herramienta('publicar_por_consejo').ejecutar({ ...…
+    498|     expect(r.ok === false && r.error).toMatch(/perdería: openingHours,…
+       |                                       ^
+    499|     expect(publicacion.aprobar).not.toHaveBeenCalled();
+    500|     expect([...consejos.docs.values()][0]).toMatchObject({ resultado: …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 67 skipped (68)
+   Start at  16:16:25
+   Duration  714ms (transform 311ms, setup 0ms, import 531ms, tests 22ms, environment 0ms)
+
