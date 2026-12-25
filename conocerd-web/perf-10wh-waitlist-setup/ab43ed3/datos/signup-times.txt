@@ -1,0 +1,15 @@
+channel: workerd (Miniflare), new instance per run, 8 runs each, interleaved; ms to the full answer
+ms per round trip | build | first signup: median | worst | round trips before the answer | after it | someone arriving meanwhile: median | later signup: median | round trips | statuses
+10 | before | 269 | 609 | 13 | 0 | 50 | 67 | 2 | 200
+10 | after | 146 | 263 | 3 | 9 | 67 | 63 | 2 | 200
+40 | before | 742 | 849 | 13 | 0 | 146 | 122 | 2 | 200
+40 | after | 142 | 314 | 3 | 9 | 148 | 111 | 2 | 200
+150 | before | 2071 | 2119 | 13 | 0 | 324 | 325 | 2 | 200
+150 | after | 370 | 571 | 3 | 9 | 320 | 323 | 2 | 200
+
+after build, database missing something (40 ms per round trip)
+- no tables at all: first 200 {"ok":true,"status":"created","numero":1} in 818 ms and 13 round trips; same person again 200 {"ok":true,"status":"already_subscribed","numero":1}; next person 200 {"ok":true,"status":"created","numero":2}
+- campaign flag turned on, columns missing: first 200 {"ok":true,"status":"created","numero":1} in 831 ms and 18 round trips; same person again 200 {"ok":true,"status":"already_subscribed","numero":1}; next person 200 {"ok":true,"status":"created","numero":2}
+- connection drops in the middle of the setup: first 500 {"ok":false,"error":"No pudimos guardar tu correo. Inténtalo de nuevo."} in 356 ms and 5 round trips; same person again 200 {"ok":true,"status":"created","numero":1}; next person 200 {"ok":true,"status":"created","numero":2}
+- connection drops while saving, tables ready: first 500 {"ok":false,"error":"No pudimos guardar tu correo. Inténtalo de nuevo."} in 180 ms and 1 round trips; same person again 200 {"ok":true,"status":"created","numero":1}; next person 200 {"ok":true,"status":"created","numero":2}
+- five people at once on an empty database: 200 1, 200 3, 200 4, 200 5, 200 2; 25 round trips
