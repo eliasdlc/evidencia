@@ -1,0 +1,64 @@
+// One tap on the full screen passport map, Dart side only.
+// ./bench.exe <runs> [dump]   (run inside the out dir)
+import 'dart:io';
+import 'dart:math';
+
+import 'package:conocerd/core/geo/hex_cells.dart';
+import 'package:conocerd/core/geo/provinces.dart';
+import 'package:conocerd/core/geo/zone_land.dart';
+import 'package:conocerd/core/map/engine/app_map_view.dart';
+import 'package:conocerd/fog.dart';
+import 'package:conocerd/geojson.dart';
+
+String ms(List<int> t) {
+  t.sort();
+  return '${(t[t.length ~/ 2] / 1000).toStringAsFixed(3)} worst '
+      '${(t.last / 1000).toStringAsFixed(3)}';
+}
+
+void main(List<String> args) {
+  final runs = int.parse(args.firstOrNull ?? '15');
+  final shapes = ProvinceShapes.decode(
+    File('provincias.json.gz').readAsBytesSync(),
+  );
+  final land = ZoneLand.of(shapes);
+  final cells = land.cells.toList();
+  final keys = [for (final s in shapes.all) s.key];
+  for (final count in [3, 60, 300, cells.length]) {
+    final rnd = Random(7);
+    final open = ([...cells]..shuffle(rnd)).take(count).toSet();
+    final state = FogState(land, shapes)..widget.request.open = open;
+    state.build(night: false).signature;
+    final build = <int>[], sign = <int>[], json = <int>[];
+    // Two warmup taps, then [runs]; a zone and a province in turns.
+    for (var i = 0; i < runs + 2; i++) {
+      final r = state.widget.request;
+      if (i.isEven) {
+        r
+          ..selectedZone = open.elementAt(i % open.length)
+          ..focusedProvince = null;
+      } else {
+        r
+          ..selectedZone = null
+          ..focusedProvince = keys[i % keys.length];
+      }
+      final a = Stopwatch()..start();
+      final AppMapFog fog = state.build(night: false);
+      a.stop();
+      final b = Stopwatch()..start();
+      fog.signature;
+      b.stop();
+      final c = Stopwatch()..start();
+      final n = fogFeatureCollection(fog.areas, veil: fog.veil).length +
+          fogLinesCollection(fog.lines).length;
+      c.stop();
+      if (n == 0) throw StateError('empty');
+      if (i < 2) continue;
+      build.add(a.elapsedMicroseconds);
+      sign.add(b.elapsedMicroseconds);
+      json.add(c.elapsedMicroseconds);
+    }
+    print('open=$count of ${cells.length} tap_ms median ${ms(build)} | '
+        'signature ${ms(sign)} | json ${ms(json)}');
+  }
+}
