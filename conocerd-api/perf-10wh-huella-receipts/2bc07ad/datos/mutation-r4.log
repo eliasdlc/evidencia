@@ -1,0 +1,46 @@
+# R4 at 2bc07ad, with failure-cached.patch applied
+# $ pnpm exec vitest run src/lib/game/huella.test.ts -t "does not cache a failed read"
+
+ RUN  v3.2.7 /mnt/data/home/.t3/worktrees/ConoceRD/t3-acca25ee-d68e917d2756eb4c/api
+
+ ❯ src/lib/game/huella.test.ts (11 tests | 1 failed | 10 skipped) 6ms
+   ↓ receiptsOf > reads a place once while its count holds, and only the places it does not have
+   ↓ receiptsOf > answers with a receipt added or removed since the copy, reading only that place again
+   ↓ receiptsOf > shares one read per place between two requests at the same time, when it is new and when it changed
+   ↓ receiptsOf > does not answer from a read that started before the last visit
+   ↓ receiptsOf > reads an expired place again, even with the same count
+   × receiptsOf > does not cache a failed read: the next request reads that place again, and only that one 5ms
+     → unavailable
+   ↓ receiptsOf > reads the place when the count fails, never the copy nobody checked
+   ↓ receiptsOf > stops waiting on a read that never answers
+   ↓ receiptsOf > leaves out each caller, never the caller who filled the cache
+   ↓ receiptsOf > holds a bounded number of receipts: the oldest places leave, and the caller still gets all of them
+   ↓ receiptsOf > reads a place at the limit every time, since its copy is not the whole place
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/game/huella.test.ts > receiptsOf > does not cache a failed read: the next request reads that place again, and only that one
+Error: unavailable
+ ❯ src/lib/game/huella.test.ts:99:63
+     97|     let down = true;
+     98|     const { db, reads } = visits({ a: [receipt('x')], b: [receipt('y')…
+     99|       async (placeId) => { if (down && placeId === 'b') throw new Erro…
+       |                                                               ^
+    100|     await expect(receiptsOf(db, ['a', 'b'], now)).rejects.toThrow('una…
+    101|     down = false;
+ ❯ Object.get src/lib/game/huella.test.ts:27:13
+ ❯ readReceipts src/lib/game/huella.ts:91:116
+ ❯ startRead src/lib/game/huella.ts:101:50
+ ❯ receiptsAt src/lib/game/huella.ts:133:17
+ ❯ src/lib/game/huella.ts:144:21
+ ❯ receiptsOf src/lib/game/huella.ts:143:50
+ ❯ src/lib/game/huella.test.ts:100:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 10 skipped (11)
+   Start at  10:31:27
+   Duration  236ms (transform 48ms, setup 12ms, collect 28ms, tests 6ms, environment 0ms, prepare 58ms)
+
