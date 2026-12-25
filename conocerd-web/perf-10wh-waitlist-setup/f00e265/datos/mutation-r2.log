@@ -1,0 +1,108 @@
+# R2 at f00e265, with no-setup.patch applied
+# $ pnpm exec vitest run src/lib/waitlist/store-setup.test.ts
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v4.1.10 /mnt/data/home/.t3/worktrees/ConoceRD/t3-dd45367f-4d98bdca62efd3f9/web
+
+ ❯ src/lib/waitlist/store-setup.test.ts (14 tests | 9 failed) 1558ms
+     × creates everything on the first signup, once 5ms
+     × lists an empty database 1ms
+     × adds the campaign columns the first time they are turned on 10ms
+     × prepares once for signups that arrive together, with distinct numbers 3ms
+     × numbers the people who signed up before the counter existed first, and keeps a new signup new 14ms
+     × fails that signup and the next one finishes the job (/add column if not exists geo_city/) 8ms
+     × fails that signup and the next one finishes the job (/create table if not exists waitlist_contador/) 2ms
+     × fails that signup and the next one finishes the job (/insert into waitlist_contador/) 1ms
+     × still numbers the older people first when it broke before numbering them 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 9 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/waitlist/store-setup.test.ts > a database that is missing something > creates everything on the first signup, once
+ FAIL  src/lib/waitlist/store-setup.test.ts > a database that is missing something > lists an empty database
+ FAIL  src/lib/waitlist/store-setup.test.ts > a database that is missing something > prepares once for signups that arrive together, with distinct numbers
+error: relation "waitlist_subscribers" does not exist
+ ❯ pe.Ue node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pg-protocol/src/parser.ts:442:10
+ ❯ pe.tt node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pg-protocol/src/parser.ts:220:15
+ ❯ pe.parse node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pg-protocol/src/parser.ts:104:20
+ ❯ N.qe node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/src/pglite.ts:753:25
+ ❯ node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/src/pglite.ts:706:13
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:5922000
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:2616044
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:2648530
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:2649134
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:5569870
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/9]⎯
+
+ FAIL  src/lib/waitlist/store-setup.test.ts > a database that is missing something > adds the campaign columns the first time they are turned on
+error: column "utm_source" of relation "waitlist_subscribers" does not exist
+ ❯ pe.Ue node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pg-protocol/src/parser.ts:442:10
+ ❯ pe.tt node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pg-protocol/src/parser.ts:220:15
+ ❯ pe.parse node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pg-protocol/src/parser.ts:104:20
+ ❯ N.qe node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/src/pglite.ts:753:25
+ ❯ node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/src/pglite.ts:706:13
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:5922000
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:2616044
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:2648530
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:2649134
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:5569870
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/9]⎯
+
+ FAIL  src/lib/waitlist/store-setup.test.ts > a database that is missing something > numbers the people who signed up before the counter existed first, and keeps a new signup new
+error: relation "waitlist_contador" does not exist
+ ❯ pe.Ue node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pg-protocol/src/parser.ts:442:10
+ ❯ pe.tt node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pg-protocol/src/parser.ts:220:15
+ ❯ pe.parse node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pg-protocol/src/parser.ts:104:20
+ ❯ N.qe node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/src/pglite.ts:753:25
+ ❯ node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/src/pglite.ts:706:13
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:5922000
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:2616044
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:2648530
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:2649134
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:5569870
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/9]⎯
+
+ FAIL  src/lib/waitlist/store-setup.test.ts > a setup that breaks halfway > fails that signup and the next one finishes the job (/add column if not exists geo_city/)
+ FAIL  src/lib/waitlist/store-setup.test.ts > a setup that breaks halfway > fails that signup and the next one finishes the job (/create table if not exists waitlist_contador/)
+ FAIL  src/lib/waitlist/store-setup.test.ts > a setup that breaks halfway > fails that signup and the next one finishes the job (/insert into waitlist_contador/)
+AssertionError: expected [Function] to throw error including 'connection reset' but got 'relation "waitlist_subscribers" does …'
+
+Expected: "connection reset"
+Received: "relation "waitlist_subscribers" does not exist"
+
+ ❯ src/lib/waitlist/store-setup.test.ts:124:57
+    122|       const store = createSelfPreparingStore(query, false);
+    123|       cut = step;
+    124|       await expect(store.save(alta("ana@ejemplo.test"))).rejects.toThr…
+       |                                                         ^
+    125|       expect(await store.save(alta("ana@ejemplo.test"))).toEqual({ sta…
+    126|       expect(await store.save(alta("beto@ejemplo.test"))).toEqual({ st…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/9]⎯
+
+ FAIL  src/lib/waitlist/store-setup.test.ts > a setup that breaks halfway > still numbers the older people first when it broke before numbering them
+AssertionError: expected [Function] to throw error including 'connection reset' but got 'column "instagram" of relation "waitl…'
+
+Expected: "connection reset"
+Received: "column "instagram" of relation "waitlist_subscribers" does not exist"
+
+ ❯ src/lib/waitlist/store-setup.test.ts:140:55
+    138|     const store = createSelfPreparingStore(query, false);
+    139|     cut = /with ordenados/;
+    140|     await expect(store.save(alta("ana@ejemplo.test"))).rejects.toThrow…
+       |                                                       ^
+    141|     expect(await store.save(alta("ana@ejemplo.test"))).toEqual({ statu…
+    142|     const [{ numero }] = await query("select numero from waitlist_subs…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/9]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  9 failed | 5 passed (14)
+   Start at  05:15:04
+   Duration  2.01s (transform 43ms, setup 0ms, import 73ms, tests 1.56s, environment 0ms)
+
