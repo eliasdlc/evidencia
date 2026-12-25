@@ -1,0 +1,46 @@
+# R1 at 4b80067, with no-cache.patch applied
+# $ pnpm exec vitest run src/lib/game/huella.test.ts -t "reads each place once"
+
+ RUN  v3.2.7 /mnt/data/home/.t3/worktrees/ConoceRD/t3-acca25ee-d68e917d2756eb4c/api
+
+ ❯ src/lib/game/huella.test.ts (7 tests | 1 failed | 6 skipped) 8ms
+   × receiptsOf > reads each place once for every request inside the TTL, and only the places it does not have 7ms
+     → expected [ 'a', 'b', 'a', 'b' ] to deeply equal [ 'a', 'b' ]
+   ↓ receiptsOf > shares one read per place between two requests at the same time
+   ↓ receiptsOf > reads an expired place again and sees the visits since
+   ↓ receiptsOf > does not cache a failed read: the next request reads that place again, and only that one
+   ↓ receiptsOf > stops waiting on a read that never answers
+   ↓ receiptsOf > leaves out each caller, never the caller who filled the cache
+   ↓ receiptsOf > holds a bounded number of receipts: the oldest places leave, and the caller still gets all of them
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/game/huella.test.ts > receiptsOf > reads each place once for every request inside the TTL, and only the places it does not have
+AssertionError: expected [ 'a', 'b', 'a', 'b' ] to deeply equal [ 'a', 'b' ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[2m    "a",[22m
+[2m    "b",[22m
+[31m+   "a",[39m
+[31m+   "b",[39m
+[2m  ][22m
+
+ ❯ src/lib/game/huella.test.ts:34:19
+     32|     expect(reads).toEqual(['a', 'b']);
+     33|     expect(await receiptsOf(db, ['a', 'b'], now + RECEIPTS_TTL_MS - 1)…
+     34|     expect(reads).toEqual(['a', 'b']);
+       |                   ^
+     35|     expect((await receiptsOf(db, ['b', 'c'], now + 1)).get('c')).toEqu…
+     36|     expect(reads).toEqual(['a', 'b', 'c']);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 skipped (7)
+   Start at  22:20:43
+   Duration  209ms (transform 43ms, setup 12ms, collect 32ms, tests 8ms, environment 0ms, prepare 47ms)
+
