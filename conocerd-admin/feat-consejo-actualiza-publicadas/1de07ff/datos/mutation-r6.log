@@ -1,0 +1,84 @@
+# R6 at 1de07ff, with R3.patch applied
+# $ pnpm exec vitest run src/editorial/cambio-publicado.test.ts
+
+ RUN  v4.1.10 /home/decruce/dev/wt/conocerd-admin/feat/consejo-actualiza-publicadas
+
+ ❯ src/editorial/cambio-publicado.test.ts (4 tests | 3 failed) 14ms
+     × cuenta la portada que el panel guarda fuera de la galería 10ms
+     × nombra la foto que sigue en la ficha y perdería su crédito, no la que se cambió por otra 2ms
+     × una foto que se vuelve a subir sin su autor lo pierde, aunque conserve la licencia 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/editorial/cambio-publicado.test.ts > perdidasDe > cuenta la portada que el panel guarda fuera de la galería
+AssertionError: expected { antes: 2, despues: 2, …(2) } to match object { antes: 3, despues: 2 }
+(2 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "antes": 3,
++   "antes": 2,
+    "despues": 2,
+  }
+
+ ❯ src/editorial/cambio-publicado.test.ts:12:41
+     10|       { campo: 'imageUrls', antes: [foto('a'), foto('b')], despues: [f…
+     11|     ];
+     12|     expect(resumirCambio(cambio).fotos).toMatchObject({ antes: 3, desp…
+       |                                         ^
+     13|     expect(perdidasDe(cambio)).toEqual(['fotos (de 3 a 2)']);
+     14|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  src/editorial/cambio-publicado.test.ts > perdidasDe > nombra la foto que sigue en la ficha y perdería su crédito, no la que se cambió por otra
+AssertionError: expected [] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+- [
+-   "autor de la foto de https://ejemplo.do/a",
+-   "licencia de la foto de https://ejemplo.do/a",
+- ]
++ []
+
+ ❯ src/editorial/cambio-publicado.test.ts:20:32
+     18|     const despues = [{ url: foto('n1'), author: null, license: null, s…
+     19|     const cambio = [{ campo: 'photoMeta', antes, despues }];
+     20|     expect(perdidasDe(cambio)).toEqual(['autor de la foto de https://e…
+       |                                ^
+     21|     expect(resumirCambio(cambio).fotos).toMatchObject({ conAutorAntes:…
+     22|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  src/editorial/cambio-publicado.test.ts > perdidasDe > una foto que se vuelve a subir sin su autor lo pierde, aunque conserve la licencia
+AssertionError: expected [] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+- [
+-   "autor de la foto de https://ejemplo.do/a",
+- ]
++ []
+
+ ❯ src/editorial/cambio-publicado.test.ts:26:91
+     24|   it('una foto que se vuelve a subir sin su autor lo pierde, aunque co…
+     25|     const meta = (...autores: Array<string | null>) => autores.map((au…
+     26|     expect(perdidasDe([{ campo: 'photoMeta', antes: meta('Ana'), despu…
+       |                                                                                           ^
+     27|     // Dos fotos de la misma página: que una conserve su autor no tapa…
+     28|     expect(perdidasDe([{ campo: 'photoMeta', antes: meta('Ana', 'Ana')…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 1 passed (4)
+   Start at  16:16:32
+   Duration  242ms (transform 39ms, setup 0ms, import 54ms, tests 14ms, environment 0ms)
+
