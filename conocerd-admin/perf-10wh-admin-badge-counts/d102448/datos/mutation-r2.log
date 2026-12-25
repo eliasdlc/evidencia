@@ -1,0 +1,171 @@
+# R2 at d102448, with R2.patch applied
+# $ pnpm exec vitest run src/shell/pendientes.test.ts
+
+ RUN  v4.1.10 /mnt/data/home/.t3/worktrees/ConoceRD/t3-4fd5f0fb-b269be23ba85b550/admin
+
+ ❯ src/shell/pendientes.test.ts (18 tests | 11 failed) 53ms
+     × da lo mismo que la cola de la pantalla, también con estados ausentes, desconocidos o de otro tipo 7ms
+     × un documento sin estado cuenta como que espera 1ms
+     × da lo mismo que la cola de la pantalla, también con estados ausentes, desconocidos o de otro tipo 1ms
+     × un documento sin estado cuenta como que espera 0ms
+     × da lo mismo que la cola de la pantalla, también con estados ausentes, desconocidos o de otro tipo 1ms
+     × un documento sin estado cuenta como que espera 0ms
+     × no leen ningún documento de las tres colas, solo los reportes abiertos 34ms
+     × cada cola pide sus dos cuentas a la vez 1ms
+     × si falla "count destinationRequests" falla el marco, no enseña un número inventado 2ms
+     × si falla "count problemReports" falla el marco, no enseña un número inventado 1ms
+     × si falla "count publishedRoutes" falla el marco, no enseña un número inventado 1ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 11 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/shell/pendientes.test.ts > el contador de 'destinationRequests' > da lo mismo que la cola de la pantalla, también con estados ausentes, desconocidos o de otro tipo
+ FAIL  src/shell/pendientes.test.ts > el contador de 'publishedRoutes' > da lo mismo que la cola de la pantalla, también con estados ausentes, desconocidos o de otro tipo
+AssertionError: [{"status":"atendido"},{"status":"PENDING"},{"status":"Approved"},{"status":"PENDING"},{"status":{"approved":true}},{"status":"approved"},{"status":"approved"},{"status":1},{"status":null},{"status":true},{"status":"PENDING"},{"status":{"approved":true}},{"status":["cerrado"]},{"status":"approved"},{"status":"pending"},{"status":"PENDING"},{"status":"pending"},{"status":"approved"},{"status":"atendido"},{"status":0}]: expected 2 to be 16 // Object.is equality
+
+- Expected
++ Received
+
+- 16
++ 2
+
+ ❯ src/shell/pendientes.test.ts:108:52
+    106|       });
+    107|       bd.colecciones.set(coleccion, docs);
+    108|       expect(await cuenta(), JSON.stringify(docs)).toBe(await enLaPant…
+       |                                                    ^
+    109|     }
+    110|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/11]⎯
+
+ FAIL  src/shell/pendientes.test.ts > el contador de 'destinationRequests' > un documento sin estado cuenta como que espera
+ FAIL  src/shell/pendientes.test.ts > el contador de 'problemReports' > un documento sin estado cuenta como que espera
+ FAIL  src/shell/pendientes.test.ts > el contador de 'publishedRoutes' > un documento sin estado cuenta como que espera
+AssertionError: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ src/shell/pendientes.test.ts:114:28
+    112|   it('un documento sin estado cuenta como que espera', async () => {
+    113|     bd.colecciones.set(coleccion, [{}, { [campo]: cerrados[0] }]);
+    114|     expect(await cuenta()).toBe(1);
+       |                            ^
+    115|   });
+    116|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/11]⎯
+
+ FAIL  src/shell/pendientes.test.ts > el contador de 'problemReports' > da lo mismo que la cola de la pantalla, también con estados ausentes, desconocidos o de otro tipo
+AssertionError: [{"estado":"atendido"},{"estado":"PENDING"},{"estado":"Approved"},{"estado":"PENDING"},{"estado":{"approved":true}},{"estado":"abierto"},{"estado":"abierto"},{"estado":1},{"estado":null},{"estado":true},{"estado":"PENDING"},{"estado":{"approved":true}},{"estado":["cerrado"]},{"estado":"abierto"},{"estado":"cerrado"},{"estado":"PENDING"},{"estado":"cerrado"},{"estado":"abierto"},{"estado":"atendido"},{"estado":0}]: expected 4 to be 18 // Object.is equality
+
+- Expected
++ Received
+
+- 18
++ 4
+
+ ❯ src/shell/pendientes.test.ts:108:52
+    106|       });
+    107|       bd.colecciones.set(coleccion, docs);
+    108|       expect(await cuenta(), JSON.stringify(docs)).toBe(await enLaPant…
+       |                                                    ^
+    109|     }
+    110|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/11]⎯
+
+ FAIL  src/shell/pendientes.test.ts > los contadores del marco > no leen ningún documento de las tres colas, solo los reportes abiertos
+AssertionError: expected +0 to be 3 // Object.is equality
+
+- Expected
++ Received
+
+- 3
++ 0
+
+ ❯ src/shell/pendientes.test.ts:139:41
+    137|     const cuentas = await pendientesPorModulo();
+    138|     expect(Object.fromEntries(bd.leidos)).toEqual({ [REPORTES]: 1 });
+    139|     expect(cuentas.get('/solicitudes')).toBe(3);
+       |                                         ^
+    140|     expect(cuentas.get('/mensajes')).toBe(3);
+    141|     expect(cuentas.get('/moderacion')).toBe(4);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/11]⎯
+
+ FAIL  src/shell/pendientes.test.ts > los contadores del marco > cada cola pide sus dos cuentas a la vez
+AssertionError: expected 1 to be 2 // Object.is equality
+
+- Expected
++ Received
+
+- 2
++ 1
+
+ ❯ src/shell/pendientes.test.ts:147:30
+    145|     llenar(5);
+    146|     await contarEsperando(SOLICITUDES, 'status', SOLICITUDES_CERRADAS);
+    147|     expect(bd.maximoEnVuelo).toBe(2);
+       |                              ^
+    148|   });
+    149|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/11]⎯
+
+ FAIL  src/shell/pendientes.test.ts > los contadores del marco > si falla "count destinationRequests" falla el marco, no enseña un número inventado
+ FAIL  src/shell/pendientes.test.ts > los contadores del marco > si falla "count problemReports" falla el marco, no enseña un número inventado
+ FAIL  src/shell/pendientes.test.ts > los contadores del marco > si falla "count publishedRoutes" falla el marco, no enseña un número inventado
+AssertionError: promise resolved "Map{ '/destinos' => +0, …(22) }" instead of rejecting
+
+- Expected:
+Error {
+  "message": "rejected promise",
+}
+
++ Received:
+Map {
+  "/destinos" => 0,
+  "/cobertura" => 0,
+  "/destinos/ubicaciones" => 0,
+  "/destinos/fotos-dueno" => 0,
+  "/destinos/recompensas" => 0,
+  "/rutas" => 0,
+  "/solicitudes" => 0,
+  "/eventos" => 0,
+  "/hoy" => 0,
+  "/puntos" => 0,
+  "/moderacion" => 1,
+  "/resenas" => 0,
+  "/aportes" => 0,
+  "/curadores" => 0,
+  "/mensajes" => 0,
+  "/notificaciones" => 0,
+  "/testers" => 0,
+  "/testers/solicitudes" => 0,
+  "/usuarios" => 0,
+  "/invitaciones" => 0,
+  "/informe-mensual" => 0,
+  "/estado" => 0,
+  "/bitacora" => 0,
+}
+
+ ❯ src/shell/pendientes.test.ts:155:42
+    153|       llenar(5);
+    154|       bd.falla = falla;
+    155|       await expect(pendientesPorModulo()).rejects.toThrow(`falla ${fal…
+       |                                          ^
+    156|     },
+    157|   );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/11]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  11 failed | 7 passed (18)
+   Start at  22:21:12
+   Duration  513ms (transform 208ms, setup 0ms, import 337ms, tests 53ms, environment 0ms)
+
