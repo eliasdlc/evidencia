@@ -1,0 +1,42 @@
+# R9 at 4b80067, with no-cache.patch applied
+# $ pnpm exec vitest run test/passport-v2.test.ts -t "share one read of a place"
+
+ RUN  v3.2.7 /mnt/data/home/.t3/worktrees/ConoceRD/t3-acca25ee-d68e917d2756eb4c/api
+
+ ❯ test/passport-v2.test.ts (7 tests | 1 failed | 6 skipped) 1130ms
+   ↓ passport v2 against Auth and Firestore > fog is distinct verified places over published places; stamp-only visits and the home province never count
+   ↓ passport v2 against Auth and Firestore > rank: Confiable at level 3 with 3 accepted, Curador when named, Nuevo after 3 rejections in 30 days
+   ↓ passport v2 against Auth and Firestore > streak: Santo Domingo months of verified visits and accepted contributions, one freeze per quarter
+   ↓ passport v2 against Auth and Firestore > huella: distinct other travelers verified after the acceptance; self, earlier and stamp-only visits never count
+   × passport v2 against Auth and Firestore > huella: the passport and the album of every contributor share one read of a place, each without themselves 557ms
+     → expected 2 to be 1 // Object.is equality
+   ↓ passport v2 against Auth and Firestore > GET /me/passport answers v2 next to the carnival fields, only to its caller
+   ↓ passport v2 against Auth and Firestore > GET /game/xp-table is public, cacheable for an hour, and returns the server constants
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/passport-v2.test.ts > passport v2 against Auth and Firestore > huella: the passport and the album of every contributor share one read of a place, each without themselves
+AssertionError: expected 2 to be 1 // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 1[39m
+[31m+ 2[39m
+
+ ❯ test/passport-v2.test.ts:230:23
+    228|       expect(anaPassport.huella).toEqual({ week: 2, total: 2 });
+    229|       expect(anaSeal).toBe(2);
+    230|       expect(reads()).toBe(1);
+       |                       ^
+    231|       // Ana's visit came before Luis's acceptance, and his own never …
+    232|       expect((await passport.passportOf(luis, now)).huella).toEqual({ …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 skipped (7)
+   Start at  22:20:51
+   Duration  1.60s (transform 408ms, setup 13ms, collect 276ms, tests 1.13s, environment 0ms, prepare 46ms)
+
