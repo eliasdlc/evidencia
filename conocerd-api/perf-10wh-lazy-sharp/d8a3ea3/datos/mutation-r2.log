@@ -1,0 +1,52 @@
+# R2 at d8a3ea3, with load-inside-try.patch applied
+# $ pnpm exec vitest run src/lib/sharp-lazy.test.ts -t "el fallo es del servidor"
+
+ RUN  v3.2.7 /mnt/data/home/.t3/worktrees/ConoceRD/t3-403ace30-5b5c4c008e36cd56/api
+
+ ❯ src/lib/sharp-lazy.test.ts (11 tests | 2 failed | 9 skipped) 871ms
+   ↓ sharp se carga solo al codificar > importar me/devices/{id} no lo carga
+   ↓ sharp se carga solo al codificar > importar me/notices/{id}/events no lo carga
+   ↓ sharp se carga solo al codificar > importar me/rewards no lo carga
+   ↓ sharp se carga solo al codificar > importar reviews no lo carga
+   ↓ sharp se carga solo al codificar > importar reviews/helpful no lo carga
+   ↓ sharp se carga solo al codificar > importar review-reply no lo carga
+   ↓ sharp se carga solo al codificar > importar reports no lo carga
+   ↓ sharp se carga solo al codificar > importar admin/business-photos/review no lo carga
+   ↓ sharp se carga solo al codificar > una foto que ya venía limpia no lo carga; la primera que hay que codificar sí, y una sola vez
+   × si sharp no carga, el fallo es del servidor > cleanStagedPhoto no culpa a la foto: la respuesta es un 500 y no un 422 photo_rejected 857ms
+     → expected ApiError: La foto no se pudo leer { …(3) } to not be an instance of ApiError
+   × si sharp no carga, el fallo es del servidor > makeVariants no dice que el archivo sea ilegible 13ms
+     → expected PhotoVariantError: El archivo no es una i… to not be an instance of PhotoVariantError
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/sharp-lazy.test.ts > si sharp no carga, el fallo es del servidor > cleanStagedPhoto no culpa a la foto: la respuesta es un 500 y no un 422 photo_rejected
+AssertionError: expected ApiError: La foto no se pudo leer { …(3) } to not be an instance of ApiError
+ ❯ src/lib/sharp-lazy.test.ts:71:23
+     69|     expect(probe.loads).toBe(1);
+     70|     expect(error).toBeInstanceOf(Error);
+     71|     expect(error).not.toBeInstanceOf(ApiError);
+       |                       ^
+     72|     const response = errorResponse(error);
+     73|     expect(response.status).toBe(500);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/lib/sharp-lazy.test.ts > si sharp no carga, el fallo es del servidor > makeVariants no dice que el archivo sea ilegible
+AssertionError: expected PhotoVariantError: El archivo no es una i… to not be an instance of PhotoVariantError
+ ❯ src/lib/sharp-lazy.test.ts:85:23
+     83|     expect(probe.loads).toBe(1);
+     84|     expect(error).toBeInstanceOf(Error);
+     85|     expect(error).not.toBeInstanceOf(PhotoVariantError);
+       |                       ^
+     86|   });
+     87| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 9 skipped (11)
+   Start at  23:54:49
+   Duration  1.22s (transform 296ms, setup 20ms, collect 56ms, tests 871ms, environment 0ms, prepare 79ms)
+
