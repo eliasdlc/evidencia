@@ -1,0 +1,70 @@
+before = origin/dev 5ff5637, after = d8a3ea3, both next build, Node v26.13.1, laptop, shared with other agents
+# what the old import added, timed inside the built route's process (marginal.sh, n=15 after 1 warmup)
+warm me/devices/[installationId] n=15 sharp load wall med 12 min 10 worst 15 ms, cpu med 18 ms, RSS +7.8 MB
+warm me/rewards n=15 sharp load wall med 13 min 11 worst 14 ms, cpu med 18 ms, RSS +7.6 MB
+warm reports n=15 sharp load wall med 12 min 12 worst 17 ms, cpu med 18 ms, RSS +7.8 MB
+evicted me/devices/[installationId] n=15 sharp load wall med 38 min 31 worst 52 ms, cpu med 27 ms, RSS +7.6 MB
+evicted me/rewards n=15 sharp load wall med 33 min 30 worst 45 ms, cpu med 24 ms, RSS +7.7 MB
+evicted reports n=15 sharp load wall med 31 min 25 worst 53 ms, cpu med 25 ms, RSS +7.6 MB
+cpu25 me/devices/[installationId] n=15 sharp load wall med 122 min 105 worst 215 ms, cpu med 42 ms, RSS +7.7 MB
+cpu25 me/rewards n=15 sharp load wall med 110 min 101 worst 212 ms, cpu med 27 ms, RSS +7.6 MB
+cpu25 reports n=15 sharp load wall med 113 min 99 worst 315 ms, cpu med 31 ms, RSS +7.7 MB
+
+# whole route load, fresh process, order alternated (bench-load.py). 'evict' = traced files dropped from the page cache first
+mode=plain runs=21, load at start (25.0517578125, 18.48828125, 17.380859375)
+me/devices/[installationId] before  wall med  1020 worst  2865 | cpu med 1184 | rss med 142.6 | libvips mapped 21/21
+me/devices/[installationId] after   wall med  1053 worst  2287 | cpu med 1191 | rss med 129.8 | libvips mapped 0/21
+                            paired before-after: wall med -86 ms, cpu med -60 ms, after faster in 8/21
+me/rewards                  before  wall med   566 worst  1182 | cpu med  717 | rss med 139.8 | libvips mapped 21/21
+me/rewards                  after   wall med   583 worst  1054 | cpu med  739 | rss med 129.6 | libvips mapped 0/21
+                            paired before-after: wall med +24 ms, cpu med +8 ms, after faster in 13/21
+reports                     before  wall med   406 worst   672 | cpu med  504 | rss med 137.2 | libvips mapped 21/21
+reports                     after   wall med   363 worst   706 | cpu med  468 | rss med 129.9 | libvips mapped 0/21
+                            paired before-after: wall med +26 ms, cpu med +23 ms, after faster in 15/21
+reviews                     before  wall med   682 worst  2592 | cpu med  840 | rss med 136.5 | libvips mapped 21/21
+reviews                     after   wall med   641 worst  1764 | cpu med  760 | rss med 129.6 | libvips mapped 0/21
+                            paired before-after: wall med +32 ms, cpu med +30 ms, after faster in 12/21
+load at end (16.97314453125, 17.38671875, 17.1728515625)
+mode=quota runs=9, load at start (49.541015625, 35.6806640625, 25.04345703125)
+me/devices/[installationId] before  wall med  4615 worst  5104 | cpu med 1157 | rss med 142.6 | libvips mapped 9/9
+me/devices/[installationId] after   wall med  4112 worst  5608 | cpu med 1028 | rss med 129.9 | libvips mapped 0/9
+                            paired before-after: wall med +94 ms, cpu med +25 ms, after faster in 6/9
+me/rewards                  before  wall med  3502 worst  5203 | cpu med  862 | rss med 139.8 | libvips mapped 9/9
+me/rewards                  after   wall med  2898 worst  4300 | cpu med  713 | rss med 131.3 | libvips mapped 0/9
+                            paired before-after: wall med +194 ms, cpu med +31 ms, after faster in 6/9
+reports                     before  wall med  2107 worst  3989 | cpu med  528 | rss med 136.8 | libvips mapped 9/9
+reports                     after   wall med  2315 worst  3509 | cpu med  589 | rss med 129.8 | libvips mapped 0/9
+                            paired before-after: wall med -90 ms, cpu med -10 ms, after faster in 3/9
+reviews                     before  wall med  1700 worst  2112 | cpu med  420 | rss med 138.5 | libvips mapped 9/9
+reviews                     after   wall med  1600 worst  3095 | cpu med  395 | rss med 128.6 | libvips mapped 0/9
+                            paired before-after: wall med +101 ms, cpu med +30 ms, after faster in 7/9
+load at end (4.67919921875, 16.98974609375, 20.08447265625)
+mode=evict runs=9, load at start (7.546875, 15.31689453125, 19.25732421875)
+me/devices/[installationId] before  wall med   430 worst   560 | cpu med  419 | rss med 142.7 | libvips mapped 9/9
+me/devices/[installationId] after   wall med   360 worst   418 | cpu med  398 | rss med 130.3 | libvips mapped 0/9
+                            paired before-after: wall med +64 ms, cpu med +20 ms, after faster in 8/9
+me/rewards                  before  wall med   406 worst  2910 | cpu med  402 | rss med 140.0 | libvips mapped 9/9
+me/rewards                  after   wall med   340 worst   535 | cpu med  383 | rss med 130.3 | libvips mapped 0/9
+                            paired before-after: wall med +70 ms, cpu med +17 ms, after faster in 8/9
+reports                     before  wall med   384 worst   415 | cpu med  376 | rss med 137.1 | libvips mapped 9/9
+reports                     after   wall med   315 worst   364 | cpu med  342 | rss med 130.3 | libvips mapped 0/9
+                            paired before-after: wall med +63 ms, cpu med +25 ms, after faster in 9/9
+reviews                     before  wall med   393 worst   627 | cpu med  376 | rss med 138.6 | libvips mapped 9/9
+reviews                     after   wall med   317 worst   350 | cpu med  349 | rss med 129.4 | libvips mapped 0/9
+                            paired before-after: wall med +70 ms, cpu med +27 ms, after faster in 9/9
+load at end (5.73828125, 13.6064453125, 18.46630859375)
+# repeat of plain
+mode=plain runs=21, load at start (11.72998046875, 11.04833984375, 16.0419921875)
+me/devices/[installationId] before  wall med   586 worst   949 | cpu med  712 | rss med 142.6 | libvips mapped 21/21
+me/devices/[installationId] after   wall med   528 worst   675 | cpu med  661 | rss med 130.2 | libvips mapped 0/21
+                            paired before-after: wall med +158 ms, cpu med +193 ms, after faster in 13/21
+me/rewards                  before  wall med  1010 worst  2039 | cpu med 1164 | rss med 140.1 | libvips mapped 21/21
+me/rewards                  after   wall med   738 worst  2382 | cpu med  887 | rss med 129.9 | libvips mapped 0/21
+                            paired before-after: wall med +281 ms, cpu med +266 ms, after faster in 17/21
+reports                     before  wall med   331 worst  1080 | cpu med  425 | rss med 137.4 | libvips mapped 21/21
+reports                     after   wall med   336 worst   891 | cpu med  452 | rss med 129.6 | libvips mapped 0/21
+                            paired before-after: wall med +11 ms, cpu med +4 ms, after faster in 13/21
+reviews                     before  wall med   546 worst  1039 | cpu med  693 | rss med 137.7 | libvips mapped 21/21
+reviews                     after   wall med   709 worst  1228 | cpu med  847 | rss med 129.1 | libvips mapped 0/21
+                            paired before-after: wall med -95 ms, cpu med -98 ms, after faster in 5/21
+load at end (14.38232421875, 12.76904296875, 15.92431640625)
