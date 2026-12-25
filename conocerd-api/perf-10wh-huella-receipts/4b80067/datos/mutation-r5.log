@@ -1,0 +1,46 @@
+# R5 at 4b80067, with first-caller-leaks.patch applied
+# $ pnpm exec vitest run src/lib/game/huella.test.ts -t "leaves out each caller"
+
+ RUN  v3.2.7 /mnt/data/home/.t3/worktrees/ConoceRD/t3-acca25ee-d68e917d2756eb4c/api
+
+ ❯ src/lib/game/huella.test.ts (7 tests | 1 failed | 6 skipped) 11ms
+   ↓ receiptsOf > reads each place once for every request inside the TTL, and only the places it does not have
+   ↓ receiptsOf > shares one read per place between two requests at the same time
+   ↓ receiptsOf > reads an expired place again and sees the visits since
+   ↓ receiptsOf > does not cache a failed read: the next request reads that place again, and only that one
+   ↓ receiptsOf > stops waiting on a read that never answers
+   × receiptsOf > leaves out each caller, never the caller who filled the cache 9ms
+     → expected { week: 2, total: 2 } to deeply equal { week: 3, total: 3 }
+   ↓ receiptsOf > holds a bounded number of receipts: the oldest places leave, and the caller still gets all of them
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/game/huella.test.ts > receiptsOf > leaves out each caller, never the caller who filled the cache
+AssertionError: expected { week: 2, total: 2 } to deeply equal { week: 3, total: 3 }
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "total": 3,[39m
+[32m-   "week": 3,[39m
+[31m+   "total": 2,[39m
+[31m+   "week": 2,[39m
+[2m  }[22m
+
+ ❯ src/lib/game/huella.test.ts:81:32
+     79|     expect(await seenBy('ana')).toEqual({ week: 2, total: 2 });
+     80|     // Someone who never went to the place: Ana is one of the three th…
+     81|     expect(await seenBy(null)).toEqual({ week: 3, total: 3 });
+       |                                ^
+     82|     // The acceptance date is the caller's too.
+     83|     expect(huellaOf(new Map([['a', now - 1000]]), await receiptsOf(db,…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 skipped (7)
+   Start at  22:21:17
+   Duration  242ms (transform 42ms, setup 13ms, collect 33ms, tests 11ms, environment 0ms, prepare 53ms)
+
