@@ -1,0 +1,149 @@
+# R1 at 1de07ff, with mcp/herramientas.ts back at 32520b7
+# $ pnpm exec vitest run mcp/herramientas.test.ts -t 'leer_ficha le da al juez lo que cambia'
+
+ RUN  v4.1.10 /home/decruce/dev/wt/conocerd-admin/feat/consejo-actualiza-publicadas
+
+ ❯ mcp/herramientas.test.ts (68 tests | 1 failed | 67 skipped) 30ms
+     × leer_ficha le da al juez lo que cambia y la huella, y con ella el consejo publica la corrección 29ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  mcp/herramientas.test.ts > publicar_por_consejo sobre un lugar ya publicado > leer_ficha le da al juez lo que cambia y la huella, y con ella el consejo publica la corrección
+AssertionError: expected { ok: true, datos: { …(12) } } to match object { ok: true, …(1) }
+(14 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "datos": {
+-     "publicada": {
+-       "cambios": [
++     "avisos": [
+        {
+-           "antes": {
+-             "es": "Corta",
++         "aviso": "La nota de la fuente de name.es no trae la calificación, la cantidad de reseñas, el mes y el año de la reseña más reciente. Es lo que lee el juez para saber que el lugar sigue abierto: escríbelo con la segunda señal y su fecha (\"Maps 4.6 con 312 reseñas, la última de oct 2026; Facebook publicó el 14 nov 2026\"). En un lugar natural sin reseñas, di las dos fuentes que coinciden en nombre y ubicación",
++         "campo": "name.es",
+        },
+-           "campo": "description",
+-           "despues": {
+-             "es": "Más completa",
++       {
++         "aviso": "Falta name.en: sin él \"Datos básicos\" queda con \"Revisar contenido en inglés\" y la ficha no publica. Si el nombre es propio, va igual que name.es",
++         "campo": "name.en",
++       },
++     ],
++     "datos": {
++       "name": {
++         "es": "Fixture Uno",
+        },
+      },
++     "fotos": [
++       {
++         "assetId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
++         "autor": null,
++         "licencia": null,
++         "muestra": null,
++         "pagina": null,
++         "rol": "portada",
++         "url": "https://fotos.ejemplo.do/portada.jpg",
++       },
+      ],
+-       "fotos": {
+-         "antes": 2,
+-         "despues": 6,
++     "fuentes": [
++       {
++         "campo": "name.es",
++         "fuente": "https://ejemplo.do/ficha",
++         "nota": "Fixture",
++       },
++       {
++         "campo": "description.es",
++         "fuente": "https://ejemplo.do/ficha",
++         "nota": "Fixture",
++       },
++       {
++         "campo": "latitude",
++         "fuente": "https://ejemplo.do/ficha",
++         "nota": "Fixture",
+        },
+-       "fotosPublicadas": [
+-         "https://fotos.ejemplo.do/2-0.webp",
+-         "https://fotos.ejemplo.do/2-1.webp",
++       {
++         "campo": "longitude",
++         "fuente": "https://ejemplo.do/ficha",
++         "nota": "Fixture",
++       },
+      ],
+-       "huella": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+-       "sePierde": [],
++     "id": "jar-fixture-uno",
++     "llegada": {
++       "tipo": "sin_lugar",
++     },
++     "pasos": [
++       {
++         "falta": [
++           "Falta la descripción en español",
++           "La provincia no es una de las 32",
++           "Falta categoría",
++           "Revisar contenido en inglés",
++         ],
++         "frena": true,
++         "paso": "Datos básicos",
++       },
++       {
++         "falta": [
++           "Falta marcar el lugar en el mapa",
++         ],
++         "frena": true,
++         "paso": "Ubicación",
++       },
++       {
++         "falta": [],
++         "frena": true,
++         "paso": "Fotos",
++       },
++       {
++         "falta": [
++           "Nadie confirmó las fuentes",
++         ],
++         "frena": false,
++         "paso": "Fuentes",
++       },
++       {
++         "falta": [
++           "Nadie confirmó cómo se llega",
++         ],
++         "frena": false,
++         "paso": "Acceso",
+        },
++     ],
++     "problemasDeImportacion": [],
++     "publicado": null,
++     "revision": 3,
++     "textoAjeno": [],
++     "tipo": "borrador",
+    },
+    "ok": true,
+  }
+
+ ❯ mcp/herramientas.test.ts:480:19
+    478|     const { herramienta, publicacion } = correccion();
+    479|     const ficha = await herramienta('leer_ficha').ejecutar({ id: listo…
+    480|     expect(ficha).toMatchObject({ ok: true, datos: { publicada: { huel…
+       |                   ^
+    481|     expect(await herramienta('publicar_por_consejo').ejecutar({ ...ped…
+    482|     expect(publicacion.aprobar).toHaveBeenCalledWith(expect.objectCont…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 67 skipped (68)
+   Start at  16:16:07
+   Duration  702ms (transform 307ms, setup 0ms, import 511ms, tests 30ms, environment 0ms)
+
