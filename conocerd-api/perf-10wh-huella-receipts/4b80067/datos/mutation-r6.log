@@ -1,0 +1,44 @@
+# R6 at 4b80067, with no-cap.patch applied
+# $ pnpm exec vitest run src/lib/game/huella.test.ts -t "holds a bounded number"
+
+ RUN  v3.2.7 /mnt/data/home/.t3/worktrees/ConoceRD/t3-acca25ee-d68e917d2756eb4c/api
+
+ ❯ src/lib/game/huella.test.ts (7 tests | 1 failed | 6 skipped) 60ms
+   ↓ receiptsOf > reads each place once for every request inside the TTL, and only the places it does not have
+   ↓ receiptsOf > shares one read per place between two requests at the same time
+   ↓ receiptsOf > reads an expired place again and sees the visits since
+   ↓ receiptsOf > does not cache a failed read: the next request reads that place again, and only that one
+   ↓ receiptsOf > stops waiting on a read that never answers
+   ↓ receiptsOf > leaves out each caller, never the caller who filled the cache
+   × receiptsOf > holds a bounded number of receipts: the oldest places leave, and the caller still gets all of them 59ms
+     → expected [] to deeply equal [ 'p0' ]
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/game/huella.test.ts > receiptsOf > holds a bounded number of receipts: the oldest places leave, and the caller still gets all of them
+AssertionError: expected [] to deeply equal [ 'p0' ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [[39m
+[32m-   "p0",[39m
+[32m- ][39m
+[31m+ [][39m
+
+ ❯ src/lib/game/huella.test.ts:97:19
+     95|     expect(reads).toEqual([]);
+     96|     await receiptsOf(db, ['p0'], now + 2);
+     97|     expect(reads).toEqual(['p0']);
+       |                   ^
+     98|   });
+     99| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 skipped (7)
+   Start at  22:21:23
+   Duration  283ms (transform 47ms, setup 15ms, collect 33ms, tests 60ms, environment 0ms, prepare 51ms)
+
