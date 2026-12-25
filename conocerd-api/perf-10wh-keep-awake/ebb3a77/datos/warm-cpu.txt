@@ -1,0 +1,14 @@
+node warmcpu.cjs iso/api-main 15 : the built main function of 847f3aa, Node 24.22, laptop, fake local Firestore.
+Each line is a fresh process: one cold /health, then 15 warm ones. CPU includes the small local client in the same process.
+{"coldStatus":200,"processCpuAfterCold_ms":1873,"n":15,"warmCpu_ms_median_worst":[24.1,50.7],"warmWall_ms_median_worst":[40.4,87.8],"ok":true}
+{"coldStatus":200,"processCpuAfterCold_ms":1878,"n":15,"warmCpu_ms_median_worst":[30.8,47.8],"warmWall_ms_median_worst":[37.8,98.1],"ok":true}
+{"coldStatus":200,"processCpuAfterCold_ms":1867,"n":15,"warmCpu_ms_median_worst":[17.5,52],"warmWall_ms_median_worst":[23.9,65.7],"ok":true}
+{"coldStatus":200,"processCpuAfterCold_ms":1533,"n":15,"warmCpu_ms_median_worst":[17,28.6],"warmWall_ms_median_worst":[24.8,39.7],"ok":true}
+{"coldStatus":200,"processCpuAfterCold_ms":1366,"n":15,"warmCpu_ms_median_worst":[11.5,109.1],"warmWall_ms_median_worst":[11.3,35],"ok":true}
+one slow core (taskset -c 14):
+{"coldStatus":200,"processCpuAfterCold_ms":1165,"n":15,"warmCpu_ms_median_worst":[10.8,41.7],"warmWall_ms_median_worst":[14.7,118.3],"ok":true}
+{"coldStatus":200,"processCpuAfterCold_ms":1463,"n":15,"warmCpu_ms_median_worst":[12.3,25.4],"warmWall_ms_median_worst":[15.9,29.6],"ok":true}
+{"coldStatus":200,"processCpuAfterCold_ms":1591,"n":15,"warmCpu_ms_median_worst":[12.8,33.3],"warmWall_ms_median_worst":[16.4,38.1],"ok":true}
+{"coldStatus":200,"processCpuAfterCold_ms":949,"n":15,"warmCpu_ms_median_worst":[12.8,80.8],"warmWall_ms_median_worst":[16.1,31.5],"ok":true}
+ 09:15:31 up 1 day,  8:15,  2 users,  load average: 7.45, 13.17, 24.06
+Note: the slow-core group has 4 runs, not 5: the fake Firestore hit its 100 s limit before the last one.
