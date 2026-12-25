@@ -1,0 +1,60 @@
+# R4 at 51879be, with no-retry.patch applied
+# $ pnpm exec vitest run src/worker/index.test.ts
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v4.1.10 /mnt/data/home/.t3/worktrees/ConoceRD/t3-bae19388-66d4dd077673bbd7/web
+
+stdout | src/worker/index.test.ts > the Worker loads Next apart > tries a failed load again on the next request, and only once
+Attaching additional modules:
+┌──────────────────┬──────┬──────────┐
+│ Name             │ Type │ Size     │
+├──────────────────┼──────┼──────────┤
+│ next.js          │ esm  │ 0.46 KiB │
+├──────────────────┼──────┼──────────┤
+│ Total (1 module) │      │ 0.46 KiB │
+└──────────────────┴──────┴──────────┘
+
+stdout | src/worker/index.test.ts > the Worker loads Next apart > never loads a third copy when the failure meets several requests at once
+Attaching additional modules:
+┌──────────────────┬──────┬──────────┐
+│ Name             │ Type │ Size     │
+├──────────────────┼──────┼──────────┤
+│ next.js          │ esm  │ 0.46 KiB │
+├──────────────────┼──────┼──────────┤
+│ Total (1 module) │      │ 0.46 KiB │
+└──────────────────┴──────┴──────────┘
+
+ ❯ src/worker/index.test.ts (4 tests | 2 failed) 3191ms
+     × tries a failed load again on the next request, and only once 705ms
+     × never loads a third copy when the failure meets several requests at once 725ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/worker/index.test.ts > the Worker loads Next apart > tries a failed load again on the next request, and only once
+Error: next did not load, run 1
+ ❯ null.<anonymous> ../../../../../../../../tmp/worker-cdDuen/.open-next/next-aparte/next.js:5:27
+ ❯ cargarNext src/worker/index.ts:37:33
+ ❯ null.<anonymous> src/worker/index.ts:52:21
+ ❯ atender src/worker/frente.ts:131:10
+ ❯ Object.fetch src/worker/index.ts:48:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/worker/index.test.ts > the Worker loads Next apart > never loads a third copy when the failure meets several requests at once
+Error: next did not load, run 1
+ ❯ null.<anonymous> ../../../../../../../../tmp/worker-oWJ3yN/.open-next/next-aparte/next.js:5:27
+ ❯ cargarNext src/worker/index.ts:37:33
+ ❯ null.<anonymous> src/worker/index.ts:52:21
+ ❯ atender src/worker/frente.ts:131:10
+ ❯ Object.fetch src/worker/index.ts:48:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 2 passed (4)
+   Start at  08:28:26
+   Duration  4.81s (transform 231ms, setup 0ms, import 906ms, tests 3.19s, environment 0ms)
+
