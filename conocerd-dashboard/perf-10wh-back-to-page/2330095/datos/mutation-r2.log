@@ -1,0 +1,52 @@
+# R2 at 2330095, with R2.patch applied
+# $ npx vitest run src/features/negocio/hoy/HoyPage.test.tsx src/features/negocio/resenas/ResenasPage.test.tsx
+
+ RUN  v5.0.5 /mnt/data/home/.t3/worktrees/ConoceRD/t3-d7b85d68-d5b9f99bf1ad40a0/dashboard
+
+ ❯ src/features/negocio/resenas/ResenasPage.test.tsx (44 tests | 1 failed) 6356ms
+   ❯ coming back to Reseñas (8)
+     × keeps the earlier list, marked as old, when the refresh fails on the server 137ms
+ ❯ src/features/negocio/hoy/HoyPage.test.tsx (61 tests | 1 failed) 11404ms
+   ❯ coming back to Hoy (9)
+     × keeps the earlier answer, marked as old, when the refresh fails on the server 671ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/features/negocio/hoy/HoyPage.test.tsx > coming back to Hoy > keeps the earlier answer, marked as old, when the refresh fails on the server
+AssertionError: expected 'HoyComedor de pruebaNo pudimos traer …' to contain 'Lo que ves puede estar viejo.'
+
+Expected: "Lo que ves puede estar viejo."
+Received: "HoyComedor de pruebaNo pudimos traer tus númerosEl problema fue de nuestro lado o de la señal, no de tu cuenta. Tus datos no se perdieron.Intentar otra vezSi sigue pasando, avísale al equipo de ConoceRD."
+
+ ❯ src/features/negocio/hoy/HoyPage.test.tsx:352:20
+    350|     serve({ 'biz-1': new ApiError(500, 'internal', 'x') });
+    351|     await mount();
+    352|     expect(text()).toContain('Lo que ves puede estar viejo.');
+       |                    ^
+    353|     expect(text()).toContain(MODEST_TILE);
+    354|     serve({ 'biz-1': 'hang' });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/features/negocio/resenas/ResenasPage.test.tsx > coming back to Reseñas > keeps the earlier list, marked as old, when the refresh fails on the server
+AssertionError: expected 'ReseñasLos comentarios que te dejan e…' to contain 'Lo que ves puede estar viejo.'
+
+Expected: "Lo que ves puede estar viejo."
+Received: "ReseñasLos comentarios que te dejan en la app, con sus estrellas.Comedor de pruebaNo pudimos traer tus reseñasEl problema fue de nuestro lado o de la señal, no de tu cuenta. Tus reseñas no se perdieron.Intentar otra vezSi sigue pasando, avísale al equipo de ConoceRD."
+
+ ❯ src/features/negocio/resenas/ResenasPage.test.tsx:611:20
+    609|     serve({ pages: { 'biz-1': new ApiError(500, 'internal', 'x') } });
+    610|     await mount();
+    611|     expect(text()).toContain('Lo que ves puede estar viejo.');
+       |                    ^
+    612|     expect(names()).toHaveLength(2);
+    613|     serve({ pages: { 'biz-1': 'hang' } });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  2 failed | 103 passed (105)
+   Start at  10:20:16
+   Duration  12.98s (tests 84%, environment 7%, transform 5%, import 4%)
+
