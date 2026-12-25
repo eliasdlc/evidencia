@@ -1,0 +1,28 @@
+# Real builds: vercel build --prod (Vercel CLI 59.5.0, local, no upload), Next 16.3.1, Node 24.22.0, invented public values
+# before = origin/dev 5569cb9, after = f14d307. Laptop numbers.
+
+## Files Vercel puts in the proxy function (.vercel/output/functions/_middleware.func)
+before: 1187 mapped files, 13M on disk, firebase-admin files 39, @google-cloud files 71
+after: 145 mapped files, 3.9M on disk, firebase-admin files 0, @google-cloud files 0
+
+## Cold start: one fresh process per sample, before and after interleaved, order flipped each round, first round dropped, n=15
+## run.py 15 real.jsonl full,ecore,full+cc 'before|before-proxy|/|0|' 'after|after-proxy|/|0|'
+## full = any laptop core, ecore = one slow core, +cc = warm Node bytecode cache. The column after 'second' is files loaded.
+median/worst: cond, case, n, Minstr, cpu ms, total wall, boot, load, first, second, files, rss, status, load average
+full      before                     15 | 1905 | 1026/2347 | 866/2497 | 29/124 | 830/2244 | 21/195 | 2/79 | 733 | 108 | 307 | 13
+full      after                      15 | 798 | 370/867 | 275/1101 | 33/257 | 230/1000 | 24/107 | 3/26 | 125 | 79 | 307 | 13
+ecore     before                     15 | 1780 | 1157/2062 | 1138/2107 | 44/148 | 1077/1933 | 30/72 | 5/36 | 733 | 109 | 307 | 13
+ecore     after                      15 | 795 | 546/865 | 510/1076 | 52/88 | 415/901 | 25/108 | 4/11 | 125 | 80 | 307 | 13
+full+cc   before                     15 | 1474 | 778/1767 | 564/3214 | 37/293 | 486/2891 | 20/86 | 3/19 | 733 | 113 | 307 | 13
+full+cc   after                      15 | 661 | 302/832 | 283/869 | 41/215 | 231/704 | 19/35 | 2/5 | 125 | 80 | 307 | 13
+
+## Paired difference, after minus before: paired.py real.jsonl before after
+full     before -> after minstr n=15 median diff -1104 wins 15/15 min 1780->795 median 1905->798
+full     before -> after cpu    n=15 median diff -491 wins 14/15 min 443->198 median 1026->370
+full     before -> after total  n=15 median diff -402 wins 14/15 min 354->148 median 866->275
+ecore    before -> after minstr n=15 median diff -983 wins 15/15 min 1776->789 median 1780->795
+ecore    before -> after cpu    n=15 median diff -643 wins 15/15 min 529->241 median 1157->546
+ecore    before -> after total  n=15 median diff -698 wins 15/15 min 514->219 median 1138->510
+full+cc  before -> after minstr n=15 median diff -809 wins 15/15 min 1431->657 median 1474->661
+full+cc  before -> after cpu    n=15 median diff -477 wins 15/15 min 389->171 median 778->302
+full+cc  before -> after total  n=15 median diff -336 wins 15/15 min 266->122 median 564->283
