@@ -1,0 +1,53 @@
+# R6 at 2330095, with R6.patch applied
+# $ npx vitest run src/features/negocio/hoy/HoyPage.test.tsx src/features/negocio/resenas/ResenasPage.test.tsx
+
+ RUN  v5.0.5 /mnt/data/home/.t3/worktrees/ConoceRD/t3-d7b85d68-d5b9f99bf1ad40a0/dashboard
+
+ ❯ src/features/negocio/resenas/ResenasPage.test.tsx (44 tests | 2 failed) 4177ms
+   ❯ coming back to Reseñas (8)
+     × shows a reply sent before leaving 133ms
+     × a reply sent while the refresh is on its way asks again, so an older page never hides it 145ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/features/negocio/resenas/ResenasPage.test.tsx > coming back to Reseñas > shows a reply sent before leaving
+AssertionError: expected 'ReseñasLos comentarios que te dejan e…' to contain 'Gracias, Carla.'
+
+Expected: "Gracias, Carla."
+Received: "ReseñasLos comentarios que te dejan en la app, con sus estrellas.Comedor de pruebaTodasSin responderCCarlaSin respondersábado 21 de noviembreTexto de CarlaTraducir al españolResponder a Carla Avisarle al equipo de esta reseñaRDRosa D.sábado 21 de noviembreTexto de Rosa D.Traducir al españolTu respuesta (domingo 22 de noviembre)Gracias, Rosa D. Editar Avisarle al equipo de esta reseñaCargando…"
+
+ ❯ src/features/negocio/resenas/ResenasPage.test.tsx:653:20
+    651|     serve({ pages: { 'biz-1': 'hang' } });
+    652|     await mount();
+    653|     expect(text()).toContain('Gracias, Carla.');
+       |                    ^
+    654|     expect(find('Responder a Carla')).toBeUndefined();
+    655|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/features/negocio/resenas/ResenasPage.test.tsx > coming back to Reseñas > a reply sent while the refresh is on its way asks again, so an older page never hides it
+AssertionError: expected [ '/business/biz-1/reviews?limit=10' ] to have a length of 2 but got 1
+
+- Expected
++ Received
+
+- 2
++ 1
+
+ ❯ src/features/negocio/resenas/ResenasPage.test.tsx:666:18
+    664|     await type('Gracias, Carla.');
+    665|     await click(find('Mandar mi respuesta'));
+    666|     expect(gets).toHaveLength(2);
+       |                  ^
+    667|     expect(text()).toContain('Gracias, Carla.');
+    668|     expect(text()).toContain('Tu respuesta ya está publicada');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  2 failed | 103 passed (105)
+   Start at  10:21:36
+   Duration  8.28s (tests 89%, environment 8%, import 2%, transform 1%)
+
