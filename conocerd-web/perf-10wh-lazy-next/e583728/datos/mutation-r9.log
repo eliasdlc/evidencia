@@ -1,0 +1,84 @@
+# R9 at e583728, with accept-any.patch applied
+# $ pnpm exec vitest run src/worker/probar-next.test.ts
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v4.1.10 /mnt/data/home/.t3/worktrees/ConoceRD/t3-bae19388-66d4dd077673bbd7/web
+
+ ❯ src/worker/probar-next.test.ts (5 tests | 3 failed) 9486ms
+     × fails when Next throws while it loads 351ms
+     × fails on a 404 that Next did not write, and on any other status 345ms
+     × refuses requests to the network 340ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/worker/probar-next.test.ts > the build runs the packed Worker before anything is uploaded > fails when Next throws while it loads
+AssertionError: promise resolved "undefined" instead of rejecting
+
+- Expected:
+Error {
+  "message": "rejected promise",
+}
+
++ Received:
+undefined
+
+ ❯ src/worker/probar-next.test.ts:46:81
+     44|
+     45|   it("fails when Next throws while it loads", async () => {
+     46|     await expect(probar(next(PAGINA_404, 'throw new Error("next is bro…
+       |                                                                                 ^
+     47|   });
+     48|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  src/worker/probar-next.test.ts > the build runs the packed Worker before anything is uploaded > fails on a 404 that Next did not write, and on any other status
+AssertionError: promise resolved "undefined" instead of rejecting
+
+- Expected:
+Error {
+  "message": "rejected promise",
+}
+
++ Received:
+undefined
+
+ ❯ src/worker/probar-next.test.ts:50:85
+     48|
+     49|   it("fails on a 404 that Next did not write, and on any other status"…
+     50|     await expect(probar(next('return new Response("Not found", { statu…
+       |                                                                                     ^
+     51|     await expect(probar(next("return new Response(ruta);"))).rejects.t…
+     52|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  src/worker/probar-next.test.ts > the build runs the packed Worker before anything is uploaded > refuses requests to the network
+AssertionError: promise resolved "undefined" instead of rejecting
+
+- Expected:
+Error {
+  "message": "rejected promise",
+}
+
++ Received:
+undefined
+
+ ❯ src/worker/probar-next.test.ts:61:85
+     59|
+     60|   it("refuses requests to the network", async () => {
+     61|     await expect(probar(next(`await fetch("https://example.com/"); ${P…
+       |                                                                                     ^
+     62|       "request to the network: https://example.com/",
+     63|     );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 2 passed (5)
+   Start at  13:15:47
+   Duration  10.19s (transform 89ms, setup 0ms, import 602ms, tests 9.49s, environment 0ms)
+
