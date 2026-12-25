@@ -1,0 +1,141 @@
+# R3 at e583728, with unshared.patch applied
+# $ pnpm exec vitest run src/worker/index.test.ts
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v4.1.10 /mnt/data/home/.t3/worktrees/ConoceRD/t3-bae19388-66d4dd077673bbd7/web
+
+stdout | src/worker/index.test.ts > the Worker loads Next apart > shares one load between the first requests that need Next
+Attaching additional modules:
+┌──────────────────┬──────┬──────────┐
+│ Name             │ Type │ Size     │
+├──────────────────┼──────┼──────────┤
+│ next.js          │ esm  │ 0.46 KiB │
+├──────────────────┼──────┼──────────┤
+│ Total (1 module) │      │ 0.46 KiB │
+└──────────────────┴──────┴──────────┘
+
+stdout | src/worker/index.test.ts > the Worker loads Next apart > tries a failed load again on the next request, and only once
+Attaching additional modules:
+┌──────────────────┬──────┬──────────┐
+│ Name             │ Type │ Size     │
+├──────────────────┼──────┼──────────┤
+│ next.js          │ esm  │ 0.46 KiB │
+├──────────────────┼──────┼──────────┤
+│ Total (1 module) │      │ 0.46 KiB │
+└──────────────────┴──────┴──────────┘
+
+stdout | src/worker/index.test.ts > the Worker loads Next apart > never loads a third copy when the failure meets several requests at once
+Attaching additional modules:
+┌──────────────────┬──────┬──────────┐
+│ Name             │ Type │ Size     │
+├──────────────────┼──────┼──────────┤
+│ next.js          │ esm  │ 0.46 KiB │
+├──────────────────┼──────┼──────────┤
+│ Total (1 module) │      │ 0.46 KiB │
+└──────────────────┴──────┴──────────┘
+
+ ❯ src/worker/index.test.ts (4 tests | 3 failed) 2446ms
+     × shares one load between the first requests that need Next 583ms
+     × tries a failed load again on the next request, and only once 592ms
+     × never loads a third copy when the failure meets several requests at once 547ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/worker/index.test.ts > the Worker loads Next apart > shares one load between the first requests that need Next
+AssertionError: expected [ { corrida: 3, …(2) }, …(2) ] to deeply equal [ { corrida: 1, …(2) }, …(2) ]
+
+- Expected
++ Received
+
+@@ -1,13 +1,13 @@
+  [
+    {
+-     "corrida": 1,
++     "corrida": 3,
+      "cuerpo": "correo=a",
+      "metodo": "POST",
+    },
+    {
+-     "corrida": 1,
++     "corrida": 2,
+      "cuerpo": "correo=a",
+      "metodo": "POST",
+    },
+    {
+      "corrida": 1,
+
+ ❯ src/worker/index.test.ts:87:75
+     85|     const { enviarBien } = await arrancar(0);
+     86|     const esperada = { corrida: 1, metodo: "POST", cuerpo: "correo=a" …
+     87|     expect(await Promise.all([enviarBien(), enviarBien(), enviarBien()…
+       |                                                                           ^
+     88|     expect(await enviarBien()).toEqual(esperada);
+     89|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  src/worker/index.test.ts > the Worker loads Next apart > tries a failed load again on the next request, and only once
+AssertionError: expected [ { corrida: 2, …(2) }, …(2) ] to deeply equal [ { corrida: 2, …(2) }, …(2) ]
+
+- Expected
++ Received
+
+@@ -3,15 +3,15 @@
+      "corrida": 2,
+      "cuerpo": "correo=a",
+      "metodo": "POST",
+    },
+    {
+-     "corrida": 2,
++     "corrida": 4,
+      "cuerpo": "correo=a",
+      "metodo": "POST",
+    },
+    {
+-     "corrida": 2,
++     "corrida": 3,
+      "cuerpo": "correo=a",
+      "metodo": "POST",
+    },
+  ]
+
+ ❯ src/worker/index.test.ts:95:24
+     93|     await expect(enviar()).rejects.toThrow("next did not load, run 1");
+     94|     const siguientes = await Promise.all([enviarBien(), enviarBien(), …
+     95|     expect(siguientes).toEqual(Array(3).fill({ corrida: 2, metodo: "PO…
+       |                        ^
+     96|     expect(await enviarBien()).toMatchObject({ corrida: 2 });
+     97|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  src/worker/index.test.ts > the Worker loads Next apart > never loads a third copy when the failure meets several requests at once
+AssertionError: expected { corrida: 3, metodo: 'POST', …(1) } to match object { corrida: 2 }
+(2 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "corrida": 2,
++   "corrida": 3,
+  }
+
+ ❯ src/worker/index.test.ts:106:75
+    104|     const errores = juntas.flatMap((r) => (r.status === "rejected" ? […
+    105|     expect(new Set(errores)).toEqual(new Set(["next did not load, run …
+    106|     for (const r of juntas) if (r.status === "fulfilled") expect(r.val…
+       |                                                                           ^
+    107|     expect(await enviarBien()).toMatchObject({ corrida: 2 });
+    108|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 1 passed (4)
+   Start at  13:15:10
+   Duration  3.39s (transform 106ms, setup 0ms, import 838ms, tests 2.45s, environment 0ms)
+
