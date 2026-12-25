@@ -1,0 +1,13 @@
+Cost of GET /health every 4 minutes. 15 per hour, 360 per day, 10,800 in 30 days (11,160 in 31). Limits read on 25 Dec 2026.
+
+Vercel Hobby, shared by every project of the team (https://vercel.com/docs/plans/hobby):
+  Function invocations   10,800 of 1,000,000 a month                                              = 1.1%
+  Active CPU             10,800 x 11 to 31 ms (warm-cpu.txt, laptop) = 0.03 to 0.09 h of 4 h       = 0.8 to 2.3%
+  Provisioned memory     10,800 x 0.18 s x 2 GB / 3600 = 1.1 GB-h of 360 (0.18 s is the slowest
+                         warm wait of live-series.txt and includes the network, so it is a ceiling) = 0.3%
+Firestore (https://firebase.google.com/docs/firestore/quotas):
+  Reads                  1 per call (appState/statsAuthority), 360 of 50,000 a day; 10,800 a month = 0.7%
+Cloudflare Workers Free (https://developers.cloudflare.com/workers/platform/limits/):
+  Requests               360 of 100,000 a day                                                      = 0.4%
+  Cron triggers          account had 10 (this Worker 9, another Worker 1); this makes 11.
+                         Limit per account: 5 on Free, 1,000 on Paid.
