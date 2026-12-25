@@ -1,0 +1,35 @@
+# R1 at f14d307, with src/lib/entrada.ts, src/lib/sesion.ts, src/proxy.ts back at 5569cb9
+# $ pnpm exec vitest run src/proxy-ligero.test.ts
+
+ RUN  v4.1.10 /mnt/data/home/.t3/worktrees/ConoceRD/t3-8dfc87b1-020591353e895773/admin
+
+ ❯ src/proxy-ligero.test.ts (2 tests | 1 failed) 25ms
+     × nada de lo que alcanza src/proxy.ts importa firebase-admin 20ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/proxy-ligero.test.ts > el proxy arranca ligero > nada de lo que alcanza src/proxy.ts importa firebase-admin
+AssertionError: El proxy no puede cargar firebase-admin. Mueve lo que necesita a src/lib/entrada.ts, que no importa nada, e impórtalo de ahí en vez del módulo que arrastra el SDK.: expected 'src/proxy.ts -> src/lib/sesion.ts -> …' to be null
+
+- Expected:
+null
+
++ Received:
+"src/proxy.ts -> src/lib/sesion.ts -> src/lib/firebase-admin.ts -> firebase-admin/app"
+
+ ❯ src/proxy-ligero.test.ts:50:29
+     48|     const { alcanzados, camino } = await recorrer('src/proxy.ts');
+     49|
+     50|     expect(camino, ARREGLO).toBeNull();
+       |                             ^
+     51|     // Si el alias dejara de resolverse, el recorrido se quedaría en e…
+     52|     // lo de arriba pasaría sin haber mirado nada.
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+   Start at  09:34:41
+   Duration  276ms (transform 29ms, setup 0ms, import 51ms, tests 25ms, environment 0ms)
+
