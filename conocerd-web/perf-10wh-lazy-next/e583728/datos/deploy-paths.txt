@@ -1,0 +1,106 @@
+Build step and deploy paths at e583728. Nothing was uploaded: --dry-run and an invalid token.
+== pnpm cf:build in one go, Firestore blocked (catalog of the repo)
+cf-estaticos: dropped 1220 cache entries the front serves as files
+cf-estaticos: 679 pages, 428 routes behind the Worker, 117 public files; 3945 asset files after the cache copy (budget limit 20000)
+cf-next-aparte: front 611 KiB, Next apart in 4 modules (next.js 16568 KiB); it loads and answers the 404 page (checked in 2.8 s)
+real	3m46.467s
+exit 0
+== time of the last step, 5 runs on a quiet laptop (whole step, and the new check inside it)
+whole step 8123 ms, checked in 1.0 s
+whole step 7821 ms, checked in 1.1 s
+whole step 7911 ms, checked in 1.1 s
+whole step 8305 ms, checked in 1.1 s
+whole step 8617 ms, checked in 1.0 s
+== as committed
+[wrangler:info] ✨ Parsed 6 valid header rules.
+cf-next-aparte: front 611 KiB, Next apart in 4 modules (next.js 16568 KiB); it loads and answers the 404 page (checked in 1.5 s)
+(cf:deploy would go on to upload)
+exit 0
+== broken on purpose: the real Next throws as it loads
+[wrangler:info] ✨ Parsed 6 valid header rules.
+cf-next-aparte: the packed Worker cannot answer with Next: /cf-build-no-existe answered 500, not Next's 404 page: Error: injected: Next cannot load
+    at async Object.fetch (file://node_modules/.pnpm/miniflare@5.20261201.0-beta_@types+node@20.19.43/node_modules/m
+exit 1
+== the same broken Next with the step of 51879be, before the check
+cf-next-aparte: front 611 KiB, Next apart in 4 modules (next.js 16568 KiB)
+(cf:deploy would go on to upload)
+== broken on purpose: find_additional_modules off
+cf-next-aparte: the Worker would upload
+  index.js
+and should upload
+  77d9faebf7af9e421806970ce10a58e9d83116d7-resvg.wasm
+  8a4c78e86e13dbf6e741a84f526dd79481b679db-Geist-Regular.ttf.bin
+  a5d4d0ae9bf0a18b666f06b1864089d3fe4057cc-yoga.wasm
+  index.js
+  next.js
+exit 1
+== broken on purpose: rule of the wrong type
+cf-next-aparte: wrangler deploy --dry-run failed:
+ ⛅️ wrangler 4.171.0 (update available 4.177.0)
+───────────────────────────────────────────────
+▲ [WARNING] Multiple environments are defined in the Wrangler configuration file, but no target environment was specified for the deploy command.
+  To avoid unintentional changes to the wrong environment, it is recommended to explicitly specify the target environment using the `-e|--env` flag or CLOUDFLAR
+  If your intention is to use the top-level environment of your configuration simply pass an empty string to the flag to target such environment. For example `-
+▲ [WARNING] The module rule {"type":"Text","globs":["**/*.js"]} does not have a fallback, the following rules will be ignored:
+exit 1
+== broken on purpose: base_dir one folder up (would take the baked pages)
+cf-next-aparte: wrangler deploy --dry-run failed:
+ ⛅️ wrangler 4.171.0 (update available 4.177.0)
+───────────────────────────────────────────────
+Attaching additional modules:
+│ Name                                                                                                                                                          
+│ .build/durable-objects/bucket-cache-purge.js                                                                                                                  
+│ .build/durable-objects/queue.js                                                                                                                               
+│ .build/durable-objects/sharded-tag-cache.js                                                                                                                   
+exit 1
+== broken on purpose: Next imported by the front again
+cf-next-aparte: the front is 17554368 bytes, over 4194304: something pulls Next into src/worker/index.ts
+exit 1
+== npx wrangler deploy --dry-run
+│ 77d9faebf7af9e421806970ce10a58e9d83116d7-resvg.wasm            │ compiled-wasm │ 1346.05 KiB  │
+│ 8a4c78e86e13dbf6e741a84f526dd79481b679db-Geist-Regular.ttf.bin │ buffer        │ 123.00 KiB   │
+│ a5d4d0ae9bf0a18b666f06b1864089d3fe4057cc-yoga.wasm             │ compiled-wasm │ 70.05 KiB    │
+│ next.js                                                        │ esm           │ 16568.11 KiB │
+│ Total (4 modules)                                              │               │ 18107.22 KiB │
+Total Upload: 18718.52 KiB / gzip: 4033.28 KiB
+sha1 of all modules: f9e35f4f947d
+== npx wrangler deploy --env workers-dev --dry-run
+│ 77d9faebf7af9e421806970ce10a58e9d83116d7-resvg.wasm            │ compiled-wasm │ 1346.05 KiB  │
+│ 8a4c78e86e13dbf6e741a84f526dd79481b679db-Geist-Regular.ttf.bin │ buffer        │ 123.00 KiB   │
+│ a5d4d0ae9bf0a18b666f06b1864089d3fe4057cc-yoga.wasm             │ compiled-wasm │ 70.05 KiB    │
+│ next.js                                                        │ esm           │ 16568.11 KiB │
+│ Total (4 modules)                                              │               │ 18107.22 KiB │
+Total Upload: 18718.52 KiB / gzip: 4033.28 KiB
+sha1 of all modules: f9e35f4f947d
+== npx opennextjs-cloudflare deploy -- --dry-run
+│ 77d9faebf7af9e421806970ce10a58e9d83116d7-resvg.wasm            │ compiled-wasm │ 1346.05 KiB  │
+│ 8a4c78e86e13dbf6e741a84f526dd79481b679db-Geist-Regular.ttf.bin │ buffer        │ 123.00 KiB   │
+│ a5d4d0ae9bf0a18b666f06b1864089d3fe4057cc-yoga.wasm             │ compiled-wasm │ 70.05 KiB    │
+│ next.js                                                        │ esm           │ 16568.11 KiB │
+│ Total (4 modules)                                              │               │ 18107.22 KiB │
+Total Upload: 18718.52 KiB / gzip: 4033.28 KiB
+sha1 of all modules: f9e35f4f947d
+== npx opennextjs-cloudflare deploy --env workers-dev -- --dry-run
+│ 77d9faebf7af9e421806970ce10a58e9d83116d7-resvg.wasm            │ compiled-wasm │ 1346.05 KiB  │
+│ 8a4c78e86e13dbf6e741a84f526dd79481b679db-Geist-Regular.ttf.bin │ buffer        │ 123.00 KiB   │
+│ a5d4d0ae9bf0a18b666f06b1864089d3fe4057cc-yoga.wasm             │ compiled-wasm │ 70.05 KiB    │
+│ next.js                                                        │ esm           │ 16568.11 KiB │
+│ Total (4 modules)                                              │               │ 18107.22 KiB │
+Total Upload: 18718.52 KiB / gzip: 4033.28 KiB
+sha1 of all modules: f9e35f4f947d
+== npx opennextjs-cloudflare upload -- --dry-run
+│ 77d9faebf7af9e421806970ce10a58e9d83116d7-resvg.wasm            │ compiled-wasm │ 1346.05 KiB  │
+│ 8a4c78e86e13dbf6e741a84f526dd79481b679db-Geist-Regular.ttf.bin │ buffer        │ 123.00 KiB   │
+│ a5d4d0ae9bf0a18b666f06b1864089d3fe4057cc-yoga.wasm             │ compiled-wasm │ 70.05 KiB    │
+│ next.js                                                        │ esm           │ 16568.11 KiB │
+│ Total (4 modules)                                              │               │ 18107.22 KiB │
+Total Upload: 18718.52 KiB / gzip: 4033.28 KiB
+sha1 of all modules: f9e35f4f947d
+
+== npx opennextjs-cloudflare preview (what cf:preview runs), local
+Main module plus the same 4 modules (next.js 16568.11 KiB)
+[wrangler:info] GET /privacidad 200 OK (35ms)
+[wrangler:info] GET /no-existe-esto 404 Not Found (463ms)
+
+== dev (9c83dce) with the same Next: npx wrangler deploy --dry-run
+Total Upload: 18682.32 KiB / gzip: 4025.30 KiB
