@@ -1,0 +1,39 @@
+# R4 at a7d6487, with R4.patch applied
+# $ npx vitest run src/hosting-headers.test.ts
+
+ RUN  v5.0.5 /mnt/data/home/.t3/worktrees/ConoceRD/t3-d7b85d68-d5b9f99bf1ad40a0/dashboard
+
+ ❯ src/hosting-headers.test.ts (8 tests | 1 failed) 14ms
+   ❯ hosting config (8)
+     × lets the browser keep the files of the build, each by its exact name and nothing else 7ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/hosting-headers.test.ts > hosting config > lets the browser keep the files of the build, each by its exact name and nothing else
+AssertionError: expected [ '/assets/*' ] to deeply equal [ '/assets/index-a1.js', …(1) ]
+
+- Expected
++ Received
+
+  [
+-   "/assets/index-a1.js",
+-   "/assets/index-b2.css",
++   "/assets/*",
+  ]
+
+ ❯ src/hosting-headers.test.ts:58:18
+     56|     const built = cloudflareBlocks(files['_headers'])
+     57|     const kept = [...built].filter(([, headers]) => headers['Cache-Con…
+     58|     expect(kept).toEqual(['/assets/index-a1.js', '/assets/index-b2.css…
+       |                  ^
+     59|     for (const [path, headers] of cloudflareBlocks()) expect(built.get…
+     60|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 passed (8)
+   Start at  11:21:34
+   Duration  299ms (import 87%, tests 7%, transform 5%, worker 1%)
+
