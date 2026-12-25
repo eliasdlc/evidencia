@@ -1,0 +1,58 @@
+Measured on the real Cloudflare by the conductor, 25 Dec 2026, with commit 51879be at 0% traffic, then detached. The front and Next's loading are the same at e583728.
+
+# web #176 on the real Cloudflare, 25 Dec 2026, 16:32 to 16:41 UTC
+
+Elias approved the test copy. Built from 51879be with `pnpm cf:build` in one go (exit 0), uploaded with
+`npx opennextjs-cloudflare upload`, attached at 0% (version 26ebc2b1) beside the live one (730b751a, 100%),
+probed with `Cloudflare-Workers-Version-Overrides`, then detached: the live version is alone again at 100%.
+
+- Worker Startup Time at upload: 22 ms. `docs/cloudflare.md` has 435 to 517 ms for the old bundle.
+- `wrangler tail --version-id 26ebc2b1`: 11 x /privacidad CPU 0 to 2 ms, wall 6 to 20 ms. 4 x /no-existe CPU 1129, 60, 30, 640 ms.
+- 404 body: 33,834 bytes in both versions, same title.
+- `samples.txt`: version, path, status, time to TLS, time to first byte (12 + 4 pairs, interleaved).
+  /privacidad after TLS: new median 199 ms, worst 325; live median 92 ms, worst 687 (532, 588, 687).
+  /no-existe after TLS: new median 448, worst 1248; live median 271, worst 352.
+- First pairs, before the samples (after TLS): /privacidad new 567 and 288, live 784 and 791; / new 365, live 547;
+  /destinos new 440, live 1032; /no-existe new 641 and 1395, live 348 and 820.
+
+Bias: the live version is warm from real visitors and the copy at 0% got no other request, so the medians
+compare a mostly cold copy with a mostly warm one. Only the slow samples of the live version look like cold starts.
+
+samples.txt: version, path, status, seconds to TLS, seconds to first byte
+new /privacidad 200 0.115010 0.330760
+old /privacidad 200 0.102881 0.690819
+new /privacidad 200 0.124160 0.385564
+old /privacidad 200 0.184223 0.259275
+new /privacidad 200 0.106580 0.182425
+old /privacidad 200 0.097266 0.204768
+new /privacidad 200 0.114147 0.216019
+old /privacidad 200 0.087769 0.163647
+new /privacidad 200 0.099333 0.410133
+old /privacidad 200 0.096495 0.191495
+new /privacidad 200 0.091440 0.284660
+old /privacidad 200 0.079986 0.611772
+new /privacidad 200 0.097963 0.297674
+old /privacidad 200 0.086328 0.179533
+new /privacidad 200 0.076653 0.274833
+old /privacidad 200 0.088990 0.178556
+new /privacidad 200 0.095599 0.168155
+old /privacidad 200 0.089351 0.776481
+new /privacidad 200 0.090464 0.334856
+old /privacidad 200 0.087022 0.176112
+new /privacidad 200 0.087273 0.159843
+old /privacidad 200 0.079042 0.138270
+new /privacidad 200 0.079336 0.404074
+old /privacidad 200 0.090622 0.173226
+new /no-existe 404 0.081636 1.329321
+old /no-existe 404 0.075130 0.416294
+new /no-existe 404 0.091866 0.241668
+old /no-existe 404 0.084385 0.173615
+new /no-existe 404 0.140515 0.255090
+old /no-existe 404 0.156731 0.356329
+new /no-existe 404 0.115714 0.860375
+old /no-existe 404 0.087012 0.438560
+
+upload.txt
+Total Upload: 25970.41 KiB / gzip: 4170.06 KiB
+Worker Startup Time: 22 ms
+Worker Version ID: 26ebc2b1
