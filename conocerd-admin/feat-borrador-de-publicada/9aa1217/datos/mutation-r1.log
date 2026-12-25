@@ -1,0 +1,72 @@
+# R1 at 9aa1217, with R1.patch applied
+# $ pnpm exec vitest run src/editorial/borrador-de-publicada.test.ts
+
+ RUN  v4.1.10 /home/decruce/dev/wt/conocerd-admin/feat/borrador-de-publicada
+
+ ❯ src/editorial/borrador-de-publicada.test.ts (2 tests | 2 failed) 21ms
+     × copia lo editorial entero, con el horario en frase y la fecha del aviso, y nada de lo que es del servidor 17ms
+     × lleva cada foto una vez, la portada primero, con el crédito que tenía y sin inventar el que faltaba 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/editorial/borrador-de-publicada.test.ts > originalDePublicada > copia lo editorial entero, con el horario en frase y la fecha del aviso, y nada de lo que es del servidor
+AssertionError: expected { name: { …(2) }, …(1) } to match object { name: { …(2) }, …(4) }
+
+- Expected
++ Received
+
+  {
+    "description": {
+      "es": "Texto publicado.",
+    },
+-   "latitude": 19.2,
+    "name": {
+      "en": "Test Bay",
+      "es": "Bahía de prueba",
+    },
+-   "notice": {
+-     "text": "Cerrada por obras",
+-   },
+-   "openingHours": "Todos los días, 8:00 a 17:00",
+  }
+
+ ❯ src/editorial/borrador-de-publicada.test.ts:21:19
+     19|     expect(problemas).toEqual([]);
+     20|     expect(id).toBe('prueba-publicada');
+     21|     expect(datos).toMatchObject({ name: publicada.name, description: p…
+       |                   ^
+     22|     expect(new Date(datos.notice!.until as unknown as string).toISOStr…
+     23|     for (const ajeno of ['tier', 'internalReviewCount', 'searchPrefixe…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/editorial/borrador-de-publicada.test.ts > originalDePublicada > lleva cada foto una vez, la portada primero, con el crédito que tenía y sin inventar el que faltaba
+AssertionError: expected { Object (evidenciaIdentidad) } to match object { autor: 'Ana', …(2) }
+(1 matching property omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "autor": "Ana",
+-   "fuente": "https://commons.wikimedia.org/x",
+-   "licencia": "cc_by",
++   "evidenciaIdentidad": "Foto que ya estaba en la ficha publicada. Nadie ha confirmado que sea del lugar.",
+  }
+
+ ❯ src/editorial/borrador-de-publicada.test.ts:29:31
+     27|     const { fotos } = originalDePublicada('prueba-publicada', publicad…
+     28|     expect(fotos.map(f => [f.url, f.rol])).toEqual([['https://fotos.ej…
+     29|     expect(fotos[1]!.credito).toMatchObject({ autor: 'Ana', licencia: …
+       |                               ^
+     30|     expect(Object.keys(fotos[0]!.credito)).toEqual(['evidenciaIdentida…
+     31|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+   Start at  18:22:44
+   Duration  682ms (transform 134ms, setup 0ms, import 439ms, tests 21ms, environment 0ms)
+
