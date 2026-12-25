@@ -1,0 +1,65 @@
+# Release build, Android 15 (API 35) x86_64 emulator with 4 cores on a laptop. It is not a phone. A bench app with the planner of 626edd6 and the catalog of 2 Nov 2026.
+# ms, median/worst. idle_gap is what the 1 ms clock reads with nothing running. inline = on the UI isolate, isolate = Isolate.run. Three launches.
+## launch 1
+ISO first spawn call_ms=0.05 round_ms=0.29
+ISO empty n=200 spawn_call p50=0.035 p90=0.057 max=0.392 round p50=0.29 p90=0.42 max=5.48 idle_gap p50=1.085 p90=1.29 max=3.192
+ISO case espaillat pool=12 n=20 | inline blocked 0.308/0.613 total 0.337/0.644 | isolate blocked 0.647/0.857 total 0.715/1.083 call 0.065/0.14
+ISO case jarabacoa packed pool=21 n=20 | inline blocked 1.707/3.005 total 1.733/3.043 | isolate blocked 1.036/3.09 total 2.254/4.452 call 0.077/0.21
+ISO case samana pool=16 n=20 | inline blocked 0.782/0.903 total 0.816/0.934 | isolate blocked 0.903/1.983 total 1.205/3.43 call 0.078/0.106
+ISO case punta cana pool=12 n=20 | inline blocked 1.036/2.174 total 1.071/2.198 | isolate blocked 0.942/1.924 total 1.103/3.368 call 0.061/0.103
+ISO case capital packed pool=17 n=20 | inline blocked 9.528/14.298 total 9.589/14.343 | isolate blocked 1.246/2.6 total 9.975/15.369 call 0.064/0.103
+ISO case north coast pool=20 n=20 | inline blocked 1.201/2.47 total 1.227/2.525 | isolate blocked 1.013/2.499 total 2.044/4.537 call 0.073/0.168
+ISO case greater SD pool=25 n=20 | inline blocked 36.286/43.736 total 36.321/43.811 | isolate blocked 2.571/4.815 total 42.498/69.275 call 0.068/0.216
+ISO case country pool=128 n=20 | inline blocked 14.834/27.211 total 14.872/27.253 | isolate blocked 1.518/3.049 total 16.773/21.595 call 0.159/0.265
+ISO case country packed 3 types pool=128 n=20 | inline blocked 10.338/16.444 total 10.367/16.505 | isolate blocked 1.398/2.962 total 11.111/17.243 call 0.142/0.241
+ISO sweep pool<=4 n=142 inline p50=0.071 p90=0.135 p99=0.268 max=0.326 over8=0 over16=0 | isolate total p50=0.388 p90=0.674 max=2.205 blocked p50=0.338 p90=0.581 max=1.234
+ISO sweep pool<=8 n=310 inline p50=0.116 p90=0.254 p99=0.64 max=1.65 over8=0 over16=0 | isolate total p50=0.447 p90=0.761 max=3.601 blocked p50=0.394 p90=0.679 max=2.133
+ISO sweep pool<=12 n=254 inline p50=0.118 p90=0.347 p99=1.108 max=3.039 over8=0 over16=0 | isolate total p50=0.485 p90=0.822 max=29.286 blocked p50=0.427 p90=0.781 max=5.03
+ISO sweep pool<=16 n=100 inline p50=0.214 p90=0.928 p99=2.583 max=5.119 over8=0 over16=0 | isolate total p50=0.6 p90=1.083 max=18.713 blocked p50=0.543 p90=0.935 max=5.672
+ISO sweep pool<=20 n=79 inline p50=0.319 p90=1.31 p99=13.5 max=18.6 over8=4 over16=1 | isolate total p50=0.774 p90=2.975 max=11.453 blocked p50=0.727 p90=1.197 max=3.434
+ISO sweep pool<=26 n=258 inline p50=0.536 p90=2.361 p99=25.722 max=40.112 over8=8 over16=8 | isolate total p50=1.085 p90=3.274 max=50.866 blocked p50=0.875 p90=1.293 max=3.615
+ISO sweep pool<=40 n=188 inline p50=0.462 p90=3.209 p99=7.569 max=35.047 over8=2 over16=1 | isolate total p50=0.992 p90=4.057 max=11.13 blocked p50=0.821 p90=1.287 max=5.181
+ISO sweep pool<=300 n=169 inline p50=1.411 p90=17.721 p99=30.095 max=44.493 over8=42 over16=21 | isolate total p50=2.422 p90=19.626 max=39.95 blocked p50=1.031 p90=2.243 max=3.909
+ISO DONE
+## launch 2
+ISO first spawn call_ms=0.123 round_ms=2.409
+ISO empty n=200 spawn_call p50=0.078 p90=0.111 max=0.319 round p50=0.754 p90=1.206 max=3.705 idle_gap p50=1.124 p90=1.619 max=2.179
+ISO case espaillat pool=12 n=20 | inline blocked 0.306/0.84 total 0.34/0.893 | isolate blocked 0.564/0.849 total 0.639/1.81 call 0.082/0.184
+ISO case jarabacoa packed pool=21 n=20 | inline blocked 2.22/4.569 total 2.248/4.611 | isolate blocked 1.1/3.245 total 2.929/5.856 call 0.086/0.144
+ISO case samana pool=16 n=20 | inline blocked 0.803/1.123 total 0.839/1.162 | isolate blocked 0.909/1.582 total 1.15/3.216 call 0.085/0.11
+ISO case punta cana pool=12 n=20 | inline blocked 0.752/1.435 total 0.79/1.474 | isolate blocked 0.919/2.329 total 1.567/3.41 call 0.056/0.117
+ISO case capital packed pool=17 n=20 | inline blocked 9.606/15.64 total 9.652/15.689 | isolate blocked 1.368/3.008 total 10.812/15.97 call 0.066/0.1
+ISO case north coast pool=20 n=20 | inline blocked 1.291/3.048 total 1.347/3.137 | isolate blocked 0.929/1.254 total 1.655/2.792 call 0.072/0.116
+ISO case greater SD pool=25 n=20 | inline blocked 38.423/47.245 total 38.457/47.293 | isolate blocked 2.806/4.767 total 43.55/53.827 call 0.076/0.116
+ISO case country pool=128 n=20 | inline blocked 15.652/22.765 total 15.697/22.829 | isolate blocked 2.644/5.568 total 18.276/22.861 call 0.142/0.33
+ISO case country packed 3 types pool=128 n=20 | inline blocked 11.23/17.077 total 11.265/17.118 | isolate blocked 1.441/3.667 total 11.525/16.789 call 0.142/0.291
+ISO sweep pool<=4 n=142 inline p50=0.075 p90=0.158 p99=0.26 max=0.403 over8=0 over16=0 | isolate total p50=0.346 p90=0.552 max=2.577 blocked p50=0.302 p90=0.5 max=2.52
+ISO sweep pool<=8 n=310 inline p50=0.12 p90=0.268 p99=0.498 max=1.302 over8=0 over16=0 | isolate total p50=0.462 p90=0.782 max=2.873 blocked p50=0.414 p90=0.73 max=2.685
+ISO sweep pool<=12 n=254 inline p50=0.129 p90=0.345 p99=1.639 max=3.813 over8=0 over16=0 | isolate total p50=0.479 p90=0.882 max=4.585 blocked p50=0.418 p90=0.776 max=4.21
+ISO sweep pool<=16 n=100 inline p50=0.246 p90=0.652 p99=2.815 max=3.038 over8=0 over16=0 | isolate total p50=0.607 p90=1.386 max=3.863 blocked p50=0.546 p90=0.981 max=1.339
+ISO sweep pool<=20 n=79 inline p50=0.363 p90=2.618 p99=8.395 max=11.182 over8=2 over16=0 | isolate total p50=0.841 p90=2.791 max=10.431 blocked p50=0.736 p90=1.11 max=2.173
+ISO sweep pool<=26 n=258 inline p50=0.558 p90=2.585 p99=27.036 max=37.631 over8=9 over16=8 | isolate total p50=1.108 p90=3.462 max=45.016 blocked p50=0.915 p90=1.413 max=3.73
+ISO sweep pool<=40 n=188 inline p50=0.502 p90=3.295 p99=6.471 max=9.306 over8=1 over16=0 | isolate total p50=0.958 p90=4.286 max=11.316 blocked p50=0.852 p90=1.32 max=3.045
+ISO sweep pool<=300 n=169 inline p50=1.346 p90=16.141 p99=32.628 max=40.202 over8=43 over16=18 | isolate total p50=2.253 p90=19.223 max=45.042 blocked p50=1.095 p90=1.688 max=3.501
+ISO DONE
+## launch 3
+ISO first spawn call_ms=0.065 round_ms=0.415
+ISO empty n=200 spawn_call p50=0.034 p90=0.056 max=0.112 round p50=0.29 p90=0.383 max=0.619 idle_gap p50=1.124 p90=1.374 max=2.553
+ISO case espaillat pool=12 n=20 | inline blocked 0.231/0.527 total 0.255/0.56 | isolate blocked 0.635/0.871 total 0.709/0.971 call 0.067/0.107
+ISO case jarabacoa packed pool=21 n=20 | inline blocked 2.35/18.368 total 2.408/18.362 | isolate blocked 1.037/5.154 total 2.475/27.137 call 0.079/0.593
+ISO case samana pool=16 n=20 | inline blocked 0.583/0.959 total 0.611/1.035 | isolate blocked 0.929/1.995 total 1.474/4.391 call 0.068/0.218
+ISO case punta cana pool=12 n=20 | inline blocked 1.067/1.963 total 1.105/2.038 | isolate blocked 0.96/1.633 total 1.169/3.327 call 0.07/0.106
+ISO case capital packed pool=17 n=20 | inline blocked 9.776/12.166 total 9.821/12.226 | isolate blocked 1.296/4.028 total 10.134/17.043 call 0.064/0.108
+ISO case north coast pool=20 n=20 | inline blocked 1.86/2.154 total 1.902/2.199 | isolate blocked 0.974/2.972 total 1.752/3.148 call 0.088/0.126
+ISO case greater SD pool=25 n=20 | inline blocked 37.502/46.842 total 37.542/46.883 | isolate blocked 1.74/3.778 total 40.278/47.743 call 0.071/0.104
+ISO case country pool=128 n=20 | inline blocked 19.82/50.903 total 19.849/50.998 | isolate blocked 1.85/6.534 total 23.21/81.28 call 0.161/0.672
+ISO case country packed 3 types pool=128 n=20 | inline blocked 21.628/26.683 total 21.666/26.725 | isolate blocked 1.738/5.206 total 25.571/39.711 call 0.361/0.54
+ISO sweep pool<=4 n=142 inline p50=0.069 p90=0.15 p99=0.615 max=0.649 over8=0 over16=0 | isolate total p50=0.366 p90=0.617 max=4.12 blocked p50=0.324 p90=0.546 max=3.868
+ISO sweep pool<=8 n=310 inline p50=0.123 p90=0.271 p99=1.145 max=1.958 over8=0 over16=0 | isolate total p50=0.442 p90=0.789 max=2.559 blocked p50=0.399 p90=0.724 max=2.288
+ISO sweep pool<=12 n=254 inline p50=0.115 p90=0.341 p99=1.518 max=4.872 over8=0 over16=0 | isolate total p50=0.458 p90=0.843 max=4.294 blocked p50=0.397 p90=0.768 max=2.921
+ISO sweep pool<=16 n=100 inline p50=0.209 p90=1.045 p99=2.929 max=3.056 over8=0 over16=0 | isolate total p50=0.599 p90=1.3 max=3.721 blocked p50=0.562 p90=0.936 max=2.14
+ISO sweep pool<=20 n=79 inline p50=0.376 p90=1.37 p99=7.815 max=8.03 over8=1 over16=0 | isolate total p50=0.748 p90=1.865 max=17.495 blocked p50=0.693 p90=1.074 max=4.967
+ISO sweep pool<=26 n=258 inline p50=0.556 p90=2.831 p99=25.382 max=41.886 over8=8 over16=8 | isolate total p50=1.115 p90=3.496 max=41.286 blocked p50=0.915 p90=1.269 max=3.226
+ISO sweep pool<=40 n=188 inline p50=0.511 p90=3.349 p99=6.793 max=8.312 over8=1 over16=0 | isolate total p50=1.044 p90=4.087 max=10.449 blocked p50=0.868 p90=1.288 max=2.993
+ISO sweep pool<=300 n=169 inline p50=1.381 p90=17.445 p99=30.228 max=39.414 over8=45 over16=20 | isolate total p50=2.195 p90=19.012 max=42.705 blocked p50=1.029 p90=2.01 max=4.135
+ISO DONE
