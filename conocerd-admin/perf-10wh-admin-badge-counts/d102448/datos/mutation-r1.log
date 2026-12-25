@@ -1,0 +1,115 @@
+# R1 at d102448, with R1.patch applied
+# $ pnpm exec vitest run src/shell/pendientes.test.ts
+
+ RUN  v4.1.10 /mnt/data/home/.t3/worktrees/ConoceRD/t3-4fd5f0fb-b269be23ba85b550/admin
+
+ ❯ src/shell/pendientes.test.ts (18 tests | 8 failed) 90ms
+     × no leen ningún documento de las tres colas, solo los reportes abiertos 42ms
+     × cada cola pide sus dos cuentas a la vez 1ms
+     × si falla "count destinationRequests" falla el marco, no enseña un número inventado 2ms
+     × si falla "count destinationRequests in" falla el marco, no enseña un número inventado 1ms
+     × si falla "count problemReports" falla el marco, no enseña un número inventado 0ms
+     × si falla "count problemReports in" falla el marco, no enseña un número inventado 0ms
+     × si falla "count publishedRoutes" falla el marco, no enseña un número inventado 0ms
+     × si falla "count publishedRoutes in" falla el marco, no enseña un número inventado 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/shell/pendientes.test.ts > los contadores del marco > no leen ningún documento de las tres colas, solo los reportes abiertos
+AssertionError: expected { destinationRequests: 500, …(3) } to deeply equal { reports: 1 }
+
+- Expected
++ Received
+
+  {
++   "destinationRequests": 500,
++   "problemReports": 500,
++   "publishedRoutes": 500,
+    "reports": 1,
+  }
+
+ ❯ src/shell/pendientes.test.ts:138:43
+    136|     llenar(500);
+    137|     const cuentas = await pendientesPorModulo();
+    138|     expect(Object.fromEntries(bd.leidos)).toEqual({ [REPORTES]: 1 });
+       |                                           ^
+    139|     expect(cuentas.get('/solicitudes')).toBe(3);
+    140|     expect(cuentas.get('/mensajes')).toBe(3);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+ FAIL  src/shell/pendientes.test.ts > los contadores del marco > cada cola pide sus dos cuentas a la vez
+AssertionError: expected 1 to be 2 // Object.is equality
+
+- Expected
++ Received
+
+- 2
++ 1
+
+ ❯ src/shell/pendientes.test.ts:147:30
+    145|     llenar(5);
+    146|     await contarEsperando(SOLICITUDES, 'status', SOLICITUDES_CERRADAS);
+    147|     expect(bd.maximoEnVuelo).toBe(2);
+       |                              ^
+    148|   });
+    149|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+
+ FAIL  src/shell/pendientes.test.ts > los contadores del marco > si falla "count destinationRequests" falla el marco, no enseña un número inventado
+ FAIL  src/shell/pendientes.test.ts > los contadores del marco > si falla "count destinationRequests in" falla el marco, no enseña un número inventado
+ FAIL  src/shell/pendientes.test.ts > los contadores del marco > si falla "count problemReports" falla el marco, no enseña un número inventado
+ FAIL  src/shell/pendientes.test.ts > los contadores del marco > si falla "count problemReports in" falla el marco, no enseña un número inventado
+ FAIL  src/shell/pendientes.test.ts > los contadores del marco > si falla "count publishedRoutes" falla el marco, no enseña un número inventado
+ FAIL  src/shell/pendientes.test.ts > los contadores del marco > si falla "count publishedRoutes in" falla el marco, no enseña un número inventado
+AssertionError: promise resolved "Map{ '/destinos' => +0, …(22) }" instead of rejecting
+
+- Expected:
+Error {
+  "message": "rejected promise",
+}
+
++ Received:
+Map {
+  "/destinos" => 0,
+  "/cobertura" => 0,
+  "/destinos/ubicaciones" => 0,
+  "/destinos/fotos-dueno" => 0,
+  "/destinos/recompensas" => 0,
+  "/rutas" => 0,
+  "/solicitudes" => 3,
+  "/eventos" => 0,
+  "/hoy" => 0,
+  "/puntos" => 0,
+  "/moderacion" => 4,
+  "/resenas" => 0,
+  "/aportes" => 0,
+  "/curadores" => 0,
+  "/mensajes" => 3,
+  "/notificaciones" => 0,
+  "/testers" => 0,
+  "/testers/solicitudes" => 0,
+  "/usuarios" => 0,
+  "/invitaciones" => 0,
+  "/informe-mensual" => 0,
+  "/estado" => 0,
+  "/bitacora" => 0,
+}
+
+ ❯ src/shell/pendientes.test.ts:155:42
+    153|       llenar(5);
+    154|       bd.falla = falla;
+    155|       await expect(pendientesPorModulo()).rejects.toThrow(`falla ${fal…
+       |                                          ^
+    156|     },
+    157|   );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  8 failed | 10 passed (18)
+   Start at  22:21:05
+   Duration  569ms (transform 180ms, setup 0ms, import 304ms, tests 90ms, environment 0ms)
+
