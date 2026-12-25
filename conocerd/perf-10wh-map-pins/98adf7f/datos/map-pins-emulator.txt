@@ -1,0 +1,34 @@
+Android emulator (Android x86_64, 4 cores, 2 GB, on a laptop: not a phone). Flutter 3.44.1, profile build, demo data (108 places).
+First map open after a cold start, 5 rounds x 2 runs, builds in turns. median [min, worst], ms unless said
+
+                                                   dev f63356b8            this PR 98adf7fa        all pins at once*       
+tap to first image                                 693 [645, 861]          795 [688, 2433]         670 [635, 1300]         
+first image to pins on map                         1270 [1108, 1786]       607 [516, 1757]         547 [443, 1250]         
+style ready to pins on map                         936 [798, 1355]         311 [221, 1051]         198 [185, 499]          
+tap to pins on map                                 1974 [1752, 2478]       1392 [1280, 3981]       1223 [1138, 2550]       
+images drawn                                       130 [130, 130]          79 [79, 84]             84 [79, 86]             
+images before the pins                             119 [119, 119]          61 [60, 63]             61 [58, 67]             
+raster ms on images                                123 [104, 234]          105 [83, 274]           69 [54, 134]            
+encode ms before the pins                          181 [160, 290]          161 [103, 607]          93 [61, 227]            
+longest raster hold                                17 [11, 44]             23 [18, 63]             37 [16, 53]             
+longest frame (build+wait+raster) while drawing    140 [116, 373]          144 [94, 320]           138 [117, 575]          
+raster thread cpu, 10 s                            660 [590, 820]          540 [410, 780]          440 [350, 660]          
+app cpu, 10 s                                      4010 [3700, 4970]       3610 [3020, 6440]       3140 [2610, 4850]       
+RSS peak MB                                        502 [493, 506]          499 [495, 507]          464 [455, 476]          
+RSS rise MB                                        64 [56, 99]             64 [60, 112]            71 [64, 90]             
+PSS after MB                                       353 [345, 361]          353 [341, 362]          313 [305, 321]          
+host load                                          4.68 [2.48, 10.74]      3.14 [2.57, 7.47]       3.69 [2.4, 5.61]        
+
+first image to pins on map, every run in order
+  base 1786 1270 1341 1568 1284 1218 1240 1611 1108 1108
+  pins 1757 590 1259 607 776 516 781 594 1254 602
+  fix 963 644 496 778 443 590 547 1250 480 528
+
+style ready to pins on map, every run in order
+  base 1355 957 990 1258 936 927 854 1329 845 798
+  pins 1051 311 535 298 461 221 410 300 839 287
+  fix 375 343 188 499 192 195 247 414 198 185
+
+* a prototype that starts all 55 images together. It also skips the second Flutter engine, so its memory and cpu rows do not compare.
+Images: timeline events DoMakeRasterSnapshot and EncodeImage. Pins on map: the last addStyleSource call, the pin layer. RSS sampled every 0.1 s.
+In 2 of the 10 runs of this PR the UI thread sat idle for 1.4 to 2 s after the tap, before any pin was asked for: both are the first traced run after an install.
