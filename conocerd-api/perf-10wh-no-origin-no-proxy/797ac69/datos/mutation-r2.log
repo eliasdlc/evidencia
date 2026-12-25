@@ -1,0 +1,52 @@
+# R2 at 797ac69, with R2.patch applied
+# $ pnpm exec vitest run test/cors-proxy.test.ts -t "de uno solo"
+
+ RUN  v3.2.7 /mnt/data/home/.t3/worktrees/ConoceRD/t3-375d4cb7-f45048c73683319a/api
+
+ ❯ test/cors-proxy.test.ts (17 tests | 1 failed | 16 skipped) 42ms
+   ↓ preflight > a un origen permitido le responde 204 con métodos, cabeceras y max-age
+   ↓ preflight > a negocios le responde el eco del origen en las rutas /business/*
+   ↓ preflight > permite If-Match, que el PATCH del perfil manda para no pisar una edición ajena
+   ↓ preflight > el alias de rama de un equipo con el mismo sufijo no recibe permiso
+   ↓ preflight > un origen de PANEL_PREVIEW_ORIGINS recibe permiso
+   ↓ preflight > un preview del panel recibe permiso solo si está en PANEL_PREVIEW_ORIGINS
+   ↓ preflight > a un origen ajeno le responde sin ninguna cabecera de permiso
+   ↓ preflight > localhost pasa solo con NODE_ENV development, y falla cerrado sin él
+   ↓ peticiones normales > a negocios le deja pasar con ACAO y Vary en una petición real, sin credenciales
+   ↓ peticiones normales > a un origen permitido le deja pasar con ACAO y Vary
+   ↓ peticiones normales > a un origen ajeno le deja pasar sin ACAO: el navegador es quien bloquea
+   ↓ peticiones normales > sin Origin, si el proxy llega a correr, deja pasar sin permiso
+   ↓ matcher > cubre las rutas que el panel llama desde el navegador, venga de donde venga el Origin
+   ↓ matcher > sin Origin, o con uno vacío, el proxy no arranca
+   × matcher > cada respuesta lleva Vary: Origin de uno solo: el proxy con Origin, next.config sin él 41ms
+     → /qr/check null: expected null to be 'Origin' // Object.is equality
+   ↓ matcher > next.config cubre exactamente las rutas del matcher
+   ↓ matcher > deja fuera las rutas de la app y del admin
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/cors-proxy.test.ts > matcher > cada respuesta lleva Vary: Origin de uno solo: el proxy con Origin, next.config sin él
+AssertionError: /qr/check null: expected null to be 'Origin' // Object.is equality
+
+[32m- Expected:[39m 
+"Origin"
+
+[31m+ Received:[39m 
+null
+
+ ❯ test/cors-proxy.test.ts:189:93
+    191|     '/email/unsubscribe',
+    192|     '/qr/check',
+    193|     '/qr/redeem',
+       |      ^
+    194|     '/qr/points/scan',
+    195|   ];
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 16 skipped (17)
+   Start at  08:59:06
+   Duration  433ms (transform 72ms, setup 12ms, collect 214ms, tests 42ms, environment 0ms, prepare 45ms)
+
