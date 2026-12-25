@@ -1,0 +1,61 @@
+# R8 at 9a1ed7d, with R8.patch applied
+# $ flutter test --no-pub test/features/navigation/presentation/screens/active_trip_screen_rebuild_test.dart
+00:00 +0: loading /mnt/data/home/.t3/worktrees/ConoceRD/t3-caf40bda-1c3633a82ae093d5/app/test/features/navigation/presentation/screens/active_trip_screen_rebuild_test.dart
+00:00 +0: 60 fixes no reconstruyen la pantalla, y el giro del banner tampoco
+00:01 +1: en carro, lo que falta sigue a cada fix y la hoja se reconstruye una vez
+00:01 +2: la distancia, la llegada y los datos a pie siguen a cada fix
+00:01 +3: sin señal ni fixes la cuenta atrás sigue bajando
+00:02 +4: lo que cambia el viaje sí reconstruye la pantalla
+00:02 +5: cada campo de ActiveTrip está en _tripShape o ignorado a propósito
+00:02 +5 -1: cada campo de ActiveTrip está en _tripShape o ignorado a propósito [E]
+  Expected: Set:[
+              'routeId',
+              'startedAt',
+              'dayNumber',
+              'travelMode',
+              'stops',
+              'currentStopIndex',
+              'cachedPolylines',
+              'totalDistanceMeters',
+              'totalDurationSeconds',
+              'distanceTraveledMeters',
+              'movingSeconds',
+              'routeTitle',
+              'isAdHoc',
+              'simulated',
+              'partySize'
+            ]
+    Actual: Set:[
+              'routeId',
+              'routeTitle',
+              'stops',
+              'currentStopIndex',
+              'startedAt',
+              'totalDistanceMeters',
+              'totalDurationSeconds',
+              'distanceTraveledMeters',
+              'movingSeconds',
+              'cachedPolylines',
+              'dayNumber',
+              'isAdHoc',
+              'travelMode',
+              'simulated',
+              'partySize',
+              'newField'
+            ]
+     Which: larger than expected
+  Un campo nuevo que la pantalla usa va en _tripShape (active_trip_screen.dart); si no la cambia, en `ignored`.
+  
+  package:matcher                                                                           expect
+  package:flutter_test/src/widget_tester.dart 473:18                                        expect
+  test/features/navigation/presentation/screens/active_trip_screen_rebuild_test.dart 365:5  main.<fn>
+  
+00:02 +5 -1: compartir el resumen lleva la distancia del último fix
+00:02 +6 -1: terminar usa el viaje del último fix, también con el diálogo abierto
+00:03 +7 -1: pausar usa el viaje del último fix, también con el diálogo abierto
+00:03 +8 -1: dos avisos se turnan cada 4 s sin reconstruir la pantalla, y al cerrarla el turno se detiene
+00:03 +9 -1: el aviso "¿Visitaste?" no se reconstruye con el fix y sí con la parada
+00:03 +10 -1: Some tests failed.
+
+Failing tests:
+  /mnt/data/home/.t3/worktrees/ConoceRD/t3-caf40bda-1c3633a82ae093d5/app/test/features/navigation/presentation/screens/active_trip_screen_rebuild_test.dart: cada campo de ActiveTrip está en _tripShape o ignorado a propósito
