@@ -1,0 +1,147 @@
+# R1 at 18aaa88, with src/app/destinos/migrar/page.tsx, src/app/moderacion/ruta/[id]/page.tsx, src/app/rutas/datos.ts, src/destinos/filas.ts, src/rutas/repositorio.ts, src/shell/cola.ts back at 7c6f9ec
+# $ pnpm exec vitest run src/rutas/lecturas-repetidas.test.ts
+
+ RUN  v4.1.10 /mnt/data/home/.t3/worktrees/ConoceRD/t3-fe504661-e6492f8652644d75/admin
+
+ ❯ src/rutas/lecturas-repetidas.test.ts (8 tests | 5 failed) 68ms
+     × Hoy 8ms
+     × Rutas 7ms
+     × Estructurar horarios 2ms
+     × una ruta en Moderación 1ms
+     × una parada que la lista no trajo pero existe no sale rota 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/rutas/lecturas-repetidas.test.ts > un destino se lee una vez por petición > Hoy
+AssertionError: expected { a: 2, b: 2, c: 2, borrado: 1, …(2) } to deeply equal { a: 1, b: 1, c: 1, borrado: 1, …(2) }
+
+- Expected
++ Received
+
+  {
+-   "a": 1,
+-   "b": 1,
++   "a": 2,
++   "b": 2,
+    "borrado": 1,
+    "borrador": 1,
+-   "c": 1,
++   "c": 2,
+    "oculto": 1,
+  }
+
+ ❯ src/rutas/lecturas-repetidas.test.ts:82:35
+     80|   it('Hoy', async () => {
+     81|     const { renglones } = await cola();
+     82|     expect(veces('destinations')).toEqual({ ...UNA_POR_DESTINO, ...BUS…
+       |                                   ^
+     83|     expect(renglones.find((r) => r.clave === 'catalogo:rutas-rotas')?.…
+     84|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  src/rutas/lecturas-repetidas.test.ts > un destino se lee una vez por petición > Rutas
+AssertionError: expected { a: 2, b: 2, c: 2, borrado: 1, …(2) } to deeply equal { a: 1, b: 1, c: 1, borrado: 1, …(2) }
+
+- Expected
++ Received
+
+  {
+-   "a": 1,
+-   "b": 1,
++   "a": 2,
++   "b": 2,
+    "borrado": 1,
+    "borrador": 1,
+-   "c": 1,
++   "c": 2,
+    "oculto": 1,
+  }
+
+ ❯ src/rutas/lecturas-repetidas.test.ts:88:35
+     86|   it('Rutas', async () => {
+     87|     const { rotas } = await datosDeRutas();
+     88|     expect(veces('destinations')).toEqual({ ...UNA_POR_DESTINO, ...BUS…
+       |                                   ^
+     89|     expect([...rotas]).toEqual([['rota', ['borrado', 'oculto', 'borrad…
+     90|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  src/rutas/lecturas-repetidas.test.ts > un destino se lee una vez por petición > Estructurar horarios
+AssertionError: expected { a: 2, b: 2, c: 2 } to deeply equal { a: 1, b: 1, c: 1 }
+
+- Expected
++ Received
+
+  {
+-   "a": 1,
+-   "b": 1,
+-   "c": 1,
++   "a": 2,
++   "b": 2,
++   "c": 2,
+  }
+
+ ❯ src/rutas/lecturas-repetidas.test.ts:94:35
+     92|   it('Estructurar horarios', async () => {
+     93|     await Migrar();
+     94|     expect(veces('destinations')).toEqual(UNA_POR_DESTINO);
+       |                                   ^
+     95|     expect(veces('hiddenDestinations')).toEqual({ oculto: 1 });
+     96|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  src/rutas/lecturas-repetidas.test.ts > un destino se lee una vez por petición > una ruta en Moderación
+AssertionError: expected { a: 2, b: 2, c: 2 } to deeply equal { a: 1, b: 1, c: 1 }
+
+- Expected
++ Received
+
+  {
+-   "a": 1,
+-   "b": 1,
+-   "c": 1,
++   "a": 2,
++   "b": 2,
++   "c": 2,
+  }
+
+ ❯ src/rutas/lecturas-repetidas.test.ts:100:35
+     98|   it('una ruta en Moderación', async () => {
+     99|     await RutaEnModeracion({ params: Promise.resolve({ id: 'publica' }…
+    100|     expect(veces('destinations')).toEqual(UNA_POR_DESTINO);
+       |                                   ^
+    101|   });
+    102| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  src/rutas/lecturas-repetidas.test.ts > las paradas rotas no cambian > una parada que la lista no trajo pero existe no sale rota
+AssertionError: expected { a: 1, b: 1 } to deeply equal { b: 1 }
+
+- Expected
++ Received
+
+  {
++   "a": 1,
+    "b": 1,
+  }
+
+ ❯ src/rutas/lecturas-repetidas.test.ts:136:35
+    134|     const rotas = await paradasRotas([{ id: 'r', destinationIds: ['a',…
+    135|     expect(rotas.size).toBe(0);
+    136|     expect(veces('destinations')).toEqual({ b: 1 });
+       |                                   ^
+    137|   });
+    138|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 3 passed (8)
+   Start at  23:42:01
+   Duration  1.49s (transform 858ms, setup 0ms, import 1.32s, tests 68ms, environment 0ms)
+
