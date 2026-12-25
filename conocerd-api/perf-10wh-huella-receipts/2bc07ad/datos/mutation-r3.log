@@ -1,0 +1,54 @@
+# R3 at 2bc07ad, with never-checks.patch applied
+# $ pnpm exec vitest run src/lib/game/huella.test.ts -t "added or removed since the copy"
+
+ RUN  v3.2.7 /mnt/data/home/.t3/worktrees/ConoceRD/t3-acca25ee-d68e917d2756eb4c/api
+
+ ❯ src/lib/game/huella.test.ts (11 tests | 1 failed | 10 skipped) 11ms
+   ↓ receiptsOf > reads a place once while its count holds, and only the places it does not have
+   × receiptsOf > answers with a receipt added or removed since the copy, reading only that place again 10ms
+     → expected [ { subject: 'x', …(1) } ] to deeply equal [ { subject: 'z', …(1) }, …(1) ]
+   ↓ receiptsOf > shares one read per place between two requests at the same time, when it is new and when it changed
+   ↓ receiptsOf > does not answer from a read that started before the last visit
+   ↓ receiptsOf > reads an expired place again, even with the same count
+   ↓ receiptsOf > does not cache a failed read: the next request reads that place again, and only that one
+   ↓ receiptsOf > reads the place when the count fails, never the copy nobody checked
+   ↓ receiptsOf > stops waiting on a read that never answers
+   ↓ receiptsOf > leaves out each caller, never the caller who filled the cache
+   ↓ receiptsOf > holds a bounded number of receipts: the oldest places leave, and the caller still gets all of them
+   ↓ receiptsOf > reads a place at the limit every time, since its copy is not the whole place
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/game/huella.test.ts > receiptsOf > answers with a receipt added or removed since the copy, reading only that place again
+AssertionError: expected [ { subject: 'x', …(1) } ] to deeply equal [ { subject: 'z', …(1) }, …(1) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[2m    {[22m
+[32m-     "receivedAt": 1797602400000,[39m
+[32m-     "subject": "z",[39m
+[32m-   },[39m
+[32m-   {[39m
+[2m      "receivedAt": 1798120740000,[22m
+[2m      "subject": "x",[22m
+[2m    },[22m
+[2m  ][22m
+
+ ❯ src/lib/game/huella.test.ts:55:66
+     53|     // An old `receivedAt`, as a confirmed pending visit keeps.
+     54|     places.a = [{ subject: 'z', receivedAt: now - 6 * 86_400_000 }, re…
+     55|     expect((await receiptsOf(db, ['a', 'b'], now + 1)).get('a')).toEqu…
+       |                                                                  ^
+     56|     places.a = [];
+     57|     expect((await receiptsOf(db, ['a', 'b'], now + 2)).get('a')).toEqu…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 10 skipped (11)
+   Start at  10:29:40
+   Duration  210ms (transform 39ms, setup 11ms, collect 28ms, tests 11ms, environment 0ms, prepare 46ms)
+
