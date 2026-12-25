@@ -1,0 +1,52 @@
+# R1 at 797ac69, with src/proxy.ts back at 847f3aa
+# $ pnpm exec vitest run test/cors-proxy.test.ts -t "el proxy no arranca"
+
+ RUN  v3.2.7 /mnt/data/home/.t3/worktrees/ConoceRD/t3-375d4cb7-f45048c73683319a/api
+
+ ❯ test/cors-proxy.test.ts (17 tests | 1 failed | 16 skipped) 22ms
+   ↓ preflight > a un origen permitido le responde 204 con métodos, cabeceras y max-age
+   ↓ preflight > a negocios le responde el eco del origen en las rutas /business/*
+   ↓ preflight > permite If-Match, que el PATCH del perfil manda para no pisar una edición ajena
+   ↓ preflight > el alias de rama de un equipo con el mismo sufijo no recibe permiso
+   ↓ preflight > un origen de PANEL_PREVIEW_ORIGINS recibe permiso
+   ↓ preflight > un preview del panel recibe permiso solo si está en PANEL_PREVIEW_ORIGINS
+   ↓ preflight > a un origen ajeno le responde sin ninguna cabecera de permiso
+   ↓ preflight > localhost pasa solo con NODE_ENV development, y falla cerrado sin él
+   ↓ peticiones normales > a negocios le deja pasar con ACAO y Vary en una petición real, sin credenciales
+   ↓ peticiones normales > a un origen permitido le deja pasar con ACAO y Vary
+   ↓ peticiones normales > a un origen ajeno le deja pasar sin ACAO: el navegador es quien bloquea
+   ↓ peticiones normales > sin Origin, si el proxy llega a correr, deja pasar sin permiso
+   ↓ matcher > cubre las rutas que el panel llama desde el navegador, venga de donde venga el Origin
+   × matcher > sin Origin, o con uno vacío, el proxy no arranca 19ms
+     → /business/me: expected true to be false // Object.is equality
+   ↓ matcher > cada respuesta lleva Vary: Origin de uno solo: el proxy con Origin, next.config sin él
+   ↓ matcher > next.config cubre exactamente las rutas del matcher
+   ↓ matcher > deja fuera las rutas de la app y del admin
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/cors-proxy.test.ts > matcher > sin Origin, o con uno vacío, el proxy no arranca
+AssertionError: /business/me: expected true to be false // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- false[39m
+[31m+ true[39m
+
+ ❯ test/cors-proxy.test.ts:181:65
+    183| describe('matcher', () => {
+    184|   const PANEL_ROUTES = [
+    185|     '/business/me',
+       |       ^
+    186|     '/business/me/preferences',
+    187|     '/business/destino-1/overview',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 16 skipped (17)
+   Start at  08:58:40
+   Duration  1.08s (transform 100ms, setup 25ms, collect 500ms, tests 22ms, environment 1ms, prepare 164ms)
+
