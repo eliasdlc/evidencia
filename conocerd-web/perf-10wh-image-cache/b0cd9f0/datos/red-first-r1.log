@@ -1,0 +1,62 @@
+# R1 at b0cd9f0, with src/worker/frente.ts back at 60b1f77
+# $ pnpm exec vitest run src/worker/frente.test.ts
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v4.1.10 /mnt/data/home/.t3/worktrees/ConoceRD/t3-c3657379-e0dcc162b19f47e4/web
+
+ ❯ src/worker/frente.test.ts (13 tests | 2 failed) 138ms
+       × are kept a day by the browser, per accepted format, with the rest of the answer intact 48ms
+       × never lose the Accept in Vary 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/worker/frente.test.ts > Workers front > resized photos > are kept a day by the browser, per accepted format, with the rest of the answer intact
+AssertionError: expected { …(3) } to deeply equal { 'content-type': 'image/webp', …(3) }
+
+- Expected
++ Received
+
+  {
+-   "cache-control": "public, max-age=86400",
+    "content-security-policy": "sandbox",
+    "content-type": "image/webp",
+    "vary": "Accept",
+  }
+
+ ❯ src/worker/frente.test.ts:183:53
+    181|       const respuesta = await imagen({ headers: { ...webp, "content-se…
+    182|       expect(respuesta.status).toBe(200);
+    183|       expect(Object.fromEntries(respuesta.headers)).toEqual({
+       |                                                     ^
+    184|         ...webp,
+    185|         "content-security-policy": "sandbox",
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/worker/frente.test.ts > Workers front > resized photos > never lose the Accept in Vary
+AssertionError: expected null to be 'Accept' // Object.is equality
+
+- Expected:
+"Accept"
+
++ Received:
+null
+
+ ❯ src/worker/frente.test.ts:193:61
+    191|     it("never lose the Accept in Vary", async () => {
+    192|       const varia = async (headers: Record<string, string>) => (await …
+    193|       expect(await varia({ "content-type": "image/webp" })).toBe("Acce…
+       |                                                             ^
+    194|       expect(await varia({ "content-type": "image/webp", vary: "Accept…
+    195|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 11 passed (13)
+   Start at  00:01:11
+   Duration  638ms (transform 130ms, setup 0ms, import 201ms, tests 138ms, environment 1ms)
+
