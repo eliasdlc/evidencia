@@ -1,0 +1,97 @@
+# R2 at ab43ed3, with no-setup.patch applied
+# $ pnpm exec vitest run src/lib/waitlist/store-setup.test.ts
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v4.1.10 /mnt/data/home/.t3/worktrees/ConoceRD/t3-dd45367f-4d98bdca62efd3f9/web
+
+ ❯ src/lib/waitlist/store-setup.test.ts (20 tests | 5 failed) 2362ms
+     × answers first, then applies what no query would notice, once per instance 25ms
+     × schedules it once for signups that arrive together, and they keep distinct numbers while it runs 19ms
+     × leaves alone a signup that is still between its two statements on another instance 23ms
+     × a setup that fails there bothers nobody and is tried again with the next query 16ms
+     × a save that worked stays saved when nothing can be left for later 14ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/waitlist/store-setup.test.ts > the setup left for after the answer > answers first, then applies what no query would notice, once per instance
+AssertionError: expected [] to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ src/lib/waitlist/store-setup.test.ts:74:19
+     72|     await s.save(alta("ana@ejemplo.test"));
+     73|     expect(sent).toHaveLength(2);
+     74|     expect(later).toHaveLength(1);
+       |                   ^
+     75|     await later[0]();
+     76|     expect(setups()).toBe(1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  src/lib/waitlist/store-setup.test.ts > the setup left for after the answer > schedules it once for signups that arrive together, and they keep distinct numbers while it runs
+TypeError: later[0] is not a function
+ ❯ src/lib/waitlist/store-setup.test.ts:87:55
+     85|     const s = store();
+     86|     await s.save(alta("a@ejemplo.test"));
+     87|     const [, ...results] = await Promise.all([later[0](), ...["b", "c"…
+       |                                                       ^
+     88|     expect(later).toHaveLength(1);
+     89|     expect(new Set(results.map((r) => r!.numero)).size).toBe(4);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  src/lib/waitlist/store-setup.test.ts > the setup left for after the answer > leaves alone a signup that is still between its two statements on another instance
+AssertionError: expected 1 to be null
+
+- Expected:
+null
+
++ Received:
+1
+
+ ❯ src/lib/waitlist/store-setup.test.ts:98:20
+     96|     await prepararEsquema(query, false);
+     97|     const [{ numero }] = await query("select numero from waitlist_subs…
+     98|     expect(numero).toBeNull();
+       |                    ^
+     99|     expect(await store().save(alta("ahora@ejemplo.test"))).toEqual({ s…
+    100|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  src/lib/waitlist/store-setup.test.ts > the setup left for after the answer > a setup that fails there bothers nobody and is tried again with the next query
+TypeError: later[0] is not a function
+ ❯ src/lib/waitlist/store-setup.test.ts:107:19
+    105|     await s.save(alta("ana@ejemplo.test"));
+    106|     cut = /geo_city/;
+    107|     await later[0]();
+       |                   ^
+    108|     expect(error).toHaveBeenCalledOnce();
+    109|     expect(await s.save(alta("beto@ejemplo.test"))).toEqual({ status: …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  src/lib/waitlist/store-setup.test.ts > the setup left for after the answer > a save that worked stays saved when nothing can be left for later
+AssertionError: expected "error" to be called at least once
+ ❯ src/lib/waitlist/store-setup.test.ts:123:19
+    121|     });
+    122|     expect(await s.save(alta("ana@ejemplo.test"))).toEqual({ status: "…
+    123|     expect(error).toHaveBeenCalled();
+       |                   ^
+    124|     error.mockRestore();
+    125|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 15 passed (20)
+   Start at  08:57:34
+   Duration  2.70s (transform 97ms, setup 0ms, import 186ms, tests 2.36s, environment 0ms)
+
