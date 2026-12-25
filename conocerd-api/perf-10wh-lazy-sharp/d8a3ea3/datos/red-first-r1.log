@@ -1,0 +1,80 @@
+# R1 at d8a3ea3, with src/lib/jpeg-clean.ts, src/lib/photo-variants.ts back at 5ff5637
+# $ pnpm exec vitest run src/lib/sharp-lazy.test.ts -t "se carga solo al codificar"
+
+ RUN  v3.2.7 /mnt/data/home/.t3/worktrees/ConoceRD/t3-403ace30-5b5c4c008e36cd56/api
+
+ ❯ src/lib/sharp-lazy.test.ts (11 tests | 9 failed | 2 skipped) 1928ms
+   × sharp se carga solo al codificar > importar me/devices/{id} no lo carga 1284ms
+     → expected 1 to be +0 // Object.is equality
+   × sharp se carga solo al codificar > importar me/notices/{id}/events no lo carga 93ms
+     → expected 1 to be +0 // Object.is equality
+   × sharp se carga solo al codificar > importar me/rewards no lo carga 178ms
+     → expected 1 to be +0 // Object.is equality
+   × sharp se carga solo al codificar > importar reviews no lo carga 47ms
+     → expected 1 to be +0 // Object.is equality
+   × sharp se carga solo al codificar > importar reviews/helpful no lo carga 45ms
+     → expected 1 to be +0 // Object.is equality
+   × sharp se carga solo al codificar > importar review-reply no lo carga 146ms
+     → expected 1 to be +0 // Object.is equality
+   × sharp se carga solo al codificar > importar reports no lo carga 56ms
+     → expected 1 to be +0 // Object.is equality
+   × sharp se carga solo al codificar > importar admin/business-photos/review no lo carga 58ms
+     → expected 1 to be +0 // Object.is equality
+   × sharp se carga solo al codificar > una foto que ya venía limpia no lo carga; la primera que hay que codificar sí, y una sola vez 20ms
+     → expected 1 to be +0 // Object.is equality
+   ↓ si sharp no carga, el fallo es del servidor > cleanStagedPhoto no culpa a la foto: la respuesta es un 500 y no un 422 photo_rejected
+   ↓ si sharp no carga, el fallo es del servidor > makeVariants no dice que el archivo sea ilegible
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 9 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/sharp-lazy.test.ts > sharp se carga solo al codificar > importar me/devices/{id} no lo carga
+ FAIL  src/lib/sharp-lazy.test.ts > sharp se carga solo al codificar > importar me/notices/{id}/events no lo carga
+ FAIL  src/lib/sharp-lazy.test.ts > sharp se carga solo al codificar > importar me/rewards no lo carga
+ FAIL  src/lib/sharp-lazy.test.ts > sharp se carga solo al codificar > importar reviews no lo carga
+ FAIL  src/lib/sharp-lazy.test.ts > sharp se carga solo al codificar > importar reviews/helpful no lo carga
+ FAIL  src/lib/sharp-lazy.test.ts > sharp se carga solo al codificar > importar review-reply no lo carga
+ FAIL  src/lib/sharp-lazy.test.ts > sharp se carga solo al codificar > importar reports no lo carga
+ FAIL  src/lib/sharp-lazy.test.ts > sharp se carga solo al codificar > importar admin/business-photos/review no lo carga
+AssertionError: expected 1 to be +0 // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 0[39m
+[31m+ 1[39m
+
+ ❯ src/lib/sharp-lazy.test.ts:43:25
+     41|   ])('importar %s no lo carga', async (_name, load) => {
+     42|     await load();
+     43|     expect(probe.loads).toBe(0);
+       |                         ^
+     44|   });
+     45| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/9]⎯
+
+ FAIL  src/lib/sharp-lazy.test.ts > sharp se carga solo al codificar > una foto que ya venía limpia no lo carga; la primera que hay que codificar sí, y una sola vez
+AssertionError: expected 1 to be +0 // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 0[39m
+[31m+ 1[39m
+
+ ❯ src/lib/sharp-lazy.test.ts:51:25
+     49| 
+     50|     await cleanStagedPhoto(fixture('jfif.jpg'));
+     51|     expect(probe.loads).toBe(0);
+       |                         ^
+     52| 
+     53|     await Promise.all([cleanStagedPhoto(fixture('camera-exif-gps.jpg')…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/9]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  9 failed | 2 skipped (11)
+   Start at  23:54:41
+   Duration  2.24s (transform 891ms, setup 16ms, collect 57ms, tests 1.93s, environment 0ms, prepare 67ms)
+
