@@ -1,0 +1,194 @@
+// Scratch benchmark, never committed: rebuilds per GPS fix of ActiveTripScreen.
+import 'package:conocerd/core/app_state/app_state.dart';
+import 'package:conocerd/core/app_state/app_state_provider.dart';
+import 'package:conocerd/core/map/lat_lng.dart';
+import 'package:conocerd/features/destinations/domain/entities/destination.dart';
+import 'package:conocerd/features/destinations/presentation/providers/destination_providers.dart';
+import 'package:conocerd/features/navigation/data/models/directions_result.dart';
+import 'package:conocerd/features/navigation/data/models/maneuver_step.dart';
+import 'package:conocerd/features/navigation/data/models/route_leg.dart';
+import 'package:conocerd/features/navigation/data/services/location_service.dart';
+import 'package:conocerd/features/navigation/domain/entities/active_trip.dart';
+import 'package:conocerd/features/navigation/domain/entities/active_trip_stop.dart';
+import 'package:conocerd/features/navigation/presentation/providers/active_trip_provider.dart';
+import 'package:conocerd/features/navigation/presentation/providers/directions_provider.dart';
+import 'package:conocerd/features/navigation/presentation/providers/live_schedule_provider.dart';
+import 'package:conocerd/features/navigation/presentation/screens/active_trip_screen.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:geolocator/geolocator.dart' show Position;
+import 'package:shared_preferences/shared_preferences.dart';
+
+import '../widgets/arrival/arrival_fixture.dart';
+
+class _Notifier extends ActiveTripNotifier {
+  _Notifier(this.initial);
+  final ActiveTripState initial;
+  @override
+  ActiveTripState build() => initial;
+  void show(ActiveTripState next) => state = next;
+}
+
+class _NoDestinations extends DestinationsListNotifier {
+  @override
+  Future<List<Destination>> build() async => const [];
+}
+
+final _leg = [
+  for (var i = 0; i < 500; i++) LatLng(18.47 + i * 0.0001, -69.90),
+];
+final _steps = [
+  for (var k = 0; k < 4; k++)
+    ManeuverStep(
+      instruction: 'Gira $k',
+      maneuver: 'turn-left',
+      distanceMeters: 2000,
+      durationSeconds: 100,
+      startLocation: _leg[k * 120],
+      roadName: 'Av $k',
+    ),
+];
+
+ActiveTrip _trip(int stops) => ActiveTrip(
+  routeId: 'r',
+  routeTitle: 'Costa',
+  stops: [
+    for (var i = 0; i < stops; i++)
+      ActiveTripStop(
+        destinationId: 's$i',
+        name: 'Parada $i',
+        latitude: 18.5 + i * 0.02,
+        longitude: -69.9,
+        status: i == 0 ? 'active' : 'pending',
+        suggestedMinutes: 30,
+      ),
+  ],
+  currentStopIndex: 0,
+  startedAt: DateTime(2026, 10, 18, 10),
+  totalDistanceMeters: 31000,
+  totalDurationSeconds: 2400,
+  cachedPolylines: 'key',
+);
+
+ActiveTripState _fix(ActiveTrip base, int i, {required bool driving}) {
+  final traveled = driving ? 100.0 + i * 12 : 100.0;
+  final moving = driving ? 10 + i : 10;
+  final left = driving ? 8000.0 - i * 12 : 8000.0 + (i.isEven ? .3 : -.3);
+  return ActiveTripState(
+    status: TripStatus.navigating,
+    trip: base.copyWith(distanceTraveledMeters: traveled, movingSeconds: moving),
+    currentPosition: Position(
+      latitude: 18.47 + (driving ? i * 0.0001 : i.isEven ? 1e-6 : 0),
+      longitude: -69.90,
+      timestamp: DateTime(2026, 10, 18, 10, 30).add(Duration(seconds: i)),
+      accuracy: 5,
+      altitude: 0,
+      altitudeAccuracy: 0,
+      heading: 0,
+      headingAccuracy: 5,
+      speed: driving ? 12 : 0,
+      speedAccuracy: 1,
+    ),
+    currentLegPolylinePoints: _leg,
+    currentLegSteps: _steps,
+    activeStepIndex: 1,
+    distanceToNextStopMeters: left,
+    distanceToDestinationMeters: left,
+    speedMs: driving ? 12 : 0,
+    distanceTraveledMeters: traveled,
+    movingSeconds: moving,
+  );
+}
+
+void main() {
+  setUp(() => SharedPreferences.setMockInitialValues({}));
+  for (final (name, stops) in [('short', 2), ('large', 20)]) {
+    for (final mode in ['driving', 'stopped', 'lost', 'return', 'offline']) {
+      testWidgets('$name $mode', (tester) async {
+        tester.view.physicalSize = const Size(430, 748);
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.reset);
+        final base = _trip(stops);
+        final n = _Notifier(_fix(base, 0, driving: mode != 'stopped'));
+        final directions = DirectionsResult(
+          legs: [
+            for (var i = 0; i < stops; i++)
+              RouteLeg(
+                startAddress: '',
+                endAddress: '',
+                distanceMeters: 9000,
+                durationSeconds: 900,
+                polylinePoints: const [],
+              ),
+          ],
+          allPoints: const [],
+          totalDistanceMeters: 9000 * stops,
+          totalDurationSeconds: 900 * stops,
+        );
+        await tester.pumpWidget(
+          ProviderScope(
+            retry: (_, _) => null,
+            overrides: [
+              activeTripProvider.overrideWith(() => n),
+              destinationsListProvider.overrideWith(_NoDestinations.new),
+              locationServiceProvider.overrideWithValue(LocationService()),
+              directionsProvider.overrideWith(
+                (ref, key) => mode == 'offline'
+                    ? throw Exception('offline')
+                    : directions,
+              ),
+              liveScheduleProvider.overrideWith(() => FixedLiveSchedule(null)),
+              currentAppStateProvider.overrideWithValue(
+                const AppState(maintenance: null, disabledFeatures: {}),
+              ),
+            ],
+            child: MaterialApp(
+              home: ActiveTripScreen(
+                mapLayer:
+                    ({
+                      required sheetExtent,
+                      required topChromePx,
+                      required sideColumnPx,
+                      required liveSheetExtent,
+                      required edgeHeightPx,
+                      required ornamentObstacles,
+                    }) => const SizedBox.expand(),
+              ),
+            ),
+          ),
+        );
+        await tester.pump(const Duration(seconds: 2));
+        await tester.pump(const Duration(seconds: 1));
+        if (mode == 'lost' || mode == 'return') {
+          n.show(n.state.copyWith(isGpsSignalLost: true));
+          await tester.pump(const Duration(seconds: 1));
+          await tester.pump(const Duration(seconds: 1));
+        }
+        var elements = 0;
+        var screen = 0;
+        final types = <Type>{};
+        final us = <int>[];
+        debugOnRebuildDirtyWidget = (e, _) {
+          elements++;
+          types.add(e.widget.runtimeType);
+          if (e.widget is ActiveTripScreen) screen++;
+        };
+        const seconds = 60;
+        for (var i = 1; i <= seconds; i++) {
+          if (mode != 'lost') n.show(_fix(base, i, driving: mode != 'stopped'));
+          final sw = Stopwatch()..start();
+          await tester.pump(const Duration(seconds: 1));
+          us.add(sw.elapsedMicroseconds);
+        }
+        debugOnRebuildDirtyWidget = null;
+        us.sort();
+        debugPrint(
+          'BENCH $name $mode per-second elements=${(elements / seconds).toStringAsFixed(1)} '
+          'types=${types.length} screen=$screen/$seconds '
+          'pump_us_median=${us[30]} worst=${us.last}',
+        );
+      });
+    }
+  }
+}
