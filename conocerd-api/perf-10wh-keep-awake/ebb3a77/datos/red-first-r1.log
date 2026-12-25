@@ -1,0 +1,44 @@
+# R1 at ebb3a77, with cron-worker/index.ts, cron-worker/jobs.ts back at 847f3aa
+# $ pnpm exec vitest run test/cron-worker.test.ts -t "cada 4 minutos y sin el secreto"
+
+ RUN  v3.2.7 /mnt/data/home/.t3/worktrees/ConoceRD/t3-871e989a-8c4e1e4b2c5df2b4/api
+
+ ❯ test/cron-worker.test.ts (7 tests | 1 failed | 6 skipped) 13ms
+   ↓ cron worker > declara en wrangler exactamente los crons de jobs.ts
+   ↓ cron worker > apunta cada cron a una ruta que existe
+   ↓ cron worker > vercel.json ya no declara crons, para que no corran dos veces
+   ↓ cron worker > llama a la ruta del cron con el secreto como Bearer
+   × cron worker > llama a /health cada 4 minutos y sin el secreto 11ms
+     → expected [] to deeply equal [ '*/4 * * * *' ]
+   ↓ cron worker > un /health caído queda como error y no frena el trabajo del mismo minuto
+   ↓ cron worker > falla si la API no responde 2xx o el cron no tiene ruta
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/cron-worker.test.ts > cron worker > llama a /health cada 4 minutos y sin el secreto
+AssertionError: expected [] to deeply equal [ '*/4 * * * *' ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [[39m
+[32m-   "*/4 * * * *",[39m
+[32m- ][39m
+[31m+ [][39m
+
+ ❯ test/cron-worker.test.ts:43:19
+     41|   it('llama a /health cada 4 minutos y sin el secreto', async () => {
+     42|     const pings = Object.keys(CRON_JOBS).filter((cron) => CRON_JOBS[cr…
+     43|     expect(pings).toEqual(['*/4 * * * *']);
+       |                   ^
+     44|     const fetcher = vi.fn<typeof fetch>(async () => new Response('{}',…
+     45|     await runCron(pings[0]!, { API_BASE: 'https://api.test', CRON_SECR…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 skipped (7)
+   Start at  09:16:57
+   Duration  411ms (transform 69ms, setup 24ms, collect 52ms, tests 13ms, environment 0ms, prepare 94ms)
+
