@@ -1,0 +1,122 @@
+Same requests to dev (base) and the branch (split): status, headers, body, and the calls each makes to a local stub of Neon, Resend and the ConoceRD API. No real service was reached.
+
+cookie names in code: COOKIE_IDIOMA = "crd-idioma", COOKIE_IDIOMA_AUTO = "crd-idioma-auto"
+page es                              200   67012B 20ms | split same 10ms | outbound 0
+page big                             200  617053B 10ms | split same 8ms | outbound 0
+page HEAD                            200       0B 7ms | split same 5ms | outbound 0
+page en by path                      308       0B 4ms -> /en/destinations | split same 3ms | outbound 0
+es visitor, en browser, no cookie    307       0B 3ms -> /en/destinations set-cookie | split same 2ms | outbound 0
+language cookie es, en browser       200  617053B 9ms | split same 8ms | outbound 0
+language cookie en                   307       0B 3ms -> /en/destinations | split same 7ms | outbound 0
+consent cookie                       200  617053B 9ms | split same 15ms | outbound 0
+rsc                                  200  293105B 21ms | split same 4ms | outbound 0
+ruta es                              200   66719B 320ms | split same 938ms | outbound 0
+ruta es again                        200   66719B 69ms | split same 18ms | outbound 0
+ruta en                              308       0B 2ms -> /en/route/haitises_playa-rincon_aguilas | split same 1ms | outbound 0
+ruta consent                         200   66719B 94ms | split same 31ms | outbound 0
+ruta en browser                      307       0B 4ms -> /en/route/haitises_playa-rincon_aguilas set-cookie | split same 1ms | outbound 0
+pase es                              200   67122B 4018ms | split same 1659ms | outbound 0
+pase es again                        200   67122B 1540ms | split same 1716ms | outbound 0
+pase en                              200   68338B 2648ms | split same 1840ms | outbound 0
+404                                  404   33844B 61ms | split same 56ms | outbound 0
+404 ruta                             404   35168B 33ms | split same 38ms | outbound 0
+shared route, store unreachable      404   34929B 192ms | split same 329ms | outbound 0
+api GET only                         404    6233B 76ms | split same 102ms | outbound 0
+next/image                           200   99285B 9ms | split same 11ms | outbound 0
+image webp accept                    200   38092B 5ms | split same 17ms | outbound 0
+image HEAD                           200       0B 9ms | split same 10ms | outbound 0
+image POST                           200   38092B 5ms | split same 4ms | outbound 0
+image no url                         400      27B 2ms | split same 4ms | outbound 0
+image bad width                      400      43B 2ms | split same 3ms | outbound 0
+image bad quality                    400      44B 2ms | split same 2ms | outbound 0
+image recursive                      400      35B 2ms | split same 2ms | outbound 0
+image svg                            400      54B 19ms | split same 3ms | outbound 0
+image missing file                   404      57B 5ms | split same 5ms | outbound 0
+image host not allowed               400      30B 7ms | split same 3ms | outbound 0
+image //host                         400      54B 3ms | split same 2ms | outbound 0
+image path with slash                308       0B 7ms -> /_next/image?url=%2Fassets%2Fdestino-aguilas.webp&w=640&q=75 | split same 5ms | outbound 0
+image firebase (stub, not an image)  400      54B 15ms | split same 12ms | outbound 1 GET firebasestorage.googleapis.com/v0/b/conocerd-dev.firebasestorage.app/o/a.webp da39a3ee5e
+form subscribe ok                    200      41B 156ms | split same 205ms | outbound 13 POST api.resend.com/emails 54ec2c2595
+form subscribe en                    200      41B 53ms | split same 43ms | outbound 2 POST api.resend.com/emails 4a8921c2a4
+form subscribe empty                 400     253B 13ms | split same 16ms | outbound 0
+form subscribe not json              400      42B 14ms | split same 5ms | outbound 0
+form subscribe honeypot              200      30B 20ms | split same 5ms | outbound 0
+form itinerario ok                   200      11B 60ms | split same 31ms | outbound 2 POST api.resend.com/emails 9e6b076b59
+form itinerario empty                400      73B 20ms | split same 10ms | outbound 0
+form testers                         200      23B 13ms | split same 14ms | outbound 1 POST api.stub.test/tester-feedback 4d12a3a886
+form probar                          200      23B 16ms | split same 12ms | outbound 1 POST api.stub.test/tester-applications df2d5e2b41
+form ponlo-en-el-mapa                200      23B 18ms | split same 34ms | outbound 1 POST api.stub.test/place-proposals 3ff9428339
+form reportar                        200      23B 11ms | split same 18ms | outbound 1 POST api.stub.test/problem-reports 7835f6de34
+form account-delete                  200      23B 24ms | split same 15ms | outbound 1 POST api.stub.test/account-delete da39a3ee5e
+form subscribe GET                   404       9B 9ms | split same 11ms | outbound 0
+clima                                500      21B 5ms | split same 6ms | outbound 0
+admin export, no session             404       9B 10ms | split same 16ms | outbound 0
+revalidar, no secret                 503      26B 2ms | split same 14ms | outbound 0
+differences 0
+
+== the same with every service answering 503
+cookie names in code: COOKIE_IDIOMA = "crd-idioma", COOKIE_IDIOMA_AUTO = "crd-idioma-auto"
+page es                              200   67012B 20ms | split same 8ms | outbound 0
+page big                             200  617053B 11ms | split same 7ms | outbound 0
+page HEAD                            200       0B 5ms | split same 3ms | outbound 0
+page en by path                      308       0B 3ms -> /en/destinations | split same 2ms | outbound 0
+es visitor, en browser, no cookie    307       0B 2ms -> /en/destinations set-cookie | split same 2ms | outbound 0
+language cookie es, en browser       200  617053B 4ms | split same 6ms | outbound 0
+language cookie en                   307       0B 2ms -> /en/destinations | split same 5ms | outbound 0
+consent cookie                       200  617053B 5ms | split same 12ms | outbound 0
+rsc                                  200  293105B 4ms | split same 37ms | outbound 0
+ruta es                              200   66719B 307ms | split same 1242ms | outbound 0
+ruta es again                        200   66719B 27ms | split same 46ms | outbound 0
+ruta en                              308       0B 1ms -> /en/route/haitises_playa-rincon_aguilas | split same 2ms | outbound 0
+ruta consent                         200   66719B 18ms | split same 43ms | outbound 0
+ruta en browser                      307       0B 2ms -> /en/route/haitises_playa-rincon_aguilas set-cookie | split same 2ms | outbound 0
+pase es                              200   67122B 965ms | split same 3265ms | outbound 0
+pase es again                        200   67122B 536ms | split same 1071ms | outbound 0
+pase en                              200   68338B 1941ms | split same 1608ms | outbound 0
+404                                  404   33844B 29ms | split same 92ms | outbound 0
+404 ruta                             404   35168B 21ms | split same 34ms | outbound 0
+shared route, store unreachable      404   34929B 98ms | split same 237ms | outbound 0
+api GET only                         404    6233B 28ms | split same 102ms | outbound 0
+next/image                           200   99285B 6ms | split same 21ms | outbound 0
+image webp accept                    200   38092B 3ms | split same 12ms | outbound 0
+image HEAD                           200       0B 3ms | split same 7ms | outbound 0
+image POST                           200   38092B 4ms | split same 11ms | outbound 0
+image no url                         400      27B 9ms | split same 3ms | outbound 0
+image bad width                      400      43B 8ms | split same 3ms | outbound 0
+image bad quality                    400      44B 8ms | split same 3ms | outbound 0
+image recursive                      400      35B 7ms | split same 4ms | outbound 0
+image svg                            400      54B 10ms | split same 15ms | outbound 0
+image missing file                   404      57B 5ms | split same 5ms | outbound 0
+image host not allowed               400      30B 8ms | split same 10ms | outbound 0
+image //host                         400      54B 4ms | split same 10ms | outbound 0
+image path with slash                308       0B 9ms -> /_next/image?url=%2Fassets%2Fdestino-aguilas.webp&w=640&q=75 | split same 9ms | outbound 0
+image firebase (stub, not an image)  503      57B 28ms | split same 16ms | outbound 1 GET firebasestorage.googleapis.com/v0/b/conocerd-dev.firebasestorage.app/o/a.webp da39a3ee5e
+form subscribe ok                    500      73B 167ms | split same 204ms | outbound 1 POST api.stub.test/sql 9420b0ea49
+form subscribe en                    500      62B 27ms | split same 30ms | outbound 0
+form subscribe empty                 400     253B 21ms | split same 12ms | outbound 0
+form subscribe not json              400      42B 31ms | split same 12ms | outbound 0
+form subscribe honeypot              200      30B 12ms | split same 298ms | outbound 0
+form itinerario ok                   500      73B 39ms | split same 82ms | outbound 0
+form itinerario empty                400      73B 13ms | split same 20ms | outbound 0
+form testers                         503       2B 19ms | split same 373ms | outbound 1 POST api.stub.test/tester-feedback 4d12a3a886
+form probar                          503       2B 11ms | split same 25ms | outbound 1 POST api.stub.test/tester-applications df2d5e2b41
+form ponlo-en-el-mapa                503       2B 14ms | split same 195ms | outbound 1 POST api.stub.test/place-proposals 3ff9428339
+form reportar                        503       2B 15ms | split same 39ms | outbound 1 POST api.stub.test/problem-reports 7835f6de34
+form account-delete                  503       0B 11ms | split same 33ms | outbound 1 POST api.stub.test/account-delete da39a3ee5e
+form subscribe GET                   404       9B 6ms | split same 8ms | outbound 0
+clima                                500      21B 3ms | split same 4ms | outbound 0
+admin export, no session             404       9B 97ms | split same 15ms | outbound 0
+revalidar, no secret                 503      26B 6ms | split same 1ms | outbound 0
+differences 0
+
+== 24 requests at once to a cold isolate, 5 times each
+base 0 2476ms {"200 own":20,"POST 400 {\"ok\":false,\"error\":\"Revisa los datos del formulario\",\"field":4}
+base 1 3065ms {"200 own":20,"POST 400 {\"ok\":false,\"error\":\"Revisa los datos del formulario\",\"field":4}
+base 2 1221ms {"200 own":20,"POST 400 {\"ok\":false,\"error\":\"Revisa los datos del formulario\",\"field":4}
+base 3 2644ms {"200 own":20,"POST 400 {\"ok\":false,\"error\":\"Revisa los datos del formulario\",\"field":4}
+base 4 1940ms {"200 own":20,"POST 400 {\"ok\":false,\"error\":\"Revisa los datos del formulario\",\"field":4}
+split 0 2877ms {"200 own":20,"POST 400 {\"ok\":false,\"error\":\"Revisa los datos del formulario\",\"field":4}
+split 1 2209ms {"200 own":20,"POST 400 {\"ok\":false,\"error\":\"Revisa los datos del formulario\",\"field":4}
+split 2 2702ms {"200 own":20,"POST 400 {\"ok\":false,\"error\":\"Revisa los datos del formulario\",\"field":4}
+split 3 1892ms {"200 own":20,"POST 400 {\"ok\":false,\"error\":\"Revisa los datos del formulario\",\"field":4}
+split 4 1681ms {"200 own":20,"POST 400 {\"ok\":false,\"error\":\"Revisa los datos del formulario\",\"field":4}
