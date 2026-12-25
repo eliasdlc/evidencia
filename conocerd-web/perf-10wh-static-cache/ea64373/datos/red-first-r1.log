@@ -1,0 +1,58 @@
+# R1 at ea64373, with public/_headers back at 60b1f77
+# $ pnpm exec vitest run src/lib/cabeceras-estaticas.test.ts
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v4.1.10 /mnt/data/home/.t3/worktrees/ConoceRD/t3-c3657379-e0dcc162b19f47e4/web
+
+ ❯ src/lib/cabeceras-estaticas.test.ts (3 tests | 2 failed) 9ms
+     × include the hashed files of the build 6ms
+     × include every folder next.config.ts declares immutable 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/cabeceras-estaticas.test.ts > the files kept for a year on Cloudflare > include the hashed files of the build
+AssertionError: expected undefined to be 'public, max-age=31536000, immutable' // Object.is equality
+
+- Expected:
+"public, max-age=31536000, immutable"
+
++ Received:
+undefined
+
+ ❯ src/lib/cabeceras-estaticas.test.ts:33:47
+     31|
+     32|   it("include the hashed files of the build", () => {
+     33|     expect(cloudflare.get("/_next/static/*")).toBe(INMUTABLE);
+       |                                               ^
+     34|   });
+     35|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/lib/cabeceras-estaticas.test.ts > the files kept for a year on Cloudflare > include every folder next.config.ts declares immutable
+AssertionError: public/_headers needs a rule for /relieve/*: expected undefined to be 'public, max-age=31536000, immutable' // Object.is equality
+
+- Expected:
+"public, max-age=31536000, immutable"
+
++ Received:
+undefined
+
+ ❯ src/lib/cabeceras-estaticas.test.ts:40:84
+     38|     expect(patrones.length).toBeGreaterThan(0);
+     39|     for (const patron of patrones) {
+     40|       expect(cloudflare.get(patron), `public/_headers needs a rule for…
+       |                                                                                    ^
+     41|     }
+     42|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 1 passed (3)
+   Start at  00:01:05
+   Duration  236ms (transform 87ms, setup 0ms, import 98ms, tests 9ms, environment 0ms)
+
