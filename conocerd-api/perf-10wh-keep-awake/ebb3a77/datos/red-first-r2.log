@@ -1,0 +1,31 @@
+# R2 at ebb3a77, with cron-worker/index.ts, cron-worker/jobs.ts back at 847f3aa
+# $ pnpm exec vitest run test/cron-worker.test.ts -t "no frena el trabajo"
+
+ RUN  v3.2.7 /mnt/data/home/.t3/worktrees/ConoceRD/t3-871e989a-8c4e1e4b2c5df2b4/api
+
+ ❯ test/cron-worker.test.ts (7 tests | 1 failed | 6 skipped) 10ms
+   ↓ cron worker > declara en wrangler exactamente los crons de jobs.ts
+   ↓ cron worker > apunta cada cron a una ruta que existe
+   ↓ cron worker > vercel.json ya no declara crons, para que no corran dos veces
+   ↓ cron worker > llama a la ruta del cron con el secreto como Bearer
+   ↓ cron worker > llama a /health cada 4 minutos y sin el secreto
+   × cron worker > un /health caído queda como error y no frena el trabajo del mismo minuto 8ms
+     → expected [Function] to throw error including '/health respondió 503' but got 'Cron sin ruta: */4 * * * *'
+   ↓ cron worker > falla si la API no responde 2xx o el cron no tiene ruta
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/cron-worker.test.ts > cron worker > un /health caído queda como error y no frena el trabajo del mismo minuto
+AssertionError: expected [Function] to throw error including '/health respondió 503' but got 'Cron sin ruta: */4 * * * *'
+
+Expected: [32m"/health respondió 503"[39m
+Received: [31m"Cron sin ruta: */4 * * * *"[39m
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 skipped (7)
+   Start at  09:17:04
+   Duration  586ms (transform 69ms, setup 19ms, collect 49ms, tests 10ms, environment 0ms, prepare 225ms)
+
