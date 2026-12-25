@@ -1,0 +1,34 @@
+// Memory of what the map keeps, and bytes one tap sends to the engine.
+import 'dart:io';
+import 'dart:math';
+import 'package:conocerd/core/geo/provinces.dart';
+import 'package:conocerd/core/geo/zone_land.dart';
+import 'package:conocerd/fog.dart';
+import 'package:conocerd/geojson.dart';
+
+void main() {
+  final shapes = ProvinceShapes.decode(File('provincias.json.gz').readAsBytesSync());
+  final land = ZoneLand.of(shapes);
+  final cells = land.cells.toList();
+  for (final count in [0, 3, 60, 300, cells.length]) {
+    final open = ([...cells]..shuffle(Random(7))).take(count).toSet();
+    final state = FogState(land, shapes)..widget.request.open = open;
+    final a = state.build(night: false);
+    state.widget.request.focusedProvince = 'la-vega';
+    final b = state.build(night: false);
+    final fa = fogFeatureCollection(a.areas, veil: a.veil), fb = fogFeatureCollection(b.areas, veil: b.veil);
+    final la = fogLinesCollection(a.lines), lb = fogLinesCollection(b.lines);
+    final kept = [land.veil(open)], rims = [land.edge(open)];
+    final v = land.veil(open), r = land.edge(open);
+    final points = v.fold(0, (n, p) => n + p.fold(0, (m, q) => m + q.length)) + r.length * 2;
+    final rss = ProcessInfo.currentRss;
+    for (var i = 0; i < 150; i++) {
+      kept.add(land.veil(open));
+      rims.add(land.edge(open));
+    }
+    final kb = (ProcessInfo.currentRss - rss) / 150 / 1024;
+    print('open=$count points=$points rss_per_cut_kb=${kb.toStringAsFixed(0)} '
+        'areas_bytes=${fb.length} areas_same=${fa == fb} lines_bytes=${lb.length} lines_same=${la == lb}');
+    if (kept.length + rims.length == 0) print('');
+  }
+}
