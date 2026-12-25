@@ -1,0 +1,63 @@
+before = origin/dev 5ff5637, after = d8a3ea3, both next build, Node v26.13.1, laptop, shared with other agents
+# traced files per route.js.nft.json (total, files of sharp/@img, libvips, native binary)
+sharp and libvips file sets equal in all 147 routes; 21 routes carry them before and 21 after
+== before
+account-delete 1606 36 libvips node
+admin/business-photos/[destinationId] 1594 36 libvips node
+admin/business-photos/review/[batchId]/notify 1594 36 libvips node
+admin/business-photos/review 1594 36 libvips node
+admin/business-photos 1594 36 libvips node
+admin/notices/campaigns/[id]/cancel 1610 36 libvips node
+admin/notices/campaigns/[id] 1608 36 libvips node
+admin/notices/campaigns 1610 36 libvips node
+admin/notices/preview 1608 36 libvips node
+admin/notices/test 1608 36 libvips node
+admin/review-photos/[id]/decision 1598 36 libvips node
+admin/review-photos 1598 36 libvips node
+cron/notices 1610 36 libvips node
+me/devices/[installationId] 1606 36 libvips node
+me/notices/[deliveryId]/events 1606 36 libvips node
+me/rewards 1604 36 libvips node
+moderation/reviews 1598 36 libvips node
+reports 1598 36 libvips node
+review-reply 1608 36 libvips node
+reviews/helpful 1598 36 libvips node
+reviews 1598 36 libvips node
+== after
+account-delete 1607 36 libvips node
+admin/business-photos/[destinationId] 1595 36 libvips node
+admin/business-photos/review/[batchId]/notify 1595 36 libvips node
+admin/business-photos/review 1595 36 libvips node
+admin/business-photos 1595 36 libvips node
+admin/notices/campaigns/[id]/cancel 1611 36 libvips node
+admin/notices/campaigns/[id] 1609 36 libvips node
+admin/notices/campaigns 1611 36 libvips node
+admin/notices/preview 1609 36 libvips node
+admin/notices/test 1609 36 libvips node
+admin/review-photos/[id]/decision 1599 36 libvips node
+admin/review-photos 1599 36 libvips node
+cron/notices 1611 36 libvips node
+me/devices/[installationId] 1607 36 libvips node
+me/notices/[deliveryId]/events 1607 36 libvips node
+me/rewards 1605 36 libvips node
+moderation/reviews 1599 36 libvips node
+reports 1599 36 libvips node
+review-reply 1609 36 libvips node
+reviews/helpful 1599 36 libvips node
+reviews 1599 36 libvips node
+
+# next start equivalent from a directory holding ONLY the traced files of next-server, the proxy and /reviews (iso.py, serve.cjs, e2e.cjs), Auth, Firestore and Storage emulators
+after instance 1: review without photo 201 libvips mapped false | then with photo 201 libvips mapped true
+before instance 1: review without photo 201 libvips mapped true | then with photo 201 libvips mapped true
+before  n=9 | first request, no photo: med 638 worst 1344 ms, RSS med 162 MB | first request, with photo: med 861 worst 1394 ms | second photo, warm: med 243 worst 448 ms
+after   n=9 | first request, no photo: med 681 worst 1156 ms, RSS med 152 MB | first request, with photo: med 876 worst 1883 ms | second photo, warm: med 207 worst 432 ms
+stored photo hashes equal over 9 photos: true d6369faf5749687b 40952b89911f5aed 1c67ee74a592d99a
+before sharp binary missing | no photo: 500 ok | with photo: 500 ok
+   log: ⨯ Error: Failed to load external module sharp-03c9e6d01f648d5d: Error: Could not load the "sharp" module using the linux-x64 runtime
+after sharp binary missing | no photo: 201 ok | with photo: 500 internal
+   log: [conocerd-api] error no controlado Error: Failed to load external module sharp-03c9e6d01f648d5d: Error: Could not load the "sharp" module using the linux-x64 ru
+after instance 1: review without photo 201 libvips mapped false | then with photo 201 libvips mapped true
+before instance 1: review without photo 201 libvips mapped true | then with photo 201 libvips mapped true
+before  n=7 CPU 25% | first request, no photo: med 3993 worst 5498 ms, RSS med 162 MB | first request, with photo: med 5164 worst 5863 ms | second photo, warm: med 989 worst 1186 ms
+after   n=7 CPU 25% | first request, no photo: med 3493 worst 4286 ms, RSS med 152 MB | first request, with photo: med 4068 worst 6277 ms | second photo, warm: med 851 worst 1356 ms
+stored photo hashes equal over 9 photos: true d6369faf5749687b 40952b89911f5aed 1c67ee74a592d99a
