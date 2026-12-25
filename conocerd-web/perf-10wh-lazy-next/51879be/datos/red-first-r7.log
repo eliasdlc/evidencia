@@ -1,0 +1,61 @@
+# R7 at 51879be, with package.json, wrangler.jsonc back at bdd997c
+# $ pnpm exec vitest run src/lib/cloudflare-config.test.ts src/worker/horneado.test.ts
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v4.1.10 /mnt/data/home/.t3/worktrees/ConoceRD/t3-bae19388-66d4dd077673bbd7/web
+
+ ❯ src/lib/cloudflare-config.test.ts (7 tests | 1 failed) 12ms
+     × uploads Next as a module apart, in both environments 7ms
+ ❯ src/worker/horneado.test.ts (8 tests | 1 failed) 10ms
+     × puts Next apart in every Cloudflare build 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/cloudflare-config.test.ts > Cloudflare Workers config within the Free plan budget > uploads Next as a module apart, in both environments
+AssertionError: expected { Object (open-next-worker) } to deeply equal { Object (open-next-images) }
+
+- Expected
++ Received
+
+  {
+-   "open-next-images": "./.open-next/cloudflare/images.js",
++   "open-next-worker": "./.open-next/worker.js",
+  }
+
+ ❯ src/lib/cloudflare-config.test.ts:49:26
+     47|   it("uploads Next as a module apart, in both environments", () => {
+     48|     const config = JSON.parse(sinComentarios("wrangler.jsonc"));
+     49|     expect(config.alias).toEqual({ "open-next-images": "./.open-next/c…
+       |                          ^
+     50|     expect(config.base_dir).toBe(".open-next/next-aparte");
+     51|     expect(config.find_additional_modules).toBe(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/worker/horneado.test.ts > baked responses on Workers > puts Next apart in every Cloudflare build
+AssertionError: expected 'opennextjs-cloudflare build && pnpm c…' to match /^opennextjs-cloud…/cf-next-aparte\.mjs$
+
+- Expected:
+/^opennextjs-cloudflare build && .*&& node scripts\/cf-next-aparte\.mjs$/
+
++ Received:
+"opennextjs-cloudflare build && pnpm cf:estaticos"
+
+ ❯ src/worker/horneado.test.ts:97:33
+     95|   it("puts Next apart in every Cloudflare build", () => {
+     96|     const scripts = JSON.parse(readFileSync(join(raiz, "package.json")…
+     97|     expect(scripts["cf:build"]).toMatch(/^opennextjs-cloudflare build …
+       |                                 ^
+     98|     expect(scripts["cf:preview"]).toContain("cf:build");
+     99|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  2 failed | 13 passed (15)
+   Start at  08:28:39
+   Duration  185ms (transform 75ms, setup 0ms, import 98ms, tests 22ms, environment 0ms)
+
