@@ -1,0 +1,47 @@
+# R4 at 61e1298, with no-kind.patch applied  [agents evidence scrubbed U+2014 x10 as "-"]
+# $ flutter test --no-pub -j 1 test/features/destinations/destination_repository_test.dart
+00:00 +0: loading /mnt/data/home/.t3/worktrees/app/perf-catalogo-20k-c1ba1fc8c270400f/test/features/destinations/destination_repository_test.dart
+00:00 +0: slice basta con la categoría, el tipo o el nombre, dentro de la provincia
+00:00 +1: slice solo un servicio, y sin nada que acotar el catálogo
+00:00 +2: slice lo que llega al tope dice que hay más
+00:00 +3: slice muchas provincias por muchas clases pasan de las 30 alternativas de Firestore y se leen en varias consultas
+00:00 +3 -1: slice muchas provincias por muchas clases pasan de las 30 alternativas de Firestore y se leen en varias consultas [E]
+  Expected: ['Bahía']
+    Actual: ['Playa Rincón', 'Bahía', 'El Limón']
+     Which: at location [0] is 'Playa Rincón' instead of 'Bahía'
+  
+  package:matcher                                                    expect
+  package:flutter_test/src/widget_tester.dart 473:18                 expect
+  test/features/destinations/destination_repository_test.dart 118:7  main.<fn>.<fn>
+  
+00:00 +3 -1: page - alcance sin filtros trae el catálogo acotado por el tope
+00:00 +4 -1: page - alcance una provincia acota con ==
+00:00 +5 -1: page - alcance una región entera cabe en un solo in
+00:00 +6 -1: page - alcance más de 30 provincias es una consulta que no existe, y se dice
+00:00 +7 -1: page - alcance la categoría filtra contra TODAS las del destino, no solo la primera
+00:00 +8 -1: page - alcance provincia y categoría se combinan en la misma consulta
+00:00 +9 -1: page - orden y paginación el peso del plan manda sobre la señal orgánica
+00:00 +10 -1: page - orden y paginación a igual plan ordena la popularidad
+00:00 +11 -1: page - orden y paginación el cursor continúa donde quedó, sin repetir ni saltarse nada
+00:00 +12 -1: page - orden y paginación una página incompleta cierra la paginación
+00:00 +13 -1: byIds trae solo los pedidos y en el orden pedido
+00:00 +14 -1: byIds un id huérfano no rompe: simplemente no viene
+00:00 +15 -1: byIds sin ids no consulta la red
+00:00 +16 -1: byIds más de 30 ids se parten en lotes y vuelven completos
+00:00 +17 -1: byIds los ids repetidos se cobran una sola vez
+00:00 +18 -1: nearby trae lo que está dentro del radio y deja fuera lo de más allá
+00:00 +19 -1: nearby ordena por distancia real, no por orden de celda
+00:00 +20 -1: nearby una celda llena no esconde lo que está al lado
+00:00 +21 -1: nearby no repite un destino que cae en dos celdas consultadas
+00:00 +22 -1: nearby un destino sin geohash es invisible para la consulta por área
+00:00 +23 -1: search encuentra por una palabra que no es la primera del nombre
+00:00 +24 -1: search buscar la provincia trae sus destinos, no solo los que se llaman así
+00:00 +25 -1: search un query demasiado corto no consulta y devuelve vacío
+00:00 +26 -1: search exige todas las palabras escritas
+00:00 +27 -1: search empareja sin acentos
+00:00 +28 -1: getById devuelve el destino cuando existe
+00:00 +29 -1: getById un id que no existe es null, no un error
+00:00 +30 -1: Some tests failed.
+
+Failing tests:
+  /mnt/data/home/.t3/worktrees/app/perf-catalogo-20k-c1ba1fc8c270400f/test/features/destinations/destination_repository_test.dart: slice muchas provincias por muchas clases pasan de las 30 alternativas de Firestore y se leen en varias consultas
