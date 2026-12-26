@@ -1,0 +1,140 @@
+// How long a caller waits for an answer, with the real ConocerdApi and the real
+// repositories over a real local socket and the real clock.
+// flutter test test/zz_bench/api_timeout_bench_test.dart
+import 'dart:async';
+import 'dart:io';
+
+import 'package:conocerd/core/network/conocerd_api.dart';
+import 'package:conocerd/features/navigation/data/services/mapbox_directions_service.dart';
+import 'package:conocerd/features/today/data/event_submission_repository.dart';
+import 'package:conocerd/features/today/domain/event_submission.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:conocerd/core/map/lat_lng.dart';
+
+const giveUp = Duration(seconds: 90);
+
+String ok(String body) =>
+    'HTTP/1.1 200 OK\r\ncontent-type: application/json\r\n'
+    'content-length: ${body.length}\r\n\r\n$body';
+
+Future<String> measure(
+  String name,
+  void Function(Socket s) serve,
+  Future<String> Function(ConocerdApi api) call,
+) async {
+  final server = await ServerSocket.bind('127.0.0.1', 0);
+  final sockets = <Socket>[];
+  server.listen((s) {
+    sockets.add(s);
+    var served = false;
+    s.listen((_) {
+      if (served) return;
+      served = true;
+      serve(s);
+    }, onError: (_) {});
+    s.done.catchError((_) {});
+  });
+  final api = ConocerdApi(
+    idToken: () async => 'fake',
+    appCheckToken: () async => null,
+    baseUrl: 'http://127.0.0.1:${server.port}',
+  );
+  final watch = Stopwatch()..start();
+  var answer = 'NO ANSWER after ${giveUp.inSeconds} s';
+  try {
+    final r = await call(api).timeout(giveUp);
+    answer = '$r after ${(watch.elapsedMilliseconds / 1000).toStringAsFixed(1)} s';
+  } on TimeoutException {
+    /* the bench's own limit */
+  }
+  for (final s in sockets) {
+    s.destroy();
+  }
+  await server.close();
+  return '${name.padRight(46)} $answer';
+}
+
+Future<String> me(ConocerdApi api) async => (await api.get('/me')).fold(
+  (f) => '${f.runtimeType}(${f.message})',
+  (_) => 'success',
+);
+
+const half =
+    'HTTP/1.1 200 OK\r\ncontent-type: application/json\r\n'
+    'content-length: 1000\r\n\r\n{"a":';
+
+void Function(Socket) after(int seconds, String body) =>
+    (s) => Timer(Duration(seconds: seconds), () => s.write(ok(body)));
+
+void main() {
+  test('time to answer', () async {
+    HttpOverrides.global = null;
+    final results = await Future.wait([
+      measure('never sends headers', (_) {}, me),
+      measure('headers after 25 s', after(25, '{"a":1}'), me),
+      measure('headers after 45 s', after(45, '{"a":1}'), me),
+      measure('headers after 70 s', after(70, '{"a":1}'), me),
+      measure('headers, then body stalls', (s) => s.write(half), me),
+      measure('drop in the middle of the body', (s) async {
+        s.write(half);
+        await s.flush();
+        s.destroy();
+      }, me),
+      measure(
+        'POST /mapbox/directions, answer after 25 s',
+        after(25, '{"code":"NoRoute","routes":[]}'),
+        (api) async => 'result ${(await MapboxDirectionsService(api: api)
+            .getMultiStopRoute(
+              origin: const LatLng(18.47, -69.9),
+              destination: const LatLng(19.45, -70.7),
+              waypoints: const [],
+            )).errorMessage}',
+      ),
+      measure(
+        'POST /events/submissions, answer after 45 s',
+        after(45, '{"id":"x","status":"pending"}'),
+        (api) async => (await EventSubmissionRepository(api).submit(
+          const EventSubmissionDraft(),
+        )).name,
+      ),
+      measure(
+        'POST /events/submissions, answer after 70 s',
+        after(70, '{"id":"x","status":"pending"}'),
+        (api) async => (await EventSubmissionRepository(api).submit(
+          const EventSubmissionDraft(),
+        )).name,
+      ),
+    ]);
+    // ignore: avoid_print
+    print(results.join('\n'));
+  }, timeout: const Timeout(Duration(minutes: 3)));
+
+  test('cost of a fast answer', () async {
+    HttpOverrides.global = null;
+    final server = await HttpServer.bind('127.0.0.1', 0);
+    server.listen((r) {
+      r.response
+        ..headers.contentType = ContentType.json
+        ..write('{"a":1}')
+        ..close();
+    });
+    final api = ConocerdApi(
+      idToken: () async => 'fake',
+      appCheckToken: () async => null,
+      baseUrl: 'http://127.0.0.1:${server.port}',
+    );
+    for (var i = 0; i < 300; i++) {
+      await api.get('/me');
+    }
+    final us = <int>[];
+    for (var i = 0; i < 1000; i++) {
+      final w = Stopwatch()..start();
+      await api.get('/me');
+      us.add(w.elapsedMicroseconds);
+    }
+    us.sort();
+    // ignore: avoid_print
+    print('fast answer, 1000 calls: median ${us[500]} us, p95 ${us[950]} us');
+    await server.close(force: true);
+  });
+}
