@@ -1,0 +1,131 @@
+# R1 at e6796b6, with no-doors.patch applied
+# $ pnpm exec vitest run test/catalog-index.test.ts -t "an entry of the catalogue index"
+
+ RUN  v3.2.7 /home/decruce/dev/wt/conocerd-api/perf/indice-catalogo
+
+ ❯ test/catalog-index.test.ts (17 tests | 3 failed | 10 skipped) 29ms
+   ✓ an entry of the catalogue index > keeps what a search and a card need, and leaves the rest to the place itself 3ms
+   ✓ an entry of the catalogue index > keeps a closed day, and drops empty fields and false flags 2ms
+   × an entry of the catalogue index > keeps the doors of a place, also when it was reviewed and has none 17ms
+     → expected { id: 'p1', …(11) } to match object { arrivalPoint: { …(2) }, …(1) }
+(13 matching properties omitted from actual)
+   × an entry of the catalogue index > gives the shared vector: 'a place with everything: the card and…' 4ms
+     → expected { id: 'playa-inventada', …(29) } to deeply equal { id: 'playa-inventada', …(30) }
+   × an entry of the catalogue index > gives the shared vector: 'a place with little: empty fields lea…' 1ms
+     → expected { id: 'mirador-inventado', …(7) } to deeply equal { id: 'mirador-inventado', …(8) }
+   ✓ an entry of the catalogue index > gives the shared vector: 'a place written before the migrations…' 0ms
+   ✓ an entry of the catalogue index > leaves out a place the app does not list 0ms
+   ↓ the shards > hold every place once, whatever order they are read in
+   ↓ the shards > give the same name whatever order Firestore returns the keys in
+   ↓ the shards > change one name when one place changes
+   ↓ the shards > double when they are full and do not come back down at the limit
+   ↓ the cron route > refuses a call without the secret
+   ↓ the cron route > touches no database while the flag is not exactly true
+   ↓ the hourly run against the emulator > writes an index a phone can read back, and nothing more until something is published
+   ↓ the hourly run against the emulator > rebuilds after a day without publications, for what changes on its own
+   ↓ the hourly run against the emulator > deletes a shard one day after the index stopped naming it
+   ↓ the hourly run against the emulator > keeps the index it had when the catalogue comes back empty
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/catalog-index.test.ts > an entry of the catalogue index > keeps the doors of a place, also when it was reviewed and has none
+AssertionError: expected { id: 'p1', …(11) } to match object { arrivalPoint: { …(2) }, …(1) }
+(13 matching properties omitted from actual)
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[2m    "arrivalPoint": {[22m
+[2m      "latitude": 18.37,[22m
+[2m      "longitude": -68.84,[22m
+[2m    },[22m
+[32m-   "arrivalPoints": [],[39m
+[2m  }[22m
+
+ ❯ test/catalog-index.test.ts:74:74
+     72|   it('keeps the doors of a place, also when it was reviewed and has no…
+     73|     const arrivalPoint = { latitude: 18.37, longitude: -68.84 };
+     74|     expect(entryOf('p1', place(1, { arrivalPoint, arrivalPoints: [] })…
+       |                                                                          ^
+     75|     expect(entryOf('p1', place(1))).not.toHaveProperty('arrivalPoints'…
+     76|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  test/catalog-index.test.ts > an entry of the catalogue index > gives the shared vector: 'a place with everything: the card and…'
+AssertionError: expected { id: 'playa-inventada', …(29) } to deeply equal { id: 'playa-inventada', …(30) }
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[33m@@ -1,27 +1,10 @@[39m
+[2m  {[22m
+[2m    "arrivalPoint": {[22m
+[2m      "latitude": 19.21,[22m
+[2m      "longitude": -69.31,[22m
+[2m    },[22m
+[32m-   "arrivalPoints": [[39m
+[32m-     {[39m
+[32m-       "id": "parqueo",[39m
+[32m-       "modes": [[39m
+[32m-         "drive",[39m
+[32m-       ],[39m
+[32m-       "name": {[39m
+[32m-         "en": "Parking",[39m
+[32m-         "es": "Parqueo",[39m
+[32m-       },[39m
+[32m-       "point": {[39m
+[32m-         "latitude": 19.21,[39m
+[32m-         "longitude": -69.31,[39m
+[32m-       },[39m
+[32m-       "type": "parking",[39m
+[32m-     },[39m
+[32m-   ],[39m
+[2m    "categories": [[22m
+[2m      "playa",[22m
+[2m      "naturaleza",[22m
+[2m    ],[22m
+[2m    "costLevel": 0,[22m
+
+ ❯ test/catalog-index.test.ts:79:35
+     77| 
+     78|   it.each(vectors)('gives the shared vector: $what', ({ id, document, …
+     79|     expect(entryOf(id, document)).toEqual(entry);
+       |                                   ^
+     80|   });
+     81| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  test/catalog-index.test.ts > an entry of the catalogue index > gives the shared vector: 'a place with little: empty fields lea…'
+AssertionError: expected { id: 'mirador-inventado', …(7) } to deeply equal { id: 'mirador-inventado', …(8) }
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[33m@@ -1,7 +1,6 @@[39m
+[2m  {[22m
+[32m-   "arrivalPoints": [],[39m
+[2m    "id": "mirador-inventado",[22m
+[2m    "latitude": 19.1,[22m
+[2m    "longitude": -70.6,[22m
+[2m    "name": {[22m
+[2m      "es": "Mirador Inventado",[22m
+
+ ❯ test/catalog-index.test.ts:79:35
+     77| 
+     78|   it.each(vectors)('gives the shared vector: $what', ({ id, document, …
+     79|     expect(entryOf(id, document)).toEqual(entry);
+       |                                   ^
+     80|   });
+     81| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 4 passed | 10 skipped (17)
+   Start at  19:49:17
+   Duration  459ms (transform 68ms, setup 16ms, collect 225ms, tests 29ms, environment 0ms, prepare 54ms)
+
