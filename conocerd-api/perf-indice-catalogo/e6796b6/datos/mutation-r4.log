@@ -1,0 +1,72 @@
+# R4 at e6796b6, with always-on.patch applied
+# $ pnpm exec vitest run test/catalog-index.test.ts test/cron-worker.test.ts -t "cron"
+
+ RUN  v3.2.7 /home/decruce/dev/wt/conocerd-api/perf/indice-catalogo
+
+ ✓ test/cron-worker.test.ts (7 tests) 8ms
+stderr | test/catalog-index.test.ts > the cron route > touches no database while the flag is not exactly true
+[conocerd-api] error no controlado MissingEnvError: Falta la variable de entorno FIREBASE_PROJECT_ID
+    at required [90m(/home/decruce/dev/wt/conocerd-api/perf/indice-catalogo/[39msrc/lib/env.ts:20:50[90m)[39m
+    at Object.get serviceAccount [as serviceAccount] [90m(/home/decruce/dev/wt/conocerd-api/perf/indice-catalogo/[39msrc/lib/env.ts:48:18[90m)[39m
+    at app [90m(/home/decruce/dev/wt/conocerd-api/perf/indice-catalogo/[39msrc/lib/firebase-admin.ts:45:30[90m)[39m
+    at adminDb [90m(/home/decruce/dev/wt/conocerd-api/perf/indice-catalogo/[39msrc/lib/firebase-admin.ts:87:23[90m)[39m
+    at runCatalogIndexCron [90m(/home/decruce/dev/wt/conocerd-api/perf/indice-catalogo/[39msrc/lib/catalog-index/cron.ts:97:17[90m)[39m
+    at [90m/home/decruce/dev/wt/conocerd-api/perf/indice-catalogo/[39msrc/app/cron/catalog-index/route.ts:25:34
+    at [90m/home/decruce/dev/wt/conocerd-api/perf/indice-catalogo/[39msrc/lib/http.ts:92:20
+    at call [90m(/home/decruce/dev/wt/conocerd-api/perf/indice-catalogo/[39mtest/catalog-index.test.ts:124:12[90m)[39m
+[90m    at processTicksAndRejections (node:internal/process/task_queues:104:5)[39m
+    at [90m/home/decruce/dev/wt/conocerd-api/perf/indice-catalogo/[39mtest/catalog-index.test.ts:134:24
+
+ ❯ test/catalog-index.test.ts (17 tests | 1 failed | 15 skipped) 156ms
+   ↓ an entry of the catalogue index > keeps what a search and a card need, and leaves the rest to the place itself
+   ↓ an entry of the catalogue index > keeps a closed day, and drops empty fields and false flags
+   ↓ an entry of the catalogue index > keeps the doors of a place, also when it was reviewed and has none
+   ↓ an entry of the catalogue index > gives the shared vector: 'a place with everything: the card and…'
+   ↓ an entry of the catalogue index > gives the shared vector: 'a place with little: empty fields lea…'
+   ↓ an entry of the catalogue index > gives the shared vector: 'a place written before the migrations…'
+   ↓ an entry of the catalogue index > leaves out a place the app does not list
+   ↓ the shards > hold every place once, whatever order they are read in
+   ↓ the shards > give the same name whatever order Firestore returns the keys in
+   ↓ the shards > change one name when one place changes
+   ↓ the shards > double when they are full and do not come back down at the limit
+   ✓ the cron route > refuses a call without the secret 146ms
+   × the cron route > touches no database while the flag is not exactly true 9ms
+     → expected [ 500, { error: 'internal' } ] to deeply equal [ 200, { outcome: 'off' } ]
+   ↓ the hourly run against the emulator > writes an index a phone can read back, and nothing more until something is published
+   ↓ the hourly run against the emulator > rebuilds after a day without publications, for what changes on its own
+   ↓ the hourly run against the emulator > deletes a shard one day after the index stopped naming it
+   ↓ the hourly run against the emulator > keeps the index it had when the catalogue comes back empty
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/catalog-index.test.ts > the cron route > touches no database while the flag is not exactly true
+AssertionError: expected [ 500, { error: 'internal' } ] to deeply equal [ 200, { outcome: 'off' } ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[32m-   200,[39m
+[31m+   500,[39m
+[2m    {[22m
+[32m-     "outcome": "off",[39m
+[31m+     "error": "internal",[39m
+[2m    },[22m
+[2m  ][22m
+
+ ❯ test/catalog-index.test.ts:135:56
+    133|       vi.stubEnv('CATALOG_INDEX_ENABLED', value);
+    134|       const response = await call('s3');
+    135|       expect([response.status, await response.json()]).toEqual([200, {…
+       |                                                        ^
+    136|     }
+    137|     const db = vi.fn();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 8 passed | 15 skipped (24)
+   Start at  19:50:27
+   Duration  541ms (transform 113ms, setup 29ms, collect 223ms, tests 164ms, environment 0ms, prepare 87ms)
+
