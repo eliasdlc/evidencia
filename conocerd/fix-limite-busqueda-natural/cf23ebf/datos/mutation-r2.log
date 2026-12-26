@@ -1,0 +1,57 @@
+=== R2 mutation: a failed later page throws everything away
+843c843
+<       if (page == null && items.isEmpty) throw const CatalogUnreadException();
+---
+>       if (page == null) throw const CatalogUnreadException();
+00:00 +0: loading /var/lib/ascii-lazy/retired/home/work/test/features/destinations/search/natural_search_providers_test.dart
+00:00 +0: "lugares en samana" reaches Explorar as the Samaná places
+00:00 +1: the whole catalog is read once, however many searches follow
+00:00 +2: a dismissed chip widens the search and comes back with new text
+00:00 +3: a catalog longer than one page is read page by page, to the last place
+00:00 +4: a catalog longer than one page keeps what arrived when a later page fails, and reads again on the next search
+00:00 +4 -1: a catalog longer than one page keeps what arrived when a later page fails, and reads again on the next search [E]
+  Instance of 'CatalogUnreadException'
+  package:conocerd/features/destinations/presentation/providers/destination_providers.dart 843:25  naturalSearchCatalogProvider.<fn>
+  ===== asynchronous gap ===========================
+  dart:async                                                                                       _Completer.completeError
+  package:riverpod/src/core/element.dart 127:11                                                    ElementWithFuture.onError
+  package:riverpod/src/core/element.dart 98:9                                                      ElementWithFuture.onValue
+  package:riverpod/src/core/element.dart 275:7                                                     ElementWithFuture._handleAsync.callOnError
+  package:riverpod/src/core/element.dart 246:18                                                    ElementWithFuture.handleFuture.<fn>.<fn>
+  ===== asynchronous gap ===========================
+  dart:async                                                                                       Future.catchError
+  package:riverpod/src/core/element.dart 243:12                                                    ElementWithFuture.handleFuture.<fn>
+  package:riverpod/src/core/element.dart 282:35                                                    ElementWithFuture._handleAsync
+  package:riverpod/src/core/element.dart 212:12                                                    ElementWithFuture.handleFuture
+  package:riverpod/src/providers/future_provider.dart 167:12                                       $FutureProviderElement.create
+  package:riverpod/src/core/element.dart 751:28                                                    ProviderElement.buildState
+  package:riverpod/src/core/element.dart 587:7                                                     ProviderElement.mount
+  package:riverpod/src/core/element.dart 704:9                                                     ProviderElement.flush
+  package:riverpod/src/core/provider/provider.dart 119:24                                          $ProviderBaseImpl._addListener
+  package:riverpod/src/core/proxy_provider_listenable.dart 106:31                                  ProviderElementProxy._addListener
+  package:riverpod/src/core/element.dart 991:28                                                    ProviderElement.listen
+  package:riverpod/src/core/ref.dart 726:20                                                        Ref.watch
+  package:conocerd/features/destinations/presentation/providers/destination_providers.dart 179:24  DestinationsListNotifier._naturalCatalog
+  package:conocerd/features/destinations/presentation/providers/destination_providers.dart 128:29  DestinationsListNotifier.build
+  package:riverpod/src/core/element.dart 218:30                                                    ElementWithFuture.handleFuture.<fn>
+  package:riverpod/src/core/element.dart 282:35                                                    ElementWithFuture._handleAsync
+  package:riverpod/src/core/element.dart 212:12                                                    ElementWithFuture.handleFuture
+  package:riverpod/src/providers/async_notifier.dart 91:12                                         $AsyncNotifierProviderElement.handleCreate
+  package:riverpod/src/providers/async_notifier/orphan.dart 37:47                                  AsyncNotifier.runBuild
+  package:riverpod/src/core/provider/notifier_provider.dart 570:43                                 $ClassProviderElement.create
+  package:riverpod/src/core/element.dart 751:28                                                    ProviderElement.buildState
+  package:riverpod/src/core/element.dart 637:7                                                     ProviderElement._performRebuild
+  package:riverpod/src/core/element.dart 710:9                                                     ProviderElement.flush
+  package:riverpod/src/core/provider/provider.dart 119:24                                          $ProviderBaseImpl._addListener
+  package:riverpod/src/core/proxy_provider_listenable.dart 106:31                                  ProviderElementProxy._addListener
+  package:riverpod/src/core/provider_container.dart 1141:26                                        ProviderContainer.listen
+  package:riverpod/src/core/provider_container.dart 1068:17                                        ProviderContainer.read
+  test/features/destinations/search/natural_search_providers_test.dart 94:13                       main.searchFor
+  test/features/destinations/search/natural_search_providers_test.dart 179:13                      main.<fn>.<fn>
+  
+00:00 +4 -1: a catalog too big to hold falls back to the prefix index
+00:00 +5 -1: Some tests failed.
+
+Failing tests:
+  /var/lib/ascii-lazy/retired/home/work/test/features/destinations/search/natural_search_providers_test.dart: a catalog longer than one page keeps what arrived when a later page fails, and reads again on the next search
+exit 1
