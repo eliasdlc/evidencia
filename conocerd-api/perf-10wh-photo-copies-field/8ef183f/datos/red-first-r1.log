@@ -1,0 +1,82 @@
+# R1 at 8ef183f, with src/lib/business-photos.ts back at b16d1a0
+# $ pnpm exec vitest run src/lib/business-photos.test.ts
+
+ RUN  v3.2.7 /mnt/data/home/.t3/worktrees/ConoceRD/t3-f0bb95f8-db92468716b65df3/api
+
+ ❯ src/lib/business-photos.test.ts (27 tests | 1 failed) 21ms
+   ✓ el cuerpo de POST /business/{id}/photos (S12) > acepta un UUID v4 en minúsculas, con pie de hasta 80 tras recortar y una excursión 2ms
+   ✓ el cuerpo de POST /business/{id}/photos (S12) > rechaza mayúsculas, un UUID v1, la extensión, claves de más, 81 caracteres y caracteres de control 1ms
+   ✓ rutas y tope > staging bajo el uid; la copia publicada solo con el negocio y la foto (I13) 0ms
+   ✓ rutas y tope > S14: el tope es 12, o lo que dejen las 30 URL de la galería 1ms
+   ✓ rutas y tope > una foto de dueño es una URL bajo el prefijo de este negocio, no de otro 0ms
+   ✓ planSubmit (T-submit) > S1: crea la foto en revisión, la apunta en la cola y no toca la ficha 2ms
+   ✓ planSubmit (T-submit) > S13: con 11 contadas (8 publicadas, 3 en revisión) entra la 12.ª y la 13.ª es photos_full 0ms
+   ✓ planSubmit (T-submit) > S14: 25 URL del equipo dejan 5; la 6.ª es photos_full 0ms
+   ✓ planSubmit (T-submit) > S16: el mismo cuerpo por la misma cuenta es una repetición, aunque ya no quede sitio 0ms
+   ✓ planSubmit (T-submit) > S17: el mismo photoId con otro pie, por otra cuenta, o ya quitado es photo_id_taken 0ms
+   ✓ planSubmit (T-submit) > S18: una excursión que no está en la ficha, o en un negocio que no es de tours, es unknown_tour 0ms
+   ✓ planSubmit (T-submit) > S19: una excursión con id provisional deja guardados los ids que se muestran, sin cambiar nada más 0ms
+   ✓ planSubmit (T-submit) > S20: 24 envíos en la ventana dan 429; pasadas 24 h la ventana empieza de nuevo 0ms
+   ✓ planSubmit (T-submit) > el orden de la sección 6: repetición antes que excursión, ventana y tope 0ms
+   ✓ projectGallery (sección 3.5) > las del equipo en su orden y detrás las de dueño por orden de aprobación 0ms
+   ✓ projectGallery (sección 3.5) > nunca pasa de 30 URL ni toca las del equipo 0ms
+   ✓ projectGallery (sección 3.5) > borra la portada solo si apunta a una foto de dueño que ya no está publicada (D14) 0ms
+   ✓ planRemove (T-remove) > X4: una foto que no existe o es de otro negocio es 404 0ms
+   ✓ planRemove (T-remove) > X5: una ya quitada no escribe nada 0ms
+   ✓ planRemove (T-remove) > X1: una en revisión sale de la cola, sin tocar la galería, y su staging se borra 0ms
+   ✓ planRemove (T-remove) > X2 y X3: una publicada sale de imageUrls, de tourImageUrls y de la portada en el mismo plan 0ms
+   ✓ qué se lista y cómo (L1, L2, I11) > L2: una rechazada sale 7 días desde la decisión, con archivo o sin él; una quitada nunca 0ms
+   ✓ qué se lista y cómo (L1, L2, I11) > I11: la fila no lleva uid, quién decidió ni el correo; solo uploadedByYou 0ms
+   × qué se lista y cómo (L1, L2, I11) > copies: las copias pequeñas de una foto publicada > una publicada las lleva con su ancho y su URL, y nada más cambia en la fila 7ms
+     → expected { …(12) } to deeply equal { …(13) }
+   ✓ qué se lista y cómo (L1, L2, I11) > copies: las copias pequeñas de una foto publicada > sin copias el campo no viene: ni vacío ni a medias 1ms
+   ✓ qué se lista y cómo (L1, L2, I11) > copies: las copias pequeñas de una foto publicada > en revisión, rechazada o quitada de la app no las lleva, aunque el documento las nombre 0ms
+   ✓ qué se lista y cómo (L1, L2, I11) > el motivo sale de la lista cerrada; otro trae el mensaje del equipo 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/business-photos.test.ts > qué se lista y cómo (L1, L2, I11) > copies: las copias pequeñas de una foto publicada > una publicada las lleva con su ancho y su URL, y nada más cambia en la fila
+AssertionError: expected { …(12) } to deeply equal { …(13) }
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[33m@@ -1,21 +1,7 @@[39m
+[2m  {[22m
+[2m    "caption": "Playa",[22m
+[32m-   "copies": [[39m
+[32m-     {[39m
+[32m-       "url": "https://firebasestorage.googleapis.com/v0/b/demo-conocerd.firebasestorage.app/o/destinations%2Fnegocio-1%2Fphoto-variants%2F11111111-1111-4111-8111-111111111111%2F400.webp?alt=media&token=tok",[39m
+[32m-       "width": 400,[39m
+[32m-     },[39m
+[32m-     {[39m
+[32m-       "url": "https://firebasestorage.googleapis.com/v0/b/demo-conocerd.firebasestorage.app/o/destinations%2Fnegocio-1%2Fphoto-variants%2F11111111-1111-4111-8111-111111111111%2F800.webp?alt=media&token=tok",[39m
+[32m-       "width": 800,[39m
+[32m-     },[39m
+[32m-     {[39m
+[32m-       "url": "https://firebasestorage.googleapis.com/v0/b/demo-conocerd.firebasestorage.app/o/destinations%2Fnegocio-1%2Fphoto-variants%2F11111111-1111-4111-8111-111111111111%2F1600.webp?alt=media&token=tok",[39m
+[32m-       "width": 1600,[39m
+[32m-     },[39m
+[32m-   ],[39m
+[2m    "decidedAt": "2026-11-08T12:00:00.000Z",[22m
+[2m    "deletesOn": null,[22m
+[2m    "id": "11111111-1111-4111-8111-111111111111",[22m
+[2m    "reason": null,[22m
+[2m    "status": "published",[22m
+
+ ❯ src/lib/business-photos.test.ts:423:31
+    421| 
+    422|     it('una publicada las lleva con su ancho y su URL, y nada más camb…
+    423|       expect(view(published)).toEqual({
+       |                               ^
+    424|         id: P1,
+    425|         status: 'published',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 26 passed (27)
+   Start at  01:47:21
+   Duration  543ms (transform 113ms, setup 11ms, collect 330ms, tests 21ms, environment 0ms, prepare 44ms)
+
