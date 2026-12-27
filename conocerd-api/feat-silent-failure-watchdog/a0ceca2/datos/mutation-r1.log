@@ -1,0 +1,74 @@
+# R1 at a0ceca2, with api-r1.patch applied
+# $ pnpm exec vitest run test/cron-worker.test.ts -t "R1 "
+
+ RUN  v3.2.7 /home/decruce/dev/wt/conocerd-api/feat/silent-failure-watchdog
+
+ ❯ test/cron-worker.test.ts (9 tests | 1 failed | 8 skipped) 14ms
+   ↓ cron worker > declara en wrangler exactamente los crons de jobs.ts
+   ↓ cron worker > escribe los días de la semana por nombre: para Cloudflare el domingo es 1, no 0
+   ↓ cron worker > apunta cada cron a una ruta que existe
+   × cron worker > R1 every cron the Worker calls leaves its trace, under its own name and with its own deadline 13ms
+     → src/app/cron/fuel-prices/route.ts: wrap its GET in recordedCron('fuel-prices', ...): expected 'import { NextResponse, type NextReque…' to contain 'export const GET = recordedCron(\'fue…'
+   ↓ cron worker > vercel.json ya no declara crons,para que no corran dos veces
+   ↓ cron worker > llama a la ruta del cron con el secreto como Bearer
+   ↓ cron worker > llama a /health cada 4 minutos y sin el secreto
+   ↓ cron worker > un /health caído queda como error y no frena el trabajo del mismo minuto
+   ↓ cron worker > falla si la API no responde 2xx o el cron no tiene ruta
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/cron-worker.test.ts > cron worker > R1 every cron the Worker calls leaves its trace, under its own name and with its own deadline
+AssertionError: src/app/cron/fuel-prices/route.ts: wrap its GET in recordedCron('fuel-prices', ...): expected 'import { NextResponse, type NextReque…' to contain 'export const GET = recordedCron(\'fue…'
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- export const GET = recordedCron('fuel-prices', [39m
+[31m+ import { NextResponse, type NextRequest } from 'next/server';[39m
+[31m+[39m
+[31m+ import { requireCronSecret } from '@/lib/cron-auth';[39m
+[31m+ import { recordedCron } from '@/lib/cron-runs';[39m
+[31m+ import { adminDb } from '@/lib/firebase-admin';[39m
+[31m+ import { firestoreFuelPricesStore, runFuelPricesCron } from '@/lib/fuel-prices/cron';[39m
+[31m+ import { route } from '@/lib/http';[39m
+[31m+[39m
+[31m+ export const runtime = 'nodejs';[39m
+[31m+ export const dynamic = 'force-dynamic';[39m
+[31m+ export const maxDuration = 60;[39m
+[31m+[39m
+[31m+ /**[39m
+[31m+  * Stores MICM's official weekly fuel prices in `config/fuelPrices`, Friday and Saturday at 16:00[39m
+[31m+  * Santo Domingo from the cron worker (`cron-worker/jobs.ts`).[39m
+[31m+  *[39m
+[31m+  * - `200 { outcome: 'updated' | 'unchanged', effectiveFrom, source }`.[39m
+[31m+  * - `502 { outcome: 'failed', error, kept }`: nothing was written; `kept` is the week the document[39m
+[31m+  *   still holds. The worker logs a non-2xx answer as a failed run.[39m
+[31m+  * - `401 unauthorized`: without the exact `Authorization: Bearer <CRON_SECRET>`.[39m
+[31m+  * - `503 cron_not_configured`: `CRON_SECRET` is missing.[39m
+[31m+  */[39m
+[31m+ export const GET = recordedCron('weather', route(async (request: NextRequest) => {[39m
+[31m+   requireCronSecret(request);[39m
+[31m+   const result = await runFuelPricesCron({ store: firestoreFuelPricesStore(adminDb()) });[39m
+[31m+   return NextResponse.json(result, {[39m
+[31m+     status: result.outcome === 'failed' ? 502 : 200,[39m
+[31m+     headers: { 'cache-control': 'no-store' },[39m
+[31m+   });[39m
+[31m+ }));[39m
+[31m+[39m
+
+ ❯ test/cron-worker.test.ts:41:10
+     39|       const source = readFileSync(join(root, 'src/app/cron', job, 'rou…
+     40|       expect(source, `src/app/cron/${job}/route.ts: wrap its GET in re…
+     41|         .toContain(`export const GET = recordedCron('${job}', `);
+       |          ^
+     42|     }
+     43|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 8 skipped (9)
+   Start at  00:17:47
+   Duration  471ms (transform 87ms, setup 17ms, collect 271ms, tests 14ms, environment 0ms, prepare 47ms)
+
