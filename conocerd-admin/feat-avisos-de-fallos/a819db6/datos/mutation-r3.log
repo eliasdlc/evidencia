@@ -1,0 +1,40 @@
+# R3 at a819db6, with adm-R3.patch applied
+# $ pnpm exec vitest run src/fallos/modelo.test.ts -t "R3:"
+
+ RUN  v4.1.10 /home/decruce/dev/wt/conocerd-admin/feat/avisos-de-fallos
+
+ ❯ src/fallos/modelo.test.ts (6 tests | 1 failed | 5 skipped) 20ms
+     × R3: un trabajo parado sale con su nombre, y que no haya ninguno también 19ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/fallos/modelo.test.ts > los fallos que nadie dijo > R3: un trabajo parado sale con su nombre, y que no haya ninguno también
+AssertionError: expected [] to match object [ { clave: 'fallos:trabajos', …(1) } ]
+
+- Expected
++ Received
+
+- [
+-   {
+-     "clave": "fallos:trabajos",
+-     "cuenta": 1,
+-   },
+- ]
++ []
+
+ ❯ src/fallos/modelo.test.ts:77:36
+     75|     expect(leer({ trabajos: [SANO, parado] })[0]!.detalle).toContain('…
+     76|     expect(leer({ trabajos: [{ nombre: 'weather', bienHasta: null, ult…
+     77|     expect(leer({ trabajos: [] })).toMatchObject([{ clave: 'fallos:tra…
+       |                                    ^
+     78|     expect(leer({})).toEqual([]);
+     79|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 skipped (6)
+   Start at  00:22:46
+   Duration  160ms (transform 29ms, setup 0ms, import 39ms, tests 20ms, environment 0ms)
+
