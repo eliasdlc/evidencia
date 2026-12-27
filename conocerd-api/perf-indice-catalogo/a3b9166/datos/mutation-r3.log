@@ -1,0 +1,96 @@
+# R3 at a3b9166, with never-unchanged.patch applied
+# $ mise x node@26.8.1 -- firebase emulators:exec --config /home/decruce/.cache/conocerd/perf-catalogo-20k/emu/firebase.json --only auth,firestore --project demo-conocerd "pnpm exec vitest run test/catalog-index.test.ts"
+i  emulators: Starting emulators: auth, firestore
+i  emulators: Detected demo project ID "demo-conocerd", emulated services will use a demo configuration and attempts to access non-emulated services for this project will fail.
+⚠  firestore: Cloud Firestore Emulator does not support multiple databases yet.
+⚠  firestore: Did not find a Cloud Firestore rules file specified in a firebase.json config file.
+⚠  firestore: The emulator will default to allowing all reads and writes. Learn more about this option: https://firebase.google.com/docs/emulator-suite/install_and_configure#security_rules_configuration.
+i  firestore: Firestore Emulator logging to firestore-debug.log
+✔  firestore: Firestore Emulator was started in standard edition.
+✔  firestore: Firestore Emulator UI websocket is running on 9150.
+i  Running script: pnpm exec vitest run test/catalog-index.test.ts
+
+ RUN  v3.2.7 /home/decruce/dev/wt/conocerd-api/perf/indice-catalogo
+
+ ❯ test/catalog-index.test.ts (19 tests | 2 failed) 9631ms
+   ✓ an entry of the catalogue index > keeps what a search and a card need, and leaves the rest to the place itself 3ms
+   ✓ an entry of the catalogue index > keeps a closed day, and drops empty fields and false flags 1ms
+   ✓ an entry of the catalogue index > keeps the doors of a place, also when it was reviewed and has none 1ms
+   ✓ an entry of the catalogue index > gives the shared vector: 'a place with everything: the card and…' 0ms
+   ✓ an entry of the catalogue index > gives the shared vector: 'a place with little: empty fields lea…' 0ms
+   ✓ an entry of the catalogue index > gives the shared vector: 'a place whose doors were cleared with…' 0ms
+   ✓ an entry of the catalogue index > gives the shared vector: 'a place written before the migrations…' 0ms
+   ✓ an entry of the catalogue index > leaves out a place the app does not list 0ms
+   ✓ the shards > hold every place once, whatever order they are read in 50ms
+   ✓ the shards > give the same name whatever order Firestore returns the keys in 1ms
+   ✓ the shards > change one name when one place changes 31ms
+   ✓ the shards > double when they are full and do not come back down at the limit 0ms
+   ✓ the cron route > refuses a call without the secret 157ms
+   ✓ the cron route > touches no database while the flag is not exactly true 3ms
+   × the hourly run against the emulator > writes an index a phone can read back, and nothing more until something is published 5090ms
+     → expected { outcome: 'built', total: 2300, …(4) } to deeply equal { outcome: 'unchanged', …(2) }
+   × the hourly run against the emulator > rebuilds after a day without publications, for what changes on its own 3850ms
+     → expected 'built' to be 'unchanged' // Object.is equality
+   ✓ the hourly run against the emulator > deletes a shard one day after the index stopped naming it 166ms
+   ✓ the hourly run against the emulator > keeps a shard that another run names again just before it is deleted 152ms
+   ✓ the hourly run against the emulator > keeps the index it had when the catalogue comes back empty 81ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/catalog-index.test.ts > the hourly run against the emulator > writes an index a phone can read back, and nothing more until something is published
+AssertionError: expected { outcome: 'built', total: 2300, …(4) } to deeply equal { outcome: 'unchanged', …(2) }
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "builtAt": "2026-12-28T10:25:00.000Z",[39m
+[32m-   "outcome": "unchanged",[39m
+[31m+   "bytes": 29729,[39m
+[31m+   "deleted": 0,[39m
+[31m+   "outcome": "built",[39m
+[31m+   "shards": 4,[39m
+[2m    "total": 2300,[22m
+[31m+   "written": 0,[39m
+[2m  }[22m
+
+ ❯ test/catalog-index.test.ts:186:33
+    184|     expect(seen.find((entry) => entry.id === 'place-7')).toEqual(entry…
+    185| 
+    186|     expect(await run(later(1))).toEqual({ outcome: 'unchanged', total:…
+       |                                 ^
+    187| 
+    188|     // One place more: one shard changes, and the phone keeps the othe…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  test/catalog-index.test.ts > the hourly run against the emulator > rebuilds after a day without publications, for what changes on its own
+AssertionError: expected 'built' to be 'unchanged' // Object.is equality
+
+Expected: [32m"unchanged"[39m
+Received: [31m"built"[39m
+
+ ❯ test/catalog-index.test.ts:202:44
+    200|     await run(MONDAY);
+    201|     await db.doc('destinations/place-1').update({ rating: 4.9 });
+    202|     expect((await run(later(23))).outcome).toBe('unchanged');
+       |                                            ^
+    203|     expect((await run(later(24))).outcome).toBe('built');
+    204|     expect((await read(await index()))[0]).toMatchObject({ rating: 4.9…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 17 passed (19)
+   Start at  20:37:53
+   Duration  10.03s (transform 116ms, setup 14ms, collect 208ms, tests 9.63s, environment 0ms, prepare 46ms)
+
+⚠  Script exited unsuccessfully (code 1)
+i  emulators: Shutting down emulators.
+i  firestore: Stopping Firestore Emulator
+i  auth: Stopping Authentication Emulator
+i  hub: Stopping emulator hub
+i  logging: Stopping Logging Emulator
+
+Error: Script "pnpm exec vitest run test/catalog-index.test.ts" exited with code 1
