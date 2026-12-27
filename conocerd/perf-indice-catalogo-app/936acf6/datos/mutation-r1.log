@@ -1,0 +1,114 @@
+# R1 at 936acf6, with index-ignored.patch applied
+# $ flutter test --no-pub -j 1 test/features/destinations/search/index_search_test.dart
+00:00 +0: loading /mnt/data/home/.t3/worktrees/app/indice-catalogo/test/features/destinations/search/index_search_test.dart
+00:00 +0: the first search does not wait for the index, and the next one finds every place without reading any
+00:00 +0 -1: the first search does not wait for the index, and the next one finds every place without reading any [E]
+  Expected: empty
+    Actual: [
+              'limit_passed: LimitPassed: natural search holds 1500 places and the catalog has 6000',
+              'limit_passed: LimitPassed: natural search holds 1500 places and the catalog has 6000'
+            ]
+  
+  package:matcher                                                expect
+  package:flutter_test/src/widget_tester.dart 473:18             expect
+  test/features/destinations/search/index_search_test.dart 86:5  main.<fn>
+  
+00:00 +0 -1: a first search still waiting for its read is answered by the index when it arrives
+00:05 +0 -2: a first search still waiting for its read is answered by the index when it arrives [E]
+  TimeoutException after 0:00:05.000000: Future not completed
+  dart:async  _startMicrotaskLoop
+  
+00:05 +0 -2: a place found in the index is not one already loaded
+00:06 +0 -3: a place found in the index is not one already loaded [E]
+  Expected: empty
+    Actual: {
+              'syn-04725': Instance of 'Destination',
+              'syn-04371': Instance of 'Destination',
+              'syn-03806': Instance of 'Destination',
+              'syn-02337': Instance of 'Destination',
+              'syn-02029': Instance of 'Destination',
+              'syn-00240': Instance of 'Destination',
+              'syn-00194': Instance of 'Destination'
+            }
+  
+  package:matcher                                                 expect
+  package:flutter_test/src/widget_tester.dart 473:18              expect
+  test/features/destinations/search/index_search_test.dart 114:5  main.<fn>
+  
+00:06 +0 -3: a review refreshes its place, and only that one is loaded
+00:06 +0 -4: a review refreshes its place, and only that one is loaded [E]
+  Expected: ['syn-04725']
+    Actual: _CompactKeysIterable<String>:[
+              'syn-04725',
+              'syn-04371',
+              'syn-03806',
+              'syn-02337',
+              'syn-02029',
+              'syn-00240',
+              'syn-00194'
+            ]
+     Which: at location [1] is _CompactKeysIterable<String>:[
+              'syn-04725',
+              'syn-04371',
+              'syn-03806',
+              'syn-02337',
+              'syn-02029',
+              'syn-00240',
+              'syn-00194'
+            ] which longer than expected
+  
+  package:matcher                                                 expect
+  package:flutter_test/src/widget_tester.dart 473:18              expect
+  test/features/destinations/search/index_search_test.dart 133:5  main.<fn>
+  
+00:06 +0 -4: a summary that failed to read does not leave the session without the index
+00:07 +0 -5: a summary that failed to read does not leave the session without the index [E]
+  Expected: <1>
+    Actual: <62>
+  the summary again, and no place
+  
+  package:matcher                                                 expect
+  package:flutter_test/src/widget_tester.dart 473:18              expect
+  test/features/destinations/search/index_search_test.dart 161:5  main.<fn>
+  
+00:07 +0 -5: a shard that is gone is asked for again with the next index
+00:07 +0 -6: a shard that is gone is asked for again with the next index [E]
+  Expected: <0>
+    Actual: <60>
+  
+  package:matcher                                                 expect
+  package:flutter_test/src/widget_tester.dart 473:18              expect
+  test/features/destinations/search/index_search_test.dart 178:5  main.<fn>
+  
+00:07 +0 -6: without an index the search reads its share and reports it
+00:07 +1 -6: without signal the index is asked for again by the next search
+00:07 +1 -7: without signal the index is asked for again by the next search [E]
+  Expected: <0>
+    Actual: <60>
+  
+  package:matcher                                                 expect
+  package:flutter_test/src/widget_tester.dart 473:18              expect
+  test/features/destinations/search/index_search_test.dart 210:7  main.<fn>
+  
+00:07 +1 -7: an index that does not read is reported once and the search goes on
+00:08 +2 -7: a catalog that fits in memory never asks for the index
+00:08 +3 -7: the map draws the best of a wide search and the list keeps all
+00:08 +3 -8: the map draws the best of a wide search and the list keeps all [E]
+  Expected: a value greater than <1500>
+    Actual: <40>
+     Which: is not a value greater than <1500>
+  
+  package:matcher                                                 expect
+  package:flutter_test/src/widget_tester.dart 473:18              expect
+  test/features/destinations/search/index_search_test.dart 245:7  main.<fn>
+  
+00:08 +3 -8: the passport takes every place from the index
+00:08 +4 -8: without an index the passport reads the catalog once, also after a refresh
+00:08 +5 -8: Some tests failed.
+
+Failing tests:
+  /mnt/data/home/.t3/worktrees/app/indice-catalogo/test/features/destinations/search/index_search_test.dart: a first search still waiting for its read is answered by the index when it arrives
+  /mnt/data/home/.t3/worktrees/app/indice-catalogo/test/features/destinations/search/index_search_test.dart: a place found in the index is not one already loaded
+  /mnt/data/home/.t3/worktrees/app/indice-catalogo/test/features/destinations/search/index_search_test.dart: a review refreshes its place, and only that one is loaded
+  /mnt/data/home/.t3/worktrees/app/indice-catalogo/test/features/destinations/search/index_search_test.dart: a shard that is gone is asked for again with the next index
+  ... and 4 more
