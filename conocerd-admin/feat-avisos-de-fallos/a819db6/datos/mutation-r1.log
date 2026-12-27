@@ -1,0 +1,53 @@
+# R1 at a819db6, with adm-R1.patch applied
+# $ pnpm exec vitest run src/fallos/modelo.test.ts -t "R1:"
+
+ RUN  v4.1.10 /home/decruce/dev/wt/conocerd-admin/feat/avisos-de-fallos
+
+ ❯ src/fallos/modelo.test.ts (6 tests | 2 failed | 3 skipped) 8ms
+     × R1: una visita rechazada sale con el lugar, la hora de allá y el motivo en palabras 6ms
+     × R1: un motivo que el panel no conoce sale tal cual, no se calla 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/fallos/modelo.test.ts > los fallos que nadie dijo > R1: una visita rechazada sale con el lugar, la hora de allá y el motivo en palabras
+AssertionError: expected undefined to match object { urgencia: 'falla', …(3) }
+
+- Expected:
+{
+  "cuenta": 1,
+  "href": "/destinos?id=con-valle-nuevo",
+  "titulo": "Una visita no contó",
+  "urgencia": "falla",
+}
+
++ Received:
+undefined
+
+ ❯ src/fallos/modelo.test.ts:30:21
+     28|     });
+     29|     expect(resto).toEqual([]);
+     30|     expect(renglon).toMatchObject({ urgencia: 'falla', titulo: 'Una vi…
+       |                     ^
+     31|     expect(renglon!.detalle).toMatch(/^Las Pirámides de Valle Nuevo, 2…
+     32|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/fallos/modelo.test.ts > los fallos que nadie dijo > R1: un motivo que el panel no conoce sale tal cual, no se calla
+TypeError: Cannot read properties of undefined (reading 'detalle')
+ ❯ src/fallos/modelo.test.ts:47:122
+     45|
+     46|   it('R1: un motivo que el panel no conoce sale tal cual, no se calla'…
+     47|     expect(leer({ visitas: [{ destinoId: 'x', estado: 'rejected', moti…
+       |                                                                                                                          ^
+     48|       .toContain('motivo_nuevo');
+     49|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 1 passed | 3 skipped (6)
+   Start at  00:22:25
+   Duration  152ms (transform 28ms, setup 0ms, import 39ms, tests 8ms, environment 0ms)
+
