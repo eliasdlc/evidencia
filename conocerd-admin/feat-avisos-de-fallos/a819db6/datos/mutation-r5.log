@@ -1,0 +1,35 @@
+# R5 at a819db6, with adm-R5.patch applied
+# $ pnpm exec vitest run src/app/api/resumen/route.test.ts -t "R5:"
+
+ RUN  v4.1.10 /home/decruce/dev/wt/conocerd-admin/feat/avisos-de-fallos
+
+ ❯ src/app/api/resumen/route.test.ts (4 tests | 1 failed | 2 skipped) 49ms
+     × R5: un correo que Resend rechaza no se da por bueno 11ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/app/api/resumen/route.test.ts > el resumen diario > R5: un correo que Resend rechaza no se da por bueno
+AssertionError: expected 200 to be 502 // Object.is equality
+
+- Expected
++ Received
+
+- 502
++ 200
+
+ ❯ src/app/api/resumen/route.test.ts:52:36
+     50|     bandeja.mockResolvedValue({ abiertos: [aviso('contenido', 'Un mens…
+     51|     resend.mockResolvedValue(new Response('{}', { status: 403 }));
+     52|     expect((await pedir()).status).toBe(502);
+       |                                    ^
+     53|     resend.mockRejectedValue(new Error('sin red'));
+     54|     expect((await pedir()).status).toBe(502);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed | 2 skipped (4)
+   Start at  00:22:59
+   Duration  609ms (transform 96ms, setup 0ms, import 437ms, tests 49ms, environment 0ms)
+
