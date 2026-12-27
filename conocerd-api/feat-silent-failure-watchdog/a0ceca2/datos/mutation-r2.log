@@ -1,0 +1,43 @@
+# R2 at a0ceca2, with api-r2.patch applied
+# $ pnpm exec vitest run src/lib/cron-runs.test.ts -t "R2 "
+
+ RUN  v3.2.7 /home/decruce/dev/wt/conocerd-api/feat/silent-failure-watchdog
+
+ ❯ src/lib/cron-runs.test.ts (8 tests | 1 failed | 7 skipped) 14ms
+   × recordedCron > R2 a good run says until when the next good one is on time 13ms
+     → expected 1798286400000 to be 1798300800000 // Object.is equality
+   ↓ recordedCron > R3 a run that answers an error never extends the deadline
+   ↓ recordedCron > R3 a run that answers 200 with something failed never extends the deadline
+   ↓ recordedCron > R3 a run that answers 200 with errors never extends the deadline
+   ↓ recordedCron > R3 a run that answers 200 with failed campaigns and planners never extends the deadline
+   ↓ recordedCron > R3 a refused call (401) leaves no trace: anyone can send one
+   ↓ recordedCron > R3 a refused call (503) leaves no trace: anyone can send one
+   ↓ recordedCron > R3 a trace that cannot be written does not change the answer
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/cron-runs.test.ts > recordedCron > R2 a good run says until when the next good one is on time
+AssertionError: expected 1798286400000 to be 1798300800000 // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 1798300800000[39m
+[31m+ 1798286400000[39m
+
+ ❯ src/lib/cron-runs.test.ts:39:46
+     37|     expect(written[0]).toMatchObject({ path: 'cronRuns/weather', data:…
+     38|     expect(millis(written[0]!.data.lastOkAt)).toBe(NOW);
+     39|     expect(millis(written[0]!.data.okUntil)).toBe(NOW + MAX_SILENCE_MS…
+       |                                              ^
+     40|   });
+     41| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 skipped (8)
+   Start at  00:17:54
+   Duration  475ms (transform 81ms, setup 13ms, collect 274ms, tests 14ms, environment 0ms, prepare 45ms)
+
