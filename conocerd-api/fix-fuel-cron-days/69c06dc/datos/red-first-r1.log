@@ -1,0 +1,45 @@
+# R1 at 69c06dc, with cron-worker/jobs.ts, cron-worker/wrangler.jsonc back at 17b5e23
+# $ pnpm exec vitest run test/cron-worker.test.ts
+
+ RUN  v3.2.7 /mnt/data/home/.t3/worktrees/ConoceRD/t3-dd45367f-4d98bdca62efd3f9/api
+
+ ❯ test/cron-worker.test.ts (8 tests | 1 failed) 26ms
+   ✓ cron worker > declara en wrangler exactamente los crons de jobs.ts 4ms
+   × cron worker > escribe los días de la semana por nombre: para Cloudflare el domingo es 1, no 0 11ms
+     → usa SUN a SAT: 5,6 corre jueves y viernes: expected [ '0 20 * * 5,6' ] to deeply equal []
+   ✓ cron worker > apunta cada cron a una ruta que existe 1ms
+   ✓ cron worker > vercel.json ya no declara crons, para que no corran dos veces 0ms
+   ✓ cron worker > llama a la ruta del cron con el secreto como Bearer 4ms
+   ✓ cron worker > llama a /health cada 4 minutos y sin el secreto 1ms
+   ✓ cron worker > un /health caído queda como error y no frena el trabajo del mismo minuto 2ms
+   ✓ cron worker > falla si la API no responde 2xx o el cron no tiene ruta 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/cron-worker.test.ts > cron worker > escribe los días de la semana por nombre: para Cloudflare el domingo es 1, no 0
+AssertionError: usa SUN a SAT: 5,6 corre jueves y viernes: expected [ '0 20 * * 5,6' ] to deeply equal []
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "0 20 * * 5,6",[39m
+[31m+ ][39m
+
+ ❯ test/cron-worker.test.ts:24:67
+     22|   it('escribe los días de la semana por nombre: para Cloudflare el dom…
+     23|     const numbered = Object.keys(CRON_JOBS).filter((cron) => /\d/.test…
+     24|     expect(numbered, 'usa SUN a SAT: 5,6 corre jueves y viernes').toEq…
+       |                                                                   ^
+     25|     expect(CRON_JOBS['0 20 * * FRI,SAT']).toBe('/cron/fuel-prices');
+     26|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 passed (8)
+   Start at  20:13:26
+   Duration  399ms (transform 60ms, setup 19ms, collect 46ms, tests 26ms, environment 0ms, prepare 81ms)
+
