@@ -1,0 +1,32 @@
+# R4 at a819db6, with adm-R4.patch applied
+# $ pnpm exec vitest run src/app/api/resumen/route.test.ts -t "R4:"
+
+ RUN  v4.1.10 /home/decruce/dev/wt/conocerd-admin/feat/avisos-de-fallos
+
+ ❯ src/app/api/resumen/route.test.ts (4 tests | 1 failed | 3 skipped) 29ms
+     × R4: un fallo cambia el asunto del correo; sin fallos dice lo de siempre 27ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/app/api/resumen/route.test.ts > el resumen diario > R4: un fallo cambia el asunto del correo; sin fallos dice lo de siempre
+AssertionError: expected 'ConoceRD: 3 asuntos esperan decisión' to be 'ConoceRD falló: una visita no contó y…' // Object.is equality
+
+Expected: "ConoceRD falló: una visita no contó y 1 más"
+Received: "ConoceRD: 3 asuntos esperan decisión"
+
+ ❯ src/app/api/resumen/route.test.ts:32:31
+     30|     bandeja.mockResolvedValue({ abiertos: [aviso('falla', 'Una visita …
+     31|     expect((await pedir()).status).toBe(200);
+     32|     expect(enviado().subject).toBe('ConoceRD falló: una visita no cont…
+       |                               ^
+     33|     expect(enviado().text).toMatch(/^FALLÓ Y NADIE AVISÓ/);
+     34|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 skipped (4)
+   Start at  00:22:53
+   Duration  267ms (transform 56ms, setup 0ms, import 124ms, tests 29ms, environment 0ms)
+
