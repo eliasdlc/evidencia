@@ -1,0 +1,51 @@
+# R2 at a3b9166, with one-shard-order.patch applied
+# $ pnpm exec vitest run test/catalog-index.test.ts -t "the shards"
+
+ RUN  v3.2.7 /home/decruce/dev/wt/conocerd-api/perf/indice-catalogo
+
+ ❯ test/catalog-index.test.ts (19 tests | 1 failed | 15 skipped) 85ms
+   ↓ an entry of the catalogue index > keeps what a search and a card need, and leaves the rest to the place itself
+   ↓ an entry of the catalogue index > keeps a closed day, and drops empty fields and false flags
+   ↓ an entry of the catalogue index > keeps the doors of a place, also when it was reviewed and has none
+   ↓ an entry of the catalogue index > gives the shared vector: 'a place with everything: the card and…'
+   ↓ an entry of the catalogue index > gives the shared vector: 'a place with little: empty fields lea…'
+   ↓ an entry of the catalogue index > gives the shared vector: 'a place whose doors were cleared with…'
+   ↓ an entry of the catalogue index > gives the shared vector: 'a place written before the migrations…'
+   ↓ an entry of the catalogue index > leaves out a place the app does not list
+   ✓ the shards > hold every place once, whatever order they are read in 44ms
+   × the shards > give the same name whatever order Firestore returns the keys in 10ms
+     → expected 'index-a1af0c23ae1bf0901eb0' to be 'index-005ea6d99b2c3d87d193' // Object.is equality
+   ✓ the shards > change one name when one place changes 31ms
+   ✓ the shards > double when they are full and do not come back down at the limit 0ms
+   ↓ the cron route > refuses a call without the secret
+   ↓ the cron route > touches no database while the flag is not exactly true
+   ↓ the hourly run against the emulator > writes an index a phone can read back, and nothing more until something is published
+   ↓ the hourly run against the emulator > rebuilds after a day without publications, for what changes on its own
+   ↓ the hourly run against the emulator > deletes a shard one day after the index stopped naming it
+   ↓ the hourly run against the emulator > keeps a shard that another run names again just before it is deleted
+   ↓ the hourly run against the emulator > keeps the index it had when the catalogue comes back empty
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/catalog-index.test.ts > the shards > give the same name whatever order Firestore returns the keys in
+AssertionError: expected 'index-a1af0c23ae1bf0901eb0' to be 'index-005ea6d99b2c3d87d193' // Object.is equality
+
+Expected: [32m"index-[7m005ea6d99b2c3d87d193[27m"[39m
+Received: [31m"index-[7ma1af0c23ae1bf0901eb0[27m"[39m
+
+ ❯ test/catalog-index.test.ts:100:42
+     98|     const one = entryOf('p', place(1, { name: { es: 'A', en: 'B' } }))…
+     99|     const other = entryOf('p', place(1, { name: { en: 'B', es: 'A' } }…
+    100|     expect(buildShards([one], 1)[0]!.id).toBe(buildShards([other], 1)[…
+       |                                          ^
+    101|   });
+    102| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed | 15 skipped (19)
+   Start at  20:33:10
+   Duration  473ms (transform 70ms, setup 10ms, collect 214ms, tests 85ms, environment 0ms, prepare 46ms)
+
