@@ -1,0 +1,50 @@
+# R3 at a0ceca2, with api-r3.patch applied
+# $ pnpm exec vitest run src/lib/cron-runs.test.ts -t "R3 "
+
+ RUN  v3.2.7 /home/decruce/dev/wt/conocerd-api/feat/silent-failure-watchdog
+
+ ❯ src/lib/cron-runs.test.ts (8 tests | 3 failed | 1 skipped) 17ms
+   ↓ recordedCron > R2 a good run says until when the next good one is on time
+   ✓ recordedCron > R3 a run that answers an error never extends the deadline 7ms
+   × recordedCron > R3 a run that answers 200 with something failed never extends the deadline 5ms
+     → expected { lastRunAt: Timestamp{ …(2) }, …(5) } to not have property "okUntil"
+   × recordedCron > R3 a run that answers 200 with errors never extends the deadline 1ms
+     → expected { lastRunAt: Timestamp{ …(2) }, …(5) } to not have property "okUntil"
+   × recordedCron > R3 a run that answers 200 with failed campaigns and planners never extends the deadline 1ms
+     → expected { lastRunAt: Timestamp{ …(2) }, …(5) } to not have property "okUntil"
+   ✓ recordedCron > R3 a refused call (401) leaves no trace: anyone can send one 1ms
+   ✓ recordedCron > R3 a refused call (503) leaves no trace: anyone can send one 0ms
+   ✓ recordedCron > R3 a trace that cannot be written does not change the answer 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/cron-runs.test.ts > recordedCron > R3 a run that answers 200 with something failed never extends the deadline
+ FAIL  src/lib/cron-runs.test.ts > recordedCron > R3 a run that answers 200 with errors never extends the deadline
+ FAIL  src/lib/cron-runs.test.ts > recordedCron > R3 a run that answers 200 with failed campaigns and planners never extends the deadline
+AssertionError: expected { lastRunAt: Timestamp{ …(2) }, …(5) } to not have property "okUntil"
+
+[32m- Expected:[39m 
+undefined
+
+[31m+ Received:[39m 
+Timestamp {
+  "_nanoseconds": 0,
+  "_seconds": 1798293600,
+}
+
+ ❯ src/lib/cron-runs.test.ts:52:34
+     50|     expect(response.status).toBe(status);
+     51|     expect(written[0]!.data).toMatchObject({ status, failed });
+     52|     expect(written[0]!.data).not.toHaveProperty('okUntil');
+       |                                  ^
+     53|     expect(written[0]!.data).not.toHaveProperty('lastOkAt');
+     54|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 4 passed | 1 skipped (8)
+   Start at  00:18:03
+   Duration  540ms (transform 89ms, setup 11ms, collect 319ms, tests 17ms, environment 0ms, prepare 49ms)
+
