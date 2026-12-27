@@ -1,0 +1,39 @@
+# R2 at 34a3a43, with adm-R2.patch applied
+# $ pnpm exec vitest run src/fallos/modelo.test.ts -t "R2:"
+
+ RUN  v4.1.10 /home/decruce/dev/wt/conocerd-admin/feat/avisos-de-fallos
+
+ ❯ src/fallos/modelo.test.ts (6 tests | 1 failed | 4 skipped) 19ms
+     × R2: un viaje abierto sale en un correo y solo en uno 5ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/fallos/modelo.test.ts > los fallos que nadie dijo > R2: un viaje abierto sale en un correo y solo en uno
+AssertionError: en marcha, dejado, ya dicho: expected [ +0, 1, 1 ] to deeply equal [ +0, 1, +0 ]
+
+- Expected
++ Received
+
+  [
+    0,
+    1,
+-   0,
++   1,
+  ]
+
+ ❯ src/fallos/modelo.test.ts:69:52
+     67|     const abierto = viaje({ empezo: hace(HORA), cerro: null });
+     68|     const correos = [0, 24, 48].map((h) => renglonesDeFallos({ ...NADA…
+     69|     expect(correos, 'en marcha, dejado, ya dicho').toEqual([0, 1, 0]);
+       |                                                    ^
+     70|   });
+     71|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed | 4 skipped (6)
+   Start at  01:14:23
+   Duration  147ms (transform 27ms, setup 0ms, import 37ms, tests 19ms, environment 0ms)
+
