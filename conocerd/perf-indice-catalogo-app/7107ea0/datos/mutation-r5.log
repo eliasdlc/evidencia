@@ -1,0 +1,54 @@
+# R5 at 7107ea0, with passport-by-pages.patch applied
+# $ flutter test --no-pub -j 1 test/features/destinations/search/index_search_test.dart
+00:00 +0: loading /mnt/data/home/.t3/worktrees/app/indice-catalogo/test/features/destinations/search/index_search_test.dart
+00:00 +0: the first search does not wait for the index, and the next one finds every place without reading any
+00:00 +1: a place found in the index is not one already loaded
+00:00 +2: a review refreshes its place, and only that one is loaded
+00:01 +3: a summary that failed to read does not leave the session without the index
+00:01 +4: a shard that is gone is asked for again with the next index
+00:01 +5: without an index the search reads its share and reports it
+00:01 +6: without signal the index is asked for again by the next search
+00:02 +7: an index that does not read is reported once and the search goes on
+00:02 +8: a catalog that fits in memory never asks for the index
+00:02 +9: the map draws the best of a wide search and the list keeps all
+00:03 +10: the passport takes every place from the index
+00:03 +10 -1: the passport takes every place from the index [E]
+  Expected: an object with length of <6000>
+    Actual: [
+              Instance of 'Destination',
+              Instance of 'Destination',
+              Instance of 'Destination',
+              Instance of 'Destination',
+              Instance of 'Destination',
+              Instance of 'Destination',
+              Instance of 'Destination',
+              Instance of 'Destination',
+              Instance of 'Destination',
+              Instance of 'Destination',
+              Instance of 'Destination',
+              Instance of 'Destination',
+              Instance of 'Destination',
+              Instance of 'Destination',
+              Instance of 'Destination',
+              Instance of 'Destination',
+              Instance of 'Destination',
+              Instance of 'Destination',
+              Instance of 'Destination',
+              Instance of 'Destination',
+              Instance of 'Destination',
+              Instance of 'Destination',
+              Instance of 'Destination',
+              Instance of 'Destination',
+              ...
+            ]
+     Which: has length of <5000>
+  
+  package:matcher                                                 expect
+  package:flutter_test/src/widget_tester.dart 473:18              expect
+  test/features/destinations/search/index_search_test.dart 233:5  main.<fn>
+  
+00:03 +10 -1: without an index the passport reads the catalog once, also after a refresh
+00:03 +11 -1: Some tests failed.
+
+Failing tests:
+  /mnt/data/home/.t3/worktrees/app/indice-catalogo/test/features/destinations/search/index_search_test.dart: the passport takes every place from the index
