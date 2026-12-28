@@ -1,0 +1,68 @@
+# R1 at a6cd1f2, with src/i18n/textos/bienvenida.ts, src/i18n/textos/negocios.ts, src/i18n/textos/quees.ts back at af51a10
+# $ pnpm exec vitest run src/i18n/premios.test.ts
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v4.1.10 /home/decruce/dev/wt/web/reward-by-loyalty
+
+ ❯ src/i18n/premios.test.ts (2 tests | 2 failed) 11ms
+     × R1: no text offers a prize for just visiting: say it is for who comes back 8ms
+     × R1: the copy says who the prize is for, in both languages 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/i18n/premios.test.ts > prizes in the copy > R1: no text offers a prize for just visiting: say it is for who comes back
+AssertionError: expected [ …(4) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "archivo": "negocios.ts",
++     "texto": "Un premio para quien te visita",
++   },
++   {
++     "archivo": "negocios.ts",
++     "texto": "A treat for people who visit",
++   },
++   {
++     "archivo": "quees.ts",
++     "texto": "Das un premio a quien te visita",
++   },
++   {
++     "archivo": "quees.ts",
++     "texto": "Give a reward to whoever visits",
++   },
++ ]
+
+ ❯ src/i18n/premios.test.ts:24:89
+     22|   it("R1: no text offers a prize for just visiting: say it is for who …
+     23|     expect(textos.length).toBeGreaterThan(100);
+     24|     expect(textos.filter(({ texto }) => PREMIO.test(texto) && POR_VISI…
+       |                                                                                         ^
+     25|   });
+     26|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/i18n/premios.test.ts > prizes in the copy > R1: the copy says who the prize is for, in both languages
+AssertionError: expected [ Array(1911) ] to include 'Un premio para quien vuelve'
+ ❯ src/i18n/premios.test.ts:30:22
+     28|     const juntos = textos.map(({ texto }) => texto);
+     29|     for (const texto of ["Un premio para quien vuelve", "A treat for p…
+     30|       expect(juntos).toContain(texto);
+       |                      ^
+     31|     }
+     32|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+   Start at  12:53:50
+   Duration  143ms (transform 19ms, setup 21ms, import 13ms, tests 11ms, environment 0ms)
+
