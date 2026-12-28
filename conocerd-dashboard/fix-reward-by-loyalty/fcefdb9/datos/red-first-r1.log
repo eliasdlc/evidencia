@@ -1,0 +1,152 @@
+# R1 at fcefdb9, with src/features/negocio/recompensa/ProposalForm.tsx, src/features/negocio/recompensa/model.ts, src/features/puerta/answers.ts back at 2ef6a26
+# $ pnpm exec vitest run src/features/negocio/recompensa/model.test.ts src/features/negocio/recompensa/RecompensaPage.test.tsx src/features/puerta/answers.test.ts
+
+ RUN  v5.0.5 /home/decruce/dev/wt/dashboard/reward-by-loyalty
+
+ ❯ src/features/puerta/answers.test.ts (51 tests | 1 failed) 46ms
+   ❯ the benefit and today’s list (10)
+     × R5: reads the reward v2 the API answers since Fase 5: a dish, earned by coming back; a stored 1 reads as 3 10ms
+ ❯ src/features/negocio/recompensa/model.test.ts (35 tests | 3 failed) 25ms
+   ❯ R1: validateDraft mirrors benefitBodySchema v2 (8)
+     × visitsRequired is 2 to 10, and starts at 3: a first visit never earns it 7ms
+   ❯ R1: toInput (4)
+     × builds only the schema keys, trimmed, with the literals and no English when blank 3ms
+   ❯ R5: readRewardView reads the API shapes of api #140 (9)
+     × dailyMax is nullable and never missing, offline is wait, and only visitsRequired has a default 1ms
+ ❯ src/features/negocio/recompensa/RecompensaPage.test.tsx (41 tests | 2 failed) 2594ms
+   ❯ R7: a rejected proposal with no values (4)
+     × sends the new proposal from there 65ms
+   ❯ R1: the form v2 (7)
+     × shows the visit by number, starts at the third and refuses the first 56ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/features/puerta/answers.test.ts > the benefit and today’s list > R5: reads the reward v2 the API answers since Fase 5: a dish, earned by coming back; a stored 1 reads as 3
+AssertionError: expected 1 to be 3 // Object.is equality
+
+- Expected
++ Received
+
+- 3
++ 1
+
+ ❯ src/features/puerta/answers.test.ts:88:91
+     86|     expect(benefitAnswer({ eligible: true, benefit: v2 })?.benefit).to…
+     87|     const { visitsRequired: _visits, ...noVisits } = v2;
+     88|     expect(benefitAnswer({ eligible: true, benefit: noVisits })?.benef…
+       |                                                                                           ^
+     89|     expect(benefitAnswer({ eligible: true, benefit: { ...v2, visitsReq…
+     90|     expect(units(2, 'dish')).toBe('2 platos');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  src/features/negocio/recompensa/RecompensaPage.test.tsx > R7: a rejected proposal with no values > sends the new proposal from there
+AssertionError: expected { active: true, kind: 'dessert', …(8) } to match object { title: { es: 'Flan' }, …(4) }
+(5 matching properties omitted from actual)
+
+- Expected
++ Received
+
+@@ -3,7 +3,7 @@
+    "minSpend": 600,
+    "monthlyQuota": 30,
+    "title": {
+      "es": "Flan",
+    },
+-   "visitsRequired": 3,
++   "visitsRequired": 1,
+  }
+
+ ❯ src/features/negocio/recompensa/RecompensaPage.test.tsx:470:30
+    468|     await click(button('Enviar propuesta'));
+    469|     expect(posts()).toHaveLength(1);
+    470|     expect(posts()[0]?.body).toMatchObject({ title: { es: 'Flan' }, mi…
+       |                              ^
+    471|     expect(text()).toContain('Listo, la enviamos');
+    472|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  src/features/negocio/recompensa/RecompensaPage.test.tsx > R1: the form v2 > shows the visit by number, starts at the third and refuses the first
+AssertionError: expected 'RecompensaComedor de pruebaTu premio …' to contain 'Se gana en la 3.ª visita'
+
+Expected: "Se gana en la 3.ª visita"
+Received: "RecompensaComedor de pruebaTu premio hoySin premioTodavía no tienes un premio.Canjes de hoyHoy todavía no ha canjeado nadie.Mira que el código sea el de la pantalla del cliente.Proponer un premioEl equipo de ConoceRD lo revisa antes de que salga en la app. Siempre es algo que das, nunca un descuento en la cuenta.Qué dasPostreBebidaPlatoOtra cosaNombre, en español0 de 60Nombre, en inglés (opcional)Lo ve el viajero que usa la app en inglés. Si lo dejas vacío, ve el español.Consumo mínimo (RD$)De RD$100 a RD$20000. Tu personal lo confirma en la cuenta.Cupo del mesCuántos das al mes, de 1 a 500.Tope por díaSin topePoner un topeVisitas para ganarloPrimera visita. De 1 a 10.Enviar propuesta"
+
+ ❯ src/features/negocio/recompensa/RecompensaPage.test.tsx:560:20
+    558|   it('shows the visit by number, starts at the third and refuses the f…
+    559|     await mount();
+    560|     expect(text()).toContain('Se gana en la 3.ª visita');
+       |                    ^
+    561|     await type('Visitas para ganarlo', '4');
+    562|     expect(text()).toContain('Se gana en la 4.ª visita');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  src/features/negocio/recompensa/model.test.ts > R1: validateDraft mirrors benefitBodySchema v2 > visitsRequired is 2 to 10, and starts at 3: a first visit never earns it
+AssertionError: expected '1' to be '3' // Object.is equality
+
+Expected: "3"
+Received: "1"
+
+ ❯ src/features/negocio/recompensa/model.test.ts:66:40
+     64|
+     65|   it('visitsRequired is 2 to 10, and starts at 3: a first visit never …
+     66|     expect(EMPTY_DRAFT.visitsRequired).toBe('3');
+       |                                        ^
+     67|     expect(draftFrom(null).visitsRequired).toBe('3');
+     68|     for (const good of ['2', '3', '10', ' 5 ']) expect(validateDraft(d…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  src/features/negocio/recompensa/model.test.ts > R1: toInput > builds only the schema keys, trimmed, with the literals and no English when blank
+AssertionError: expected { active: true, kind: 'dessert', …(8) } to deeply equal { active: true, kind: 'dessert', …(8) }
+
+- Expected
++ Received
+
+@@ -8,7 +8,7 @@
+    "offline": "wait",
+    "perCode": "one",
+    "title": {
+      "es": "Flan",
+    },
+-   "visitsRequired": 3,
++   "visitsRequired": 1,
+  }
+
+ ❯ src/features/negocio/recompensa/model.test.ts:80:72
+     78| describe('R1: toInput', () => {
+     79|   it('builds only the schema keys, trimmed, with the literals and no E…
+     80|     expect(toInput(draft({ titleEs: '  Flan  ', minSpend: ' 600 ' })))…
+       |                                                                        ^
+     81|       active: true,
+     82|       kind: 'dessert',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  src/features/negocio/recompensa/model.test.ts > R5: readRewardView reads the API shapes of api #140 > dailyMax is nullable and never missing, offline is wait, and only visitsRequired has a default
+AssertionError: expected 1 to be 3 // Object.is equality
+
+- Expected
++ Received
+
+- 3
++ 1
+
+ ❯ src/features/negocio/recompensa/model.test.ts:218:116
+    216|     expect(readRewardView({ eligible: true, reward: { ...reward, offli…
+    217|     const { visitsRequired: _visits, ...noVisits } = reward;
+    218|     expect(readRewardView({ eligible: true, reward: noVisits, state: a…
+       |                                                                                                                    ^
+    219|     // The API took 1 from 12 to 28 Dec 2026: it reads as the default,…
+    220|     expect(readRewardView({ eligible: true, reward: { ...reward, visit…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+
+ Test Files  3 failed (3)
+      Tests  6 failed | 121 passed (127)
+   Start at  12:53:28
+   Duration  2.93s (tests 87%, environment 6%, import 4%, transform 3%)
+
