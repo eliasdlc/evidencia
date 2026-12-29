@@ -1,0 +1,38 @@
+# R3 at 18251a1, with g3.patch applied
+# $ python3 -m unittest discover -s scripts/tests -p test_ci_shards.py
+...FF..
+======================================================================
+FAIL: test_the_final_job_is_red_unless_every_job_succeeded (test_ci_shards.CiShardTests.test_the_final_job_is_red_unless_every_job_succeeded)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/decruce/.cache/crd-inv/guard/scripts/tests/test_ci_shards.py", line 76, in test_the_final_job_is_red_unless_every_job_succeeded
+    self.assertEqual(final_step(" ".join(["success"] * waits_for)), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_the_final_job_waits_for_every_other_job (test_ci_shards.CiShardTests.test_the_final_job_waits_for_every_other_job)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/decruce/.cache/crd-inv/guard/scripts/tests/test_ci_shards.py", line 67, in test_the_final_job_waits_for_every_other_job
+    self.assertEqual(sorted([*needs, "verificar"]), sorted(jobs()))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['analizar', 'cambios', 'pruebas', 'verificar'] != ['acciones', 'analizar', 'cambios', 'pruebas', 'verificar']
+
+First differing element 0:
+'analizar'
+'acciones'
+
+Second list contains 1 additional elements.
+First extra element 4:
+'verificar'
+
+- ['analizar', 'cambios', 'pruebas', 'verificar']
++ ['acciones', 'analizar', 'cambios', 'pruebas', 'verificar']
+?  ++++++++++++
+
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.128s
+
+FAILED (failures=2)
