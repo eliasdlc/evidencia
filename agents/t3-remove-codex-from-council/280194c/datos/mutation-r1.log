@@ -1,0 +1,19 @@
+# R1 at 280194c, with council-old-text.patch applied
+# $ python3 tests/test_council_seats.py -v CouncilSeatTests.test_every_seat_is_claude
+test_every_seat_is_claude (__main__.CouncilSeatTests.test_every_seat_is_claude)
+Elias, 29 Dec 2026: Codex runs out too fast to be worth a seat, so the council is Claude only. ... FAIL
+
+======================================================================
+FAIL: test_every_seat_is_claude (__main__.CouncilSeatTests.test_every_seat_is_claude)
+Elias, 29 Dec 2026: Codex runs out too fast to be worth a seat, so the council is Claude only.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/home/.t3/worktrees/agents/t3-6b5786bc-966611b33899d495/tests/test_council_seats.py", line 23, in test_every_seat_is_claude
+    self.assertIn("every seat on Claude: two on Opus and one on Sonnet", text)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'every seat on Claude: two on Opus and one on Sonnet' not found in '--- name: council description: Judges from different providers score a piece of work, round after round, until it reaches the target Elias named or stops improving. Use only when he says "council" ("quiero un council de esto", "council con opus y codex", /council) about something to decide, review or improve. Never a step of a delivery, and never started on the agent\'s own idea. --- # Council Elias pays for several opinions on one thing. Give him the opinions, the proof behind them and your call, and change nothing he did not ask to change. 1. **Say what will be judged**, in one `send_to_user` message before anything runs: the object, three to six criteria that fit it, the target (9 of 10 on each unless he named another) and the three judges. 2. **Launch the judges together**: one `delegate_task` each in the same message, read only, high effort, each on the strongest model of a different provider while `orchestrator_capabilities` has one. Fable only when he names it; a model he named that cannot run is reported, never swapped. Each brief carries his request word for word, where the work lives, the decisions already made, the criteria and one point of view (who gets hurt if this is wrong). It asks for a score per criterion, each problem with its place and how to see it, and what would raise the score. 3. **Check before you believe.** Wait for every judge, then read each problem at its place: one you can reproduce beats three votes. Fix what holds only when he asked for fixes or a better version. Anything outside his request is one line at the end. 4. **Show the table every round** with `send_to_user`: criteria, judges, change since the last round. A judge that failed is `no score`, never a number you made up. 5. **Go again** with fresh judges, the same criteria and the list of what changed. Stop when every criterion reaches the target, when two rounds gain less than 0.3, or when only he or a measurement can give what is missing. Close with the result, the last table, what would raise each low criterion and who has it, and where judges still disagree, with your call. On a PR, and only when he asked, the table goes in its body under `## Council review`.'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.005s
+
+FAILED (failures=1)
