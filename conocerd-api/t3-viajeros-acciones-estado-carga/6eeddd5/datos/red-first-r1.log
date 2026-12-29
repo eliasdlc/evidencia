@@ -1,0 +1,93 @@
+# R1 at 6eeddd5, with src/lib/contributions/service.ts back at 1654da2
+# $ bash /tmp/crd-emu/emu.sh vitest run test/idempotency.test.ts -t aporte
+i  emulators: Starting emulators: auth, firestore, storage
+i  emulators: Detected demo project ID "demo-conocerd", emulated services will use a demo configuration and attempts to access non-emulated services for this project will fail.
+⚠  firestore: Cloud Firestore Emulator does not support multiple databases yet.
+⚠  firestore: Did not find a Cloud Firestore rules file specified in a firebase.json config file.
+⚠  firestore: The emulator will default to allowing all reads and writes. Learn more about this option: https://firebase.google.com/docs/emulator-suite/install_and_configure#security_rules_configuration.
+i  firestore: Firestore Emulator logging to firestore-debug.log
+✔  firestore: Firestore Emulator was started in standard edition.
+✔  firestore: Firestore Emulator UI websocket is running on 19150.
+⚠  Unexpected rules runtime error: WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::arrayBaseOffset has been called by com.google.protobuf.UnsafeUtil$MemoryAccessor (file:/home/decruce/.cache/firebase/emulators/cloud-storage-rules-runtime-v1.1.3.jar)
+WARNING: Please consider reporting this to the maintainers of class com.google.protobuf.UnsafeUtil$MemoryAccessor
+WARNING: sun.misc.Unsafe::arrayBaseOffset will be removed in a future release
+
+i  Running script: cd /home/decruce/.t3/worktrees/ConoceRD/t3-4cbe5888-690cb34f391ba3a8/api && PATH=/home/decruce/.t3/worktrees/ConoceRD/t3-4cbe5888-690cb34f391ba3a8/api/node_modules/.bin:$PATH vitest run test/idempotency.test.ts -t aporte 
+
+ RUN  v3.2.7 /mnt/data/home/.t3/worktrees/ConoceRD/t3-4cbe5888-690cb34f391ba3a8/api
+
+ ❯ test/idempotency.test.ts (10 tests | 2 failed | 7 skipped) 3926ms
+   ↓ la clave de un envío > sin cabecera no hay clave: una app vieja sigue como siempre
+   ↓ la clave de un envío > el mismo UUID en mayúsculas es la misma clave
+   ↓ la clave de un envío > algo que no es un UUID se rechaza en vez de ignorarse
+   ↓ la clave de un envío > la clave de otra persona no alcanza un documento ajeno
+   × dos toques, un solo documento (emulador) > dos aportes a la vez con la misma clave: una fila y un uso del tope 3357ms
+     → expected { id: 'XzH9YfocwU5LMDSMFRrK', …(4) } to deeply equal { id: '53B2kKx65qc14CD7ascX', …(4) }
+   ✓ dos toques, un solo documento (emulador) > dos intentos distintos siguen siendo dos aportes 103ms
+   ↓ dos toques, un solo documento (emulador) > una foto enviada dos veces a la vez queda una vez, con su archivo
+   ↓ dos toques, un solo documento (emulador) > un envío rechazado no deja su foto suelta
+   × dos toques, un solo documento (emulador) > el reintento del último aporte del día no choca con el tope que él mismo llenó 125ms
+     → Llegaste al máximo de 5 por hoy
+   ↓ dos toques, un solo documento (emulador) > un evento propuesto dos veces a la vez es una propuesta, y el reintento no gasta cupo
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/idempotency.test.ts > dos toques, un solo documento (emulador) > dos aportes a la vez con la misma clave: una fila y un uso del tope
+AssertionError: expected { id: 'XzH9YfocwU5LMDSMFRrK', …(4) } to deeply equal { id: '53B2kKx65qc14CD7ascX', …(4) }
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "id": "53B2kKx65qc14CD7ascX",[39m
+[31m+   "id": "XzH9YfocwU5LMDSMFRrK",[39m
+[2m    "kind": "correction",[22m
+[2m    "month": "2026-12",[22m
+[2m    "status": "pending",[22m
+[2m    "xpOnAccept": 20,[22m
+[2m  }[22m
+
+ ❯ test/idempotency.test.ts:84:15
+     82|       submitContribution(uid, correction(uid), deps, key),
+     83|     ]);
+     84|     expect(a).toEqual(b);
+       |               ^
+     85|     expect((await contributionsOf(uid)).size).toBe(1);
+     86|     expect(await usedToday(uid, 'correction')).toBe(1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  test/idempotency.test.ts > dos toques, un solo documento (emulador) > el reintento del último aporte del día no choca con el tope que él mismo llenó
+ApiError: Llegaste al máximo de 5 por hoy
+ ❯ checkQuota src/lib/contributions/service.ts:70:11
+     68|   const cap = DAILY_CAP[kind];
+     69|   if (used >= cap) {
+     70|     throw new ApiError(429, 'daily_cap_reached', `Llegaste al máximo d…
+       |           ^
+     71|   }
+     72| }
+ ❯ enforceQuota src/lib/contributions/service.ts:77:3
+ ❯ src/lib/contributions/service.ts:139:31
+ ❯ Transaction.runTransactionOnce node_modules/.pnpm/@google-cloud+firestore@7.11.6/node_modules/@google-cloud/firestore/build/src/transaction.js:440:28
+ ❯ node_modules/.pnpm/@google-cloud+firestore@7.11.6/node_modules/@google-cloud/firestore/build/src/transaction.js:412:28
+ ❯ submitContribution src/lib/contributions/service.ts:136:5
+ ❯ test/idempotency.test.ts:117:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 1 passed | 7 skipped (10)
+   Start at  02:32:42
+   Duration  4.17s (transform 156ms, setup 10ms, collect 89ms, tests 3.93s, environment 0ms, prepare 42ms)
+
+⚠  Script exited unsuccessfully (code 1)
+i  emulators: Shutting down emulators.
+i  firestore: Stopping Firestore Emulator
+i  auth: Stopping Authentication Emulator
+i  storage: Stopping Storage Emulator
+i  hub: Stopping emulator hub
+i  logging: Stopping Logging Emulator
+
+Error: Script "cd /home/decruce/.t3/worktrees/ConoceRD/t3-4cbe5888-690cb34f391ba3a8/api && PATH=/home/decruce/.t3/worktrees/ConoceRD/t3-4cbe5888-690cb34f391ba3a8/api/node_modules/.bin:$PATH vitest run test/idempotency.test.ts -t aporte " exited with code 1
