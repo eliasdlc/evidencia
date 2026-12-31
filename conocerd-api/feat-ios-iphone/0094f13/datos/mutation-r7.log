@@ -1,0 +1,92 @@
+# R7 at 0094f13, with api-apple.patch applied
+# $ bash /tmp/crd-emu/emu.sh test/owner-service.test.ts -t entrada
+i  emulators: Starting emulators: auth, firestore, storage
+i  emulators: Detected demo project ID "demo-conocerd", emulated services will use a demo configuration and attempts to access non-emulated services for this project will fail.
+⚠  firestore: Cloud Firestore Emulator does not support multiple databases yet.
+⚠  firestore: Did not find a Cloud Firestore rules file specified in a firebase.json config file.
+⚠  firestore: The emulator will default to allowing all reads and writes. Learn more about this option: https://firebase.google.com/docs/emulator-suite/install_and_configure#security_rules_configuration.
+i  firestore: Firestore Emulator logging to firestore-debug.log
+✔  firestore: Firestore Emulator was started in standard edition.
+✔  firestore: Firestore Emulator UI websocket is running on 9150.
+⚠  Unexpected rules runtime error: WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::arrayBaseOffset has been called by com.google.protobuf.UnsafeUtil$MemoryAccessor (file:/home/decruce/.cache/firebase/emulators/cloud-storage-rules-runtime-v1.1.3.jar)
+WARNING: Please consider reporting this to the maintainers of class com.google.protobuf.UnsafeUtil$MemoryAccessor
+WARNING: sun.misc.Unsafe::arrayBaseOffset will be removed in a future release
+
+i  Running script: node_modules/.bin/vitest run test/owner-service.test.ts -t entrada 
+
+ RUN  v3.2.7 /mnt/data/home/.t3/worktrees/ConoceRD/feat-ios-iphone-3c5b98fcb4e45023/api
+
+ ❯ test/owner-service.test.ts (34 tests | 1 failed | 33 skipped) 8ms
+   ↓ transiciones de propiedad > conceder crea solo los destinos que la cuenta no tenía activos, sin duplicados
+   ↓ transiciones de propiedad > conceder lo que ya estaba activo no crea nada
+   ↓ transiciones de propiedad > revocar toca solo los activos pedidos
+   ↓ transiciones de propiedad > el piso sube minimal y un destino sin tier a registrado con sus entitlements
+   ↓ transiciones de propiedad > el piso nunca baja un destino que ya está en registrado o más arriba
+   ↓ transiciones de propiedad > la reconciliación separa índice sin claim, claim sin índice y duplicados
+   ↓ transiciones de propiedad > la verificación exige un método de la lista cerrada y una nota de 1 a 500
+   ↓ transiciones de propiedad > C3: revertir un cambio no toca lo que otro escritor hizo entre medias
+   ↓ transiciones de propiedad > C2: un claim sin índice con índice revocado y revocación en bitácora es una revocación a medias
+   ↓ transiciones de propiedad > F1: solo es revocación a medias si la última línea que toca la pareja es una revocación
+   ↓ transiciones de propiedad > --fix fuera del emulador exige --project igual al proyecto configurado
+   × transiciones de propiedad > staff y métodos de entrada 7ms
+     → expected true to be false // Object.is equality
+   ↓ owner-service contra el emulador > GrantHook: su error gana sobre la concesión y no deja nada escrito
+   ↓ owner-service contra el emulador > GrantHook: escribe en la transacción de la concesión, fuerza la bitácora y se deshace si Auth falla
+   ↓ owner-service contra el emulador > conceder escribe la propiedad, la bitácora con verificación, el claim y el piso de tier
+   ↓ owner-service contra el emulador > conceder dos veces no duplica la propiedad ni ensucia la bitácora
+   ↓ owner-service contra el emulador > si el claim falla, no queda propiedad, ni bitácora, ni piso de tier
+   ↓ owner-service contra el emulador > un destino que no existe se rechaza sin escribir nada
+   ↓ owner-service contra el emulador > una cuenta de staff no puede ser dueña
+   ↓ owner-service contra el emulador > C2: si revocar los refresh tokens falla, la revocación se deshace entera
+   ↓ owner-service contra el emulador > C4: si la compensación falla, la línea de bitácora queda marcada y no se borra
+   ↓ owner-service contra el emulador > C3: dos concesiones con el mismo registro de cuenta viejo no se pisan el claim
+   ↓ owner-service contra el emulador > C3: deshacer el piso no baja un destino que ya tiene otro dueño activo
+   ↓ owner-service contra el emulador > C2: la reconciliación termina una revocación a medias en vez de pedir volver a conceder
+   ↓ owner-service contra el emulador > F1: una concesión por /claims después de una revocación normal se reporta y no se toca
+   ↓ owner-service contra el emulador > F1: una concesión que entra después de la foto no se revierte al corregir
+   ↓ owner-service contra el emulador > F2: si el claim nunca queda escrito, para a los cinco intentos con 503 claims_contention y compensa
+   ↓ owner-service contra el emulador > F2: al conceder, vuelve a aplicar su cambio si otro escritor lo pisa
+   ↓ owner-service contra el emulador > F2: al revocar, vuelve a aplicar su cambio si otro escritor lo pisa
+   ↓ owner-service contra el emulador > revocar pasa la propiedad a revoked, quita el claim y deja el motivo en la bitácora
+   ↓ owner-service contra el emulador > I10: revocar a un dueño quita a quienes él invitó en ese destino y deja a los del otro dueño
+   ↓ owner-service contra el emulador > I10: si Auth falla, la compensación devuelve a cada persona como estaba y retira su bitácora
+   ↓ owner-service contra el emulador > I10: el traspaso quita a quienes invitó el dueño anterior y el nuevo puede volver a darles permiso
+   ↓ owner-service contra el emulador > removeMembershipsOf: quita los permisos de la cuenta y los dirigidos a su correo, y borra el correo
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/owner-service.test.ts > transiciones de propiedad > staff y métodos de entrada
+AssertionError: expected true to be false // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- false[39m
+[31m+ true[39m
+
+ ❯ test/owner-service.test.ts:158:44
+    156|     expect(hasSignInMethod(['google.com'])).toBe(true);
+    157|     // El panel no ofrece Apple: con solo eso la invitación manda el e…
+    158|     expect(hasSignInMethod(['apple.com'])).toBe(false);
+       |                                            ^
+    159|     expect(hasSignInMethod(['apple.com', 'google.com'])).toBe(true);
+    160|     expect(signInProvidersOf(['apple.com'])).toEqual(['apple.com']);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 33 skipped (34)
+   Start at  21:12:04
+   Duration  503ms (transform 106ms, setup 10ms, collect 332ms, tests 8ms, environment 0ms, prepare 46ms)
+
+⚠  Script exited unsuccessfully (code 1)
+i  emulators: Shutting down emulators.
+i  firestore: Stopping Firestore Emulator
+i  auth: Stopping Authentication Emulator
+i  storage: Stopping Storage Emulator
+i  hub: Stopping emulator hub
+i  logging: Stopping Logging Emulator
+
+Error: Script "node_modules/.bin/vitest run test/owner-service.test.ts -t entrada " exited with code 1
