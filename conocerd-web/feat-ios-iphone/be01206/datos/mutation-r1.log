@@ -1,0 +1,70 @@
+# R1 at be01206, with web-links.patch applied
+# $ pnpm exec vitest run src/lib/apple.test.ts
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v4.1.10 /mnt/data/home/.t3/worktrees/ConoceRD/feat-ios-iphone-3c5b98fcb4e45023/web
+
+ ❯ src/lib/apple.test.ts (10 tests | 2 failed) 42ms
+     × hands the share links to the iPhone app of the team 10ms
+     × covers a link in every language the site shares it in 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/apple.test.ts > apple-app-site-association > hands the share links to the iPhone app of the team
+AssertionError: expected { applinks: { details: [ { …(2) } ] } } to deeply equal { applinks: { details: [ { …(2) } ] } }
+
+- Expected
++ Received
+
+@@ -11,13 +11,10 @@
+            },
+            {
+              "/": "/es/d/*",
+            },
+            {
+-             "/": "/en/d/*",
+-           },
+-           {
+              "/": "/r/*",
+            },
+            {
+              "/": "/es/r/*",
+            },
+
+ ❯ src/lib/apple.test.ts:15:45
+     13|
+     14|   it("hands the share links to the iPhone app of the team", () => {
+     15|     expect(asociacionDeApple("ABCDE12345")).toEqual({
+       |                                             ^
+     16|       applinks: {
+     17|         details: [
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/lib/apple.test.ts > apple-app-site-association > covers a link in every language the site shares it in
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/lib/apple.test.ts:57:144
+     55|   it("covers a link in every language the site shares it in", () => {
+     56|     const cubre = (camino: string) => RUTAS_DE_LA_APP.some((r) => cami…
+     57|     for (const camino of ["/d/aguilas", "/en/d/aguilas", "/r/Ab3dEf6hI…
+       |                                                                                                                                                ^
+     58|     expect(cubre("/destinos/aguilas")).toBe(false);
+     59|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 8 passed (10)
+   Start at  20:34:39
+   Duration  572ms (transform 279ms, setup 20ms, import 400ms, tests 42ms, environment 0ms)
+
