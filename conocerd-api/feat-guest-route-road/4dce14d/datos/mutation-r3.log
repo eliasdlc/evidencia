@@ -1,0 +1,83 @@
+# R3 at 4dce14d, with R3.patch applied
+# $ pnpm exec vitest run src/lib/mapbox-guest-quota.test.ts -t "R3 "
+
+ RUN  v3.2.7 /mnt/data/home/.t3/worktrees/ConoceRD/feat-viaje-fase-1-feab0d1416162e3f/api
+
+ ❯ src/lib/mapbox-guest-quota.test.ts (8 tests | 3 failed | 4 skipped) 16ms
+   × daily limits of people without an account > R3 stops one phone at its limit, on any connection, until the next day 8ms
+     → expected 125 to be 120 // Object.is equality
+   ✓ daily limits of people without an account > R3 stops a connection that invents phones 5ms
+   × daily limits of people without an account > R3 gives a phone with no id the phone limit of its connection 1ms
+     → expected 125 to be 120 // Object.is equality
+   × daily limits of people without an account > R3 a phone over its limit never touches the document signed in travelers need 1ms
+     → expected 1 to be +0 // Object.is equality
+   ↓ daily limits of people without an account > R4 leaves the rest of the day to travelers with an account
+   ↓ daily limits of people without an account > R4 guests cannot spend their total twice inside the day everybody shares
+   ↓ daily limits of people without an account > R4 respects the limit of everybody
+   ↓ daily limits of people without an account > R4 stores no id or address, not even as a hash that can be recomputed
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/mapbox-guest-quota.test.ts > daily limits of people without an account > R3 stops one phone at its limit, on any connection, until the next day
+AssertionError: expected 125 to be 120 // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 120[39m
+[31m+ 125[39m
+
+ ❯ src/lib/mapbox-guest-quota.test.ts:27:100
+     25|   beforeEach(()=>{vi.stubEnv('REVIEW_AUTHOR_SECRET','fixture-secret');…
+     26|   it('R3 stops one phone at its limit, on any connection, until the ne…
+     27|     expect(await spend(GUEST_DAILY_LIMITS.phone+5,i=>({guestId:'phone-…
+       |                                                                                                    ^
+     28|     expect(await spend(1,()=>({guestId:'phone-b',connection:'net-0'}))…
+     29|     expect(await spend(1,()=>({guestId:'phone-a',connection:'net-0'}),…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  src/lib/mapbox-guest-quota.test.ts > daily limits of people without an account > R3 gives a phone with no id the phone limit of its connection
+AssertionError: expected 125 to be 120 // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 120[39m
+[31m+ 125[39m
+
+ ❯ src/lib/mapbox-guest-quota.test.ts:35:91
+     33|   });
+     34|   it('R3 gives a phone with no id the phone limit of its connection',a…
+     35|     expect(await spend(GUEST_DAILY_LIMITS.phone+5,()=>({guestId:null,c…
+       |                                                                                           ^
+     36|   });
+     37|   it('R3 a phone over its limit never touches the document signed in t…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  src/lib/mapbox-guest-quota.test.ts > daily limits of people without an account > R3 a phone over its limit never touches the document signed in travelers need
+AssertionError: expected 1 to be +0 // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 0[39m
+[31m+ 1[39m
+
+ ❯ src/lib/mapbox-guest-quota.test.ts:39:71
+     37|   it('R3 a phone over its limit never touches the document signed in t…
+     38|     await spend(GUEST_DAILY_LIMITS.phone,()=>({guestId:'phone-a',conne…
+     39|     expect(await spend(1,()=>({guestId:'phone-a',connection:'net'}))).…
+       |                                                                       ^
+     40|     expect(reads).toHaveLength(2);expect(reads).not.toContain('apiQuot…
+     41|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 1 passed | 4 skipped (8)
+   Start at  14:40:45
+   Duration  232ms (transform 54ms, setup 9ms, collect 56ms, tests 16ms, environment 0ms, prepare 42ms)
+
