@@ -1,0 +1,58 @@
+# R2 at 3d5a1c3
+# $ bash /tmp/crd-emu/emu.sh test/user-safety-route.test.ts -t report
+i  emulators: Starting emulators: auth, firestore, storage
+i  emulators: Detected demo project ID "demo-conocerd", emulated services will use a demo configuration and attempts to access non-emulated services for this project will fail.
+⚠  firestore: Cloud Firestore Emulator does not support multiple databases yet.
+⚠  firestore: Did not find a Cloud Firestore rules file specified in a firebase.json config file.
+⚠  firestore: The emulator will default to allowing all reads and writes. Learn more about this option: https://firebase.google.com/docs/emulator-suite/install_and_configure#security_rules_configuration.
+i  firestore: Firestore Emulator logging to firestore-debug.log
+✔  firestore: Firestore Emulator was started in standard edition.
+✔  firestore: Firestore Emulator UI websocket is running on 9150.
+⚠  Unexpected rules runtime error: WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::arrayBaseOffset has been called by com.google.protobuf.UnsafeUtil$MemoryAccessor (file:/home/decruce/.cache/firebase/emulators/cloud-storage-rules-runtime-v1.1.3.jar)
+WARNING: Please consider reporting this to the maintainers of class com.google.protobuf.UnsafeUtil$MemoryAccessor
+WARNING: sun.misc.Unsafe::arrayBaseOffset will be removed in a future release
+
+i  Running script: node_modules/.bin/vitest run test/user-safety-route.test.ts -t report 
+
+ RUN  v3.2.7 /mnt/data/home/.t3/worktrees/ConoceRD/feat-ios-iphone-3c5b98fcb4e45023/api
+
+stderr | test/user-safety-route.test.ts > bloqueos, reportes y filtro contra el emulador > si el correo falla el reporte queda, y el próximo reporte de lo mismo lo intenta otra vez
+[conocerd-api] Resend rechazó un correo: 422
+
+ ✓ test/user-safety-route.test.ts (43 tests) 25385ms
+   ✓ bloqueos, reportes y filtro contra el emulador > bloquear por una reseña: sin correo verificado, una sola vez, con su fila en la cola y un correo  3537ms
+   ✓ bloqueos, reportes y filtro contra el emulador > desbloquear es repetible, y volver a bloquear no manda otro correo ni otra fila  546ms
+   ✓ bloqueos, reportes y filtro contra el emulador > lo propio es 409, lo que no existe 404, sin autor 422 y sin sesión 401  517ms
+   ✓ bloqueos, reportes y filtro contra el emulador > una ruta de la comunidad se bloquea con su autor de verdad, y solo si está aprobada  378ms
+   ✓ bloqueos, reportes y filtro contra el emulador > un enlace no dice con qué id reseña quien lo mandó, y bloquearlo vale para todos sus enlaces  767ms
+   ✓ bloqueos, reportes y filtro contra el emulador > un enlace viejo se resuelve en el servidor sin que salga un uid ni su id de reseñas  771ms
+   ✓ bloqueos, reportes y filtro contra el emulador > un crédito y una reseña son dos bloqueos: nada dice que son de la misma persona  416ms
+   ✓ bloqueos, reportes y filtro contra el emulador > con 500 bloqueos el siguiente es 409 con su mensaje, y repetir uno que ya está no  1138ms
+   ✓ bloqueos, reportes y filtro contra el emulador > dos personas que bloquean a la misma mandan un solo correo al día  439ms
+   ✓ bloqueos, reportes y filtro contra el emulador > el equipo recibe como mucho 60 correos al día: el último lo avisa y los reportes siguen quedando  537ms
+   ✓ bloqueos, reportes y filtro contra el emulador > los bloqueos tienen su parte del cupo: agotada, un reporte todavía sale  464ms
+   ✓ bloqueos, reportes y filtro contra el emulador > anotar los enlaces viejos deja que un bloqueo valga para ellos, y repetirlo no cambia nada  923ms
+   ✓ bloqueos, reportes y filtro contra el emulador > mientras la cuenta se borra no se crea un enlace, y ninguno la sobrevive  812ms
+   ✓ bloqueos, reportes y filtro contra el emulador > pasado el límite por hora, 429; y mientras la cuenta se borra, 409  621ms
+   ✓ bloqueos, reportes y filtro contra el emulador > borrar la cuenta se lleva sus bloqueos y sus propuestas de evento, y no deja su uid en ningún reporte  543ms
+   ✓ bloqueos, reportes y filtro contra el emulador > reportar una ruta, un enlace, un crédito y una foto de reseña deja su fila y su correo, una vez cada uno  4017ms
+   ✓ bloqueos, reportes y filtro contra el emulador > reportar otra vez lo que el equipo ya cerró vuelve a la cola y manda otro correo, el mismo día  706ms
+   ✓ bloqueos, reportes y filtro contra el emulador > retirar lo reportado > un enlace deja de existir, cierra sus reportes y no vuelve sin cambios, ni con un enlace nuevo  720ms
+   ✓ bloqueos, reportes y filtro contra el emulador > retirar lo reportado > un crédito pierde el nombre en ese lugar, también en los nuevos y con otro alias  533ms
+   ✓ bloqueos, reportes y filtro contra el emulador > retirar lo reportado > el alias vuelve a la firma neutra y cierra los reportes de sus créditos, no los de otra cosa  495ms
+   ✓ bloqueos, reportes y filtro contra el emulador > borrar la cuenta quita su uid y su correo de las quejas, y su nombre de los bloqueos de otros  662ms
+   ✓ bloqueos, reportes y filtro contra el emulador > quien bloquea mientras la cuenta se borra tampoco se queda con el nombre  385ms
+
+ Test Files  1 passed (1)
+      Tests  43 passed (43)
+   Start at  20:38:32
+   Duration  27.90s (transform 2.03s, setup 29ms, collect 1.85s, tests 25.39s, environment 0ms, prepare 211ms)
+
+✔  Script exited successfully (code 0)
+i  emulators: Shutting down emulators.
+i  firestore: Stopping Firestore Emulator
+i  auth: Stopping Authentication Emulator
+i  storage: Stopping Storage Emulator
+i  hub: Stopping emulator hub
+i  logging: Stopping Logging Emulator
