@@ -1,0 +1,44 @@
+# R2 at d1baede, with R2.patch applied
+# $ pnpm exec vitest run test/fuel-prices.test.ts -t "leaves out premium diesel"
+
+ RUN  v3.2.7 /mnt/data/home/.t3/worktrees/ConoceRD/feat-viaje-fase-1-feab0d1416162e3f/api
+
+ ❯ test/fuel-prices.test.ts (12 tests | 1 failed | 11 skipped) 90ms
+   ↓ MICM weekly notice > reads the five fuels of a car from the 12 to 18 Dec 2026 notice
+   ↓ MICM weekly notice > keeps "Gasoil Regular" apart from its EGP rows
+   ↓ MICM weekly notice > lists the index PDFs newest week first, with their dates
+   ↓ MICM weekly notice > dates a week across months and across years
+   ↓ MICM weekly notice > refuses a row whose columns do not add up
+   × MICM weekly notice > leaves out premium diesel or LPG when their row fails, and keeps the other three 75ms
+     → No row "gasoil optimo" in the notice
+   ↓ MICM weekly notice > refuses a notice without one of the three fuels
+   ↓ fuel prices cron > writes the newest week with its source and dates
+   ↓ fuel prices cron > asks MICM with a User-Agent, which it requires
+   ↓ fuel prices cron > does not download a week it already holds
+   ↓ fuel prices cron > keeps the previous week and reports the error when MICM fails
+   ↓ fuel prices cron > never writes a notice that does not parse
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/fuel-prices.test.ts > MICM weekly notice > leaves out premium diesel or LPG when their row fails, and keeps the other three
+FuelPriceParseError: No row "gasoil optimo" in the notice
+ ❯ pumpPrice src/lib/fuel-prices/micm.ts:157:19
+    155| function pumpPrice(rows: string[][], label: string, adjustments = 1): …
+    156|   const row = rows.find((cells) => normalize(cells[0] ?? '') === label…
+    157|   if (!row) throw new FuelPriceParseError(`No row "${label}" in the no…
+       |                   ^
+    158|   const numbers = row.slice(1).map(amount);
+    159|   if (numbers.length < adjustments + 3 || numbers.some((value) => valu…
+ ❯ src/lib/fuel-prices/micm.ts:190:44
+ ❯ optionalPrice src/lib/fuel-prices/micm.ts:176:12
+ ❯ parseAviso src/lib/fuel-prices/micm.ts:190:24
+ ❯ test/fuel-prices.test.ts:88:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 11 skipped (12)
+   Start at  03:04:54
+   Duration  1.38s (transform 380ms, setup 50ms, collect 465ms, tests 90ms, environment 0ms, prepare 198ms)
+
