@@ -1,0 +1,132 @@
+# R2 at be01206, with src/app/.well-known/apple-app-site-association/route.ts, src/app/[lang]/(legal)/eliminar-cuenta/AccountDeletionFlow.tsx, src/app/[lang]/(legal)/privacidad/TextoEn.tsx, src/app/[lang]/(legal)/privacidad/TextoEs.tsx, src/app/[lang]/(legal)/terminos/TextoEn.tsx, src/app/[lang]/(legal)/terminos/TextoEs.tsx, src/app/[lang]/contacto/Formulario.tsx, src/app/[lang]/d/Compartido.tsx, src/app/[lang]/d/[id]/page.tsx, src/app/[lang]/d/compartido.css, src/app/[lang]/probar/Formulario.tsx, src/app/[lang]/probar/textos.ts, src/app/[lang]/r/[id]/page.tsx, src/app/[lang]/soporte/page.tsx, src/app/[lang]/testers/textos.ts, src/app/sitemap.ts, src/components/Footer.tsx, src/i18n/rutas.ts, src/i18n/textos/footer.ts, src/i18n/textos/formularios.ts, src/i18n/textos/paginas.ts, src/i18n/textos/quees.ts, src/lib/apple.ts, src/lib/id-de-enlace.ts, src/lib/probar/modelo.ts, src/lib/ruta-compartida.ts back at 5803009
+# $ bash -c 'pnpm exec vitest run legal-texts.test.tsx > >(grep -v ^Received) 2>&1; e=$?; sleep 1; exit $e'
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v4.1.10 /mnt/data/home/.t3/worktrees/ConoceRD/feat-ios-iphone-3c5b98fcb4e45023/web
+
+ ❯ src/app/[lang]/(legal)/legal-texts.test.tsx (22 tests | 9 failed) 58ms
+     × says that no search history is kept 9ms
+     × names every provider the iPhone app adds or that receives a search, and what a business gets 4ms
+     × explore mode: says the location is used with the screen off, and for how long 2ms
+     × R4: privacidad es carries a version and a date 2ms
+     × R4: privacidad en carries a version and a date 2ms
+     × R4: terminos es carries a version and a date 1ms
+     × R4: terminos en carries a version and a date 2ms
+     × R4: privacy policy names the screen, session, outcome, permission, timing and phone data and still rules out identifying data 8ms
+     × terms carry the content rules and Apple's conditions 6ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 9 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/app/[lang]/(legal)/legal-texts.test.tsx > privacy policy > says that no search history is kept
+AssertionError: expected '<article class="dc-documento"><header…' to contain 'No guardamos un historial de lo que b…'
+
+Expected: "No guardamos un historial de lo que buscas"
+
+ ❯ src/app/[lang]/(legal)/legal-texts.test.tsx:32:52
+     30|   // No client and no endpoint stores what a traveler searches for.
+     31|   it("says that no search history is kept", () => {
+     32|     expect(renderToStaticMarkup(<PrivacidadEs />)).toContain("No guard…
+       |                                                    ^
+     33|     expect(renderToStaticMarkup(<PrivacidadEn />)).toContain("We do no…
+     34|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/9]⎯
+
+ FAIL  src/app/[lang]/(legal)/legal-texts.test.tsx > privacy policy > names every provider the iPhone app adds or that receives a search, and what a business gets
+AssertionError: privaterelay.appleid.com: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/app/[lang]/(legal)/legal-texts.test.tsx:40:33
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/9]⎯
+
+ FAIL  src/app/[lang]/(legal)/legal-texts.test.tsx > privacy policy > explore mode: says the location is used with the screen off, and for how long
+AssertionError: Si enciendes Modo explorar, la app usa tu ubicación también con la pantalla apagada, hasta que se apaga, seis horas como mucho, para abrir zonas y avisarte de lugares cerca. Mientras dura lo dice un aviso fijo o, en iPhone, el indicador de ubicación.: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/app/[lang]/(legal)/legal-texts.test.tsx:91:33
+     89|       "durante un viaje o con Modo explorar encendido, guardamos",
+     90|     ]) {
+     91|       expect(es.includes(t), t).toBe(true);
+       |                                 ^
+     92|     }
+     93|     const en = plano(renderToStaticMarkup(<PrivacidadEn />));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/9]⎯
+
+ FAIL  src/app/[lang]/(legal)/legal-texts.test.tsx > measurement clause > R4: privacidad es carries a version and a date
+ FAIL  src/app/[lang]/(legal)/legal-texts.test.tsx > measurement clause > R4: privacidad en carries a version and a date
+AssertionError: expected '2026-12-22' to be '2026-12-30' // Object.is equality
+
+Expected: "2026-12-30"
+
+ ❯ src/app/[lang]/(legal)/legal-texts.test.tsx:139:24
+    137|   it.each(Object.entries(paginas))("R4: %s carries a version and a dat…
+    138|     const fecha = renderToStaticMarkup(<Pagina />).match(/(?:Versión|V…
+    139|     expect(fecha?.[1]).toBe(versiones[nombre as keyof typeof paginas]);
+       |                        ^
+    140|   });
+    141|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/9]⎯
+
+ FAIL  src/app/[lang]/(legal)/legal-texts.test.tsx > measurement clause > R4: terminos es carries a version and a date
+ FAIL  src/app/[lang]/(legal)/legal-texts.test.tsx > measurement clause > R4: terminos en carries a version and a date
+AssertionError: expected '2026-12-01' to be '2026-12-30' // Object.is equality
+
+Expected: "2026-12-30"
+
+ ❯ src/app/[lang]/(legal)/legal-texts.test.tsx:139:24
+    137|   it.each(Object.entries(paginas))("R4: %s carries a version and a dat…
+    138|     const fecha = renderToStaticMarkup(<Pagina />).match(/(?:Versión|V…
+    139|     expect(fecha?.[1]).toBe(versiones[nombre as keyof typeof paginas]);
+       |                        ^
+    140|   });
+    141|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/9]⎯
+
+ FAIL  src/app/[lang]/(legal)/legal-texts.test.tsx > measurement clause > R4: privacy policy names the screen, session, outcome, permission, timing and phone data and still rules out identifying data
+AssertionError: expected '<article class="dc-documento"><header…' to contain 'versión de Android o de iOS'
+
+Expected: "versión de Android o de iOS"
+
+ ❯ src/app/[lang]/(legal)/legal-texts.test.tsx:164:18
+    162|       "no se guarda en el teléfono",
+    163|     ]) {
+    164|       expect(es).toContain(t);
+       |                  ^
+    165|     }
+    166|     const en = renderToStaticMarkup(<PrivacidadEn />).replace(/\s+/g, …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/9]⎯
+
+ FAIL  src/app/[lang]/(legal)/legal-texts.test.tsx > measurement clause > terms carry the content rules and Apple's conditions
+AssertionError: expected '<article class="dc-documento"><header…' to contain 'no tolera el contenido ofensivo ni a …'
+
+Expected: "no tolera el contenido ofensivo ni a los usuarios abusivos"
+
+ ❯ src/app/[lang]/(legal)/legal-texts.test.tsx:206:18
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/9]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  9 failed | 13 passed (22)
+   Start at  20:36:00
+   Duration  312ms (transform 86ms, setup 18ms, import 131ms, tests 58ms, environment 0ms)
+
