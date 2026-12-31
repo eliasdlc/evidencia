@@ -1,0 +1,63 @@
+# R4 at 4dce14d, with R4.patch applied
+# $ pnpm exec vitest run src/lib/mapbox-guest-quota.test.ts -t "R4 "
+
+ RUN  v3.2.7 /mnt/data/home/.t3/worktrees/ConoceRD/feat-viaje-fase-1-feab0d1416162e3f/api
+
+ ❯ src/lib/mapbox-guest-quota.test.ts (8 tests | 2 failed | 4 skipped) 50ms
+   ↓ daily limits of people without an account > R3 stops one phone at its limit, on any connection, until the next day
+   ↓ daily limits of people without an account > R3 stops a connection that invents phones
+   ↓ daily limits of people without an account > R3 gives a phone with no id the phone limit of its connection
+   ↓ daily limits of people without an account > R3 a phone over its limit never touches the document signed in travelers need
+   × daily limits of people without an account > R4 leaves the rest of the day to travelers with an account 23ms
+     → expected 1505 to be 1500 // Object.is equality
+   × daily limits of people without an account > R4 guests cannot spend their total twice inside the day everybody shares 25ms
+     → expected 2800 to be 1500 // Object.is equality
+   ✓ daily limits of people without an account > R4 respects the limit of everybody 1ms
+   ✓ daily limits of people without an account > R4 stores no id or address, not even as a hash that can be recomputed 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/mapbox-guest-quota.test.ts > daily limits of people without an account > R4 leaves the rest of the day to travelers with an account
+AssertionError: expected 1505 to be 1500 // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 1500[39m
+[31m+ 1505[39m
+
+ ❯ src/lib/mapbox-guest-quota.test.ts:44:65
+     42|   const crowd=(from:number)=>(i:number)=>({guestId:`phone-${from+i}`,c…
+     43|   it('R4 leaves the rest of the day to travelers with an account',asyn…
+     44|     expect(await spend(GUEST_DAILY_LIMITS.everyone+5,crowd(0))).toBe(1…
+       |                                                                 ^
+     45|     expect(count('mapbox-global')).toBe(1500);
+     46|     await reserveMapboxRequest('traveler',now);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/lib/mapbox-guest-quota.test.ts > daily limits of people without an account > R4 guests cannot spend their total twice inside the day everybody shares
+AssertionError: expected 2800 to be 1500 // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 1500[39m
+[31m+ 2800[39m
+
+ ❯ src/lib/mapbox-guest-quota.test.ts:56:22
+     54|     let accepted=0;
+     55|     for (const at of [3,5,20,23]) accepted+=await spend(700,crowd(at*1…
+     56|     expect(accepted).toBe(1500);
+       |                      ^
+     57|     expect(await spend(1,crowd(50000),now+24*hour)).toBe(1);
+     58|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 2 passed | 4 skipped (8)
+   Start at  14:40:50
+   Duration  260ms (transform 54ms, setup 8ms, collect 53ms, tests 50ms, environment 0ms, prepare 43ms)
+
