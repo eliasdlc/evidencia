@@ -1,0 +1,52 @@
+# R1 at c380e6a, with src/lib/fuel-prices/micm.ts back at 4d6f183
+# $ pnpm exec vitest run test/fuel-prices.test.ts -t "five fuels"
+
+ RUN  v3.2.7 /mnt/data/home/.t3/worktrees/ConoceRD/feat-viaje-fase-1-feab0d1416162e3f/api
+
+ ❯ test/fuel-prices.test.ts (12 tests | 1 failed | 11 skipped) 53ms
+   × MICM weekly notice > reads the five fuels of a car from the 12 to 18 Dec 2026 notice 50ms
+     → expected { Object (regular, premium, ...) } to deeply equal { Object (regular, premium, ...) }
+   ↓ MICM weekly notice > keeps "Gasoil Regular" apart from its EGP rows
+   ↓ MICM weekly notice > lists the index PDFs newest week first, with their dates
+   ↓ MICM weekly notice > dates a week across months and across years
+   ↓ MICM weekly notice > refuses a row whose columns do not add up
+   ↓ MICM weekly notice > leaves out premium diesel or LPG when their row fails, and keeps the other three
+   ↓ MICM weekly notice > refuses a notice without one of the three fuels
+   ↓ fuel prices cron > writes the newest week with its source and dates
+   ↓ fuel prices cron > asks MICM with a User-Agent, which it requires
+   ↓ fuel prices cron > does not download a week it already holds
+   ↓ fuel prices cron > keeps the previous week and reports the error when MICM fails
+   ↓ fuel prices cron > never writes a notice that does not parse
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/fuel-prices.test.ts > MICM weekly notice > reads the five fuels of a car from the 12 to 18 Dec 2026 notice
+AssertionError: expected { Object (regular, premium, ...) } to deeply equal { Object (regular, premium, ...) }
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[2m    "gasoil": 270.8,[22m
+[32m-   "gasoilOptimo": 322.1,[39m
+[32m-   "glp": 135.2,[39m
+[2m    "premium": 362.1,[22m
+[2m    "regular": 317.5,[22m
+[2m  }[22m
+
+ ❯ test/fuel-prices.test.ts:38:35
+     36| describe('MICM weekly notice', () => {
+     37|   it('reads the five fuels of a car from the 12 to 18 Dec 2026 notice'…
+     38|     expect(parseAviso(AVISO_PDF)).toEqual({
+       |                                   ^
+     39|       regular: 317.5,
+     40|       premium: 362.1,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 11 skipped (12)
+   Start at  02:58:21
+   Duration  1.69s (transform 356ms, setup 68ms, collect 265ms, tests 53ms, environment 1ms, prepare 303ms)
+
