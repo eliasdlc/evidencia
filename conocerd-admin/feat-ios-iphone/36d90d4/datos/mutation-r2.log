@@ -1,0 +1,53 @@
+# R2 at 36d90d4, with adm-quitar.patch applied
+# $ pnpm exec vitest run src/app/moderacion/senalados.test.ts -t quitar
+
+ RUN  v4.1.10 /mnt/data/home/.t3/worktrees/ConoceRD/feat-ios-iphone-3c5b98fcb4e45023/admin
+
+ ❯ src/app/moderacion/senalados.test.ts (22 tests | 1 failed | 11 skipped) 22ms
+     × se lo pide a la api y la cola dice que se quitó 8ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/app/moderacion/senalados.test.ts > quitar { que: 'credit', id: 'l1', authorId: 'aut3' } > se lo pide a la api y la cola dice que se quitó
+AssertionError: expected "vi.fn()" to be called once with arguments: [ 'admin-1', …(2) ]
+
+Received:
+
+  1st vi.fn() call:
+
+  [
+    "admin-1",
+    "/moderation/takedown",
+    {
+      "body": {
+-       "accion": "retirar",
+-       "subject": {
++       "accion": "alias",
+        "authorId": "aut3",
+-         "id": "l1",
+-         "kind": "credit",
+-       },
+      },
+      "method": "POST",
+    },
+  ]
+
+
+Number of calls: 1
+
+ ❯ src/app/moderacion/senalados.test.ts:203:23
+    201|     llamarApi.mockResolvedValue({ retirado: true });
+    202|     const r = await retirarContenido(retiro);
+    203|     expect(llamarApi).toHaveBeenCalledExactlyOnceWith('admin-1', '/mod…
+       |                       ^
+    204|     expect(r).toEqual({ ok: true, hecho: { que: retiro.que, retirado: …
+    205|     expect(enLaCola({ que: retiro.que, retirado: true })).toBe(PALABRA…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 10 passed | 11 skipped (22)
+   Start at  20:34:18
+   Duration  373ms (transform 150ms, setup 0ms, import 229ms, tests 22ms, environment 0ms)
+
