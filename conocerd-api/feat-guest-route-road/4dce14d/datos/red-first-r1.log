@@ -1,0 +1,48 @@
+# R1 at 4dce14d, with src/lib/auth.ts, src/lib/mapbox-handler.ts, src/lib/mapbox-quota.ts back at 3175090
+# $ pnpm exec vitest run src/lib/mapbox-handler.test.ts -t "R1 "
+
+ RUN  v3.2.7 /mnt/data/home/.t3/worktrees/ConoceRD/feat-viaje-fase-1-feab0d1416162e3f/api
+
+ ❯ src/lib/mapbox-handler.test.ts (13 tests | 1 failed | 12 skipped) 8ms
+   ↓ authenticated Mapbox HTTP boundary > rejects invalid ID tokens before quota or upstream
+   ↓ authenticated Mapbox HTTP boundary > requires a valid App Check token
+   ↓ authenticated Mapbox HTTP boundary > validates before quota and returns422 for injected upstream URL
+   ↓ authenticated Mapbox HTTP boundary > returns429 without calling provider when quota is full
+   ↓ authenticated Mapbox HTTP boundary > charges every call, even one served from the service cache
+   ↓ authenticated Mapbox HTTP boundary > rejects oversized bodies before quota
+   × road of a route without an account > R1 answers the road to the installed app and charges the guest limits 8ms
+     → expected 401 to be 200 // Object.is equality
+   ↓ road of a route without an account > R2 refuses a caller that is not the installed app, before quota or upstream
+   ↓ road of a route without an account > R2 never treats a broken session as a guest
+   ↓ road of a route without an account > R2 keeps navigation calls behind an account
+   ↓ road of a route without an account > R3 stops at the guest limit without calling the provider
+   ↓ road of a route without an account > R3 counts a phone with no usable id as its connection
+   ↓ road of a route without an account > validates the query before spending a guest call
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/mapbox-handler.test.ts > road of a route without an account > R1 answers the road to the installed app and charges the guest limits
+AssertionError: expected 401 to be 200 // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 200[39m
+[31m+ 401[39m
+
+ ❯ src/lib/mapbox-handler.test.ts:59:29
+     57|   it('R1 answers the road to the installed app and charges the guest l…
+     58|     const response=await POST(request(guest));
+     59|     expect(response.status).toBe(200);expect(await response.json()).to…
+       |                             ^
+     60|     expect(mocks.reserveGuest).toHaveBeenCalledExactlyOnceWith({guestI…
+     61|     expect(mocks.reserve).not.toHaveBeenCalled();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 12 skipped (13)
+   Start at  14:40:34
+   Duration  266ms (transform 67ms, setup 9ms, collect 112ms, tests 8ms, environment 0ms, prepare 40ms)
+
