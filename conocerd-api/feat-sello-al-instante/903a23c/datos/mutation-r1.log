@@ -1,0 +1,65 @@
+# R1 at 903a23c, with r1.patch applied
+# $ pnpm exec vitest run src/lib/album/rules.test.ts
+
+ RUN  v3.2.7 /mnt/data/home/.t3/worktrees/ConoceRD/t3-fb1e2288-b8a353c40ac0e8ed/api
+
+ ❯ src/lib/album/rules.test.ts (25 tests | 1 failed) 46ms
+   ✓ the catalog > has 201 seals with one id each and ascending levels 6ms
+   ✓ the catalog > keeps every old stamp, with the thresholds the engine pays 1ms
+   ✓ the catalog > names real provinces and real seals in its rules 1ms
+   ✓ the catalog > never counts a partner seal toward another one 1ms
+   ✓ places and levels > counts distinct places, dates each level and says what is next 5ms
+   ✓ places and levels > never asks for more places than the catalog has, nor shows a seal with none 2ms
+   ✓ places and levels > gives an old stamp the level its places reach, and never less than the engine paid 3ms
+   ✓ places and levels > hides a province with no published place 1ms
+   ✓ routes > fills in any order, with its checklist, and is earned at the last stop 2ms
+   ✓ routes > does not ask for a stop that closed, keeps one visited before it closed, and disappears with one stop left 2ms
+   ✓ routes > asks for both stops inside the days a seal gives 1ms
+   ✓ events > knows Easter and the windows that cross New Year 0ms
+   ✓ events > adds one level per year, on the days and in the province it names 1ms
+   ✓ events > says when the window opens and closes in Santo Domingo time 0ms
+   ✓ rhythm > never breaks: weeks and months add up with gaps between them 1ms
+   ✓ rhythm > reads the day and the hour in Santo Domingo 1ms
+   ✓ seals made of seals > Quisqueya completa asks for every province, region, route and place that can be earned today, and nothing else 1ms
+   ✓ seals made of seals > partner seals appear with the first partner and count days 1ms
+   ✓ seals made of seals > shows the founder seal only to who has it 1ms
+   × the first place kept with the heart > gives its seal with the first one 9ms
+     → expected { id: 'primer-favorito', …(10) } to match object { level: +0, nextAt: 1 }
+(13 matching properties omitted from actual)
+   ✓ what a visit would give > names the seals the first visit would give, with the ones paid by the stamps engine 1ms
+   ✓ what a visit would give > names nothing already earned, and nothing for a place the catalog does not have 1ms
+   ✓ what comes next > proposes three reachable goals of different families, the open event first 1ms
+   ✓ what comes next > never proposes a partner business 0ms
+   ✓ what comes next > never proposes to drive more or before dawn, however close that seal is 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/album/rules.test.ts > the first place kept with the heart > gives its seal with the first one
+AssertionError: expected { id: 'primer-favorito', …(10) } to match object { level: +0, nextAt: 1 }
+(13 matching properties omitted from actual)
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[2m    "level": 0,[22m
+[32m-   "nextAt": 1,[39m
+[31m+   "nextAt": 2,[39m
+[2m  }[22m
+
+ ❯ src/lib/album/rules.test.ts:197:50
+    195| describe('the first place kept with the heart', () => {
+    196|   it('gives its seal with the first one', () => {
+    197|     expect(seal(run({}, []), 'primer-favorito')).toMatchObject({ level…
+       |                                                  ^
+    198|     expect(seal(run({}, [], {}, { savedPlaces: [null] }), 'primer-favo…
+    199|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 24 passed (25)
+   Start at  14:17:41
+   Duration  508ms (transform 111ms, setup 18ms, collect 177ms, tests 46ms, environment 0ms, prepare 86ms)
+
