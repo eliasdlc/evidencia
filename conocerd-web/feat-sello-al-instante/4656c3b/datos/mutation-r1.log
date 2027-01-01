@@ -1,0 +1,40 @@
+# R1 at 4656c3b, with r1.patch applied
+# $ pnpm exec vitest run src/lib/sellos-v3.test.ts
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v4.1.10 /mnt/data/home/.t3/worktrees/ConoceRD/t3-fb1e2288-b8a353c40ac0e8ed/web
+
+ ❯ src/lib/sellos-v3.test.ts (4 tests | 1 failed) 29ms
+     × has the seals added later in v4 5ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/sellos-v3.test.ts > the photos of the seals > has the seals added later in v4
+AssertionError: expected [ 'primer-favorito_2.webp' ] to deeply equal [ 'primer-favorito_1.webp' ]
+
+- Expected
++ Received
+
+  [
+-   "primer-favorito_1.webp",
++   "primer-favorito_2.webp",
+  ]
+
+ ❯ src/lib/sellos-v3.test.ts:36:52
+     34|   // lives in the next one (the app's `sealUrl` knows which).
+     35|   it("has the seals added later in v4", () => {
+     36|     expect(readdirSync(join(CARPETA, "..", "v4"))).toEqual(["primer-fa…
+       |                                                    ^
+     37|     const bytes = readFileSync(join(CARPETA, "..", "v4", "primer-favor…
+     38|     expect(bytes.toString("latin1", 0, 4) + bytes.toString("latin1", 8…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (4)
+   Start at  14:18:21
+   Duration  181ms (transform 37ms, setup 16ms, import 43ms, tests 29ms, environment 0ms)
+
